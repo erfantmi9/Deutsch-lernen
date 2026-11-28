@@ -519,7 +519,17 @@
       "prepositions": "حروف اضافه",
       "sentences": "جمله و پرسش"
     },
-    "groupCount": "{count, plural, other {# درس}}"
+    "groupCount": "{count, plural, other {# درس}}",
+    "exceptions": "استثناها و دام‌های رایج",
+    "exceptionsIntro": "جاهایی که قاعده کامل جواب نمی‌دهد، و اشتباه‌هایی که زبان‌آموزها زیاد می‌کنند.",
+    "regional": "آلمانیِ اتریش",
+    "regionalIntro": "آلمانیِ معیار همه‌جا فهمیده می‌شود، ولی این‌ها را در اتریش جور دیگری می‌شنوی.",
+    "regions": {
+      "DE": "آلمان",
+      "AT": "اتریش"
+    },
+    "wrongForm": "غلط",
+    "rightForm": "درست"
   },
   "Sentences": {
     "loading": "در حال بارگذاری…",

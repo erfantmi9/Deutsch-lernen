@@ -26,12 +26,32 @@
           "de": "Jede Person hat ein eigenes Pronomen. Das Pronomen ist das Subjekt des Satzes, also steht es im Nominativ.\n\nDie 3. Person Singular hat drei Formen, je eine für jedes Genus: `er` (maskulin), `sie` (feminin) und `es` (neutral)."
         },
         "table": {
-          "headers": ["gloss:person", "gloss:singular", "gloss:plural"],
+          "headers": [
+            "gloss:person",
+            "gloss:singular",
+            "gloss:plural"
+          ],
           "rows": [
-            ["1.", "ich", "wir"],
-            ["2.", "du", "ihr"],
-            ["3.", "er / sie / es", "sie"],
-            ["gloss:formal", "Sie", "Sie"]
+            [
+              "1.",
+              "ich",
+              "wir"
+            ],
+            [
+              "2.",
+              "du",
+              "ihr"
+            ],
+            [
+              "3.",
+              "er / sie / es",
+              "sie"
+            ],
+            [
+              "gloss:formal",
+              "Sie",
+              "Sie"
+            ]
           ]
         }
       },
@@ -58,6 +78,69 @@
           "fa": "برای گفتن «تو/شما» سه راه وجود دارد:\n\n- `du`: یک نفر که خوب می‌شناسی (دوستان، خانواده، بچه‌ها)\n- `ihr`: چند نفر که با هرکدام‌شان `du` صحبت می‌کنی\n- `Sie`: یک نفر یا چند نفر که رسمی با آن‌ها صحبت می‌کنی (غریبه‌ها، ادارات، محل کار). همیشه با S بزرگ نوشته می‌شود.\n\n`sie` با s کوچک یعنی «او (زن)» یا «آن‌ها». فعل مشخص می‌کند کدام است: `sie lernt` (او یاد می‌گیرد)، `sie lernen` (آن‌ها یاد می‌گیرند).",
           "de": "Es gibt drei Möglichkeiten, „you“ zu sagen:\n\n- `du`: eine Person, die du gut kennst (Freunde, Familie, Kinder)\n- `ihr`: mehrere Personen, die du jeweils mit `du` ansprichst\n- `Sie`: eine oder mehrere Personen, die du formell ansprichst (Fremde, Behörden, bei der Arbeit). Es wird immer großgeschrieben.\n\nDas kleine `sie` bedeutet „she“ oder „they“. Das Verb zeigt den Unterschied: `sie lernt` (eine Frau), `sie lernen` (mehrere Personen)."
         }
+      },
+      {
+        "heading": {
+          "en": "The pronoun and the verb ending",
+          "fa": "ضمیر و پایانه‌ی فعل",
+          "de": "Pronomen und Verbendung"
+        },
+        "body": {
+          "en": "The pronoun and the verb ending always go together. Learn them as a pair: `ich wohne`, `du wohnst`, `er wohnt`.\n\n- `ich` → `-e`\n- `du` → `-st`\n- `er` / `sie` / `es` and `ihr` → `-t`\n- `wir`, `sie` (they) and `Sie` → `-en`, the same form as the infinitive\n\n`sein` is irregular, so learn it by heart.",
+          "fa": "ضمیر و پایانه‌ی فعل همیشه با هم می‌آیند. آن‌ها را جفتی یاد بگیر: `ich wohne`، `du wohnst`، `er wohnt`.\n\n- `ich` ← `-e`\n- `du` ← `-st`\n- `er` / `sie` / `es` و `ihr` ← `-t`\n- `wir`، `sie` (آن‌ها) و `Sie` ← `-en`، یعنی همان شکل مصدر\n\n`sein` بی‌قاعده است، پس آن را حفظ کن.",
+          "de": "Pronomen und Verbendung gehören immer zusammen. Lerne sie als Paar: `ich wohne`, `du wohnst`, `er wohnt`.\n\n- `ich` → `-e`\n- `du` → `-st`\n- `er` / `sie` / `es` und `ihr` → `-t`\n- `wir`, `sie` (Plural) und `Sie` → `-en`, dieselbe Form wie der Infinitiv\n\n`sein` ist unregelmäßig, also lerne es auswendig."
+        },
+        "table": {
+          "headers": [
+            "gloss:pronoun",
+            "wohnen",
+            "sein"
+          ],
+          "rows": [
+            [
+              "ich",
+              "wohn**e**",
+              "bin"
+            ],
+            [
+              "du",
+              "wohn**st**",
+              "bist"
+            ],
+            [
+              "er / sie / es",
+              "wohn**t**",
+              "ist"
+            ],
+            [
+              "wir",
+              "wohn**en**",
+              "sind"
+            ],
+            [
+              "ihr",
+              "wohn**t**",
+              "seid"
+            ],
+            [
+              "sie / Sie",
+              "wohn**en**",
+              "sind"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "es without a real “it”",
+          "fa": "es بدون «آن» واقعی",
+          "de": "es ohne echtes „it“"
+        },
+        "body": {
+          "en": "A German sentence always needs a subject. When there is no real person or thing, `es` fills the place:\n\n- weather: `Es regnet.`, `Es ist kalt.`\n- time: `Es ist acht Uhr.`\n- how someone is: `Wie geht es dir?`\n- there is / there are: `Es gibt hier einen Park.`\n\nThis `es` does not point to any noun. It is only there because the sentence needs a subject.",
+          "fa": "جمله‌ی آلمانی همیشه فاعل لازم دارد. وقتی هیچ آدم یا چیز واقعی در کار نیست، `es` جای فاعل را پر می‌کند:\n\n- هوا: `Es regnet.`، `Es ist kalt.`\n- ساعت: `Es ist acht Uhr.`\n- حال کسی: `Wie geht es dir?`\n- «وجود دارد / هست»: `Es gibt hier einen Park.`\n\nاین `es` به هیچ اسمی اشاره نمی‌کند. فقط به این دلیل هست که جمله فاعل لازم دارد.",
+          "de": "Ein deutscher Satz braucht immer ein Subjekt. Wenn es keine echte Person und keine echte Sache gibt, füllt `es` den Platz:\n\n- Wetter: `Es regnet.`, `Es ist kalt.`\n- Uhrzeit: `Es ist acht Uhr.`\n- Befinden: `Wie geht es dir?`\n- etwas existiert: `Es gibt hier einen Park.`\n\nDieses `es` zeigt auf kein Nomen. Es steht nur da, weil der Satz ein Subjekt braucht."
+        }
       }
     ],
     "examples": [
@@ -65,43 +148,234 @@
         "de": "Ich heiße Anna.",
         "en": "My name is Anna.",
         "fa": "اسم من آنا است.",
-        "highlight": ["Ich"]
+        "highlight": [
+          "Ich"
+        ],
+        "note": {
+          "en": "`ich` is written with a small letter, except at the start of a sentence; the verb ends in `-e`.",
+          "fa": "`ich` با حرف کوچک نوشته می‌شود، مگر در اول جمله؛ فعل با `-e` تمام می‌شود.",
+          "de": "`ich` schreibt man klein, außer am Satzanfang; das Verb endet auf `-e`."
+        }
       },
       {
-        "de": "Du kommst aus Italien.",
-        "en": "You come from Italy.",
-        "fa": "تو اهل ایتالیا هستی.",
-        "highlight": ["Du"]
+        "de": "Woher kommst du?",
+        "en": "Where are you from?",
+        "fa": "اهل کجایی؟",
+        "highlight": [
+          "du"
+        ],
+        "note": {
+          "en": "In a W-question the verb comes second and the pronoun follows right after it.",
+          "fa": "در پرسش با کلمه‌ی پرسشی، فعل در جایگاه دوم است و ضمیر درست بعد از آن می‌آید.",
+          "de": "In der W-Frage steht das Verb an zweiter Stelle, das Pronomen direkt danach."
+        }
       },
       {
-        "de": "Er wohnt in Berlin.",
-        "en": "He lives in Berlin.",
-        "fa": "او (مرد) در برلین زندگی می‌کند.",
-        "highlight": ["Er"]
+        "de": "Er wohnt in Wien.",
+        "en": "He lives in Vienna.",
+        "fa": "او (مرد) در وین زندگی می‌کند.",
+        "highlight": [
+          "Er"
+        ],
+        "note": {
+          "en": "`er` is one man (or a masculine noun); the verb takes `-t`.",
+          "fa": "`er` یعنی یک مرد (یا یک اسم مذکر)؛ فعل `-t` می‌گیرد.",
+          "de": "`er` ist ein Mann (oder ein maskulines Nomen); das Verb bekommt `-t`."
+        }
       },
       {
         "de": "Sie lernt Deutsch.",
         "en": "She is learning German.",
         "fa": "او (زن) آلمانی یاد می‌گیرد.",
-        "highlight": ["Sie"]
+        "highlight": [
+          "Sie"
+        ],
+        "note": {
+          "en": "The ending `-t` in `lernt` shows that `Sie` here means “she”, not “they” or formal “you”.",
+          "fa": "پایانه‌ی `-t` در `lernt` نشان می‌دهد که `Sie` این‌جا یعنی «او (زن)»، نه «آن‌ها» یا «شما»ی رسمی.",
+          "de": "Die Endung `-t` in `lernt` zeigt: `Sie` heißt hier „she“, nicht „they“ und nicht das formelle „you“."
+        }
       },
       {
         "de": "Wir sind Freunde.",
         "en": "We are friends.",
         "fa": "ما دوست هستیم.",
-        "highlight": ["Wir"]
+        "highlight": [
+          "Wir"
+        ],
+        "note": {
+          "en": "`wir` goes with `sind`, the same form as for `sie` (they) and `Sie`.",
+          "fa": "`wir` با `sind` می‌آید، همان شکلی که برای `sie` (آن‌ها) و `Sie` هم به کار می‌رود.",
+          "de": "`wir` steht mit `sind`, derselben Form wie bei `sie` (Plural) und `Sie`."
+        }
+      },
+      {
+        "de": "Habt ihr heute Zeit?",
+        "en": "Do you (all) have time today?",
+        "fa": "شماها امروز وقت دارید؟",
+        "highlight": [
+          "ihr"
+        ],
+        "note": {
+          "en": "`ihr` is several people you say `du` to; in a yes/no question the verb comes first.",
+          "fa": "`ihr` یعنی چند نفر که با هرکدام `du` صحبت می‌کنی؛ در پرسش بله/خیر فعل اول می‌آید.",
+          "de": "`ihr` sind mehrere Personen, die du duzt; in der Ja/Nein-Frage steht das Verb vorn."
+        }
       },
       {
         "de": "Wie heißen Sie?",
         "en": "What is your name? (formal)",
         "fa": "اسم شما چیست؟ (رسمی)",
-        "highlight": ["Sie"]
+        "highlight": [
+          "Sie"
+        ],
+        "note": {
+          "en": "Formal `Sie` has a capital S and takes the `-en` form, even for one person.",
+          "fa": "`Sie`ی رسمی با S بزرگ نوشته می‌شود و شکل `-en` را می‌گیرد، حتی برای یک نفر.",
+          "de": "Das formelle `Sie` schreibt man groß und es hat die `-en`-Form, auch für eine Person."
+        }
       },
       {
         "de": "Das ist der Tisch. Er ist neu.",
         "en": "That is the table. It is new.",
         "fa": "این میز است. نو است.",
-        "highlight": ["Er"]
+        "highlight": [
+          "Er"
+        ],
+        "note": {
+          "en": "`der Tisch` is masculine, so the pronoun is `er`, even though a table is a thing.",
+          "fa": "`der Tisch` مذکر است، پس ضمیر `er` است، با اینکه میز یک شیء است.",
+          "de": "`der Tisch` ist maskulin, also heißt das Pronomen `er`, obwohl ein Tisch eine Sache ist."
+        }
+      },
+      {
+        "de": "Wo ist die Brille? – Sie liegt auf dem Tisch.",
+        "en": "Where are the glasses? – They are on the table.",
+        "fa": "عینک کجاست؟ – روی میز است.",
+        "highlight": [
+          "Sie"
+        ],
+        "note": {
+          "en": "`die Brille` is feminine, so it becomes `sie`.",
+          "fa": "`die Brille` مؤنث است، پس `sie` می‌شود.",
+          "de": "`die Brille` ist feminin, also wird sie zu `sie`."
+        }
+      },
+      {
+        "de": "Es regnet heute.",
+        "en": "It is raining today.",
+        "fa": "امروز باران می‌بارد.",
+        "highlight": [
+          "Es"
+        ],
+        "note": {
+          "en": "This `es` refers to nothing; weather verbs simply need a subject.",
+          "fa": "این `es` به چیزی اشاره نمی‌کند؛ فعل‌های مربوط به هوا فقط یک فاعل لازم دارند.",
+          "de": "Dieses `es` zeigt auf nichts; Wetterverben brauchen einfach ein Subjekt."
+        }
+      }
+    ],
+    "exceptions": [
+      {
+        "title": {
+          "en": "Never leave out the pronoun",
+          "fa": "ضمیر را هیچ‌وقت حذف نکن",
+          "de": "Das Pronomen nie weglassen"
+        },
+        "body": {
+          "en": "In Persian the verb ending already shows the person, so you can say «در وین زندگی می‌کنم» without «من». In German the pronoun is required, even though the verb also has an ending.",
+          "fa": "در فارسی پایانه‌ی فعل خودش شخص را نشان می‌دهد، پس می‌توانی بگویی «در وین زندگی می‌کنم» بدون «من». در آلمانی ضمیر لازم است، با اینکه فعل هم پایانه دارد.",
+          "de": "Im Persischen zeigt die Verbendung schon die Person, darum kann man das Pronomen weglassen. Im Deutschen ist das Pronomen Pflicht, obwohl auch das Verb eine Endung hat."
+        },
+        "wrong": "Wohne in Wien.",
+        "right": "Ich wohne in Wien."
+      },
+      {
+        "title": {
+          "en": "er or sie for people",
+          "fa": "er یا sie برای آدم‌ها",
+          "de": "er oder sie bei Personen"
+        },
+        "body": {
+          "en": "Persian «او» is the same for a man and a woman. German must choose: `er` for a man, `sie` for a woman. Check who you are talking about before you start the sentence.",
+          "fa": "«او» در فارسی برای مرد و زن یکی است. آلمانی باید انتخاب کند: `er` برای مرد و `sie` برای زن. قبل از شروع جمله ببین درباره‌ی چه کسی حرف می‌زنی.",
+          "de": "Das persische Pronomen für „er“ und „sie“ ist dasselbe. Im Deutschen musst du wählen: `er` für einen Mann, `sie` für eine Frau."
+        },
+        "wrong": "Meine Schwester ist krank. Er bleibt zu Hause.",
+        "right": "Meine Schwester ist krank. Sie bleibt zu Hause."
+      },
+      {
+        "title": {
+          "en": "Things are not always es",
+          "fa": "اشیا همیشه es نیستند",
+          "de": "Sachen sind nicht immer es"
+        },
+        "body": {
+          "en": "English uses “it” for every thing. German uses the gender of the noun: `der Schlüssel` → `er`, `die Tasche` → `sie`, `das Handy` → `es`. That is why you must learn every noun with its article.",
+          "fa": "انگلیسی برای هر شیئی «it» می‌گوید. آلمانی از جنسیت دستوری اسم پیروی می‌کند: `der Schlüssel` ← `er`، `die Tasche` ← `sie`، `das Handy` ← `es`. به همین دلیل باید هر اسم را با آرتیکلش یاد بگیری.",
+          "de": "Englisch sagt für jede Sache „it“. Deutsch richtet sich nach dem Genus: `der Schlüssel` → `er`, `die Tasche` → `sie`, `das Handy` → `es`. Darum lernst du jedes Nomen mit Artikel."
+        },
+        "wrong": "Wo ist der Schlüssel? – Es ist hier.",
+        "right": "Wo ist der Schlüssel? – Er ist hier."
+      },
+      {
+        "title": {
+          "en": "das Mädchen is es",
+          "fa": "das Mädchen با es",
+          "de": "das Mädchen ist es"
+        },
+        "body": {
+          "en": "`das Mädchen` (the girl) is grammatically neuter, because words ending in `-chen` are always neuter. The correct pronoun is `es`: `Das Mädchen ist neun. Es geht in die Schule.` In everyday speech you also hear `sie`, especially when the noun was mentioned a while ago.",
+          "fa": "`das Mädchen` (دختر) از نظر دستوری خنثی است، چون کلمه‌هایی که به `-chen` ختم می‌شوند همیشه خنثی هستند. ضمیر درست `es` است: `Das Mädchen ist neun. Es geht in die Schule.` در گفتار روزمره `sie` هم شنیده می‌شود، به‌خصوص وقتی اسم کمی قبل‌تر آمده باشد.",
+          "de": "`das Mädchen` ist grammatisch neutral, denn Wörter auf `-chen` sind immer neutral. Das richtige Pronomen ist `es`: `Das Mädchen ist neun. Es geht in die Schule.` Im Alltag hört man auch `sie`, besonders wenn das Nomen schon etwas weiter zurückliegt."
+        }
+      },
+      {
+        "title": {
+          "en": "Persian «شما» is two words in German",
+          "fa": "«شما»ی فارسی در آلمانی دو کلمه است",
+          "de": "Persisch „schoma“ sind im Deutschen zwei Wörter"
+        },
+        "body": {
+          "en": "Persian «شما» is both polite “you” and plural “you”. German splits them: `Sie` (polite, one or more people) and `ihr` (several friends). `Sie` always takes the `-en` form of the verb.",
+          "fa": "«شما» در فارسی هم برای احترام است و هم برای جمع. آلمانی این دو را جدا می‌کند: `Sie` (رسمی، برای یک یا چند نفر) و `ihr` (چند دوست). `Sie` همیشه شکل `-en` فعل را می‌گیرد.",
+          "de": "Das persische Wort für „ihr“ und „Sie“ ist dasselbe. Deutsch trennt: `Sie` (formell, eine oder mehrere Personen) und `ihr` (mehrere Freunde). `Sie` hat immer die `-en`-Form des Verbs."
+        },
+        "wrong": "Wie heißt Sie?",
+        "right": "Wie heißen Sie?"
+      }
+    ],
+    "regional": [
+      {
+        "region": "AT",
+        "title": {
+          "en": "Same pronouns, different greetings",
+          "fa": "ضمیرها یکی است، سلام‌ها فرق دارد",
+          "de": "Gleiche Pronomen, andere Grüße"
+        },
+        "body": {
+          "en": "The pronouns and the `du` / `Sie` rules are the same in Austria. What you notice first are the greetings that come with them:\n\n- `Grüß Gott` is the normal polite greeting, standard Austrian German. Use it with people you say `Sie` to, in shops and offices.\n- `Servus` means both “hi” and “bye” between people who say `du` to each other. It is informal.\n- `Baba` (bye) is very informal, mostly in Vienna.\n- `Gemma!` (= `Gehen wir!`) is colloquial Viennese. Understand it, but do not write it.\n\nIn the ÖSD exam (Österreichisches Sprachdiplom) `Grüß Gott` is perfectly fine.",
+          "fa": "ضمیرها و قاعده‌ی `du` / `Sie` در اتریش همان است. چیزی که اول به چشمت می‌آید سلام‌هایی است که با آن‌ها می‌آیند:\n\n- `Grüß Gott` سلام مؤدبانه‌ی معمول است و آلمانی معیار اتریشی به حساب می‌آید. آن را با کسانی به کار ببر که با آن‌ها `Sie` صحبت می‌کنی، مثلاً در مغازه و اداره.\n- `Servus` هم «سلام» است و هم «خداحافظ»، بین کسانی که با هم `du` صحبت می‌کنند. خودمانی است.\n- `Baba` (خداحافظ) خیلی خودمانی است، بیشتر در وین.\n- `Gemma!` (= `Gehen wir!`) زبان محاوره‌ی وینی است. آن را بفهم، اما ننویس.\n\nدر آزمون ÖSD (Österreichisches Sprachdiplom) گفتن `Grüß Gott` کاملاً درست است.",
+          "de": "Die Pronomen und die Regeln für `du` / `Sie` sind in Österreich gleich. Was du zuerst bemerkst, sind die Grüße:\n\n- `Grüß Gott` ist der normale höfliche Gruß, österreichisches Standarddeutsch. Du verwendest ihn bei Personen, die du siezt, im Geschäft und im Amt.\n- `Servus` heißt „Hallo“ und „Tschüss“ unter Leuten, die sich duzen. Es ist informell.\n- `Baba` (tschüss) ist sehr informell, vor allem in Wien.\n- `Gemma!` (= `Gehen wir!`) ist Wiener Umgangssprache. Verstehen ja, schreiben nein.\n\nIm ÖSD (Österreichisches Sprachdiplom) ist `Grüß Gott` völlig in Ordnung."
+        },
+        "pairs": [
+          {
+            "germany": "Guten Tag!",
+            "regional": "Grüß Gott!"
+          },
+          {
+            "germany": "Hallo! / Tschüss!",
+            "regional": "Servus!"
+          },
+          {
+            "germany": "Tschüss!",
+            "regional": "Baba!"
+          },
+          {
+            "germany": "Gehen wir!",
+            "regional": "Gemma!"
+          }
+        ]
       }
     ],
     "exerciseIds": [
@@ -156,10 +430,28 @@
           "de": "Nur das Maskulinum verändert sich: `der` → `den` und `ein` → `einen`. Feminin, neutral und Plural sehen im Akkusativ gleich aus.\n\nDer Strich (—) bedeutet, dass es im Plural keinen unbestimmten Artikel gibt."
         },
         "table": {
-          "headers": ["gloss:case", "gloss:masculine", "gloss:feminine", "gloss:neuter", "gloss:plural"],
+          "headers": [
+            "gloss:case",
+            "gloss:masculine",
+            "gloss:feminine",
+            "gloss:neuter",
+            "gloss:plural"
+          ],
           "rows": [
-            ["gloss:nominative", "der / ein", "die / eine", "das / ein", "die / —"],
-            ["gloss:accusative", "**den** / **einen**", "die / eine", "das / ein", "die / —"]
+            [
+              "gloss:nominative",
+              "der / ein",
+              "die / eine",
+              "das / ein",
+              "die / —"
+            ],
+            [
+              "gloss:accusative",
+              "**den** / **einen**",
+              "die / eine",
+              "das / ein",
+              "die / —"
+            ]
           ]
         }
       },
@@ -174,6 +466,66 @@
           "fa": "بسیاری از فعل‌ها مفعولی می‌گیرند، مثلاً `haben`، `kaufen`، `essen`، `sehen`، `trinken` و `brauchen`.\n\n`sein` فرق دارد. بعد از `sein` اسم در حالت فاعلی می‌ماند: `Das ist der Hund.` اما `Ich habe einen Hund.`",
           "de": "Viele Verben haben ein Akkusativobjekt, zum Beispiel `haben`, `kaufen`, `essen`, `sehen`, `trinken` und `brauchen`.\n\n`sein` ist anders. Nach `sein` bleibt das Nomen im Nominativ: `Das ist der Hund.`, aber `Ich habe einen Hund.`"
         }
+      },
+      {
+        "heading": {
+          "en": "Pronouns change too",
+          "fa": "ضمیرها هم تغییر می‌کنند",
+          "de": "Auch Pronomen verändern sich"
+        },
+        "body": {
+          "en": "Personal pronouns have their own accusative forms. Here more of them change than with the articles: `ich` → `mich`, `du` → `dich`, `er` → `ihn`, `wir` → `uns`, `ihr` → `euch`.\n\n`sie`, `es` and `Sie` look the same in both cases.\n\n`Kennst du den Lehrer?` – `Ja, ich kenne ihn.`",
+          "fa": "ضمیرهای شخصی شکل‌های مخصوص حالت مفعولی دارند. این‌جا تعداد بیشتری از آن‌ها تغییر می‌کنند تا در آرتیکل‌ها: `ich` ← `mich`، `du` ← `dich`، `er` ← `ihn`، `wir` ← `uns`، `ihr` ← `euch`.\n\n`sie`، `es` و `Sie` در هر دو حالت یکسان هستند.\n\n`Kennst du den Lehrer?` – `Ja, ich kenne ihn.`",
+          "de": "Personalpronomen haben eigene Akkusativformen. Hier ändern sich mehr Formen als bei den Artikeln: `ich` → `mich`, `du` → `dich`, `er` → `ihn`, `wir` → `uns`, `ihr` → `euch`.\n\n`sie`, `es` und `Sie` sehen in beiden Fällen gleich aus.\n\n`Kennst du den Lehrer?` – `Ja, ich kenne ihn.`"
+        },
+        "table": {
+          "headers": [
+            "gloss:nominative",
+            "gloss:accusative"
+          ],
+          "rows": [
+            [
+              "ich",
+              "**mich**"
+            ],
+            [
+              "du",
+              "**dich**"
+            ],
+            [
+              "er",
+              "**ihn**"
+            ],
+            [
+              "sie / es",
+              "sie / es"
+            ],
+            [
+              "wir",
+              "**uns**"
+            ],
+            [
+              "ihr",
+              "**euch**"
+            ],
+            [
+              "sie / Sie",
+              "sie / Sie"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "Step by step: which form?",
+          "fa": "قدم به قدم: کدام شکل؟",
+          "de": "Schritt für Schritt: welche Form?"
+        },
+        "body": {
+          "en": "- **1.** Find the verb. Is it `sein`? Then both nouns stay in the nominative.\n- **2.** Ask **Wer?** – that is the subject (nominative).\n- **3.** Ask **Wen oder was?** – that is the object (accusative).\n- **4.** Is the object masculine? Then `der` → `den`, `ein` → `einen`, `kein` → `keinen`. Otherwise nothing changes.\n\nThe article, not the position, shows the role. In `Den Kaffee trinke ich ohne Zucker.` the object comes first, but `den` still marks it as the object.",
+          "fa": "- **۱.** فعل را پیدا کن. `sein` است؟ پس هر دو اسم در حالت فاعلی می‌مانند.\n- **۲.** بپرس **Wer?** (چه کسی؟) – این فاعل است (حالت فاعلی).\n- **۳.** بپرس **Wen oder was?** (چه کسی را یا چه چیزی را؟) – این مفعول است (حالت مفعولی).\n- **۴.** مفعول مذکر است؟ پس `der` ← `den`، `ein` ← `einen`، `kein` ← `keinen`. در غیر این صورت چیزی تغییر نمی‌کند.\n\nآرتیکل نقش اسم را نشان می‌دهد، نه جایگاهش. در `Den Kaffee trinke ich ohne Zucker.` مفعول اول آمده، اما `den` باز هم نشان می‌دهد که مفعول است.",
+          "de": "- **1.** Finde das Verb. Ist es `sein`? Dann bleiben beide Nomen im Nominativ.\n- **2.** Frage **Wer?** – das ist das Subjekt (Nominativ).\n- **3.** Frage **Wen oder was?** – das ist das Objekt (Akkusativ).\n- **4.** Ist das Objekt maskulin? Dann `der` → `den`, `ein` → `einen`, `kein` → `keinen`. Sonst ändert sich nichts.\n\nDer Artikel zeigt die Rolle, nicht die Position. In `Den Kaffee trinke ich ohne Zucker.` steht das Objekt vorn, aber `den` markiert es trotzdem als Objekt."
+        }
       }
     ],
     "examples": [
@@ -181,43 +533,236 @@
         "de": "Das ist ein Tisch.",
         "en": "That is a table.",
         "fa": "این یک میز است.",
-        "highlight": ["ein Tisch"]
+        "highlight": [
+          "ein Tisch"
+        ],
+        "note": {
+          "en": "After `sein` the noun stays in the nominative, so `ein` does not change.",
+          "fa": "بعد از `sein` اسم در حالت فاعلی می‌ماند، پس `ein` تغییر نمی‌کند.",
+          "de": "Nach `sein` bleibt das Nomen im Nominativ, also bleibt `ein`."
+        }
       },
       {
         "de": "Ich kaufe einen Tisch.",
         "en": "I am buying a table.",
         "fa": "من یک میز می‌خرم.",
-        "highlight": ["einen Tisch"]
+        "highlight": [
+          "einen Tisch"
+        ],
+        "note": {
+          "en": "`kaufen` takes an object; `der Tisch` is masculine, so `ein` → `einen`.",
+          "fa": "`kaufen` مفعول می‌گیرد؛ `der Tisch` مذکر است، پس `ein` ← `einen`.",
+          "de": "`kaufen` hat ein Objekt; `der Tisch` ist maskulin, also `ein` → `einen`."
+        }
       },
       {
         "de": "Der Mann liest den Brief.",
         "en": "The man is reading the letter.",
         "fa": "مرد نامه را می‌خواند.",
-        "highlight": ["Der Mann", "den Brief"]
-      },
-      {
-        "de": "Ich esse den Apfel.",
-        "en": "I am eating the apple.",
-        "fa": "من سیب را می‌خورم.",
-        "highlight": ["den Apfel"]
+        "highlight": [
+          "Der Mann",
+          "den Brief"
+        ],
+        "note": {
+          "en": "Two masculine nouns: the one who reads has `der`, the thing that is read has `den`.",
+          "fa": "دو اسم مذکر: کسی که می‌خواند `der` دارد و چیزی که خوانده می‌شود `den`.",
+          "de": "Zwei maskuline Nomen: Wer liest, hat `der`, was gelesen wird, hat `den`."
+        }
       },
       {
         "de": "Wir haben eine Katze.",
         "en": "We have a cat.",
         "fa": "ما یک گربه داریم.",
-        "highlight": ["eine Katze"]
+        "highlight": [
+          "eine Katze"
+        ],
+        "note": {
+          "en": "`die Katze` is feminine, so the accusative looks the same: `eine`.",
+          "fa": "`die Katze` مؤنث است، پس حالت مفعولی همان شکل را دارد: `eine`.",
+          "de": "`die Katze` ist feminin, darum sieht der Akkusativ gleich aus: `eine`."
+        }
       },
       {
         "de": "Sie sieht das Kind.",
         "en": "She sees the child.",
         "fa": "او کودک را می‌بیند.",
-        "highlight": ["das Kind"]
+        "highlight": [
+          "das Kind"
+        ],
+        "note": {
+          "en": "Neuter nouns do not change either: `das` stays `das`.",
+          "fa": "اسم‌های خنثی هم تغییر نمی‌کنند: `das` همان `das` می‌ماند.",
+          "de": "Neutrale Nomen ändern sich auch nicht: `das` bleibt `das`."
+        }
       },
       {
-        "de": "Er trinkt einen Kaffee.",
-        "en": "He is drinking a coffee.",
-        "fa": "او یک قهوه می‌نوشد.",
-        "highlight": ["einen Kaffee"]
+        "de": "Hast du einen Stift?",
+        "en": "Do you have a pen?",
+        "fa": "خودکار داری؟",
+        "highlight": [
+          "einen Stift"
+        ],
+        "note": {
+          "en": "In a question the object is still accusative: `der Stift` → `einen Stift`.",
+          "fa": "در جمله‌ی پرسشی هم مفعول در حالت مفعولی است: `der Stift` ← `einen Stift`.",
+          "de": "Auch in der Frage steht das Objekt im Akkusativ: `der Stift` → `einen Stift`."
+        }
+      },
+      {
+        "de": "Kennst du den Lehrer? – Ja, ich kenne ihn.",
+        "en": "Do you know the teacher? – Yes, I know him.",
+        "fa": "معلم را می‌شناسی؟ – بله، او را می‌شناسم.",
+        "highlight": [
+          "den Lehrer",
+          "ihn"
+        ],
+        "note": {
+          "en": "`den Lehrer` becomes the pronoun `ihn`, the accusative of `er`.",
+          "fa": "`den Lehrer` به ضمیر `ihn` تبدیل می‌شود، یعنی حالت مفعولی `er`.",
+          "de": "Aus `den Lehrer` wird das Pronomen `ihn`, der Akkusativ von `er`."
+        }
+      },
+      {
+        "de": "Im Zentrum gibt es einen Supermarkt.",
+        "en": "There is a supermarket in the centre.",
+        "fa": "در مرکز شهر یک سوپرمارکت هست.",
+        "highlight": [
+          "einen Supermarkt"
+        ],
+        "note": {
+          "en": "`es gibt` always takes the accusative, so it is `einen Supermarkt`.",
+          "fa": "`es gibt` همیشه حالت مفعولی می‌گیرد، پس `einen Supermarkt` درست است.",
+          "de": "`es gibt` steht immer mit Akkusativ, also `einen Supermarkt`."
+        }
+      },
+      {
+        "de": "Den Kaffee trinke ich ohne Zucker.",
+        "en": "I drink the coffee without sugar.",
+        "fa": "قهوه را بدون شکر می‌نوشم.",
+        "highlight": [
+          "Den Kaffee"
+        ],
+        "note": {
+          "en": "The object stands first, but `den` shows it is the object; the verb is still in position 2.",
+          "fa": "مفعول اول آمده، اما `den` نشان می‌دهد که مفعول است؛ فعل باز هم در جایگاه دوم است.",
+          "de": "Das Objekt steht vorn, aber `den` zeigt, dass es das Objekt ist; das Verb steht trotzdem an Position 2."
+        }
+      },
+      {
+        "de": "Ich liebe dich.",
+        "en": "I love you.",
+        "fa": "دوستت دارم.",
+        "highlight": [
+          "dich"
+        ],
+        "note": {
+          "en": "`dich` is the accusative of `du`.",
+          "fa": "`dich` حالت مفعولی `du` است.",
+          "de": "`dich` ist der Akkusativ von `du`."
+        }
+      }
+    ],
+    "exceptions": [
+      {
+        "title": {
+          "en": "No accusative after sein",
+          "fa": "بعد از sein حالت مفعولی نیست",
+          "de": "Kein Akkusativ nach sein"
+        },
+        "body": {
+          "en": "`sein` does not take an object. The noun after it is in the nominative, just like the subject. The same is true for `werden` and `heißen`.",
+          "fa": "`sein` مفعول نمی‌گیرد. اسمی که بعد از آن می‌آید مثل فاعل در حالت فاعلی است. همین برای `werden` و `heißen` هم صادق است.",
+          "de": "`sein` hat kein Objekt. Das Nomen danach steht im Nominativ, genau wie das Subjekt. Dasselbe gilt für `werden` und `heißen`."
+        },
+        "wrong": "Das ist einen Tisch.",
+        "right": "Das ist ein Tisch."
+      },
+      {
+        "title": {
+          "en": "es gibt takes the accusative",
+          "fa": "es gibt حالت مفعولی می‌گیرد",
+          "de": "es gibt steht mit Akkusativ"
+        },
+        "body": {
+          "en": "In `es gibt` the subject is `es`. What exists is the object, so a masculine noun needs `einen`.",
+          "fa": "در `es gibt` فاعل `es` است. چیزی که وجود دارد مفعول است، پس اسم مذکر `einen` لازم دارد.",
+          "de": "Bei `es gibt` ist `es` das Subjekt. Was es gibt, ist das Objekt, also braucht ein maskulines Nomen `einen`."
+        },
+        "wrong": "Hier gibt es ein Park.",
+        "right": "Hier gibt es einen Park."
+      },
+      {
+        "title": {
+          "en": "German has no «را»",
+          "fa": "آلمانی «را» ندارد",
+          "de": "Deutsch hat kein persisches „ra“"
+        },
+        "body": {
+          "en": "Persian marks a definite object with «را» after the noun. German shows the object on the article, and only masculine nouns show it. Also, German changes indefinite objects too: «یک میز می‌خرم» (no «را») is still `einen Tisch`.",
+          "fa": "فارسی مفعول معین را با «را» بعد از اسم نشان می‌دهد. آلمانی مفعول را روی آرتیکل نشان می‌دهد، و فقط اسم‌های مذکر آن را نشان می‌دهند. ضمناً آلمانی مفعول نکره را هم تغییر می‌دهد: «یک میز می‌خرم» (بدون «را») باز هم `einen Tisch` است.",
+          "de": "Persisch markiert ein bestimmtes Objekt mit einer Partikel nach dem Nomen. Deutsch zeigt das Objekt am Artikel, und nur maskuline Nomen zeigen es. Außerdem ändert sich auch das unbestimmte Objekt: `einen Tisch`."
+        },
+        "wrong": "Ich sehe der Mann.",
+        "right": "Ich sehe den Mann."
+      },
+      {
+        "title": {
+          "en": "Some masculine nouns add -n",
+          "fa": "بعضی اسم‌های مذکر -n می‌گیرند",
+          "de": "Manche maskuline Nomen bekommen -n"
+        },
+        "body": {
+          "en": "A small group of masculine nouns also adds `-n` or `-en` to the noun itself in the accusative: `der Herr` → `den Herrn`, `der Junge` → `den Jungen`, `der Kollege` → `den Kollegen`, `der Student` → `den Studenten`. Learn them as you meet them.",
+          "fa": "گروه کوچکی از اسم‌های مذکر در حالت مفعولی به خود اسم هم `-n` یا `-en` اضافه می‌کنند: `der Herr` ← `den Herrn`، `der Junge` ← `den Jungen`، `der Kollege` ← `den Kollegen`، `der Student` ← `den Studenten`. هر وقت به آن‌ها برخوردی یادشان بگیر.",
+          "de": "Eine kleine Gruppe maskuliner Nomen bekommt im Akkusativ auch am Nomen selbst `-n` oder `-en`: `der Herr` → `den Herrn`, `der Junge` → `den Jungen`, `der Kollege` → `den Kollegen`, `der Student` → `den Studenten`. Lerne sie, wenn du sie triffst."
+        },
+        "wrong": "Ich kenne den Student.",
+        "right": "Ich kenne den Studenten."
+      },
+      {
+        "title": {
+          "en": "No gender, no correct ending",
+          "fa": "بدون جنسیت، پایانه‌ی درست هم نیست",
+          "de": "Ohne Genus keine richtige Endung"
+        },
+        "body": {
+          "en": "Persian has no grammatical gender, so it is easy to skip the article when learning words. But you can only choose between `ein` and `einen` if you know that `Tisch` is masculine. Always learn `der Tisch`, not just `Tisch`.",
+          "fa": "فارسی جنسیت دستوری ندارد، پس راحت است که موقع یادگیری کلمه آرتیکل را جا بیندازی. اما فقط وقتی می‌توانی بین `ein` و `einen` انتخاب کنی که بدانی `Tisch` مذکر است. همیشه `der Tisch` را یاد بگیر، نه فقط `Tisch`.",
+          "de": "Persisch hat kein Genus, darum lässt man beim Lernen leicht den Artikel weg. Aber zwischen `ein` und `einen` kannst du nur wählen, wenn du weißt, dass `Tisch` maskulin ist. Lerne immer `der Tisch`, nicht nur `Tisch`."
+        }
+      }
+    ],
+    "regional": [
+      {
+        "region": "AT",
+        "title": {
+          "en": "Same cases, some different articles",
+          "fa": "حالت‌ها همان است، بعضی آرتیکل‌ها فرق دارند",
+          "de": "Gleiche Fälle, manche andere Artikel"
+        },
+        "body": {
+          "en": "Nominative and accusative work exactly the same in Austria. But some everyday nouns have a different gender in standard Austrian German, so the accusative looks different: `das Cola`, `das E-Mail`, `das SMS`, `das Joghurt`. Because they are neuter there, `ein` does not change.\n\nOther everyday words are simply different: `das Sackerl` (bag), `der Paradeiser` (tomato).\n\nAll of these are standard Austrian German, fine in writing and accepted in the ÖSD exam (Österreichisches Sprachdiplom).",
+          "fa": "حالت فاعلی و حالت مفعولی در اتریش دقیقاً همان‌طور کار می‌کنند. اما بعضی اسم‌های روزمره در آلمانی معیار اتریشی جنسیت دستوری دیگری دارند، پس حالت مفعولی‌شان فرق می‌کند: `das Cola`، `das E-Mail`، `das SMS`، `das Joghurt`. چون این‌ها آن‌جا خنثی هستند، `ein` تغییر نمی‌کند.\n\nبعضی کلمه‌های روزمره هم کلاً فرق دارند: `das Sackerl` (کیسه)، `der Paradeiser` (گوجه‌فرنگی).\n\nهمه‌ی این‌ها آلمانی معیار اتریشی هستند، در نوشتن درست‌اند و در آزمون ÖSD (Österreichisches Sprachdiplom) پذیرفته می‌شوند.",
+          "de": "Nominativ und Akkusativ funktionieren in Österreich genauso. Aber manche Alltagswörter haben im österreichischen Standarddeutsch ein anderes Genus, darum sieht der Akkusativ anders aus: `das Cola`, `das E-Mail`, `das SMS`, `das Joghurt`. Weil sie dort neutral sind, bleibt `ein`.\n\nAndere Alltagswörter sind einfach anders: `das Sackerl` (Tüte), `der Paradeiser` (Tomate).\n\nAll das ist österreichisches Standarddeutsch, richtig im Schriftlichen und im ÖSD (Österreichisches Sprachdiplom) akzeptiert."
+        },
+        "pairs": [
+          {
+            "germany": "Ich trinke eine Cola.",
+            "regional": "Ich trinke ein Cola."
+          },
+          {
+            "germany": "Ich schreibe eine E-Mail.",
+            "regional": "Ich schreibe ein E-Mail."
+          },
+          {
+            "germany": "Ich esse einen Joghurt.",
+            "regional": "Ich esse ein Joghurt."
+          },
+          {
+            "germany": "Brauchen Sie eine Tüte?",
+            "regional": "Brauchen Sie ein Sackerl?"
+          }
+        ]
       }
     ],
     "exerciseIds": [
@@ -260,16 +805,43 @@
           "de": "Jedes Pronomen hat einen eigenen Possessivartikel: `mein Bruder` ist mein Bruder, `dein Bruder` ist dein Bruder.\n\n`sein` bedeutet „his“ (und „its“), `ihr` bedeutet „her“ oder „their“, und `Ihr` mit großem Anfangsbuchstaben ist das formelle „your“."
         },
         "table": {
-          "headers": ["gloss:pronoun", "gloss:possessive"],
+          "headers": [
+            "gloss:pronoun",
+            "gloss:possessive"
+          ],
           "rows": [
-            ["ich", "mein"],
-            ["du", "dein"],
-            ["er", "sein"],
-            ["sie", "ihr"],
-            ["es", "sein"],
-            ["wir", "unser"],
-            ["ihr", "euer"],
-            ["sie / Sie", "ihr / Ihr"]
+            [
+              "ich",
+              "mein"
+            ],
+            [
+              "du",
+              "dein"
+            ],
+            [
+              "er",
+              "sein"
+            ],
+            [
+              "sie",
+              "ihr"
+            ],
+            [
+              "es",
+              "sein"
+            ],
+            [
+              "wir",
+              "unser"
+            ],
+            [
+              "ihr",
+              "euer"
+            ],
+            [
+              "sie / Sie",
+              "ihr / Ihr"
+            ]
           ]
         }
       },
@@ -285,10 +857,28 @@
           "de": "Der Possessivartikel hat dieselben Endungen wie `ein`. Die Endung hängt vom folgenden Nomen ab, nicht vom Besitzer: `mein Vater`, `meine Mutter`, `mein Kind`, `meine Eltern`.\n\nIm Akkusativ verändert sich nur das Maskulinum: `Ich besuche meinen Vater.`"
         },
         "table": {
-          "headers": ["gloss:case", "gloss:masculine", "gloss:feminine", "gloss:neuter", "gloss:plural"],
+          "headers": [
+            "gloss:case",
+            "gloss:masculine",
+            "gloss:feminine",
+            "gloss:neuter",
+            "gloss:plural"
+          ],
           "rows": [
-            ["gloss:nominative", "mein", "mein**e**", "mein", "mein**e**"],
-            ["gloss:accusative", "mein**en**", "mein**e**", "mein", "mein**e**"]
+            [
+              "gloss:nominative",
+              "mein",
+              "mein**e**",
+              "mein",
+              "mein**e**"
+            ],
+            [
+              "gloss:accusative",
+              "mein**en**",
+              "mein**e**",
+              "mein",
+              "mein**e**"
+            ]
           ]
         }
       },
@@ -304,10 +894,72 @@
           "de": "`unser` und `euer` funktionieren genauso. Bei `euer` fällt das zweite e weg, wenn eine Endung dazukommt: `eure Tasche`, `euren Schlüssel`.\n\nBeispiele: `Wir lieben unser Haus.` und `Habt ihr euren Schlüssel?`"
         },
         "table": {
-          "headers": ["gloss:case", "gloss:masculine", "gloss:feminine", "gloss:neuter", "gloss:plural"],
+          "headers": [
+            "gloss:case",
+            "gloss:masculine",
+            "gloss:feminine",
+            "gloss:neuter",
+            "gloss:plural"
+          ],
           "rows": [
-            ["gloss:nominative", "unser / euer", "unser**e** / eur**e**", "unser / euer", "unser**e** / eur**e**"],
-            ["gloss:accusative", "unser**en** / eur**en**", "unser**e** / eur**e**", "unser / euer", "unser**e** / eur**e**"]
+            [
+              "gloss:nominative",
+              "unser / euer",
+              "unser**e** / eur**e**",
+              "unser / euer",
+              "unser**e** / eur**e**"
+            ],
+            [
+              "gloss:accusative",
+              "unser**en** / eur**en**",
+              "unser**e** / eur**e**",
+              "unser / euer",
+              "unser**e** / eur**e**"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "Two questions: whose, and which noun?",
+          "fa": "دو پرسش: مال چه کسی، و کدام اسم؟",
+          "de": "Zwei Fragen: wessen, und welches Nomen?"
+        },
+        "body": {
+          "en": "Choosing a possessive article takes two steps:\n\n- **Who is the owner?** This gives the word: a man → `sein`, a woman → `ihr`, several people → `ihr`.\n- **Which noun follows, and in which case?** This gives the ending, exactly as with `ein`.\n\nSo a woman's father is `ihr Vater`, and a man's mother is `seine Mutter`. The owner never changes the ending.",
+          "fa": "انتخاب آرتیکل ملکی دو قدم دارد:\n\n- **صاحبش کیست؟** این کلمه را مشخص می‌کند: یک مرد ← `sein`، یک زن ← `ihr`، چند نفر ← `ihr`.\n- **کدام اسم بعدش می‌آید و در کدام حالت دستوری؟** این پایانه را مشخص می‌کند، درست مثل `ein`.\n\nپس پدرِ یک زن می‌شود `ihr Vater` و مادرِ یک مرد می‌شود `seine Mutter`. صاحب هیچ‌وقت پایانه را عوض نمی‌کند.",
+          "de": "Den Possessivartikel wählst du in zwei Schritten:\n\n- **Wer ist der Besitzer?** Das ergibt das Wort: ein Mann → `sein`, eine Frau → `ihr`, mehrere Personen → `ihr`.\n- **Welches Nomen folgt, und in welchem Kasus?** Das ergibt die Endung, genau wie bei `ein`.\n\nAlso: der Vater einer Frau ist `ihr Vater`, die Mutter eines Mannes ist `seine Mutter`. Der Besitzer ändert die Endung nie."
+        },
+        "table": {
+          "headers": [
+            "gloss:pronoun",
+            "gloss:masculine",
+            "gloss:feminine",
+            "gloss:neuter",
+            "gloss:plural"
+          ],
+          "rows": [
+            [
+              "er",
+              "sein Vater",
+              "sein**e** Mutter",
+              "sein Kind",
+              "sein**e** Eltern"
+            ],
+            [
+              "sie",
+              "ihr Vater",
+              "ihr**e** Mutter",
+              "ihr Kind",
+              "ihr**e** Eltern"
+            ],
+            [
+              "wir",
+              "unser Vater",
+              "unser**e** Mutter",
+              "unser Kind",
+              "unser**e** Eltern"
+            ]
           ]
         }
       }
@@ -317,43 +969,222 @@
         "de": "Das ist mein Bruder.",
         "en": "That is my brother.",
         "fa": "این برادر من است.",
-        "highlight": ["mein"]
+        "highlight": [
+          "mein"
+        ],
+        "note": {
+          "en": "`der Bruder` is masculine and the subject after `sein`, so there is no ending.",
+          "fa": "`der Bruder` مذکر است و بعد از `sein` در حالت فاعلی می‌آید، پس پایانه ندارد.",
+          "de": "`der Bruder` ist maskulin und steht nach `sein` im Nominativ, also keine Endung."
+        }
       },
       {
         "de": "Wo ist deine Tasche?",
         "en": "Where is your bag?",
         "fa": "کیف تو کجاست؟",
-        "highlight": ["deine"]
+        "highlight": [
+          "deine"
+        ],
+        "note": {
+          "en": "`die Tasche` is feminine, so `dein` gets `-e`.",
+          "fa": "`die Tasche` مؤنث است، پس `dein` پایانه‌ی `-e` می‌گیرد.",
+          "de": "`die Tasche` ist feminin, darum bekommt `dein` ein `-e`."
+        }
       },
       {
         "de": "Ich besuche meinen Onkel.",
         "en": "I am visiting my uncle.",
         "fa": "من عمو یا دایی‌ام را ملاقات می‌کنم.",
-        "highlight": ["meinen"]
+        "highlight": [
+          "meinen"
+        ],
+        "note": {
+          "en": "`besuchen` takes an accusative object and `der Onkel` is masculine: `meinen`.",
+          "fa": "`besuchen` مفعول می‌گیرد و `der Onkel` مذکر است: `meinen`.",
+          "de": "`besuchen` hat ein Akkusativobjekt und `der Onkel` ist maskulin: `meinen`."
+        }
       },
       {
         "de": "Er liebt seine Frau.",
         "en": "He loves his wife.",
         "fa": "او همسرش را دوست دارد.",
-        "highlight": ["seine"]
+        "highlight": [
+          "seine"
+        ],
+        "note": {
+          "en": "The owner is a man → `sein`; the noun is feminine → `-e`.",
+          "fa": "صاحب یک مرد است ← `sein`؛ اسم مؤنث است ← `-e`.",
+          "de": "Der Besitzer ist ein Mann → `sein`; das Nomen ist feminin → `-e`."
+        }
       },
       {
-        "de": "Sie mag ihren Hund.",
-        "en": "She likes her dog.",
-        "fa": "او سگش را دوست دارد.",
-        "highlight": ["ihren"]
+        "de": "Sie besucht ihren Vater.",
+        "en": "She is visiting her father.",
+        "fa": "او (زن) پدرش را ملاقات می‌کند.",
+        "highlight": [
+          "ihren"
+        ],
+        "note": {
+          "en": "The owner is a woman → `ihr`; `der Vater` is a masculine object → `-en`.",
+          "fa": "صاحب یک زن است ← `ihr`؛ `der Vater` مفعول مذکر است ← `-en`.",
+          "de": "Die Besitzerin ist eine Frau → `ihr`; `der Vater` ist ein maskulines Objekt → `-en`."
+        }
       },
       {
         "de": "Wir lieben unser Haus.",
         "en": "We love our house.",
         "fa": "ما خانه‌مان را دوست داریم.",
-        "highlight": ["unser"]
+        "highlight": [
+          "unser"
+        ],
+        "note": {
+          "en": "The `-er` belongs to `unser` itself; `das Haus` is neuter, so no ending is added.",
+          "fa": "`-er` جزو خود `unser` است؛ `das Haus` خنثی است، پس پایانه‌ای اضافه نمی‌شود.",
+          "de": "Das `-er` gehört zu `unser`; `das Haus` ist neutral, also kommt keine Endung dazu."
+        }
+      },
+      {
+        "de": "Habt ihr euren Schlüssel?",
+        "en": "Do you (all) have your key?",
+        "fa": "شماها کلیدتان را دارید؟",
+        "highlight": [
+          "euren"
+        ],
+        "note": {
+          "en": "`euer` + `-en` loses its second e: `euren`.",
+          "fa": "`euer` با `-en`، e دومش را از دست می‌دهد: `euren`.",
+          "de": "`euer` + `-en` verliert das zweite e: `euren`."
+        }
+      },
+      {
+        "de": "Meine Eltern wohnen in Graz.",
+        "en": "My parents live in Graz.",
+        "fa": "پدر و مادرم در گراتس زندگی می‌کنند.",
+        "highlight": [
+          "Meine"
+        ],
+        "note": {
+          "en": "In the plural the possessive article always ends in `-e` (nominative and accusative).",
+          "fa": "در جمع، آرتیکل ملکی همیشه با `-e` تمام می‌شود (در حالت فاعلی و حالت مفعولی).",
+          "de": "Im Plural endet der Possessivartikel immer auf `-e` (Nominativ und Akkusativ)."
+        }
+      },
+      {
+        "de": "Die Kinder suchen ihren Ball.",
+        "en": "The children are looking for their ball.",
+        "fa": "بچه‌ها دنبال توپشان می‌گردند.",
+        "highlight": [
+          "ihren"
+        ],
+        "note": {
+          "en": "Several owners → `ihr` (“their”); `der Ball` is a masculine object → `ihren`.",
+          "fa": "چند صاحب ← `ihr` (مال آن‌ها)؛ `der Ball` مفعول مذکر است ← `ihren`.",
+          "de": "Mehrere Besitzer → `ihr` („their“); `der Ball` ist ein maskulines Objekt → `ihren`."
+        }
       },
       {
         "de": "Wie ist Ihr Name?",
         "en": "What is your name? (formal)",
         "fa": "اسم شما چیست؟ (رسمی)",
-        "highlight": ["Ihr"]
+        "highlight": [
+          "Ihr"
+        ],
+        "note": {
+          "en": "Formal “your” is `Ihr` with a capital I, matching `Sie`.",
+          "fa": "«مال شما»ی رسمی `Ihr` با I بزرگ است، هم‌خوان با `Sie`.",
+          "de": "Das formelle „your“ ist `Ihr` mit großem I, passend zu `Sie`."
+        }
+      }
+    ],
+    "exceptions": [
+      {
+        "title": {
+          "en": "The ending follows the noun, not the owner",
+          "fa": "پایانه از اسم پیروی می‌کند، نه از صاحب",
+          "de": "Die Endung folgt dem Nomen, nicht dem Besitzer"
+        },
+        "body": {
+          "en": "A common mistake: adding `-e` because the owner is a woman. The ending only depends on the noun after it. A woman's father is masculine, so as an object it is `ihren Vater`.",
+          "fa": "یک اشتباه رایج: اضافه کردن `-e` چون صاحب یک زن است. پایانه فقط به اسمی بستگی دارد که بعدش می‌آید. پدرِ یک زن مذکر است، پس در جایگاه مفعول می‌شود `ihren Vater`.",
+          "de": "Ein häufiger Fehler: ein `-e`, weil die Besitzerin eine Frau ist. Die Endung hängt nur vom folgenden Nomen ab. Der Vater ist maskulin, als Objekt also `ihren Vater`."
+        },
+        "wrong": "Sie besucht ihre Vater.",
+        "right": "Sie besucht ihren Vater."
+      },
+      {
+        "title": {
+          "en": "Persian «ـش» is sein or ihr",
+          "fa": "«ـش» فارسی یا sein است یا ihr",
+          "de": "Das persische Suffix ist sein oder ihr"
+        },
+        "body": {
+          "en": "Persian «کیفش» can be “his bag” or “her bag”. German has to choose: `seine Tasche` (a man's) or `ihre Tasche` (a woman's). If the bag belongs to Maria, it is `ihre`.",
+          "fa": "«کیفش» در فارسی می‌تواند کیفِ یک مرد باشد یا یک زن. آلمانی باید انتخاب کند: `seine Tasche` (مال یک مرد) یا `ihre Tasche` (مال یک زن). اگر کیف مال ماریا است، می‌شود `ihre`.",
+          "de": "Im Persischen zeigt das Possessivsuffix nicht, ob der Besitzer ein Mann oder eine Frau ist. Deutsch muss wählen: `seine Tasche` (eines Mannes) oder `ihre Tasche` (einer Frau). Gehört die Tasche Maria, heißt es `ihre`."
+        },
+        "wrong": "Maria sucht seine Tasche.",
+        "right": "Maria sucht ihre Tasche."
+      },
+      {
+        "title": {
+          "en": "ihr, ihr or Ihr?",
+          "fa": "ihr یا ihr یا Ihr؟",
+          "de": "ihr, ihr oder Ihr?"
+        },
+        "body": {
+          "en": "The same word has three jobs:\n\n- `ihr` (pronoun) = you (several friends): `Kommt ihr?`\n- `ihr` (possessive) = her / their: `ihr Auto`\n- `Ihr` (possessive, capital I) = your (formal): `Ihr Auto`\n\nIn writing, the capital letter matters, also in the middle of a sentence.",
+          "fa": "یک کلمه سه کار دارد:\n\n- `ihr` (ضمیر شخصی) = شماها (چند دوست): `Kommt ihr?`\n- `ihr` (آرتیکل ملکی) = مال او (زن) / مال آن‌ها: `ihr Auto`\n- `Ihr` (آرتیکل ملکی، با I بزرگ) = مال شما (رسمی): `Ihr Auto`\n\nدر نوشتن، حرف بزرگ مهم است، حتی وسط جمله.",
+          "de": "Dasselbe Wort hat drei Aufgaben:\n\n- `ihr` (Personalpronomen) = mehrere Freunde: `Kommt ihr?`\n- `ihr` (Possessivartikel) = her / their: `ihr Auto`\n- `Ihr` (Possessivartikel, großes I) = formelles „your“: `Ihr Auto`\n\nBeim Schreiben ist der große Buchstabe wichtig, auch mitten im Satz."
+        },
+        "wrong": "Ist das ihr Koffer, Herr Berger?",
+        "right": "Ist das Ihr Koffer, Herr Berger?"
+      },
+      {
+        "title": {
+          "en": "The -er in unser is not an ending",
+          "fa": "-er در unser پایانه نیست",
+          "de": "Das -er in unser ist keine Endung"
+        },
+        "body": {
+          "en": "`unser` and `euer` already end in `-er`. That is part of the word, not an ending. With a neuter or masculine noun in the nominative nothing is added: `unser Haus`, `euer Garten`.",
+          "fa": "`unser` و `euer` خودشان به `-er` ختم می‌شوند. این بخشی از کلمه است، نه پایانه. با اسم خنثی یا مذکر در حالت فاعلی چیزی اضافه نمی‌شود: `unser Haus`، `euer Garten`.",
+          "de": "`unser` und `euer` enden schon auf `-er`. Das gehört zum Wort und ist keine Endung. Bei einem neutralen oder maskulinen Nomen im Nominativ kommt nichts dazu: `unser Haus`, `euer Garten`."
+        },
+        "wrong": "Das ist unsere Haus.",
+        "right": "Das ist unser Haus."
+      }
+    ],
+    "regional": [
+      {
+        "region": "AT",
+        "title": {
+          "en": "Same grammar, other household words",
+          "fa": "دستور زبان همان است، کلمه‌های خانه فرق دارند",
+          "de": "Gleiche Grammatik, andere Haushaltswörter"
+        },
+        "body": {
+          "en": "Possessive articles work exactly the same in Austria. You will meet them with some typically Austrian household words, which are standard Austrian German (fine in writing and in the ÖSD exam):\n\n- `der Polster`, plural `die Pölster` (pillow, cushion; in Germany `das Kissen`). Because it is masculine, the accusative is `meinen Polster`.\n- `der Kasten` (wardrobe, cupboard; in Germany usually `der Schrank`).\n- `das Sackerl` (bag; in Germany `die Tüte`).",
+          "fa": "آرتیکل‌های ملکی در اتریش دقیقاً همان‌طور کار می‌کنند. آن‌ها را با بعضی کلمه‌های خانگی مخصوص اتریش می‌بینی که آلمانی معیار اتریشی هستند (در نوشتن و در آزمون ÖSD درست‌اند):\n\n- `der Polster`، جمعش `die Pölster` (بالش، کوسن؛ در آلمان `das Kissen`). چون مذکر است، حالت مفعولی‌اش `meinen Polster` است.\n- `der Kasten` (کمد، گنجه؛ در آلمان معمولاً `der Schrank`).\n- `das Sackerl` (کیسه؛ در آلمان `die Tüte`).",
+          "de": "Possessivartikel funktionieren in Österreich genauso. Du triffst sie mit typisch österreichischen Haushaltswörtern, die österreichisches Standarddeutsch sind (richtig im Schriftlichen und im ÖSD):\n\n- `der Polster`, Plural `die Pölster` (in Deutschland `das Kissen`). Weil es maskulin ist, heißt der Akkusativ `meinen Polster`.\n- `der Kasten` (in Deutschland meist `der Schrank`).\n- `das Sackerl` (in Deutschland `die Tüte`)."
+        },
+        "pairs": [
+          {
+            "germany": "Ich suche mein Kissen.",
+            "regional": "Ich suche meinen Polster."
+          },
+          {
+            "germany": "Meine Kissen sind neu.",
+            "regional": "Meine Pölster sind neu."
+          },
+          {
+            "germany": "Dein Schrank ist groß.",
+            "regional": "Dein Kasten ist groß."
+          },
+          {
+            "germany": "Hast du deine Tüte?",
+            "regional": "Hast du dein Sackerl?"
+          }
+        ]
       }
     ],
     "exerciseIds": [
@@ -396,10 +1227,28 @@
           "de": "Benutze `kein` bei einem Nomen mit `ein` / `eine` oder ganz ohne Artikel:\n\n- `Ich habe einen Hund.` → `Ich habe keinen Hund.`\n- `Ich habe Zeit.` → `Ich habe keine Zeit.`\n\n`kein` hat dieselben Endungen wie `ein`."
         },
         "table": {
-          "headers": ["gloss:case", "gloss:masculine", "gloss:feminine", "gloss:neuter", "gloss:plural"],
+          "headers": [
+            "gloss:case",
+            "gloss:masculine",
+            "gloss:feminine",
+            "gloss:neuter",
+            "gloss:plural"
+          ],
           "rows": [
-            ["gloss:nominative", "kein", "kein**e**", "kein", "kein**e**"],
-            ["gloss:accusative", "kein**en**", "kein**e**", "kein", "kein**e**"]
+            [
+              "gloss:nominative",
+              "kein",
+              "kein**e**",
+              "kein",
+              "kein**e**"
+            ],
+            [
+              "gloss:accusative",
+              "kein**en**",
+              "kein**e**",
+              "kein",
+              "kein**e**"
+            ]
           ]
         }
       },
@@ -426,6 +1275,58 @@
           "fa": "به کلمه‌ای که می‌خواهی منفی کنی نگاه کن:\n\n- قبل از اسم `ein` / `eine` هست یا آرتیکلی نیست؟ ← `kein`\n- `der` / `die` / `das`، `mein` / `dein` …، فعل یا صفت؟ ← `nicht`\n\nیک پاسخ کوتاه: `Hast du einen Stift?` – `Nein, ich habe keinen Stift.`",
           "de": "Sieh dir das Wort an, das du verneinen willst:\n\n- `ein` / `eine` oder kein Artikel vor einem Nomen? → `kein`\n- `der` / `die` / `das`, `mein` / `dein` …, ein Verb oder ein Adjektiv? → `nicht`\n\nEine kurze Antwort: `Hast du einen Stift?` – `Nein, ich habe keinen Stift.`"
         }
+      },
+      {
+        "heading": {
+          "en": "Where does nicht go?",
+          "fa": "nicht کجا می‌آید؟",
+          "de": "Wo steht nicht?"
+        },
+        "body": {
+          "en": "`nicht` stands **before** the part it negates, but **after** the object and after time words like `heute`:\n\n- before an adjective: `nicht gut`\n- before a place or a preposition: `nicht in Wien`, `nicht nach Hause`\n- before the second verb part at the end (infinitive, separable prefix): `nicht kommen`, `nicht an`\n- after the object and after `heute`, `morgen`: `Ich mag den Film nicht.`, `Ich komme heute nicht.`",
+          "fa": "`nicht` **قبل از** بخشی می‌آید که منفی‌اش می‌کند، اما **بعد از** مفعول و بعد از کلمه‌های زمانی مثل `heute`:\n\n- قبل از صفت: `nicht gut`\n- قبل از مکان یا حرف اضافه: `nicht in Wien`، `nicht nach Hause`\n- قبل از بخش دوم فعل در آخر جمله (مصدر، پیشوند فعل جداشدنی): `nicht kommen`، `nicht an`\n- بعد از مفعول و بعد از `heute`، `morgen`: `Ich mag den Film nicht.`، `Ich komme heute nicht.`",
+          "de": "`nicht` steht **vor** dem Teil, den es verneint, aber **nach** dem Objekt und nach Zeitwörtern wie `heute`:\n\n- vor einem Adjektiv: `nicht gut`\n- vor einer Ortsangabe oder Präposition: `nicht in Wien`, `nicht nach Hause`\n- vor dem zweiten Verbteil am Ende (Infinitiv, trennbares Präfix): `nicht kommen`, `nicht an`\n- nach dem Objekt und nach `heute`, `morgen`: `Ich mag den Film nicht.`, `Ich komme heute nicht.`"
+        },
+        "table": {
+          "headers": [
+            "gloss:affirmative",
+            "gloss:negative"
+          ],
+          "rows": [
+            [
+              "Das ist gut.",
+              "Das ist **nicht** gut."
+            ],
+            [
+              "Ich wohne in Wien.",
+              "Ich wohne **nicht** in Wien."
+            ],
+            [
+              "Ich kann heute kommen.",
+              "Ich kann heute **nicht** kommen."
+            ],
+            [
+              "Ich rufe dich an.",
+              "Ich rufe dich **nicht** an."
+            ],
+            [
+              "Ich mag den Film.",
+              "Ich mag den Film **nicht**."
+            ]
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "doch, nicht mehr, nichts, nie",
+          "fa": "doch، nicht mehr، nichts، nie",
+          "de": "doch, nicht mehr, nichts, nie"
+        },
+        "body": {
+          "en": "- **doch**: the answer “yes” to a negative question. `Hast du keinen Hunger?` – `Doch!` (= yes, I am hungry). `Ja` would sound unclear here.\n- **nicht mehr / kein … mehr**: no longer, not any more. `Ich wohne nicht mehr in Linz.`, `Wir haben keine Milch mehr.`\n- **nichts**: nothing. `Ich verstehe nichts.`\n- **nie**: never. `Er trinkt nie Kaffee.`",
+          "fa": "- **doch**: «چرا» در جواب یک پرسش منفی. `Hast du keinen Hunger?` – `Doch!` (= چرا، گرسنه‌ام). `Ja` این‌جا مبهم به نظر می‌رسد.\n- **nicht mehr / kein … mehr**: دیگر نه. `Ich wohne nicht mehr in Linz.`، `Wir haben keine Milch mehr.`\n- **nichts**: هیچ چیز. `Ich verstehe nichts.`\n- **nie**: هرگز. `Er trinkt nie Kaffee.`",
+          "de": "- **doch**: das „Ja“ auf eine verneinte Frage. `Hast du keinen Hunger?` – `Doch!` (= ich habe Hunger). `Ja` wäre hier unklar.\n- **nicht mehr / kein … mehr**: nicht länger. `Ich wohne nicht mehr in Linz.`, `Wir haben keine Milch mehr.`\n- **nichts**: das Gegenteil von „etwas“. `Ich verstehe nichts.`\n- **nie**: zu keiner Zeit. `Er trinkt nie Kaffee.`"
+        }
       }
     ],
     "examples": [
@@ -433,43 +1334,247 @@
         "de": "Ich habe keinen Hunger.",
         "en": "I am not hungry.",
         "fa": "من گرسنه نیستم.",
-        "highlight": ["keinen"]
+        "highlight": [
+          "keinen"
+        ],
+        "note": {
+          "en": "`Hunger` has no article in the positive (`Ich habe Hunger.`), so it is negated with `kein`; masculine accusative → `keinen`.",
+          "fa": "`Hunger` در جمله‌ی مثبت آرتیکل ندارد (`Ich habe Hunger.`)، پس با `kein` منفی می‌شود؛ مذکر در حالت مفعولی ← `keinen`.",
+          "de": "`Hunger` hat im positiven Satz keinen Artikel (`Ich habe Hunger.`), also verneint man mit `kein`; maskulin im Akkusativ → `keinen`."
+        }
       },
       {
         "de": "Wir haben kein Auto.",
         "en": "We do not have a car.",
         "fa": "ما ماشین نداریم.",
-        "highlight": ["kein"]
+        "highlight": [
+          "kein"
+        ],
+        "note": {
+          "en": "`ein Auto` → `kein Auto`; neuter, so no ending.",
+          "fa": "`ein Auto` ← `kein Auto`؛ خنثی است، پس پایانه ندارد.",
+          "de": "`ein Auto` → `kein Auto`; neutral, also keine Endung."
+        }
       },
       {
         "de": "Sie hat keine Zeit.",
         "en": "She has no time.",
         "fa": "او وقت ندارد.",
-        "highlight": ["keine"]
-      },
-      {
-        "de": "Das ist kein Problem.",
-        "en": "That is not a problem.",
-        "fa": "این مشکلی نیست.",
-        "highlight": ["kein"]
+        "highlight": [
+          "keine"
+        ],
+        "note": {
+          "en": "`Zeit` has no article and is feminine → `keine`.",
+          "fa": "`Zeit` آرتیکل ندارد و مؤنث است ← `keine`.",
+          "de": "`Zeit` steht ohne Artikel und ist feminin → `keine`."
+        }
       },
       {
         "de": "Ich komme heute nicht.",
         "en": "I am not coming today.",
         "fa": "من امروز نمی‌آیم.",
-        "highlight": ["nicht"]
+        "highlight": [
+          "nicht"
+        ],
+        "note": {
+          "en": "The whole sentence is negated, so `nicht` goes to the end, after the time word `heute`.",
+          "fa": "کل جمله منفی شده، پس `nicht` به آخر جمله می‌رود، بعد از کلمه‌ی زمانی `heute`.",
+          "de": "Der ganze Satz ist verneint, darum steht `nicht` am Ende, nach dem Zeitwort `heute`."
+        }
       },
       {
         "de": "Das Wasser ist nicht kalt.",
         "en": "The water is not cold.",
         "fa": "آب سرد نیست.",
-        "highlight": ["nicht"]
+        "highlight": [
+          "nicht"
+        ],
+        "note": {
+          "en": "`nicht` stands directly before the adjective `kalt`.",
+          "fa": "`nicht` درست قبل از صفت `kalt` می‌آید.",
+          "de": "`nicht` steht direkt vor dem Adjektiv `kalt`."
+        }
       },
       {
         "de": "Ich mag den Film nicht.",
         "en": "I do not like the film.",
         "fa": "من آن فیلم را دوست ندارم.",
-        "highlight": ["nicht"]
+        "highlight": [
+          "nicht"
+        ],
+        "note": {
+          "en": "`den Film` has a definite article, so it takes `nicht`, which comes after the object.",
+          "fa": "`den Film` آرتیکل معرفه دارد، پس `nicht` می‌گیرد که بعد از مفعول می‌آید.",
+          "de": "`den Film` hat einen bestimmten Artikel, also `nicht`, und das steht nach dem Objekt."
+        }
+      },
+      {
+        "de": "Er wohnt nicht in Salzburg.",
+        "en": "He does not live in Salzburg.",
+        "fa": "او در سالزبورگ زندگی نمی‌کند.",
+        "highlight": [
+          "nicht"
+        ],
+        "note": {
+          "en": "`nicht` goes before a place: `nicht in Salzburg`.",
+          "fa": "`nicht` قبل از مکان می‌آید: `nicht in Salzburg`.",
+          "de": "`nicht` steht vor der Ortsangabe: `nicht in Salzburg`."
+        }
+      },
+      {
+        "de": "Ich kann heute nicht kommen.",
+        "en": "I can't come today.",
+        "fa": "امروز نمی‌توانم بیایم.",
+        "highlight": [
+          "nicht"
+        ],
+        "note": {
+          "en": "With a modal verb the infinitive goes to the end, and `nicht` stands just before it.",
+          "fa": "با فعل‌های وجهی مصدر به آخر جمله می‌رود و `nicht` درست قبل از آن می‌آید.",
+          "de": "Mit einem Modalverb steht der Infinitiv am Ende und `nicht` direkt davor."
+        }
+      },
+      {
+        "de": "Hast du keine Geschwister? – Doch, ich habe eine Schwester.",
+        "en": "Don't you have any siblings? – Yes, I do, I have a sister.",
+        "fa": "خواهر و برادر نداری؟ – چرا، یک خواهر دارم.",
+        "highlight": [
+          "keine",
+          "Doch"
+        ],
+        "note": {
+          "en": "To say “yes” to a negative question, answer with `doch`.",
+          "fa": "برای جواب مثبت به یک پرسش منفی، با `doch` جواب بده.",
+          "de": "Auf eine verneinte Frage antwortest du positiv mit `doch`."
+        }
+      },
+      {
+        "de": "Wir haben keine Milch mehr.",
+        "en": "We have no milk left.",
+        "fa": "دیگر شیر نداریم.",
+        "highlight": [
+          "keine",
+          "mehr"
+        ],
+        "note": {
+          "en": "`kein … mehr` means “no more”: the noun goes between `kein` and `mehr`.",
+          "fa": "`kein … mehr` یعنی «دیگر … نه»: اسم بین `kein` و `mehr` می‌آید.",
+          "de": "`kein … mehr` heißt „nicht mehr vorhanden“: das Nomen steht zwischen `kein` und `mehr`."
+        }
+      }
+    ],
+    "exceptions": [
+      {
+        "title": {
+          "en": "kein, not nicht ein",
+          "fa": "kein، نه nicht ein",
+          "de": "kein statt nicht ein"
+        },
+        "body": {
+          "en": "Do not combine `nicht` with `ein`. Use `kein` with the same ending. (`nicht ein` only exists to stress “not a single one”.)",
+          "fa": "`nicht` را با `ein` ترکیب نکن. از `kein` با همان پایانه استفاده کن. (`nicht ein` فقط برای تأکید روی «حتی یکی هم نه» به کار می‌رود.)",
+          "de": "Kombiniere `nicht` nicht mit `ein`. Nimm `kein` mit derselben Endung. (`nicht ein` gibt es nur, um „nicht ein einziges“ zu betonen.)"
+        },
+        "wrong": "Das ist nicht ein Problem.",
+        "right": "Das ist kein Problem."
+      },
+      {
+        "title": {
+          "en": "German often negates the noun",
+          "fa": "آلمانی اغلب اسم را منفی می‌کند",
+          "de": "Deutsch verneint oft das Nomen"
+        },
+        "body": {
+          "en": "In Persian the negation is always on the verb: «ماشین ندارم». In German, when the noun has `ein` or no article, the negation moves to the noun: `kein Auto`. The verb `habe` stays positive.",
+          "fa": "در فارسی نفی همیشه روی فعل است: «ماشین ندارم». در آلمانی وقتی اسم `ein` دارد یا آرتیکل ندارد، نفی به اسم منتقل می‌شود: `kein Auto`. فعل `habe` مثبت می‌ماند.",
+          "de": "Im Persischen steht die Verneinung immer am Verb. Im Deutschen geht sie zum Nomen, wenn es `ein` oder keinen Artikel hat: `kein Auto`. Das Verb `habe` bleibt positiv."
+        },
+        "wrong": "Ich habe nicht Auto.",
+        "right": "Ich habe kein Auto."
+      },
+      {
+        "title": {
+          "en": "nicht does not stand before the verb",
+          "fa": "nicht قبل از فعل نمی‌آید",
+          "de": "nicht steht nicht vor dem Verb"
+        },
+        "body": {
+          "en": "Persian puts «نـ» right on the verb, and the verb is at the end. In a German main clause the verb stays in position 2, and `nicht` comes later in the sentence.",
+          "fa": "فارسی «نـ» را مستقیم به فعل می‌چسباند و فعل در آخر جمله است. در جمله‌ی اصلی آلمانی فعل در جایگاه دوم می‌ماند و `nicht` بعداً در جمله می‌آید.",
+          "de": "Persisch setzt die Verneinung direkt an das Verb, und das Verb steht am Ende. Im deutschen Hauptsatz bleibt das Verb auf Position 2, und `nicht` kommt später."
+        },
+        "wrong": "Ich nicht verstehe das.",
+        "right": "Ich verstehe das nicht."
+      },
+      {
+        "title": {
+          "en": "Only one negative word",
+          "fa": "فقط یک کلمه‌ی منفی",
+          "de": "Nur ein Negationswort"
+        },
+        "body": {
+          "en": "Persian uses two negatives together: «هیچی نمی‌فهمم». In standard German one is enough: `nichts`, `nie`, `niemand` or `kein` already make the sentence negative, so do not add `nicht`.",
+          "fa": "فارسی دو منفی را با هم به کار می‌برد: «هیچی نمی‌فهمم». در آلمانی معیار یکی کافی است: `nichts`، `nie`، `niemand` یا `kein` خودشان جمله را منفی می‌کنند، پس `nicht` اضافه نکن.",
+          "de": "Persisch verwendet zwei Verneinungen zusammen. Im Standarddeutschen reicht eine: `nichts`, `nie`, `niemand` oder `kein` machen den Satz schon negativ, also kein zusätzliches `nicht`."
+        },
+        "wrong": "Ich verstehe nicht nichts.",
+        "right": "Ich verstehe nichts."
+      },
+      {
+        "title": {
+          "en": "doch instead of ja",
+          "fa": "doch به جای ja",
+          "de": "doch statt ja"
+        },
+        "body": {
+          "en": "After a negative question, `ja` is unclear. Answer `doch` when the positive is true and `nein` when the negative is true:\n\n- `Kommst du nicht mit?` – `Doch, ich komme mit.`\n- `Kommst du nicht mit?` – `Nein, ich komme nicht mit.`",
+          "fa": "بعد از یک پرسش منفی، `ja` مبهم است. اگر حالت مثبت درست است بگو `doch` و اگر حالت منفی درست است بگو `nein`:\n\n- `Kommst du nicht mit?` – `Doch, ich komme mit.`\n- `Kommst du nicht mit?` – `Nein, ich komme nicht mit.`",
+          "de": "Nach einer verneinten Frage ist `ja` unklar. Antworte `doch`, wenn das Positive stimmt, und `nein`, wenn das Negative stimmt:\n\n- `Kommst du nicht mit?` – `Doch, ich komme mit.`\n- `Kommst du nicht mit?` – `Nein, ich komme nicht mit.`"
+        }
+      }
+    ],
+    "regional": [
+      {
+        "region": "AT",
+        "title": {
+          "en": "net, ned and ka in everyday speech",
+          "fa": "net، ned و ka در گفتار روزمره",
+          "de": "net, ned und ka im Alltag"
+        },
+        "body": {
+          "en": "The rules for `nicht` and `kein` are the same in standard Austrian German. In colloquial speech and dialect you will often hear other forms:\n\n- `net` or `ned` = `nicht`\n- `ka` / `kan` = `kein` / `keinen`\n\nThese are dialect forms only. Understand them, but always write `nicht` and `kein`, also in the ÖSD exam.",
+          "fa": "قاعده‌های `nicht` و `kein` در آلمانی معیار اتریشی همان است. در گفتار محاوره و لهجه شکل‌های دیگری زیاد می‌شنوی:\n\n- `net` یا `ned` = `nicht`\n- `ka` / `kan` = `kein` / `keinen`\n\nاین‌ها فقط شکل‌های لهجه‌ای هستند. آن‌ها را بفهم، اما همیشه `nicht` و `kein` بنویس، در آزمون ÖSD هم همین‌طور.",
+          "de": "Die Regeln für `nicht` und `kein` sind im österreichischen Standarddeutsch gleich. In der Umgangssprache und im Dialekt hörst du oft andere Formen:\n\n- `net` oder `ned` = `nicht`\n- `ka` / `kan` = `kein` / `keinen`\n\nDas sind nur Dialektformen. Verstehe sie, aber schreib immer `nicht` und `kein`, auch im ÖSD."
+        },
+        "pairs": [
+          {
+            "germany": "nicht",
+            "regional": "net / ned"
+          },
+          {
+            "germany": "kein / keinen",
+            "regional": "ka / kan"
+          }
+        ]
+      },
+      {
+        "region": "AT",
+        "title": {
+          "en": "Ich mag nicht. = I don't feel like it",
+          "fa": "Ich mag nicht. = حوصله ندارم",
+          "de": "Ich mag nicht. = Ich habe keine Lust."
+        },
+        "body": {
+          "en": "In Austria `mögen` is often used in the sense of “want”. So `Ich mag nicht.` on its own usually means “I don't feel like it”, not “I don't like it”. This is colloquial; in writing use `Ich habe keine Lust.`",
+          "fa": "در اتریش `mögen` اغلب به معنی «خواستن» به کار می‌رود. پس `Ich mag nicht.` به تنهایی معمولاً یعنی «حوصله‌اش را ندارم»، نه «دوستش ندارم». این زبان محاوره است؛ در نوشتن بگو `Ich habe keine Lust.`",
+          "de": "In Österreich verwendet man `mögen` oft im Sinn von „wollen“. `Ich mag nicht.` allein heißt darum meist „Ich habe keine Lust“, nicht „Ich finde es nicht gut“. Das ist umgangssprachlich; schriftlich schreibst du `Ich habe keine Lust.`"
+        },
+        "pairs": [
+          {
+            "germany": "Ich habe keine Lust.",
+            "regional": "Ich mag nicht."
+          }
+        ]
       }
     ],
     "exerciseIds": [
@@ -512,17 +1617,57 @@
           "de": "Im Plural ist der Artikel immer `die`. Die Endung des Nomens zeigt, welches Muster gilt. Der veränderte Teil ist fett. Ein ¨ bedeutet, dass der Vokal einen Umlaut bekommt (a → ä, o → ö, u → ü, au → äu)."
         },
         "table": {
-          "headers": ["gloss:pattern", "gloss:singular", "gloss:plural"],
+          "headers": [
+            "gloss:pattern",
+            "gloss:singular",
+            "gloss:plural"
+          ],
           "rows": [
-            ["-e", "der Tag", "die Tag**e**"],
-            ["¨-e", "der Stuhl", "die St**ü**hl**e**"],
-            ["-en", "die Frau", "die Frau**en**"],
-            ["-n", "die Lampe", "die Lampe**n**"],
-            ["-er", "das Kind", "die Kind**er**"],
-            ["¨-er", "das Buch", "die B**ü**ch**er**"],
-            ["-s", "das Auto", "die Auto**s**"],
-            ["gloss:no-change", "der Lehrer", "die Lehrer"],
-            ["gloss:umlaut-only", "der Apfel", "die **Ä**pfel"]
+            [
+              "-e",
+              "der Tag",
+              "die Tag**e**"
+            ],
+            [
+              "¨-e",
+              "der Stuhl",
+              "die St**ü**hl**e**"
+            ],
+            [
+              "-en",
+              "die Frau",
+              "die Frau**en**"
+            ],
+            [
+              "-n",
+              "die Lampe",
+              "die Lampe**n**"
+            ],
+            [
+              "-er",
+              "das Kind",
+              "die Kind**er**"
+            ],
+            [
+              "¨-er",
+              "das Buch",
+              "die B**ü**ch**er**"
+            ],
+            [
+              "-s",
+              "das Auto",
+              "die Auto**s**"
+            ],
+            [
+              "gloss:no-change",
+              "der Lehrer",
+              "die Lehrer"
+            ],
+            [
+              "gloss:umlaut-only",
+              "der Apfel",
+              "die **Ä**pfel"
+            ]
           ]
         }
       },
@@ -549,6 +1694,46 @@
           "fa": "یک نکته‌ی صادقانه: هیچ قاعده‌ای همه‌ی جمع‌ها را پیش‌بینی نمی‌کند. جمع را بخشی از واژه بدان و همیشه کل مدخل را یاد بگیر: `der Tag, die Tage` و نه فقط `der Tag`.\n\nفرهنگ‌های لغت و همین برنامه جمع را کنار هر اسم نشان می‌دهند. وقتی مطمئن نیستی، آن را نگاه کن.",
           "de": "Ehrlicher Hinweis: Keine Regel sagt jeden Plural voraus. Behandle den Plural als Teil des Vokabelwissens und lerne immer den ganzen Eintrag: `der Tag, die Tage` statt nur `der Tag`.\n\nWörterbücher und diese App zeigen den Plural bei jedem Nomen. Wenn du unsicher bist, schlage ihn nach."
         }
+      },
+      {
+        "heading": {
+          "en": "What else changes in the plural",
+          "fa": "در جمع چه چیز دیگری عوض می‌شود",
+          "de": "Was sich im Plural noch ändert"
+        },
+        "body": {
+          "en": "The noun is not the only thing that changes. Its companions change too:\n\n- the article is always `die`, whatever the singular article was\n- `ein` has no plural: `ein Apfel` → `Äpfel`\n- `kein` and possessive articles take `-e`: `keine Äpfel`, `meine Äpfel`\n- the pronoun is `sie`, and the verb takes the plural form: `Die Äpfel sind rot.`",
+          "fa": "فقط خود اسم نیست که تغییر می‌کند. همراهانش هم تغییر می‌کنند:\n\n- آرتیکل همیشه `die` است، آرتیکل مفرد هر چه بوده باشد\n- `ein` جمع ندارد: `ein Apfel` ← `Äpfel`\n- `kein` و آرتیکل‌های ملکی `-e` می‌گیرند: `keine Äpfel`، `meine Äpfel`\n- ضمیر `sie` است و فعل شکل جمع می‌گیرد: `Die Äpfel sind rot.`",
+          "de": "Nicht nur das Nomen ändert sich. Seine Begleiter ändern sich auch:\n\n- der Artikel ist immer `die`, egal welcher Artikel im Singular steht\n- `ein` hat keinen Plural: `ein Apfel` → `Äpfel`\n- `kein` und Possessivartikel bekommen `-e`: `keine Äpfel`, `meine Äpfel`\n- das Pronomen ist `sie`, und das Verb steht im Plural: `Die Äpfel sind rot.`"
+        },
+        "table": {
+          "headers": [
+            "gloss:singular",
+            "gloss:plural"
+          ],
+          "rows": [
+            [
+              "der Apfel / die Birne / das Ei",
+              "**die** Äpfel / **die** Birnen / **die** Eier"
+            ],
+            [
+              "ein Apfel",
+              "Äpfel"
+            ],
+            [
+              "kein Apfel",
+              "kein**e** Äpfel"
+            ],
+            [
+              "mein Apfel",
+              "mein**e** Äpfel"
+            ],
+            [
+              "Der Apfel ist rot.",
+              "Die Äpfel **sind** rot."
+            ]
+          ]
+        }
       }
     ],
     "examples": [
@@ -556,37 +1741,259 @@
         "de": "Ich habe zwei Brüder.",
         "en": "I have two brothers.",
         "fa": "من دو برادر دارم.",
-        "highlight": ["Brüder"]
+        "highlight": [
+          "Brüder"
+        ],
+        "note": {
+          "en": "After a number above one German uses the plural: `der Bruder` → `die Brüder` (umlaut only).",
+          "fa": "بعد از عددهای بزرگ‌تر از یک، آلمانی جمع به کار می‌برد: `der Bruder` ← `die Brüder` (فقط اومْلاوت).",
+          "de": "Nach einer Zahl über eins steht der Plural: `der Bruder` → `die Brüder` (nur Umlaut)."
+        }
       },
       {
         "de": "Die Kinder spielen im Garten.",
         "en": "The children are playing in the garden.",
         "fa": "بچه‌ها در باغ بازی می‌کنند.",
-        "highlight": ["Kinder"]
+        "highlight": [
+          "Kinder"
+        ],
+        "note": {
+          "en": "`das Kind` → `die Kinder`: neuter, `-er`, and the article becomes `die`.",
+          "fa": "`das Kind` ← `die Kinder`: خنثی، `-er`، و آرتیکل `die` می‌شود.",
+          "de": "`das Kind` → `die Kinder`: neutral, `-er`, und der Artikel wird `die`."
+        }
       },
       {
         "de": "Wir haben drei Katzen.",
         "en": "We have three cats.",
         "fa": "ما سه گربه داریم.",
-        "highlight": ["Katzen"]
+        "highlight": [
+          "Katzen"
+        ],
+        "note": {
+          "en": "`die Katze` ends in `-e`, so it simply adds `-n`.",
+          "fa": "`die Katze` به `-e` ختم می‌شود، پس فقط `-n` می‌گیرد.",
+          "de": "`die Katze` endet auf `-e`, also kommt nur `-n` dazu."
+        }
       },
       {
         "de": "In der Stadt gibt es viele Autos.",
         "en": "There are many cars in the city.",
         "fa": "در شهر ماشین‌های زیادی هست.",
-        "highlight": ["Autos"]
+        "highlight": [
+          "Autos"
+        ],
+        "note": {
+          "en": "Words ending in a vowel like `-o` often take `-s`.",
+          "fa": "کلمه‌هایی که به حرف صدادار مثل `-o` ختم می‌شوند اغلب `-s` می‌گیرند.",
+          "de": "Wörter auf einen Vokal wie `-o` bekommen oft `-s`."
+        }
       },
       {
         "de": "Meine Lehrer sind nett.",
         "en": "My teachers are nice.",
         "fa": "معلم‌های من مهربان هستند.",
-        "highlight": ["Lehrer"]
+        "highlight": [
+          "Lehrer",
+          "sind"
+        ],
+        "note": {
+          "en": "`Lehrer` looks the same in the plural; `meine` and `sind` show that it is plural.",
+          "fa": "`Lehrer` در جمع همان شکل را دارد؛ `meine` و `sind` نشان می‌دهند که جمع است.",
+          "de": "`Lehrer` sieht im Plural gleich aus; `meine` und `sind` zeigen den Plural."
+        }
       },
       {
         "de": "Die Bücher sind neu.",
         "en": "The books are new.",
         "fa": "کتاب‌ها نو هستند.",
-        "highlight": ["Bücher"]
+        "highlight": [
+          "Bücher"
+        ],
+        "note": {
+          "en": "`das Buch` → `die Bücher`: umlaut plus `-er`.",
+          "fa": "`das Buch` ← `die Bücher`: اومْلاوت به اضافه‌ی `-er`.",
+          "de": "`das Buch` → `die Bücher`: Umlaut plus `-er`."
+        }
+      },
+      {
+        "de": "Die Zeitungen liegen auf dem Tisch.",
+        "en": "The newspapers are on the table.",
+        "fa": "روزنامه‌ها روی میز هستند.",
+        "highlight": [
+          "Zeitungen"
+        ],
+        "note": {
+          "en": "Nouns ending in `-ung` always take `-en`.",
+          "fa": "اسم‌هایی که به `-ung` ختم می‌شوند همیشه `-en` می‌گیرند.",
+          "de": "Nomen auf `-ung` bekommen immer `-en`."
+        }
+      },
+      {
+        "de": "Wo sind die Äpfel? – Sie liegen in der Küche.",
+        "en": "Where are the apples? – They are in the kitchen.",
+        "fa": "سیب‌ها کجا هستند؟ – در آشپزخانه‌اند.",
+        "highlight": [
+          "Äpfel",
+          "Sie"
+        ],
+        "note": {
+          "en": "A plural noun is replaced by `sie`, whatever its singular gender was.",
+          "fa": "اسم جمع با `sie` جایگزین می‌شود، جنسیت دستوری مفردش هر چه بوده باشد.",
+          "de": "Ein Nomen im Plural wird zu `sie`, egal welches Genus es im Singular hat."
+        }
+      },
+      {
+        "de": "Ich habe keine Geschwister.",
+        "en": "I have no siblings.",
+        "fa": "من خواهر و برادر ندارم.",
+        "highlight": [
+          "Geschwister"
+        ],
+        "note": {
+          "en": "`die Geschwister` is only used in the plural; `kein` takes `-e` in the plural.",
+          "fa": "`die Geschwister` فقط در جمع به کار می‌رود؛ `kein` در جمع `-e` می‌گیرد.",
+          "de": "`die Geschwister` gibt es nur im Plural; `kein` bekommt im Plural `-e`."
+        }
+      },
+      {
+        "de": "Zwei Kaffee, bitte!",
+        "en": "Two coffees, please!",
+        "fa": "دو تا قهوه، لطفاً!",
+        "highlight": [
+          "Kaffee"
+        ],
+        "note": {
+          "en": "When ordering, drinks often stay singular, because you mean two cups.",
+          "fa": "موقع سفارش دادن، نوشیدنی‌ها اغلب مفرد می‌مانند، چون منظورت دو فنجان است.",
+          "de": "Beim Bestellen bleiben Getränke oft im Singular, weil man zwei Tassen meint."
+        }
+      }
+    ],
+    "exceptions": [
+      {
+        "title": {
+          "en": "Plural after numbers",
+          "fa": "جمع بعد از عدد",
+          "de": "Plural nach Zahlen"
+        },
+        "body": {
+          "en": "In Persian the noun stays singular after a number: «دو برادر». In German it must be plural: `zwei Brüder`, `drei Kinder`, `viele Leute`.",
+          "fa": "در فارسی اسم بعد از عدد مفرد می‌ماند: «دو برادر». در آلمانی باید جمع باشد: `zwei Brüder`، `drei Kinder`، `viele Leute`.",
+          "de": "Im Persischen bleibt das Nomen nach einer Zahl im Singular. Im Deutschen muss es im Plural stehen: `zwei Brüder`, `drei Kinder`, `viele Leute`."
+        },
+        "wrong": "Ich habe zwei Bruder.",
+        "right": "Ich habe zwei Brüder."
+      },
+      {
+        "title": {
+          "en": "The plural article is always die",
+          "fa": "آرتیکل جمع همیشه die است",
+          "de": "Der Pluralartikel ist immer die"
+        },
+        "body": {
+          "en": "Even if the singular is `der` or `das`, the plural takes `die`. This `die` has nothing to do with feminine nouns.",
+          "fa": "حتی اگر آرتیکل مفرد `der` یا `das` باشد، جمع `die` می‌گیرد. این `die` ربطی به اسم‌های مؤنث ندارد.",
+          "de": "Auch wenn der Singular `der` oder `das` hat, steht im Plural `die`. Dieses `die` hat nichts mit femininen Nomen zu tun."
+        },
+        "wrong": "Das Kinder spielen.",
+        "right": "Die Kinder spielen."
+      },
+      {
+        "title": {
+          "en": "Measures stay singular",
+          "fa": "واحدهای اندازه‌گیری مفرد می‌مانند",
+          "de": "Maßangaben bleiben im Singular"
+        },
+        "body": {
+          "en": "Masculine and neuter measure words do not take a plural after a number: `zwei Kilo Äpfel`, `drei Liter Milch`, `zwei Stück Kuchen`. Feminine ones do: `zwei Flaschen Wasser`, `drei Tassen Tee`.",
+          "fa": "واحدهای اندازه‌گیری مذکر و خنثی بعد از عدد جمع نمی‌شوند: `zwei Kilo Äpfel`، `drei Liter Milch`، `zwei Stück Kuchen`. اما مؤنث‌ها جمع می‌شوند: `zwei Flaschen Wasser`، `drei Tassen Tee`.",
+          "de": "Maskuline und neutrale Maßwörter bekommen nach einer Zahl keinen Plural: `zwei Kilo Äpfel`, `drei Liter Milch`, `zwei Stück Kuchen`. Feminine schon: `zwei Flaschen Wasser`, `drei Tassen Tee`."
+        },
+        "wrong": "Ich nehme zwei Kilos Äpfel.",
+        "right": "Ich nehme zwei Kilo Äpfel."
+      },
+      {
+        "title": {
+          "en": "Only plural, or no plural",
+          "fa": "فقط جمع، یا بدون جمع",
+          "de": "Nur Plural oder kein Plural"
+        },
+        "body": {
+          "en": "Some nouns exist only in the plural: `die Eltern`, `die Leute`, `die Geschwister`, `die Ferien`.\n\nOthers are normally used only in the singular, even when they mean a lot of something: `das Obst`, `das Gemüse`, `die Milch`, `das Geld`.",
+          "fa": "بعضی اسم‌ها فقط جمع دارند: `die Eltern`، `die Leute`، `die Geschwister`، `die Ferien`.\n\nبعضی دیگر معمولاً فقط مفرد به کار می‌روند، حتی وقتی منظور مقدار زیادی است: `das Obst`، `das Gemüse`، `die Milch`، `das Geld`.",
+          "de": "Manche Nomen gibt es nur im Plural: `die Eltern`, `die Leute`, `die Geschwister`, `die Ferien`.\n\nAndere stehen normalerweise nur im Singular, auch wenn viel davon gemeint ist: `das Obst`, `das Gemüse`, `die Milch`, `das Geld`."
+        }
+      },
+      {
+        "title": {
+          "en": "Dative plural: add -n",
+          "fa": "حالت داتیو جمع: -n اضافه کن",
+          "de": "Dativ Plural: -n dazu"
+        },
+        "body": {
+          "en": "After prepositions like `mit` (dative), a plural noun adds `-n` if it does not already end in `-n` or `-s`: `mit den Kindern`, `mit meinen Freunden`, but `mit den Frauen`, `mit den Autos`.",
+          "fa": "بعد از حرف اضافه‌هایی مثل `mit` (حالت داتیو)، اسم جمع `-n` می‌گیرد، اگر از قبل به `-n` یا `-s` ختم نشده باشد: `mit den Kindern`، `mit meinen Freunden`، اما `mit den Frauen`، `mit den Autos`.",
+          "de": "Nach Präpositionen wie `mit` (Dativ) bekommt ein Nomen im Plural `-n`, wenn es nicht schon auf `-n` oder `-s` endet: `mit den Kindern`, `mit meinen Freunden`, aber `mit den Frauen`, `mit den Autos`."
+        },
+        "wrong": "Ich spiele mit den Kinder.",
+        "right": "Ich spiele mit den Kindern."
+      }
+    ],
+    "regional": [
+      {
+        "region": "AT",
+        "title": {
+          "en": "Some Austrian plurals",
+          "fa": "چند جمع اتریشی",
+          "de": "Einige österreichische Pluralformen"
+        },
+        "body": {
+          "en": "The plural patterns are the same in Austria, but a few words have their own plural:\n\n- `der Wagen` → `die Wägen` in Austria (and South Germany); in Germany usually `die Wagen`.\n- `der Polster` (pillow, cushion) → `die Pölster`.\n\nBoth are standard Austrian German and accepted in the ÖSD exam (Österreichisches Sprachdiplom).",
+          "fa": "الگوهای جمع در اتریش همان است، اما چند کلمه جمع مخصوص خودشان را دارند:\n\n- `der Wagen` ← در اتریش (و جنوب آلمان) `die Wägen`؛ در آلمانی معیار آلمان `die Wagen`.\n- `der Polster` (بالش، کوسن) ← `die Pölster`.\n\nهر دو آلمانی معیار اتریشی هستند و در آزمون ÖSD (Österreichisches Sprachdiplom) پذیرفته می‌شوند.",
+          "de": "Die Pluralmuster sind in Österreich gleich, aber einige Wörter haben einen eigenen Plural:\n\n- `der Wagen` → in Österreich (und Süddeutschland) `die Wägen`; im deutschen Standard `die Wagen`.\n- `der Polster` → `die Pölster`.\n\nBeides ist österreichisches Standarddeutsch und im ÖSD (Österreichisches Sprachdiplom) akzeptiert."
+        },
+        "pairs": [
+          {
+            "germany": "die Wagen",
+            "regional": "die Wägen"
+          },
+          {
+            "germany": "die Kissen",
+            "regional": "die Pölster"
+          }
+        ]
+      },
+      {
+        "region": "AT",
+        "title": {
+          "en": "Shopping words in the plural",
+          "fa": "کلمه‌های خرید در جمع",
+          "de": "Einkaufswörter im Plural"
+        },
+        "body": {
+          "en": "At the market you usually buy things in the plural, and in Austria many food words are different. These are standard Austrian German, not dialect: you see them on price tags and in the ÖSD exam.",
+          "fa": "در بازار معمولاً چیزها را جمع می‌خری، و در اتریش خیلی از کلمه‌های خوراکی فرق دارند. این‌ها آلمانی معیار اتریشی هستند، نه لهجه: آن‌ها را روی برچسب قیمت‌ها و در آزمون ÖSD می‌بینی.",
+          "de": "Auf dem Markt kauft man meist im Plural, und in Österreich sind viele Lebensmittelwörter anders. Das ist österreichisches Standarddeutsch, kein Dialekt: Du siehst die Wörter auf Preisschildern und im ÖSD."
+        },
+        "pairs": [
+          {
+            "germany": "die Tomaten",
+            "regional": "die Paradeiser"
+          },
+          {
+            "germany": "die Kartoffeln",
+            "regional": "die Erdäpfel"
+          },
+          {
+            "germany": "die Aprikosen",
+            "regional": "die Marillen"
+          },
+          {
+            "germany": "die Brötchen",
+            "regional": "die Semmeln"
+          }
+        ]
       }
     ],
     "exerciseIds": [

@@ -38,5 +38,9 @@
   { "term": "prefix", "en": "prefix", "fa": "پیشوند", "de": "Präfix" },
   { "term": "separable-verb", "en": "separable verb", "fa": "فعل جداشدنی", "de": "trennbares Verb" },
   { "term": "main-clause", "en": "main clause", "fa": "جمله‌ی اصلی", "de": "Hauptsatz" },
-  { "term": "conjunction", "en": "conjunction", "fa": "حرف ربط", "de": "Konjunktion" }
+  { "term": "conjunction", "en": "conjunction", "fa": "حرف ربط", "de": "Konjunktion" },
+  { "term": "yes-no-question", "en": "yes/no question", "fa": "پرسش بله/خیر", "de": "Ja/Nein-Frage" },
+  { "term": "imperative", "en": "imperative", "fa": "فعل امر", "de": "Imperativ" },
+  { "term": "modal-verb", "en": "modal verb", "fa": "فعل کمکی (مودال)", "de": "Modalverb" },
+  { "term": "praeteritum", "en": "simple past (Präteritum)", "fa": "ماضی ساده (Präteritum)", "de": "Präteritum" }
 ]

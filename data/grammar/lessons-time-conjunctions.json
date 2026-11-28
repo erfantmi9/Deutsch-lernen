@@ -26,25 +26,40 @@
           "de": "Die Frage ist **wann?**. Drei kleine Wörter antworten darauf:\n\n- `am` (= an + dem): Tage, Daten und Tageszeiten: `am Montag`, `am Wochenende`, `am 3. Mai`, `am Morgen`, `am Nachmittag`, `am Abend`\n- `um`: Uhrzeiten: `um acht Uhr`, `um halb neun`\n- `im` (= in + dem): Monate und Jahreszeiten: `im Mai`, `im Sommer`, `im Winter`"
         },
         "table": {
-          "headers": ["gloss:preposition", "gloss:example"],
+          "headers": [
+            "gloss:preposition",
+            "gloss:example"
+          ],
           "rows": [
-            ["**am**", "am Montag · am Abend · am 3. Mai"],
-            ["**um**", "um acht Uhr · um halb neun"],
-            ["**im**", "im Mai · im Sommer"],
-            ["**in der**", "in der Nacht"]
+            [
+              "**am**",
+              "am Montag · am Abend · am 3. Mai"
+            ],
+            [
+              "**um**",
+              "um acht Uhr · um halb neun"
+            ],
+            [
+              "**im**",
+              "im Mai · im Sommer"
+            ],
+            [
+              "**in der**",
+              "in der Nacht"
+            ]
           ]
         }
       },
       {
         "heading": {
-          "en": "Careful: in der Nacht",
-          "fa": "دقت کن: in der Nacht",
-          "de": "Achtung: in der Nacht"
+          "en": "Careful: in der Nacht, and words without a preposition",
+          "fa": "دقت کن: in der Nacht و کلمه‌های بدون حرف اضافه",
+          "de": "Achtung: in der Nacht und Wörter ohne Präposition"
         },
         "body": {
-          "en": "The parts of the day take `am`, but the night is different: `in der Nacht` (die Nacht is feminine).\n\nSome time words need no preposition at all: `heute`, `morgen`, `jetzt`, and years: `2026 fahre ich nach Wien.`",
-          "fa": "بخش‌های روز با `am` می‌آیند، اما شب فرق دارد: `in der Nacht` (die Nacht مؤنث است).\n\nبعضی کلمه‌های زمانی اصلاً حرف اضافه نمی‌خواهند: `heute`، `morgen`، `jetzt` و سال‌ها: `2026 fahre ich nach Wien.`",
-          "de": "Die Tageszeiten stehen mit `am`, aber die Nacht ist anders: `in der Nacht` (die Nacht ist feminin).\n\nManche Zeitwörter brauchen gar keine Präposition: `heute`, `morgen`, `jetzt` und Jahreszahlen: `2026 fahre ich nach Wien.`"
+          "en": "The parts of the day take `am`, but the night is different: `in der Nacht` (die Nacht is feminine).\n\nSome time words need no preposition at all: `heute`, `morgen`, `jetzt`, `gestern`, and years: `2026 fahre ich nach Wien.`\n\nFor things you do **regularly**, add `-s` and write the word in lower case. Again there is no preposition:\n\n- `morgens`, `mittags`, `abends`, `nachts`: every morning, every evening …\n- `montags`, `sonntags`: every Monday, every Sunday\n\n`Am Montag gehe ich schwimmen.` = this one Monday. `Montags gehe ich schwimmen.` = every Monday.",
+          "fa": "بخش‌های روز با `am` می‌آیند، اما شب فرق دارد: `in der Nacht` (die Nacht مؤنث است).\n\nبعضی کلمه‌های زمانی اصلاً حرف اضافه نمی‌خواهند: `heute`، `morgen`، `jetzt`، `gestern` و سال‌ها: `2026 fahre ich nach Wien.`\n\nبرای کارهایی که **مرتب** انجام می‌دهی، به کلمه `-s` اضافه کن و آن را با حرف کوچک بنویس. اینجا هم حرف اضافه نمی‌آید:\n\n- `morgens`، `mittags`، `abends`، `nachts`: هر صبح، هر شب …\n- `montags`، `sonntags`: دوشنبه‌ها، یکشنبه‌ها\n\n`Am Montag gehe ich schwimmen.` یعنی همین یک دوشنبه. `Montags gehe ich schwimmen.` یعنی هر دوشنبه.",
+          "de": "Die Tageszeiten stehen mit `am`, aber die Nacht ist anders: `in der Nacht` (die Nacht ist feminin).\n\nManche Zeitwörter brauchen gar keine Präposition: `heute`, `morgen`, `jetzt`, `gestern` und Jahreszahlen: `2026 fahre ich nach Wien.`\n\nFür Dinge, die du **regelmäßig** machst, hängst du `-s` an und schreibst das Wort klein. Auch hier steht keine Präposition:\n\n- `morgens`, `mittags`, `abends`, `nachts`: jeden Morgen, jeden Abend …\n- `montags`, `sonntags`: jeden Montag, jeden Sonntag\n\n`Am Montag gehe ich schwimmen.` = an diesem einen Montag. `Montags gehe ich schwimmen.` = jeden Montag."
         }
       },
       {
@@ -58,6 +73,54 @@
           "fa": "برای یک بازه‌ی زمانی از `von … bis` استفاده کن. روزها و ساعت‌ها اینجا بدون آرتیکل می‌آیند:\n\n- `von Montag bis Freitag`\n- `von neun bis fünf Uhr`\n\nعبارت زمانی می‌تواند در جایگاه اول هم بیاید. فعل در جایگاه دوم می‌ماند و فاعل پشت آن می‌رود: `Am Montag arbeite ich.`",
           "de": "Für einen Zeitraum benutzt du `von … bis`. Tage und Uhrzeiten stehen hier ohne Artikel:\n\n- `von Montag bis Freitag`\n- `von neun bis fünf Uhr`\n\nDie Zeitangabe kann auch auf Position 1 stehen. Das Verb bleibt auf Position 2, das Subjekt steht dahinter: `Am Montag arbeite ich.`"
         }
+      },
+      {
+        "heading": {
+          "en": "seit, vor, ab, bis: since, ago, from, until",
+          "fa": "seit، vor، ab، bis: از … تا حالا، … پیش، از … به بعد، تا",
+          "de": "seit, vor, ab, bis"
+        },
+        "body": {
+          "en": "- `seit`: something started in the past and is **still going on**. The verb stays in the present: `Ich wohne seit zwei Jahren in Wien.`\n- `vor`: ago, a finished point in the past: `Vor einer Woche war ich krank.`\n- `ab`: from a point on, mostly in the future: `Ab Montag habe ich Urlaub.`\n- `bis`: until: `Ich bin bis Freitag in Graz.` `Bis morgen!`\n\n`seit` and `vor` take the **dative**: `seit einem Jahr`, `vor einer Woche`. In the dative plural the noun gets an extra `-n`: `seit drei Monaten`, `vor zwei Tagen`.",
+          "fa": "- `seit`: کاری در گذشته شروع شده و **هنوز ادامه دارد**. فعل در زمان حال می‌ماند: `Ich wohne seit zwei Jahren in Wien.` (دو سال است که در وین زندگی می‌کنم.)\n- `vor`: «… پیش»، یک لحظه‌ی تمام‌شده در گذشته: `Vor einer Woche war ich krank.`\n- `ab`: «از … به بعد»، بیشتر برای آینده: `Ab Montag habe ich Urlaub.`\n- `bis`: «تا»: `Ich bin bis Freitag in Graz.` `Bis morgen!`\n\n`seit` و `vor` با **حالت داتیو** می‌آیند: `seit einem Jahr`، `vor einer Woche`. در حالت داتیو جمع، اسم یک `-n` اضافه می‌گیرد: `seit drei Monaten`، `vor zwei Tagen`.",
+          "de": "- `seit`: Etwas hat in der Vergangenheit begonnen und **dauert noch an**. Das Verb bleibt im Präsens: `Ich wohne seit zwei Jahren in Wien.`\n- `vor`: ein abgeschlossener Zeitpunkt in der Vergangenheit: `Vor einer Woche war ich krank.`\n- `ab`: von einem Zeitpunkt an, meist in der Zukunft: `Ab Montag habe ich Urlaub.`\n- `bis`: das Ende: `Ich bin bis Freitag in Graz.` `Bis morgen!`\n\n`seit` und `vor` stehen mit **Dativ**: `seit einem Jahr`, `vor einer Woche`. Im Dativ Plural bekommt das Nomen ein zusätzliches `-n`: `seit drei Monaten`, `vor zwei Tagen`."
+        },
+        "table": {
+          "headers": [
+            "gloss:preposition",
+            "gloss:example"
+          ],
+          "rows": [
+            [
+              "**seit**",
+              "seit drei Monaten · seit einem Jahr · seit Montag"
+            ],
+            [
+              "**vor**",
+              "vor zwei Tagen · vor einer Woche"
+            ],
+            [
+              "**ab**",
+              "ab Montag · ab neun Uhr"
+            ],
+            [
+              "**bis**",
+              "bis Freitag · bis morgen"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "How to decide, step by step",
+          "fa": "چطور انتخاب کنم؟ قدم به قدم",
+          "de": "So entscheidest du, Schritt für Schritt"
+        },
+        "body": {
+          "en": "Ask yourself what kind of time it is:\n\n- A clock time? → `um`: `um sieben Uhr`, `um halb acht`\n- A day, a date, a part of the day or the weekend? → `am`: `am Freitag`, `am 1. Mai`, `am Morgen`, `am Wochenende`\n- A month or a season? → `im`: `im Juli`, `im Winter`\n- The night? → `in der Nacht`\n- A year, or `heute`, `morgen`, `jetzt`? → no preposition\n- Every time, regularly? → `-s` word, no preposition: `abends`, `montags`\n- A period? → `von … bis`; since then until now → `seit`",
+          "fa": "از خودت بپرس این چه نوع زمانی است:\n\n- ساعت؟ ← `um`: `um sieben Uhr`، `um halb acht`\n- روز، تاریخ، بخشی از روز یا آخر هفته؟ ← `am`: `am Freitag`، `am 1. Mai`، `am Morgen`، `am Wochenende`\n- ماه یا فصل؟ ← `im`: `im Juli`، `im Winter`\n- شب؟ ← `in der Nacht`\n- سال، یا `heute`، `morgen`، `jetzt`؟ ← بدون حرف اضافه\n- هر بار، به‌طور مرتب؟ ← کلمه با `-s`، بدون حرف اضافه: `abends`، `montags`\n- یک بازه؟ ← `von … bis`؛ از آن موقع تا حالا ← `seit`",
+          "de": "Frag dich, was für eine Zeitangabe es ist:\n\n- Eine Uhrzeit? → `um`: `um sieben Uhr`, `um halb acht`\n- Ein Tag, ein Datum, eine Tageszeit oder das Wochenende? → `am`: `am Freitag`, `am 1. Mai`, `am Morgen`, `am Wochenende`\n- Ein Monat oder eine Jahreszeit? → `im`: `im Juli`, `im Winter`\n- Die Nacht? → `in der Nacht`\n- Ein Jahr oder `heute`, `morgen`, `jetzt`? → keine Präposition\n- Immer wieder, regelmäßig? → Wort mit `-s`, keine Präposition: `abends`, `montags`\n- Ein Zeitraum? → `von … bis`; von damals bis jetzt → `seit`"
+        }
       }
     ],
     "examples": [
@@ -65,43 +128,251 @@
         "de": "Am Montag gehe ich ins Kino.",
         "en": "On Monday I am going to the cinema.",
         "fa": "دوشنبه به سینما می‌روم.",
-        "highlight": ["Am Montag"]
+        "highlight": [
+          "Am Montag"
+        ],
+        "note": {
+          "en": "A day of the week takes `am`; the time phrase is in position 1, so the verb comes next and then the subject.",
+          "fa": "روز هفته با `am` می‌آید؛ عبارت زمانی در جایگاه اول است، پس بعد از آن فعل و بعد فاعل می‌آید.",
+          "de": "Ein Wochentag steht mit `am`; die Zeitangabe ist auf Position 1, deshalb folgt das Verb und dann das Subjekt."
+        }
       },
       {
-        "de": "Der Film beginnt um acht Uhr.",
-        "en": "The film starts at eight o'clock.",
-        "fa": "فیلم ساعت هشت شروع می‌شود.",
-        "highlight": ["um acht Uhr"]
+        "de": "Der Film beginnt um halb neun.",
+        "en": "The film starts at half past eight.",
+        "fa": "فیلم ساعت هشت و نیم شروع می‌شود.",
+        "highlight": [
+          "um halb neun"
+        ],
+        "note": {
+          "en": "Clock times take `um`; `halb neun` means 8:30, half an hour **before** nine.",
+          "fa": "ساعت با `um` می‌آید؛ `halb neun` یعنی ۸:۳۰، نیم ساعت **قبل از** نه.",
+          "de": "Uhrzeiten stehen mit `um`; `halb neun` ist 8:30, eine halbe Stunde **vor** neun."
+        }
+      },
+      {
+        "de": "Am Abend lese ich ein Buch.",
+        "en": "In the evening I read a book.",
+        "fa": "عصرها کتاب می‌خوانم.",
+        "highlight": [
+          "Am Abend"
+        ],
+        "note": {
+          "en": "Parts of the day (`Morgen`, `Nachmittag`, `Abend`) take `am`.",
+          "fa": "بخش‌های روز (`Morgen`، `Nachmittag`، `Abend`) با `am` می‌آیند.",
+          "de": "Tageszeiten (`Morgen`, `Nachmittag`, `Abend`) stehen mit `am`."
+        }
       },
       {
         "de": "Im Sommer fahren wir ans Meer.",
         "en": "In summer we go to the sea.",
         "fa": "تابستان به کنار دریا می‌رویم.",
-        "highlight": ["Im Sommer"]
+        "highlight": [
+          "Im Sommer"
+        ],
+        "note": {
+          "en": "Seasons take `im` (= `in dem`).",
+          "fa": "فصل‌ها با `im` (= `in dem`) می‌آیند.",
+          "de": "Jahreszeiten stehen mit `im` (= `in dem`)."
+        }
       },
       {
         "de": "Mein Geburtstag ist im Mai.",
         "en": "My birthday is in May.",
         "fa": "تولد من در ماه مه است.",
-        "highlight": ["im Mai"]
+        "highlight": [
+          "im Mai"
+        ],
+        "note": {
+          "en": "A month alone takes `im`; with a date it becomes `am`: `am 12. Mai`.",
+          "fa": "ماه به‌تنهایی با `im` می‌آید؛ با تاریخ می‌شود `am`: `am 12. Mai`.",
+          "de": "Ein Monat allein steht mit `im`; mit Datum heißt es `am`: `am 12. Mai`."
+        }
       },
       {
-        "de": "Am Abend lese ich ein Buch.",
-        "en": "In the evening I read a book.",
-        "fa": "شب‌ها کتاب می‌خوانم.",
-        "highlight": ["Am Abend"]
+        "de": "Kommst du am Wochenende zu uns?",
+        "en": "Are you coming to our place at the weekend?",
+        "fa": "آخر هفته پیش ما می‌آیی؟",
+        "highlight": [
+          "am Wochenende"
+        ],
+        "note": {
+          "en": "`das Wochenende` takes `am`, like the days of the week.",
+          "fa": "`das Wochenende` مثل روزهای هفته با `am` می‌آید.",
+          "de": "`das Wochenende` steht wie die Wochentage mit `am`."
+        }
       },
       {
         "de": "In der Nacht ist es hier sehr ruhig.",
         "en": "At night it is very quiet here.",
         "fa": "شب اینجا خیلی آرام است.",
-        "highlight": ["In der Nacht"]
+        "highlight": [
+          "In der Nacht"
+        ],
+        "note": {
+          "en": "The night is the exception among the parts of the day: `in der Nacht`, not `am`.",
+          "fa": "شب در میان بخش‌های روز استثناست: `in der Nacht`، نه `am`.",
+          "de": "Die Nacht ist die Ausnahme bei den Tageszeiten: `in der Nacht`, nicht `am`."
+        }
       },
       {
         "de": "Ich arbeite von Montag bis Freitag.",
         "en": "I work from Monday to Friday.",
         "fa": "من از دوشنبه تا جمعه کار می‌کنم.",
-        "highlight": ["von Montag bis Freitag"]
+        "highlight": [
+          "von Montag bis Freitag"
+        ],
+        "note": {
+          "en": "In `von … bis` the days stand without an article.",
+          "fa": "در `von … bis` روزها بدون آرتیکل می‌آیند.",
+          "de": "Bei `von … bis` stehen die Tage ohne Artikel."
+        }
+      },
+      {
+        "de": "Ich lerne seit drei Monaten Deutsch.",
+        "en": "I have been learning German for three months.",
+        "fa": "سه ماه است که آلمانی یاد می‌گیرم.",
+        "highlight": [
+          "seit drei Monaten"
+        ],
+        "note": {
+          "en": "`seit` + dative plural (`Monaten`), and the verb stays in the present because you are still learning.",
+          "fa": "`seit` + حالت داتیو جمع (`Monaten`)، و فعل در زمان حال می‌ماند چون هنوز یاد می‌گیری.",
+          "de": "`seit` + Dativ Plural (`Monaten`), und das Verb bleibt im Präsens, weil du noch lernst."
+        }
+      },
+      {
+        "de": "Ab Montag habe ich Urlaub.",
+        "en": "From Monday on I am on holiday.",
+        "fa": "از دوشنبه به بعد مرخصی دارم.",
+        "highlight": [
+          "Ab Montag"
+        ],
+        "note": {
+          "en": "`ab` marks a starting point in the future; `Montag` needs no article here.",
+          "fa": "`ab` نقطه‌ی شروعی در آینده را نشان می‌دهد؛ `Montag` اینجا آرتیکل نمی‌خواهد.",
+          "de": "`ab` nennt einen Startpunkt in der Zukunft; `Montag` steht hier ohne Artikel."
+        }
+      }
+    ],
+    "exceptions": [
+      {
+        "title": {
+          "en": "No `in` before a year",
+          "fa": "قبل از سال `in` نیاور",
+          "de": "Kein `in` vor einer Jahreszahl"
+        },
+        "body": {
+          "en": "In English you say in 2026, but German puts the year alone. The long form is `im Jahr 2026`.",
+          "fa": "در انگلیسی می‌گویند in 2026، اما در آلمانی سال تنها می‌آید. شکل بلندترش `im Jahr 2026` است.",
+          "de": "Im Englischen sagt man in 2026, im Deutschen steht die Jahreszahl allein. Die lange Form ist `im Jahr 2026`."
+        },
+        "wrong": "In 2026 fahre ich nach Wien.",
+        "right": "2026 fahre ich nach Wien."
+      },
+      {
+        "title": {
+          "en": "Time first, then the verb",
+          "fa": "اول زمان، بعد فعل",
+          "de": "Erst die Zeit, dann das Verb"
+        },
+        "body": {
+          "en": "In Persian the subject usually comes first and the verb last: «دوشنبه من کار می‌کنم». In German, when the time phrase is in position 1, the verb must come right after it and the subject goes behind the verb.",
+          "fa": "در فارسی معمولاً فاعل اول و فعل آخر می‌آید: «دوشنبه من کار می‌کنم». در آلمانی وقتی عبارت زمانی در جایگاه اول است، فعل باید درست بعد از آن بیاید و فاعل پشت فعل می‌رود.",
+          "de": "Im Persischen steht das Subjekt meist vorn und das Verb am Ende. Im Deutschen gilt: Steht die Zeitangabe auf Position 1, kommt direkt danach das Verb, und das Subjekt steht hinter dem Verb."
+        },
+        "wrong": "Am Montag ich arbeite.",
+        "right": "Am Montag arbeite ich."
+      },
+      {
+        "title": {
+          "en": "`halb neun` is 8:30, not 9:30",
+          "fa": "`halb neun` یعنی ۸:۳۰، نه ۹:۳۰",
+          "de": "`halb neun` ist 8:30, nicht 9:30"
+        },
+        "body": {
+          "en": "German counts the half hour **towards** the next hour: `halb neun` = half (of the way) to nine = 8:30. In Persian «نه و نیم» is 9:30, so this is easy to get wrong. If you are unsure, say `acht Uhr dreißig`.",
+          "fa": "آلمانی نیم‌ساعت را **به سمت** ساعت بعدی می‌شمارد: `halb neun` = نیمه‌ی راه تا نه = ۸:۳۰. در فارسی «نه و نیم» یعنی ۹:۳۰، پس اینجا راحت اشتباه می‌شود. اگر مطمئن نیستی، بگو `acht Uhr dreißig`.",
+          "de": "Im Deutschen zählt die halbe Stunde **zur nächsten** Stunde: `halb neun` = 8:30. Wer aus dem Persischen übersetzt, denkt leicht an 9:30. Wenn du unsicher bist, sag `acht Uhr dreißig`."
+        }
+      },
+      {
+        "title": {
+          "en": "for three months = `seit`, not `für`",
+          "fa": "«سه ماه است که …» = `seit`، نه `für`",
+          "de": "`seit` statt `für`"
+        },
+        "body": {
+          "en": "When something started in the past and is still going on, German uses `seit` + dative and the **present** tense. `für` is wrong here.",
+          "fa": "وقتی کاری در گذشته شروع شده و هنوز ادامه دارد، آلمانی `seit` + حالت داتیو و **زمان حال** را به کار می‌برد. `für` اینجا غلط است. فارسی هم این‌جا فعل حال دارد: «سه ماه است که یاد می‌گیرم».",
+          "de": "Wenn etwas in der Vergangenheit begonnen hat und noch andauert, benutzt das Deutsche `seit` + Dativ und das **Präsens**. `für` ist hier falsch."
+        },
+        "wrong": "Ich lerne Deutsch für drei Monate.",
+        "right": "Ich lerne seit drei Monaten Deutsch."
+      },
+      {
+        "title": {
+          "en": "`morgen`, `am Morgen`, `morgens`",
+          "fa": "`morgen`، `am Morgen`، `morgens`",
+          "de": "`morgen`, `am Morgen`, `morgens`"
+        },
+        "body": {
+          "en": "Three similar words, three meanings:\n\n- `morgen` (small m): tomorrow\n- `am Morgen` (capital M, a noun): in the morning\n- `morgens`: every morning\n\nTomorrow morning is `morgen früh`.",
+          "fa": "سه کلمه‌ی شبیه، سه معنی:\n\n- `morgen` (با m کوچک): فردا\n- `am Morgen` (با M بزرگ، اسم): صبح\n- `morgens`: هر روز صبح، صبح‌ها\n\n«فردا صبح» می‌شود `morgen früh`.",
+          "de": "Drei ähnliche Wörter, drei Bedeutungen:\n\n- `morgen` (klein): der nächste Tag\n- `am Morgen` (groß, ein Nomen): die Tageszeit\n- `morgens`: jeden Morgen\n\nDer Morgen des nächsten Tages ist `morgen früh`."
+        }
+      }
+    ],
+    "regional": [
+      {
+        "region": "AT",
+        "title": {
+          "en": "Austrian time words: Jänner, heuer, in der Früh",
+          "fa": "کلمه‌های زمانی اتریشی: Jänner، heuer، in der Früh",
+          "de": "Österreichische Zeitwörter: Jänner, heuer, in der Früh"
+        },
+        "body": {
+          "en": "The prepositions `am`, `um`, `im` work exactly the same in Austria. Some time words are different, and they are **standard Austrian German**: fine in writing and in the ÖSD exam (Österreichisches Sprachdiplom).\n\n- `Jänner` is the normal, official word for January in Austria.\n- `heuer` means this year.\n- `in der Früh` means in the morning.\n\nAt Christmas: in the north of Germany people mostly say `zu Weihnachten`, in the south (also in Austria) you often hear `an Weihnachten`. Both are correct.",
+          "fa": "حرف‌های اضافه‌ی `am`، `um`، `im` در اتریش دقیقاً همین‌طور کار می‌کنند. بعضی کلمه‌های زمانی فرق دارند و **آلمانی معیار اتریشی** هستند: در نوشتن و در آزمون ÖSD (Österreichisches Sprachdiplom) درست‌اند.\n\n- `Jänner` در اتریش کلمه‌ی عادی و رسمی برای ژانویه است.\n- `heuer` یعنی امسال.\n- `in der Früh` یعنی صبح.\n\nدرباره‌ی کریسمس: در شمال آلمان بیشتر `zu Weihnachten` می‌گویند، در جنوب (و در اتریش) زیاد `an Weihnachten` می‌شنوی. هر دو درست‌اند.",
+          "de": "Die Präpositionen `am`, `um`, `im` funktionieren in Österreich genauso. Einige Zeitwörter sind anders, und sie sind **österreichisches Standarddeutsch**: richtig beim Schreiben und in der ÖSD-Prüfung (Österreichisches Sprachdiplom).\n\n- `Jänner` ist in Österreich das normale, offizielle Wort für den ersten Monat.\n- `heuer` bedeutet: in diesem Jahr.\n- `in der Früh` bedeutet: am Morgen.\n\nIm Norden Deutschlands sagt man meist `zu Weihnachten`, im Süden (auch in Österreich) hört man oft `an Weihnachten`. Beides ist richtig."
+        },
+        "pairs": [
+          {
+            "germany": "im Januar",
+            "regional": "im Jänner"
+          },
+          {
+            "germany": "dieses Jahr",
+            "regional": "heuer"
+          },
+          {
+            "germany": "am Morgen",
+            "regional": "in der Früh"
+          }
+        ]
+      },
+      {
+        "region": "AT",
+        "title": {
+          "en": "Clock times: viertel neun, dreiviertel neun",
+          "fa": "ساعت: viertel neun، dreiviertel neun",
+          "de": "Uhrzeit: viertel neun, dreiviertel neun"
+        },
+        "body": {
+          "en": "In everyday speech in Austria (also in East and South Germany) the quarter hours are often counted towards the next hour, like `halb`:\n\n- `viertel neun` = 8:15\n- `dreiviertel neun` = 8:45\n\nUnderstand these forms. `Viertel nach acht` and `Viertel vor neun` are understood everywhere, so they are the safe choice in the exam.",
+          "fa": "در گفتار روزمره در اتریش (و در شرق و جنوب آلمان) ربع‌ها را هم اغلب مثل `halb` به سمت ساعت بعدی می‌شمارند:\n\n- `viertel neun` = ۸:۱۵\n- `dreiviertel neun` = ۸:۴۵\n\nاین شکل‌ها را بفهم. `Viertel nach acht` و `Viertel vor neun` را همه جا می‌فهمند، پس در آزمون انتخاب مطمئن همین‌هاست.",
+          "de": "In der Alltagssprache in Österreich (auch im Osten und Süden Deutschlands) zählt man die Viertelstunden oft wie `halb` zur nächsten Stunde:\n\n- `viertel neun` = 8:15\n- `dreiviertel neun` = 8:45\n\nDiese Formen solltest du verstehen. `Viertel nach acht` und `Viertel vor neun` versteht man überall, deshalb sind sie in der Prüfung die sichere Wahl."
+        },
+        "pairs": [
+          {
+            "germany": "um Viertel nach acht",
+            "regional": "um viertel neun"
+          },
+          {
+            "germany": "um Viertel vor neun",
+            "regional": "um dreiviertel neun"
+          }
+        ]
       }
     ],
     "exerciseIds": [
@@ -144,12 +415,42 @@
           "de": "- `und`: verbindet\n- `aber`: Gegensatz\n- `oder`: Alternative\n- `denn`: Grund\n\nDiese Konjunktionen verbinden zwei Hauptsätze. Sie stehen auf **Position 0**, das heißt, sie zählen nicht. Danach kommt ein normaler Satz mit dem Verb auf Position 2: `Ich bin müde, denn ich arbeite viel.`\n\nSteht etwas anderes vorn, kommt das Subjekt wie immer hinter das Verb: `Ich arbeite viel, aber am Sonntag habe ich frei.`"
         },
         "table": {
-          "headers": ["gloss:main-clause", "0", "1", "2", "…"],
+          "headers": [
+            "gloss:main-clause",
+            "0",
+            "1",
+            "2",
+            "…"
+          ],
           "rows": [
-            ["Ich lerne Deutsch", "**und**", "mein Bruder", "lernt", "Englisch."],
-            ["Ich trinke Kaffee,", "**aber**", "meine Schwester", "trinkt", "Tee."],
-            ["Wir gehen ins Kino", "**oder**", "wir", "bleiben", "zu Hause."],
-            ["Ich bleibe im Bett,", "**denn**", "ich", "bin", "krank."]
+            [
+              "Ich lerne Deutsch",
+              "**und**",
+              "mein Bruder",
+              "lernt",
+              "Englisch."
+            ],
+            [
+              "Ich trinke Kaffee,",
+              "**aber**",
+              "meine Schwester",
+              "trinkt",
+              "Tee."
+            ],
+            [
+              "Wir gehen ins Kino",
+              "**oder**",
+              "wir",
+              "bleiben",
+              "zu Hause."
+            ],
+            [
+              "Ich bleibe im Bett,",
+              "**denn**",
+              "ich",
+              "bin",
+              "krank."
+            ]
           ]
         }
       },
@@ -176,6 +477,46 @@
           "fa": "بعد از نفی (`nicht` یا `kein`) برای گفتن حالت درست از `sondern` (بلکه) استفاده کن: `Er kommt nicht heute, sondern morgen.` قبل از `sondern` ویرگول می‌آید.\n\n`weil` هم به معنای «چون» است، اما بعد از `weil` فعل به آخر جمله می‌رود. آن را بعداً تمرین می‌کنی؛ فعلاً از `denn` استفاده کن.",
           "de": "Nach einer Verneinung (`nicht` oder `kein`) nennst du mit `sondern` das Richtige: `Er kommt nicht heute, sondern morgen.` Vor `sondern` steht ein Komma.\n\n`weil` nennt auch einen Grund, aber nach `weil` steht das Verb am Ende. Das übst du später; benutze jetzt `denn`."
         }
+      },
+      {
+        "heading": {
+          "en": "Step by step: joining two sentences",
+          "fa": "قدم به قدم: وصل کردن دو جمله",
+          "de": "Schritt für Schritt: zwei Sätze verbinden"
+        },
+        "body": {
+          "en": "- **1.** Say both ideas as two normal sentences: `Ich gehe ins Bett.` `Ich bin müde.`\n- **2.** Choose the word by its meaning: adding → `und`, contrast → `aber`, choice → `oder`, reason → `denn`, correction after `nicht`/`kein` → `sondern`.\n- **3.** Put a comma before `aber`, `denn` and `sondern`.\n- **4.** Put the conjunction between the sentences and change nothing else: `Ich gehe ins Bett, denn ich bin müde.`\n- **5.** Same subject after `und` or `oder`? You may drop it: `Ich gehe nach Hause und koche.`",
+          "fa": "- **۱.** هر دو فکر را به شکل دو جمله‌ی عادی بگو: `Ich gehe ins Bett.` `Ich bin müde.`\n- **۲.** کلمه را بر اساس معنی انتخاب کن: افزودن ← `und`، تضاد ← `aber`، انتخاب ← `oder`، دلیل ← `denn`، تصحیح بعد از `nicht`/`kein` ← `sondern`.\n- **۳.** قبل از `aber`، `denn` و `sondern` ویرگول بگذار.\n- **۴.** حرف ربط را بین دو جمله بگذار و چیز دیگری را عوض نکن: `Ich gehe ins Bett, denn ich bin müde.`\n- **۵.** فاعل بعد از `und` یا `oder` همان است؟ می‌توانی حذفش کنی: `Ich gehe nach Hause und koche.`",
+          "de": "- **1.** Sag beide Gedanken als zwei normale Sätze: `Ich gehe ins Bett.` `Ich bin müde.`\n- **2.** Wähle das Wort nach der Bedeutung: Ergänzung → `und`, Gegensatz → `aber`, Alternative → `oder`, Grund → `denn`, Korrektur nach `nicht`/`kein` → `sondern`.\n- **3.** Setz ein Komma vor `aber`, `denn` und `sondern`.\n- **4.** Stell die Konjunktion zwischen die Sätze und ändere sonst nichts: `Ich gehe ins Bett, denn ich bin müde.`\n- **5.** Gleiches Subjekt nach `und` oder `oder`? Du kannst es weglassen: `Ich gehe nach Hause und koche.`"
+        },
+        "table": {
+          "headers": [
+            "gloss:conjunction",
+            "gloss:example"
+          ],
+          "rows": [
+            [
+              "**und**",
+              "Ich koche und du deckst den Tisch."
+            ],
+            [
+              "**aber**",
+              "Die Wohnung ist klein, aber sie ist hell."
+            ],
+            [
+              "**oder**",
+              "Kommst du heute oder kommst du morgen?"
+            ],
+            [
+              "**denn**",
+              "Ich nehme den Bus, denn es regnet."
+            ],
+            [
+              "**sondern**",
+              "Wir wohnen nicht in Graz, sondern in Linz."
+            ]
+          ]
+        }
       }
     ],
     "examples": [
@@ -183,37 +524,223 @@
         "de": "Ich trinke Kaffee und meine Schwester trinkt Tee.",
         "en": "I drink coffee and my sister drinks tea.",
         "fa": "من قهوه می‌نوشم و خواهرم چای می‌نوشد.",
-        "highlight": ["und"]
+        "highlight": [
+          "und"
+        ],
+        "note": {
+          "en": "`und` is in position 0, so `meine Schwester` is position 1 and the verb `trinkt` is position 2.",
+          "fa": "`und` در جایگاه صفر است، پس `meine Schwester` جایگاه اول و فعل `trinkt` جایگاه دوم است.",
+          "de": "`und` steht auf Position 0, also ist `meine Schwester` Position 1 und das Verb `trinkt` Position 2."
+        }
       },
       {
         "de": "Das Hotel ist schön, aber es ist teuer.",
         "en": "The hotel is nice, but it is expensive.",
         "fa": "هتل قشنگ است، اما گران است.",
-        "highlight": ["aber"]
+        "highlight": [
+          "aber"
+        ],
+        "note": {
+          "en": "`aber` shows a contrast and always has a comma before it.",
+          "fa": "`aber` تضاد را نشان می‌دهد و همیشه قبلش ویرگول می‌آید.",
+          "de": "`aber` zeigt einen Gegensatz, davor steht immer ein Komma."
+        }
       },
       {
         "de": "Fährst du mit dem Bus oder gehst du zu Fuß?",
         "en": "Are you taking the bus or are you walking?",
         "fa": "با اتوبوس می‌روی یا پیاده می‌روی؟",
-        "highlight": ["oder"]
+        "highlight": [
+          "oder"
+        ],
+        "note": {
+          "en": "Both parts are yes/no questions, so each starts with its verb; `oder` itself does not count.",
+          "fa": "هر دو بخش پرسش بله/خیر هستند، پس هر کدام با فعل شروع می‌شود؛ خود `oder` شمرده نمی‌شود.",
+          "de": "Beide Teile sind Ja/Nein-Fragen, deshalb beginnt jeder mit dem Verb; `oder` selbst zählt nicht."
+        }
+      },
+      {
+        "de": "Möchtest du Wasser oder Saft?",
+        "en": "Would you like water or juice?",
+        "fa": "آب می‌خواهی یا آبمیوه؟",
+        "highlight": [
+          "oder"
+        ],
+        "note": {
+          "en": "`oder` can also join just two words, without a second sentence.",
+          "fa": "`oder` می‌تواند فقط دو کلمه را هم به هم وصل کند، بدون جمله‌ی دوم.",
+          "de": "`oder` kann auch nur zwei Wörter verbinden, ohne zweiten Satz."
+        }
       },
       {
         "de": "Ich bleibe heute zu Hause, denn ich bin müde.",
         "en": "I am staying at home today because I am tired.",
         "fa": "امروز در خانه می‌مانم، چون خسته‌ام.",
-        "highlight": ["denn"]
+        "highlight": [
+          "denn"
+        ],
+        "note": {
+          "en": "After `denn` the verb `bin` stays in position 2, not at the end.",
+          "fa": "بعد از `denn` فعل `bin` در جایگاه دوم می‌ماند، نه در آخر جمله.",
+          "de": "Nach `denn` bleibt das Verb `bin` auf Position 2, nicht am Ende."
+        }
+      },
+      {
+        "de": "Sie lernt Deutsch, denn sie möchte in Wien arbeiten.",
+        "en": "She is learning German because she wants to work in Vienna.",
+        "fa": "او آلمانی یاد می‌گیرد، چون می‌خواهد در وین کار کند.",
+        "highlight": [
+          "denn"
+        ],
+        "note": {
+          "en": "After `denn` the sentence is normal: the modal verb `möchte` in position 2, the infinitive `arbeiten` at the end.",
+          "fa": "بعد از `denn` جمله عادی است: فعل وجهی `möchte` در جایگاه دوم، مصدر `arbeiten` در آخر.",
+          "de": "Nach `denn` ist der Satz normal: das Modalverb `möchte` auf Position 2, der Infinitiv `arbeiten` am Ende."
+        }
       },
       {
         "de": "Ich arbeite viel, aber am Sonntag habe ich frei.",
         "en": "I work a lot, but on Sunday I am off.",
         "fa": "من زیاد کار می‌کنم، اما یکشنبه‌ها تعطیلم.",
-        "highlight": ["aber", "habe ich"]
+        "highlight": [
+          "aber",
+          "habe ich"
+        ],
+        "note": {
+          "en": "After `aber` the time phrase takes position 1, so the subject `ich` moves behind the verb.",
+          "fa": "بعد از `aber` عبارت زمانی جایگاه اول را می‌گیرد، پس فاعل `ich` پشت فعل می‌رود.",
+          "de": "Nach `aber` steht die Zeitangabe auf Position 1, deshalb kommt das Subjekt `ich` hinter das Verb."
+        }
+      },
+      {
+        "de": "Ich stehe um sieben Uhr auf und frühstücke.",
+        "en": "I get up at seven and have breakfast.",
+        "fa": "ساعت هفت بیدار می‌شوم و صبحانه می‌خورم.",
+        "highlight": [
+          "und frühstücke"
+        ],
+        "note": {
+          "en": "The subject is the same (`ich`), so it is left out after `und`.",
+          "fa": "فاعل یکی است (`ich`)، پس بعد از `und` حذف می‌شود.",
+          "de": "Das Subjekt ist gleich (`ich`), deshalb fällt es nach `und` weg."
+        }
       },
       {
         "de": "Ich trinke keinen Kaffee, sondern Tee.",
         "en": "I don't drink coffee, but tea.",
         "fa": "من قهوه نمی‌نوشم، بلکه چای می‌نوشم.",
-        "highlight": ["sondern"]
+        "highlight": [
+          "sondern"
+        ],
+        "note": {
+          "en": "`keinen` negates the first part, so the correct thing follows with `sondern`.",
+          "fa": "`keinen` بخش اول را منفی می‌کند، پس چیز درست با `sondern` می‌آید.",
+          "de": "`keinen` verneint den ersten Teil, deshalb folgt das Richtige mit `sondern`."
+        }
+      },
+      {
+        "de": "Wir fahren nicht mit dem Auto, sondern mit dem Zug.",
+        "en": "We are not going by car, but by train.",
+        "fa": "ما با ماشین نمی‌رویم، بلکه با قطار می‌رویم.",
+        "highlight": [
+          "sondern"
+        ],
+        "note": {
+          "en": "After `nicht` the correction uses `sondern`; the repeated verb `fahren` is left out.",
+          "fa": "بعد از `nicht` تصحیح با `sondern` می‌آید؛ فعل تکراری `fahren` حذف می‌شود.",
+          "de": "Nach `nicht` folgt die Korrektur mit `sondern`; das wiederholte Verb `fahren` fällt weg."
+        }
+      }
+    ],
+    "exceptions": [
+      {
+        "title": {
+          "en": "After `denn` the verb does not go to the end",
+          "fa": "بعد از `denn` فعل به آخر نمی‌رود",
+          "de": "Nach `denn` steht das Verb nicht am Ende"
+        },
+        "body": {
+          "en": "In Persian the verb comes last: «… چون خسته هستم». After `denn` German keeps a normal main clause with the verb in position 2. Only `weil` sends the verb to the end.",
+          "fa": "در فارسی فعل آخر می‌آید: «… چون خسته هستم». در آلمانی بعد از `denn` یک جمله‌ی اصلی عادی می‌آید و فعل در جایگاه دوم است. فقط `weil` فعل را به آخر می‌فرستد.",
+          "de": "Im Persischen steht das Verb am Ende. Nach `denn` kommt im Deutschen ein normaler Hauptsatz mit dem Verb auf Position 2. Nur nach `weil` steht das Verb am Ende."
+        },
+        "wrong": "Ich bleibe zu Hause, denn ich krank bin.",
+        "right": "Ich bleibe zu Hause, denn ich bin krank."
+      },
+      {
+        "title": {
+          "en": "`und` is not position 1",
+          "fa": "`und` جایگاه اول نیست",
+          "de": "`und` ist nicht Position 1"
+        },
+        "body": {
+          "en": "`und`, `aber`, `oder`, `denn` do not count. So the subject does **not** move behind the verb just because of them.",
+          "fa": "`und`، `aber`، `oder`، `denn` شمرده نمی‌شوند. پس فاعل فقط به خاطر آن‌ها پشت فعل **نمی‌رود**.",
+          "de": "`und`, `aber`, `oder`, `denn` zählen nicht. Das Subjekt kommt also **nicht** wegen ihnen hinter das Verb."
+        },
+        "wrong": "Ich trinke Tee und trinkt meine Schwester Kaffee.",
+        "right": "Ich trinke Tee und meine Schwester trinkt Kaffee."
+      },
+      {
+        "title": {
+          "en": "`aber` or `sondern`?",
+          "fa": "`aber` یا `sondern`؟",
+          "de": "`aber` oder `sondern`?"
+        },
+        "body": {
+          "en": "Persian has «اما» and «بلکه», and German works the same way. After `nicht` or `kein`, when you give the correct thing **instead**, use `sondern`. `aber` adds a contrast, it does not replace anything: `Ich trinke keinen Kaffee, aber ich trinke gern Tee.`",
+          "fa": "فارسی «اما» و «بلکه» دارد و آلمانی هم همین‌طور است. بعد از `nicht` یا `kein`، وقتی چیز درست را **به جای آن** می‌گویی، از `sondern` استفاده کن. `aber` فقط تضاد اضافه می‌کند و چیزی را جایگزین نمی‌کند: `Ich trinke keinen Kaffee, aber ich trinke gern Tee.`",
+          "de": "Nach `nicht` oder `kein` nennst du mit `sondern` das Richtige **an seiner Stelle**. `aber` fügt nur einen Gegensatz hinzu und ersetzt nichts: `Ich trinke keinen Kaffee, aber ich trinke gern Tee.`"
+        },
+        "wrong": "Ich trinke keinen Kaffee, aber Tee.",
+        "right": "Ich trinke keinen Kaffee, sondern Tee."
+      },
+      {
+        "title": {
+          "en": "`denn` cannot answer `Warum?`",
+          "fa": "`denn` جواب `Warum?` نیست",
+          "de": "`denn` antwortet nicht auf `Warum?`"
+        },
+        "body": {
+          "en": "`denn` always stands **between** two sentences. It cannot begin an answer on its own. Answer `Warum?` with a plain sentence, or later with `Weil …`.",
+          "fa": "`denn` همیشه **بین** دو جمله می‌آید و نمی‌تواند خودش یک جواب را شروع کند. به `Warum?` با یک جمله‌ی ساده جواب بده، یا بعداً با `Weil …`.",
+          "de": "`denn` steht immer **zwischen** zwei Sätzen. Es kann keine Antwort allein beginnen. Auf `Warum?` antwortest du mit einem einfachen Satz oder später mit `Weil …`."
+        },
+        "wrong": "Warum bleibst du zu Hause? – Denn ich bin krank.",
+        "right": "Warum bleibst du zu Hause? – Ich bin krank."
+      },
+      {
+        "title": {
+          "en": "`denn` in a question is not because",
+          "fa": "`denn` در پرسش یعنی «چون» نیست",
+          "de": "`denn` in Fragen ist keine Konjunktion"
+        },
+        "body": {
+          "en": "In questions you often hear `denn` in the middle: `Wo wohnst du denn?` `Was machst du denn hier?` Here it is not a conjunction. It only makes the question sound more interested or friendly. It has no comma and does not join sentences.",
+          "fa": "در پرسش‌ها زیاد `denn` را وسط جمله می‌شنوی: `Wo wohnst du denn?` `Was machst du denn hier?` اینجا حرف ربط نیست. فقط پرسش را صمیمی‌تر یا کنجکاوتر می‌کند. ویرگول ندارد و جمله‌ها را به هم وصل نمی‌کند.",
+          "de": "In Fragen hörst du oft `denn` in der Mitte: `Wo wohnst du denn?` `Was machst du denn hier?` Hier ist es keine Konjunktion. Es macht die Frage nur interessierter oder freundlicher. Es steht ohne Komma und verbindet keine Sätze."
+        }
+      }
+    ],
+    "regional": [
+      {
+        "region": "AT",
+        "title": {
+          "en": "Same rules; `nachdem` can mean because",
+          "fa": "قاعده‌ها یکی است؛ `nachdem` می‌تواند «چون» باشد",
+          "de": "Gleiche Regeln; `nachdem` kann einen Grund nennen"
+        },
+        "body": {
+          "en": "`und`, `aber`, `oder`, `denn` and `sondern` work exactly the same in Austria.\n\nOne difference you will hear in Austria: `nachdem` (normally after, verb at the end) is also used for a **reason**, like `weil`. In Germany `nachdem` only means after. This is common Austrian usage. For the exam, `weil` or `denn` are always correct and understood everywhere.",
+          "fa": "`und`، `aber`، `oder`، `denn` و `sondern` در اتریش دقیقاً همین‌طور کار می‌کنند.\n\nیک تفاوت که در اتریش می‌شنوی: `nachdem` (معمولاً به معنی «بعد از اینکه»، با فعل در آخر) برای **دلیل** هم به کار می‌رود، مثل `weil`. در آلمان `nachdem` فقط یعنی «بعد از اینکه». این کاربرد در اتریش رایج است. در آزمون، `weil` یا `denn` همیشه درست‌اند و همه جا فهمیده می‌شوند.",
+          "de": "`und`, `aber`, `oder`, `denn` und `sondern` funktionieren in Österreich genauso.\n\nEinen Unterschied hörst du in Österreich: `nachdem` (normalerweise zeitlich, Verb am Ende) nennt dort auch einen **Grund**, wie `weil`. In Deutschland ist `nachdem` nur zeitlich. Das ist in Österreich üblich. In der Prüfung sind `weil` oder `denn` immer richtig und überall verständlich."
+        },
+        "pairs": [
+          {
+            "germany": "Weil es regnet, bleiben wir zu Hause.",
+            "regional": "Nachdem es regnet, bleiben wir zu Hause."
+          }
+        ]
       }
     ],
     "exerciseIds": [
@@ -256,12 +783,32 @@
           "de": "`es gibt` bedeutet: etwas ist da, etwas existiert. Das Verb ist immer `gibt`, auch im Plural: `Es gibt viele Cafés.`\n\nDas, was es gibt, steht im **Akkusativ**. Nur maskulin ändert sich: `ein` wird zu `einen`, `kein` wird zu `keinen`. Im Plural steht kein Artikel: `Es gibt Cafés.`"
         },
         "table": {
-          "headers": ["gloss:gender", "gloss:affirmative", "gloss:negative"],
+          "headers": [
+            "gloss:gender",
+            "gloss:affirmative",
+            "gloss:negative"
+          ],
           "rows": [
-            ["gloss:masculine", "Es gibt **einen** Park.", "Es gibt **keinen** Park."],
-            ["gloss:feminine", "Es gibt eine Bäckerei.", "Es gibt keine Bäckerei."],
-            ["gloss:neuter", "Es gibt ein Kino.", "Es gibt kein Kino."],
-            ["gloss:plural", "Es gibt Cafés.", "Es gibt keine Cafés."]
+            [
+              "gloss:masculine",
+              "Es gibt **einen** Park.",
+              "Es gibt **keinen** Park."
+            ],
+            [
+              "gloss:feminine",
+              "Es gibt eine Bäckerei.",
+              "Es gibt keine Bäckerei."
+            ],
+            [
+              "gloss:neuter",
+              "Es gibt ein Kino.",
+              "Es gibt kein Kino."
+            ],
+            [
+              "gloss:plural",
+              "Es gibt Cafés.",
+              "Es gibt keine Cafés."
+            ]
           ]
         }
       },
@@ -288,6 +835,18 @@
           "fa": "- `es gibt` + حالت مفعولی می‌گوید که چیزی وجود دارد: `Gibt es hier einen Park?`\n- `sein` + حالت فاعلی چیزی را توصیف می‌کند یا می‌گوید یک چیز مشخص کجاست: `Der Park ist groß.` `Wo ist der Park?`\n\nپس اول بپرس `Gibt es hier eine Apotheke?` و بعد `Wo ist die Apotheke?`",
           "de": "- `es gibt` + Akkusativ sagt, dass etwas existiert: `Gibt es hier einen Park?`\n- `sein` + Nominativ beschreibt etwas oder sagt, wo eine bekannte Sache ist: `Der Park ist groß.` `Wo ist der Park?`\n\nFrage also zuerst `Gibt es hier eine Apotheke?` und dann `Wo ist die Apotheke?`"
         }
+      },
+      {
+        "heading": {
+          "en": "Everyday uses: Was gibt es …?",
+          "fa": "کاربردهای روزمره: Was gibt es …?",
+          "de": "Im Alltag: Was gibt es …?"
+        },
+        "body": {
+          "en": "`es gibt` is very common for food, shops and plans:\n\n- What is there to eat? `Was gibt es heute zum Mittagessen?` – `Es gibt Suppe.`\n- In a shop: `Gibt es noch Brot?`\n- Things you cannot count (milk, bread, water) and plurals have no article: `Es gibt Kaffee und Kuchen.`\n\nIn speech `es` is often shortened: `Was gibt's?` = What's up? / What is it? Write `gibt es` in the exam.",
+          "fa": "`es gibt` برای غذا، فروشگاه و برنامه‌ها خیلی رایج است:\n\n- چه غذایی هست؟ `Was gibt es heute zum Mittagessen?` – `Es gibt Suppe.`\n- در فروشگاه: `Gibt es noch Brot?`\n- چیزهایی که شمردنی نیستند (شیر، نان، آب) و اسم‌های جمع آرتیکل ندارند: `Es gibt Kaffee und Kuchen.`\n\nدر گفتار `es` اغلب کوتاه می‌شود: `Was gibt's?` = چه خبر؟ / چی شده؟ در آزمون `gibt es` بنویس.",
+          "de": "`es gibt` ist sehr häufig bei Essen, im Geschäft und bei Plänen:\n\n- Was kommt auf den Tisch? `Was gibt es heute zum Mittagessen?` – `Es gibt Suppe.`\n- Im Geschäft: `Gibt es noch Brot?`\n- Was man nicht zählen kann (Milch, Brot, Wasser) und der Plural stehen ohne Artikel: `Es gibt Kaffee und Kuchen.`\n\nIm Gesprochenen wird `es` oft verkürzt: `Was gibt's?` = Was ist los? In der Prüfung schreibst du `gibt es`."
+        }
       }
     ],
     "examples": [
@@ -295,37 +854,235 @@
         "de": "In meiner Straße gibt es einen Supermarkt.",
         "en": "There is a supermarket in my street.",
         "fa": "در خیابان ما یک سوپرمارکت هست.",
-        "highlight": ["gibt es einen"]
+        "highlight": [
+          "gibt es einen"
+        ],
+        "note": {
+          "en": "The place is in position 1, so `es` goes behind `gibt`; `der Supermarkt` is masculine, so `einen`.",
+          "fa": "مکان در جایگاه اول است، پس `es` پشت `gibt` می‌رود؛ `der Supermarkt` مذکر است، پس `einen`.",
+          "de": "Der Ort steht auf Position 1, deshalb steht `es` hinter `gibt`; `der Supermarkt` ist maskulin, also `einen`."
+        }
       },
       {
         "de": "Hier gibt es keinen Parkplatz.",
         "en": "There is no parking space here.",
         "fa": "اینجا جای پارک نیست.",
-        "highlight": ["gibt es keinen"]
+        "highlight": [
+          "gibt es keinen"
+        ],
+        "note": {
+          "en": "Negation with `kein`; masculine accusative becomes `keinen`.",
+          "fa": "نفی با `kein`؛ مذکر در حالت مفعولی `keinen` می‌شود.",
+          "de": "Verneinung mit `kein`; maskulin im Akkusativ wird es zu `keinen`."
+        }
       },
       {
         "de": "Gibt es hier eine Apotheke?",
         "en": "Is there a pharmacy here?",
-        "fa": "این‌جا داروخانه هست؟",
-        "highlight": ["Gibt es"]
+        "fa": "اینجا داروخانه هست؟",
+        "highlight": [
+          "Gibt es"
+        ],
+        "note": {
+          "en": "Yes/no question: `gibt` comes first, then `es`.",
+          "fa": "پرسش بله/خیر: اول `gibt` می‌آید، بعد `es`.",
+          "de": "Ja/Nein-Frage: zuerst `gibt`, dann `es`."
+        }
       },
       {
-        "de": "In Berlin gibt es viele Museen.",
-        "en": "There are many museums in Berlin.",
-        "fa": "در برلین موزه‌های زیادی هست.",
-        "highlight": ["gibt es"]
+        "de": "Gibt es in der Nähe einen Bahnhof?",
+        "en": "Is there a railway station nearby?",
+        "fa": "این نزدیکی ایستگاه قطار هست؟",
+        "highlight": [
+          "Gibt es",
+          "einen Bahnhof"
+        ],
+        "note": {
+          "en": "Also in a question the masculine thing is accusative: `einen Bahnhof`.",
+          "fa": "در پرسش هم چیز مذکر در حالت مفعولی است: `einen Bahnhof`.",
+          "de": "Auch in der Frage steht das maskuline Nomen im Akkusativ: `einen Bahnhof`."
+        }
       },
       {
-        "de": "Im Kühlschrank gibt es keine Milch.",
-        "en": "There is no milk in the fridge.",
-        "fa": "در یخچال شیر نیست.",
-        "highlight": ["gibt es keine"]
+        "de": "In Wien gibt es viele Museen.",
+        "en": "There are many museums in Vienna.",
+        "fa": "در وین موزه‌های زیادی هست.",
+        "highlight": [
+          "gibt es"
+        ],
+        "note": {
+          "en": "Plural, but the verb stays `gibt`: `es` is the subject, not the museums.",
+          "fa": "جمع است، اما فعل همان `gibt` می‌ماند: فاعل `es` است، نه موزه‌ها.",
+          "de": "Plural, aber das Verb bleibt `gibt`: Das Subjekt ist `es`, nicht die Museen."
+        }
+      },
+      {
+        "de": "In unserem Dorf gibt es zwei Bäckereien.",
+        "en": "There are two bakeries in our village.",
+        "fa": "در روستای ما دو نانوایی هست.",
+        "highlight": [
+          "gibt es zwei"
+        ],
+        "note": {
+          "en": "A number in front of a plural: no article, and still `gibt`.",
+          "fa": "عدد قبل از اسم جمع: بدون آرتیکل، و باز هم `gibt`.",
+          "de": "Eine Zahl vor dem Plural: kein Artikel, und trotzdem `gibt`."
+        }
+      },
+      {
+        "de": "In diesem Hotel gibt es kein WLAN.",
+        "en": "There is no Wi-Fi in this hotel.",
+        "fa": "در این هتل وای‌فای نیست.",
+        "highlight": [
+          "gibt es kein"
+        ],
+        "note": {
+          "en": "`das WLAN` is neuter, so `kein` does not change in the accusative.",
+          "fa": "`das WLAN` خنثی است، پس `kein` در حالت مفعولی تغییر نمی‌کند.",
+          "de": "`das WLAN` ist neutral, deshalb bleibt `kein` im Akkusativ gleich."
+        }
+      },
+      {
+        "de": "Was gibt es heute zum Mittagessen?",
+        "en": "What is there for lunch today?",
+        "fa": "امروز ناهار چی داریم؟",
+        "highlight": [
+          "Was gibt es"
+        ],
+        "note": {
+          "en": "W-question: the question word in position 1, `gibt` in position 2.",
+          "fa": "پرسش با کلمه‌ی پرسشی: کلمه‌ی پرسشی در جایگاه اول، `gibt` در جایگاه دوم.",
+          "de": "W-Frage: das Fragewort auf Position 1, `gibt` auf Position 2."
+        }
+      },
+      {
+        "de": "Heute gibt es Fisch mit Reis.",
+        "en": "Today there is fish with rice.",
+        "fa": "امروز ماهی با برنج داریم.",
+        "highlight": [
+          "gibt es Fisch"
+        ],
+        "note": {
+          "en": "For food on the table `es gibt` is normal; `Fisch` here has no article.",
+          "fa": "برای غذایی که سر سفره است `es gibt` عادی است؛ `Fisch` اینجا آرتیکل ندارد.",
+          "de": "Für Essen ist `es gibt` normal; `Fisch` steht hier ohne Artikel."
+        }
       },
       {
         "de": "Der Park ist sehr groß.",
         "en": "The park is very big.",
         "fa": "پارک خیلی بزرگ است.",
-        "highlight": ["Der Park ist"]
+        "highlight": [
+          "Der Park ist"
+        ],
+        "note": {
+          "en": "A known park is described, so `sein` + nominative, not `es gibt`.",
+          "fa": "پارک مشخصی توصیف می‌شود، پس `sein` + حالت فاعلی، نه `es gibt`.",
+          "de": "Ein bekannter Park wird beschrieben, also `sein` + Nominativ, nicht `es gibt`."
+        }
+      }
+    ],
+    "exceptions": [
+      {
+        "title": {
+          "en": "Always `gibt`, also in the plural",
+          "fa": "همیشه `gibt`، حتی در جمع",
+          "de": "Immer `gibt`, auch im Plural"
+        },
+        "body": {
+          "en": "In English it changes (there is / there are). In German the subject is always `es`, so the verb is always `gibt`.",
+          "fa": "در انگلیسی فعل عوض می‌شود (there is / there are). در آلمانی فاعل همیشه `es` است، پس فعل همیشه `gibt` است.",
+          "de": "Das Subjekt ist immer `es`, deshalb ist das Verb immer `gibt`."
+        },
+        "wrong": "Es geben viele Cafés.",
+        "right": "Es gibt viele Cafés."
+      },
+      {
+        "title": {
+          "en": "Masculine: `einen`, not `ein`",
+          "fa": "مذکر: `einen`، نه `ein`",
+          "de": "Maskulin: `einen`, nicht `ein`"
+        },
+        "body": {
+          "en": "Persian has no grammatical gender and no articles, so learn every noun with its article. After `es gibt` a masculine noun is accusative: `ein` → `einen`, `kein` → `keinen`.",
+          "fa": "فارسی جنسیت دستوری و آرتیکل ندارد، پس هر اسم را با آرتیکلش یاد بگیر. بعد از `es gibt` اسم مذکر در حالت مفعولی است: `ein` ← `einen`، `kein` ← `keinen`.",
+          "de": "Lerne jedes Nomen mit seinem Artikel. Nach `es gibt` steht ein maskulines Nomen im Akkusativ: `ein` → `einen`, `kein` → `keinen`."
+        },
+        "wrong": "Es gibt ein Park.",
+        "right": "Es gibt einen Park."
+      },
+      {
+        "title": {
+          "en": "Don't forget `es`",
+          "fa": "`es` را فراموش نکن",
+          "de": "`es` nicht vergessen"
+        },
+        "body": {
+          "en": "Persian says «اینجا یک پارک هست» without any it. In German `es` must stay, also when a place is in position 1. It just moves behind the verb.",
+          "fa": "در فارسی می‌گوییم «اینجا یک پارک هست» بدون هیچ «آن». در آلمانی `es` باید بماند، حتی وقتی مکان در جایگاه اول است. فقط پشت فعل می‌رود.",
+          "de": "`es` muss bleiben, auch wenn ein Ort auf Position 1 steht. Es kommt nur hinter das Verb."
+        },
+        "wrong": "Hier gibt einen Park.",
+        "right": "Hier gibt es einen Park."
+      },
+      {
+        "title": {
+          "en": "`kein`, not `nicht ein`",
+          "fa": "`kein`، نه `nicht ein`",
+          "de": "`kein`, nicht `nicht ein`"
+        },
+        "body": {
+          "en": "To say that something does not exist, use `kein` (`keinen`, `keine`, `kein`), not `nicht`.",
+          "fa": "برای گفتن اینکه چیزی وجود ندارد از `kein` (`keinen`، `keine`، `kein`) استفاده کن، نه `nicht`.",
+          "de": "Wenn etwas nicht existiert, benutzt du `kein` (`keinen`, `keine`, `kein`), nicht `nicht`."
+        },
+        "wrong": "Es gibt nicht ein Kino.",
+        "right": "Es gibt kein Kino."
+      },
+      {
+        "title": {
+          "en": "Persian «هست» = two German forms",
+          "fa": "«هست» فارسی = دو شکل آلمانی",
+          "de": "Eine persische Form, zwei deutsche"
+        },
+        "body": {
+          "en": "Persian uses «هست» both for there is and for is (somewhere). German separates them: something new exists → `es gibt`; a known thing is somewhere → `sein`: `Gibt es hier ein Café?` – `Ja, das Café ist dort.`",
+          "fa": "فارسی «هست» را هم برای «وجود دارد» و هم برای «(جایی) است» به کار می‌برد. آلمانی این دو را جدا می‌کند: چیز تازه‌ای وجود دارد ← `es gibt`؛ چیز مشخصی جایی است ← `sein`: `Gibt es hier ein Café?` – `Ja, das Café ist dort.`",
+          "de": "Im Persischen gibt es dafür ein Wort, im Deutschen zwei: Etwas Neues existiert → `es gibt`; eine bekannte Sache ist irgendwo → `sein`: `Gibt es hier ein Café?` – `Ja, das Café ist dort.`"
+        }
+      }
+    ],
+    "regional": [
+      {
+        "region": "AT",
+        "title": {
+          "en": "Same grammar, Austrian words in the shop",
+          "fa": "دستور زبان یکی است، کلمه‌های اتریشی در فروشگاه",
+          "de": "Gleiche Grammatik, österreichische Wörter im Geschäft"
+        },
+        "body": {
+          "en": "`es gibt` works exactly the same in Austria. What changes are the words in typical shop and food sentences. These are **standard Austrian German**: correct in writing and in the ÖSD exam.\n\nYou may also hear `Es hat 30 Grad.` (Austria, South Germany). That is **colloquial** for `Es ist 30 Grad warm.` and is about the weather, not about es gibt.",
+          "fa": "`es gibt` در اتریش دقیقاً همین‌طور کار می‌کند. چیزی که عوض می‌شود کلمه‌های جمله‌های معمولِ فروشگاه و غذاست. این‌ها **آلمانی معیار اتریشی** هستند: در نوشتن و در آزمون ÖSD درست‌اند.\n\nشاید `Es hat 30 Grad.` را هم بشنوی (اتریش، جنوب آلمان). این **محاوره‌ای** است، یعنی `Es ist 30 Grad warm.`، و درباره‌ی هواست، نه درباره‌ی es gibt.",
+          "de": "`es gibt` funktioniert in Österreich genauso. Anders sind die Wörter in typischen Sätzen im Geschäft und beim Essen. Sie sind **österreichisches Standarddeutsch**: richtig beim Schreiben und in der ÖSD-Prüfung.\n\nDu hörst vielleicht auch `Es hat 30 Grad.` (Österreich, Süddeutschland). Das ist **umgangssprachlich** für `Es ist 30 Grad warm.` und betrifft das Wetter, nicht es gibt."
+        },
+        "pairs": [
+          {
+            "germany": "Gibt es noch Brötchen?",
+            "regional": "Gibt es noch Semmeln?"
+          },
+          {
+            "germany": "Gibt es heute Kartoffeln?",
+            "regional": "Gibt es heute Erdäpfel?"
+          },
+          {
+            "germany": "Gibt es hier Tomaten?",
+            "regional": "Gibt es hier Paradeiser?"
+          },
+          {
+            "germany": "Gibt es eine Tüte?",
+            "regional": "Gibt es ein Sackerl?"
+          }
+        ]
       }
     ],
     "exerciseIds": [

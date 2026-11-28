@@ -519,7 +519,17 @@
       "prepositions": "Prepositions",
       "sentences": "Sentences & questions"
     },
-    "groupCount": "{count, plural, one {# lesson} other {# lessons}}"
+    "groupCount": "{count, plural, one {# lesson} other {# lessons}}",
+    "exceptions": "Exceptions and common traps",
+    "exceptionsIntro": "Where the rule bends, and the mistakes learners make most.",
+    "regional": "German in Austria",
+    "regionalIntro": "Standard German is understood everywhere, but this is what you will hear differently in Austria.",
+    "regions": {
+      "DE": "Germany",
+      "AT": "Austria"
+    },
+    "wrongForm": "Wrong",
+    "rightForm": "Right"
   },
   "Sentences": {
     "loading": "Loading…",

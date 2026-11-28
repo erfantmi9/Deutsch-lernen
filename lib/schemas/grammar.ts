@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { EXERCISE_TYPES, GAP, GRAMMAR_TOPICS } from "../../types/grammar";
+import { EXERCISE_TYPES, GAP, GRAMMAR_TOPICS, REGIONS } from "../../types/grammar";
 import type { GlossaryEntry, GrammarExercise, GrammarLesson } from "../../types/grammar";
 import { I18n3Schema, TextSchema } from "./common";
 
@@ -31,6 +31,23 @@ export const GrammarExampleSchema = z.object({
   en: TextSchema,
   fa: TextSchema,
   highlight: z.array(TextSchema).optional(),
+  note: I18n3Schema.optional(),
+});
+
+export const GrammarExceptionSchema = z
+  .object({
+    title: I18n3Schema,
+    body: I18n3Schema,
+    wrong: TextSchema.optional(),
+    right: TextSchema.optional(),
+  })
+  .refine((e) => (e.wrong === undefined) === (e.right === undefined), { message: "give both wrong and right, or neither" });
+
+export const RegionalNoteSchema = z.object({
+  region: z.enum(REGIONS),
+  title: I18n3Schema,
+  body: I18n3Schema,
+  pairs: z.array(z.object({ germany: TextSchema, regional: TextSchema })).min(1).optional(),
 });
 
 export const GrammarLessonSchema = z.object({
@@ -41,6 +58,8 @@ export const GrammarLessonSchema = z.object({
   summary: I18n3Schema,
   sections: z.array(GrammarSectionSchema).min(1),
   examples: z.array(GrammarExampleSchema).min(1),
+  exceptions: z.array(GrammarExceptionSchema).optional(),
+  regional: z.array(RegionalNoteSchema).optional(),
   exerciseIds: z.array(TextSchema).min(1),
 }) satisfies z.ZodType<GrammarLesson>;
 

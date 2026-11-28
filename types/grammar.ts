@@ -68,6 +68,32 @@ export interface GrammarExample {
   fa: string;
   /** Substrings of `de` to emphasise. */
   highlight?: string[];
+  /** One short line on why the sentence is built this way (markdown, like section bodies). */
+  note?: I18n3;
+}
+
+/** An exception or a common mistake, shown in its own box after the sections. */
+export interface GrammarException {
+  title: I18n3;
+  /** Short markdown, like section bodies. */
+  body: I18n3;
+  /** Optional wrong → right pair, both German. */
+  wrong?: string;
+  right?: string;
+}
+
+/** Only Austria: the app teaches German as used in Germany and Austria. Labels: `Grammar.regions.<region>`. */
+export const REGIONS = ["AT"] as const;
+export type Region = (typeof REGIONS)[number];
+
+/** How Austria differs from Germany for this topic. Only real, well-known differences. */
+export interface RegionalNote {
+  region: Region;
+  title: I18n3;
+  /** Short markdown, like section bodies. */
+  body: I18n3;
+  /** Optional side-by-side pairs: what you hear in Germany vs. in the region (both German). */
+  pairs?: { germany: string; regional: string }[];
 }
 
 export interface GrammarLesson {
@@ -78,6 +104,8 @@ export interface GrammarLesson {
   summary: I18n3;
   sections: GrammarSection[];
   examples: GrammarExample[];
+  exceptions?: GrammarException[];
+  regional?: RegionalNote[];
   exerciseIds: string[];
 }
 

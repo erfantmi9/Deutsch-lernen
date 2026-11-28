@@ -519,7 +519,17 @@
       "prepositions": "Präpositionen",
       "sentences": "Sätze & Fragen"
     },
-    "groupCount": "{count, plural, one {# Lektion} other {# Lektionen}}"
+    "groupCount": "{count, plural, one {# Lektion} other {# Lektionen}}",
+    "exceptions": "Ausnahmen und typische Fehler",
+    "exceptionsIntro": "Wo die Regel nicht ganz passt, und die häufigsten Fehler.",
+    "regional": "Deutsch in Österreich",
+    "regionalIntro": "Hochdeutsch versteht man überall, aber das hörst du in Österreich anders.",
+    "regions": {
+      "DE": "Deutschland",
+      "AT": "Österreich"
+    },
+    "wrongForm": "Falsch",
+    "rightForm": "Richtig"
   },
   "Sentences": {
     "loading": "Lädt…",

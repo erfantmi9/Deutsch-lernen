@@ -3,9 +3,11 @@ import type { GlossaryEntry, GrammarExercise, GrammarLesson } from "../../types/
 import type { Problem } from "./rules";
 
 export const MIN_EXERCISES_PER_LESSON = 8;
-export const MIN_EXAMPLES_PER_LESSON = 4;
+export const MIN_EXAMPLES_PER_LESSON = 8;
+export const MIN_EXCEPTIONS = 3;
+export const MIN_REGIONAL_NOTES = 1;
 export const MIN_SECTIONS = 2;
-export const MAX_SECTIONS = 3;
+export const MAX_SECTIONS = 5;
 
 export interface IdProblem {
   /** `lesson:<id>` or `exercise:<id>` */
@@ -40,6 +42,15 @@ export function checkGrammarData(
     if (lesson.examples.length < MIN_EXAMPLES_PER_LESSON) {
       add(id, err(`needs at least ${MIN_EXAMPLES_PER_LESSON} examples (has ${lesson.examples.length})`));
     }
+    if ((lesson.exceptions?.length ?? 0) < MIN_EXCEPTIONS) {
+      add(id, err(`needs at least ${MIN_EXCEPTIONS} exceptions (has ${lesson.exceptions?.length ?? 0})`));
+    }
+    if ((lesson.regional?.length ?? 0) < MIN_REGIONAL_NOTES) {
+      add(id, err(`needs at least ${MIN_REGIONAL_NOTES} regional note (Austria)`));
+    }
+    lesson.examples.forEach((ex, i) => {
+      if (!ex.note) add(id, warn(`examples[${i}] has no note explaining it`));
+    });
     if (lesson.exerciseIds.length < MIN_EXERCISES_PER_LESSON) {
       add(id, err(`needs at least ${MIN_EXERCISES_PER_LESSON} exercises (has ${lesson.exerciseIds.length})`));
     }
