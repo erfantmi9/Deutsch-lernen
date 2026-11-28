@@ -19,11 +19,16 @@ for (const locale of ["en", "fa"] as const) {
 
     test("filtering updates the URL and results stay visible", async ({ page }) => {
       await page.goto(`/${locale}/verbs`);
-      const chips = page.getByRole("group", { name: M[locale].Verbs.filterByType }).getByRole("button");
-      await chips.nth(1).click(); // first type chip after "All"
+      const menu = page.getByRole("button", { name: new RegExp(`^${M[locale].Verbs.filterTitles.type}`) });
+      await menu.click();
+      const options = page.getByRole("group", { name: M[locale].Verbs.filterByType }).getByRole("button");
+      await options.nth(1).click(); // first type after "All"; picking closes the menu
 
       await expect(page).toHaveURL(/[?&]type=/);
-      await expect(chips.nth(1)).toHaveAttribute("aria-pressed", "true");
+      await expect(options).toHaveCount(0);
+      await menu.click();
+      await expect(options.nth(1)).toHaveAttribute("aria-pressed", "true");
+      await page.keyboard.press("Escape");
       await expect(page.getByRole("status").first()).toBeInViewport(); // "Showing N items"
       await expect(page.locator("ul li a[href*='/verbs/']").first()).toBeInViewport();
     });
@@ -33,6 +38,7 @@ for (const locale of ["en", "fa"] as const) {
       const cards = page.locator("ul li a[href*='/verbs/']");
       // Unfiltered, the list starts with the essential verbs.
       await expect(cards.first().locator("[data-usage]")).toHaveAttribute("data-usage", "essential");
+      await page.getByRole("button", { name: new RegExp(`^${M[locale].Verbs.filterTitles.usage}`) }).click();
       await page.getByRole("group", { name: M[locale].Verbs.filterByUsage }).getByRole("button", { name: M[locale].Verbs.usages.useful }).click();
       await expect(page).toHaveURL(/[?&]usage=useful/);
       await expect(cards.first()).toBeInViewport();

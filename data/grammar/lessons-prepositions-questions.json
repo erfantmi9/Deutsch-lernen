@@ -21,9 +21,9 @@
           "de": "Fünf Präpositionen, immer Dativ"
         },
         "body": {
-          "en": "These five prepositions are always followed by the dative:\n\n- `mit`: with, by (means of transport): `mit dem Bus`\n- `nach`: to (cities, countries, `nach Hause`) and after: `nach Berlin`, `nach dem Essen`\n- `zu`: to (people and places): `zum Arzt`, `zur Schule`\n- `bei`: at, with (someone's place or work): `bei meiner Tante`, `beim Arzt`\n- `von`: from, of: `von meinem Bruder`",
-          "fa": "بعد از این پنج حرف اضافه همیشه حالت داتیو می‌آید:\n\n- `mit`: با، به‌وسیله‌ی (وسیله‌ی نقلیه): `mit dem Bus`\n- `nach`: به (شهرها، کشورها، `nach Hause`) و بعد از: `nach Berlin`، `nach dem Essen`\n- `zu`: به سوی (آدم‌ها و مکان‌ها): `zum Arzt`، `zur Schule`\n- `bei`: نزد، پیش (خانه یا محل کار کسی): `bei meiner Tante`، `beim Arzt`\n- `von`: از، متعلق به: `von meinem Bruder`",
-          "de": "Nach diesen fünf Präpositionen steht immer der Dativ:\n\n- `mit`: mit, per (Verkehrsmittel): `mit dem Bus`\n- `nach`: zu (Städte, Länder, `nach Hause`) und danach: `nach Berlin`, `nach dem Essen`\n- `zu`: zu (Personen und Orte): `zum Arzt`, `zur Schule`\n- `bei`: bei (Wohnort oder Arbeitsplatz einer Person): `bei meiner Tante`, `beim Arzt`\n- `von`: von, aus: `von meinem Bruder`"
+          "en": "These five prepositions are always followed by the dative, whether there is movement or not:\n\n- `mit`: with, by (means of transport): `mit dem Bus`, `mit meiner Freundin`\n- `nach`: to (cities, countries without article, `nach Hause`) and after (time): `nach Berlin`, `nach dem Essen`\n- `zu`: to (people, shops, buildings): `zum Arzt`, `zur Schule`\n- `bei`: at, with (someone's home or workplace, an activity): `bei meiner Tante`, `beim Arzt`, `beim Essen`\n- `von`: from, of (a person, a starting point): `von meinem Bruder`, `von der Arbeit`\n\nA trick to remember them: the article changes, the preposition never changes the case.",
+          "fa": "بعد از این پنج حرف اضافه همیشه حالت داتیو می‌آید، چه حرکت باشد چه نباشد:\n\n- `mit`: با، به‌وسیله‌ی (وسیله‌ی نقلیه): `mit dem Bus`، `mit meiner Freundin`\n- `nach`: به (شهرها، کشورهای بدون آرتیکل، `nach Hause`) و بعد از (زمان): `nach Berlin`، `nach dem Essen`\n- `zu`: به سوی، پیش (آدم‌ها، مغازه‌ها، ساختمان‌ها): `zum Arzt`، `zur Schule`\n- `bei`: نزد، پیش (خانه یا محل کار کسی، یا هنگام یک کار): `bei meiner Tante`، `beim Arzt`، `beim Essen`\n- `von`: از (یک آدم یا نقطه‌ی شروع)، متعلق به: `von meinem Bruder`، `von der Arbeit`\n\nیادت باشد: آرتیکل عوض می‌شود، اما این حروف اضافه هیچ‌وقت حالت را عوض نمی‌کنند.",
+          "de": "Nach diesen fünf Präpositionen steht immer der Dativ, egal ob es eine Bewegung gibt oder nicht:\n\n- `mit`: Begleitung oder Verkehrsmittel: `mit dem Bus`, `mit meiner Freundin`\n- `nach`: Ziel (Städte, Länder ohne Artikel, `nach Hause`) und Zeit (danach): `nach Berlin`, `nach dem Essen`\n- `zu`: Ziel (Personen, Geschäfte, Gebäude): `zum Arzt`, `zur Schule`\n- `bei`: Ort einer Person (Wohnung, Arbeitsplatz) oder Tätigkeit: `bei meiner Tante`, `beim Arzt`, `beim Essen`\n- `von`: Herkunft von einer Person oder einem Ausgangspunkt: `von meinem Bruder`, `von der Arbeit`\n\nMerke: Der Artikel ändert sich, aber diese Präpositionen wechseln nie den Fall."
         }
       },
       {
@@ -33,16 +33,40 @@
           "de": "Die Artikel im Dativ"
         },
         "body": {
-          "en": "The dative answers the question **wem?** (to whom?). Masculine and neuter share `dem` / `einem`, feminine has `der` / `einer`, and the plural has `den`. In the dative plural the noun usually gets an extra -n: `mit den Kindern`.",
-          "fa": "حالت داتیو به پرسش **wem؟** (به چه کسی؟) پاسخ می‌دهد. مذکر و خنثی هر دو `dem` / `einem` می‌گیرند، مؤنث `der` / `einer` دارد و جمع `den`. در جمع داتیو اسم معمولاً n- اضافه می‌گیرد: `mit den Kindern`.",
-          "de": "Der Dativ antwortet auf die Frage **wem?**. Maskulin und neutral haben beide `dem` / `einem`, feminin hat `der` / `einer`, der Plural hat `den`. Im Dativ Plural bekommt das Nomen meistens ein zusätzliches -n: `mit den Kindern`."
+          "en": "The dative answers the question **wem?** (to whom?). Masculine and neuter share `dem` / `einem`, feminine has `der` / `einer`, and the plural has `den`. In the dative plural the noun gets an extra -n if it does not already end in -n or -s: `mit den Kindern`, but `mit den Eltern`, `mit den Autos`.\n\nPossessive articles take the same endings as `ein`: `mit meinem Vater`, `mit meiner Mutter`, `mit meinen Freunden`.\n\nPersonal pronouns have their own dative forms: `mit mir`, `mit dir`, `mit ihm`, `mit ihr`, `mit uns`, `mit euch`, `mit ihnen`, `mit Ihnen`.",
+          "fa": "حالت داتیو به پرسش **wem؟** (به چه کسی؟) پاسخ می‌دهد. مذکر و خنثی هر دو `dem` / `einem` می‌گیرند، مؤنث `der` / `einer` دارد و جمع `den`. در جمع داتیو اسم یک `-n` اضافه می‌گیرد، مگر اینکه از قبل به `-n` یا `-s` ختم شود: `mit den Kindern`، اما `mit den Eltern` و `mit den Autos`.\n\nآرتیکل ملکی همان پایانه‌های `ein` را می‌گیرد: `mit meinem Vater`، `mit meiner Mutter`، `mit meinen Freunden`.\n\nضمیر شخصی هم شکل داتیو خودش را دارد: `mit mir`، `mit dir`، `mit ihm`، `mit ihr`، `mit uns`، `mit euch`، `mit ihnen`، `mit Ihnen`.",
+          "de": "Der Dativ antwortet auf die Frage **wem?**. Maskulin und neutral haben beide `dem` / `einem`, feminin hat `der` / `einer`, der Plural hat `den`. Im Dativ Plural bekommt das Nomen ein zusätzliches -n, wenn es nicht schon auf -n oder -s endet: `mit den Kindern`, aber `mit den Eltern`, `mit den Autos`.\n\nPossessivartikel haben dieselben Endungen wie `ein`: `mit meinem Vater`, `mit meiner Mutter`, `mit meinen Freunden`.\n\nPersonalpronomen haben eigene Dativformen: `mit mir`, `mit dir`, `mit ihm`, `mit ihr`, `mit uns`, `mit euch`, `mit ihnen`, `mit Ihnen`."
         },
         "table": {
-          "headers": ["gloss:case", "gloss:masculine", "gloss:feminine", "gloss:neuter", "gloss:plural"],
+          "headers": [
+            "gloss:case",
+            "gloss:masculine",
+            "gloss:feminine",
+            "gloss:neuter",
+            "gloss:plural"
+          ],
           "rows": [
-            ["gloss:nominative", "der / ein", "die / eine", "das / ein", "die / —"],
-            ["gloss:accusative", "den / einen", "die / eine", "das / ein", "die / —"],
-            ["gloss:dative", "**dem** / **einem**", "**der** / **einer**", "**dem** / **einem**", "**den** / —"]
+            [
+              "gloss:nominative",
+              "der / ein",
+              "die / eine",
+              "das / ein",
+              "die / —"
+            ],
+            [
+              "gloss:accusative",
+              "den / einen",
+              "die / eine",
+              "das / ein",
+              "die / —"
+            ],
+            [
+              "gloss:dative",
+              "**dem** / **einem**",
+              "**der** / **einer**",
+              "**dem** / **einem**",
+              "**den** / —"
+            ]
           ]
         }
       },
@@ -53,54 +77,280 @@
           "de": "Verschmelzungen und feste Wendungen"
         },
         "body": {
-          "en": "Some prepositions merge with the article: `zu` + `dem` = `zum`, `zu` + `der` = `zur`, `bei` + `dem` = `beim`, `von` + `dem` = `vom`.\n\nLearn these phrases as blocks. `bei` and `zu Hause` answer **wo?**, while `zu` and `nach Hause` answer **wohin?**:\n\n- `Ich bin zu Hause.` / `Ich komme nach Hause.`\n- `Ich bin beim Arzt.` / `Ich gehe zum Arzt.`\n- `Ich gehe zur Schule.`",
-          "fa": "بعضی حروف اضافه با آرتیکل ادغام می‌شوند: `zu` + `dem` = `zum`، `zu` + `der` = `zur`، `bei` + `dem` = `beim`، `von` + `dem` = `vom`.\n\nاین عبارت‌ها را یکجا یاد بگیر. `bei` و `zu Hause` به **wo؟** (کجا؟) پاسخ می‌دهند، اما `zu` و `nach Hause` به **wohin؟** (به کجا؟):\n\n- `Ich bin zu Hause.` / `Ich komme nach Hause.`\n- `Ich bin beim Arzt.` / `Ich gehe zum Arzt.`\n- `Ich gehe zur Schule.`",
-          "de": "Manche Präpositionen verschmelzen mit dem Artikel: `zu` + `dem` = `zum`, `zu` + `der` = `zur`, `bei` + `dem` = `beim`, `von` + `dem` = `vom`.\n\nLerne diese Wendungen als Block. `bei` und `zu Hause` antworten auf **wo?**, `zu` und `nach Hause` auf **wohin?**:\n\n- `Ich bin zu Hause.` / `Ich komme nach Hause.`\n- `Ich bin beim Arzt.` / `Ich gehe zum Arzt.`\n- `Ich gehe zur Schule.`"
+          "en": "Some prepositions merge with the article: `zu` + `dem` = `zum`, `zu` + `der` = `zur`, `bei` + `dem` = `beim`, `von` + `dem` = `vom`. Only `zu` merges with the feminine `der`; `bei der` and `von der` stay apart.\n\nLearn these phrases as blocks. `bei` and `zu Hause` answer **wo?**, while `zu` and `nach Hause` answer **wohin?**:\n\n- `Ich bin zu Hause.` / `Ich komme nach Hause.`\n- `Ich bin beim Arzt.` / `Ich gehe zum Arzt.`\n- `Ich gehe zur Schule.`",
+          "fa": "بعضی حروف اضافه با آرتیکل ادغام می‌شوند: `zu` + `dem` = `zum`، `zu` + `der` = `zur`، `bei` + `dem` = `beim`، `von` + `dem` = `vom`. فقط `zu` با `der` مؤنث ادغام می‌شود؛ `bei der` و `von der` جدا می‌مانند.\n\nاین عبارت‌ها را یکجا یاد بگیر. `bei` و `zu Hause` به **wo؟** (کجا؟) پاسخ می‌دهند، اما `zu` و `nach Hause` به **wohin؟** (به کجا؟):\n\n- `Ich bin zu Hause.` / `Ich komme nach Hause.`\n- `Ich bin beim Arzt.` / `Ich gehe zum Arzt.`\n- `Ich gehe zur Schule.`",
+          "de": "Manche Präpositionen verschmelzen mit dem Artikel: `zu` + `dem` = `zum`, `zu` + `der` = `zur`, `bei` + `dem` = `beim`, `von` + `dem` = `vom`. Nur `zu` verschmilzt mit dem femininen `der`; `bei der` und `von der` bleiben getrennt.\n\nLerne diese Wendungen als Block. `bei` und `zu Hause` antworten auf **wo?**, `zu` und `nach Hause` auf **wohin?**:\n\n- `Ich bin zu Hause.` / `Ich komme nach Hause.`\n- `Ich bin beim Arzt.` / `Ich gehe zum Arzt.`\n- `Ich gehe zur Schule.`"
+        },
+        "table": {
+          "headers": [
+            "gloss:preposition",
+            "gloss:masculine",
+            "gloss:feminine",
+            "gloss:neuter"
+          ],
+          "rows": [
+            [
+              "zu",
+              "**zum** Bahnhof",
+              "**zur** Apotheke",
+              "**zum** Rathaus"
+            ],
+            [
+              "bei",
+              "**beim** Bäcker",
+              "bei **der** Arbeit",
+              "**beim** Essen"
+            ],
+            [
+              "von",
+              "**vom** Bahnhof",
+              "von **der** Arbeit",
+              "**vom** Rathaus"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "To and from: which word?",
+          "fa": "«به» و «از»: کدام کلمه؟",
+          "de": "Wohin und woher: welches Wort?"
+        },
+        "body": {
+          "en": "English \"to\" and Persian «به» have several German partners. Decide like this:\n\n- city or country without article → `nach`: `nach Wien`, `nach Deutschland`\n- country with article → `in` + accusative: `in die Schweiz`, `in die Türkei`, `in den Iran`\n- person, shop, doctor, station → `zu`: `zu meiner Oma`, `zum Bahnhof`\n- home → `nach Hause`\n\nFor \"from\" there are two words:\n\n- origin (where you come from, where something is made) → `aus` (also dative): `Ich komme aus Teheran.`\n- a person or a starting point you come back from → `von`: `Ich komme gerade von der Arbeit.`",
+          "fa": "«به» در فارسی چند معادل آلمانی دارد. این‌طور تصمیم بگیر:\n\n- شهر یا کشور بدون آرتیکل ← `nach`: `nach Wien`، `nach Deutschland`\n- کشور با آرتیکل ← `in` + حالت مفعولی: `in die Schweiz`، `in die Türkei`، `in den Iran`\n- آدم، مغازه، دکتر، ایستگاه ← `zu`: `zu meiner Oma`، `zum Bahnhof`\n- خانه ← `nach Hause`\n\nبرای «از» دو کلمه هست:\n\n- اصل و ریشه (اهل کجایی، چیزی ساخت کجاست) ← `aus` (این هم داتیو می‌گیرد): `Ich komme aus Teheran.`\n- یک آدم یا جایی که از آن برمی‌گردی ← `von`: `Ich komme gerade von der Arbeit.`",
+          "de": "Für das Ziel gibt es im Deutschen mehrere Wörter. So entscheidest du:\n\n- Stadt oder Land ohne Artikel → `nach`: `nach Wien`, `nach Deutschland`\n- Land mit Artikel → `in` + Akkusativ: `in die Schweiz`, `in die Türkei`, `in den Iran`\n- Person, Geschäft, Arzt, Bahnhof → `zu`: `zu meiner Oma`, `zum Bahnhof`\n- das eigene Zuhause → `nach Hause`\n\nFür die Herkunft gibt es zwei Wörter:\n\n- Herkunft (woher jemand stammt) → `aus` (auch mit Dativ): `Ich komme aus Teheran.`\n- eine Person oder ein Ausgangspunkt, von dem man zurückkommt → `von`: `Ich komme gerade von der Arbeit.`"
         }
       }
     ],
     "examples": [
       {
-        "de": "Ich fahre mit dem Bus.",
-        "en": "I go by bus.",
-        "fa": "من با اتوبوس می‌روم.",
-        "highlight": ["mit dem"]
+        "de": "Ich fahre mit dem Bus zur Arbeit.",
+        "en": "I go to work by bus.",
+        "fa": "من با اتوبوس سر کار می‌روم.",
+        "highlight": [
+          "mit dem",
+          "zur"
+        ],
+        "note": {
+          "en": "`der Bus` is masculine, so `mit dem`; `die Arbeit` is feminine, so `zu der` becomes `zur`.",
+          "fa": "`der Bus` مذکر است، پس `mit dem`؛ `die Arbeit` مؤنث است، پس `zu der` ← `zur`.",
+          "de": "`der Bus` ist maskulin, also `mit dem`; `die Arbeit` ist feminin, also wird `zu der` zu `zur`."
+        }
       },
       {
-        "de": "Ich wohne bei meiner Tante.",
-        "en": "I live with my aunt.",
-        "fa": "من نزد عمه یا خاله‌ام زندگی می‌کنم.",
-        "highlight": ["bei meiner"]
+        "de": "Wohnst du noch bei deinen Eltern?",
+        "en": "Do you still live with your parents?",
+        "fa": "هنوز پیش پدر و مادرت زندگی می‌کنی؟",
+        "highlight": [
+          "bei deinen"
+        ],
+        "note": {
+          "en": "Dative plural: `deinen`; `Eltern` already ends in -n, so nothing is added.",
+          "fa": "جمع در حالت داتیو: `deinen`؛ `Eltern` خودش به `-n` ختم می‌شود، پس چیزی اضافه نمی‌شود.",
+          "de": "Dativ Plural: `deinen`; `Eltern` endet schon auf -n, deshalb kommt nichts dazu."
+        }
       },
       {
-        "de": "Wir gehen zur Schule.",
-        "en": "We are going to school.",
-        "fa": "ما به مدرسه می‌رویم.",
-        "highlight": ["zur"]
+        "de": "Er geht heute zum Arzt.",
+        "en": "He is going to the doctor today.",
+        "fa": "او امروز پیش دکتر می‌رود.",
+        "highlight": [
+          "zum"
+        ],
+        "note": {
+          "en": "`zu` + `dem` = `zum`: we go **to a person**, so `zu`, not `nach`.",
+          "fa": "`zu` + `dem` = `zum`: **پیش یک آدم** می‌رویم، پس `zu` و نه `nach`.",
+          "de": "`zu` + `dem` = `zum`: Man geht **zu einer Person**, also `zu`, nicht `nach`."
+        }
       },
       {
-        "de": "Er geht zum Arzt.",
-        "en": "He is going to the doctor.",
-        "fa": "او پیش دکتر می‌رود.",
-        "highlight": ["zum"]
+        "de": "Meine Mutter ist gerade beim Arzt.",
+        "en": "My mother is at the doctor's right now.",
+        "fa": "مادرم الان پیش دکتر است.",
+        "highlight": [
+          "beim"
+        ],
+        "note": {
+          "en": "No movement (**wo?**), so `bei`: `bei` + `dem` = `beim`.",
+          "fa": "حرکتی در کار نیست (**wo؟**)، پس `bei`: `bei` + `dem` = `beim`.",
+          "de": "Keine Bewegung (**wo?**), also `bei`: `bei` + `dem` = `beim`."
+        }
       },
       {
-        "de": "Ich komme nach Hause.",
-        "en": "I am coming home.",
-        "fa": "من به خانه می‌آیم.",
-        "highlight": ["nach Hause"]
+        "de": "Nach dem Essen trinken wir Tee.",
+        "en": "After the meal we drink tea.",
+        "fa": "بعد از غذا چای می‌نوشیم.",
+        "highlight": [
+          "Nach dem"
+        ],
+        "note": {
+          "en": "Here `nach` means \"after\"; `das Essen` is neuter, so `dem`. The verb stays in position 2.",
+          "fa": "اینجا `nach` یعنی «بعد از»؛ `das Essen` خنثی است، پس `dem`. فعل در جایگاه دوم می‌ماند.",
+          "de": "Hier bedeutet `nach` „danach“; `das Essen` ist neutral, also `dem`. Das Verb bleibt auf Position 2."
+        }
       },
       {
-        "de": "Nach dem Essen trinke ich Tee.",
-        "en": "After the meal I drink tea.",
-        "fa": "بعد از غذا چای می‌نوشم.",
-        "highlight": ["Nach dem"]
+        "de": "Im Sommer fliegen wir nach Wien.",
+        "en": "In summer we are flying to Vienna.",
+        "fa": "تابستان به وین پرواز می‌کنیم.",
+        "highlight": [
+          "nach Wien"
+        ],
+        "note": {
+          "en": "A city without article takes `nach`; you see no dative ending because there is no article.",
+          "fa": "شهر بدون آرتیکل `nach` می‌گیرد؛ پایانه‌ی داتیو دیده نمی‌شود چون آرتیکلی نیست.",
+          "de": "Eine Stadt ohne Artikel bekommt `nach`; man sieht keine Dativendung, weil es keinen Artikel gibt."
+        }
       },
       {
-        "de": "Das Buch ist von meinem Bruder.",
-        "en": "The book is from my brother.",
-        "fa": "این کتاب از برادرم است.",
-        "highlight": ["von meinem"]
+        "de": "Wann kommst du nach Hause?",
+        "en": "When are you coming home?",
+        "fa": "کی به خانه می‌آیی؟",
+        "highlight": [
+          "nach Hause"
+        ],
+        "note": {
+          "en": "`nach Hause` is a fixed phrase for **wohin?**; for **wo?** say `zu Hause`.",
+          "fa": "`nach Hause` عبارت ثابتی برای **wohin؟** است؛ برای **wo؟** بگو `zu Hause`.",
+          "de": "`nach Hause` ist eine feste Wendung für **wohin?**; für **wo?** sagt man `zu Hause`."
+        }
+      },
+      {
+        "de": "Das Geschenk ist von meiner Schwester.",
+        "en": "The present is from my sister.",
+        "fa": "این هدیه از طرف خواهرم است.",
+        "highlight": [
+          "von meiner"
+        ],
+        "note": {
+          "en": "`die Schwester` is feminine, so the possessive becomes `meiner`.",
+          "fa": "`die Schwester` مؤنث است، پس آرتیکل ملکی `meiner` می‌شود.",
+          "de": "`die Schwester` ist feminin, deshalb heißt der Possessivartikel `meiner`."
+        }
+      },
+      {
+        "de": "Die Kinder spielen mit den Hunden.",
+        "en": "The children are playing with the dogs.",
+        "fa": "بچه‌ها با سگ‌ها بازی می‌کنند.",
+        "highlight": [
+          "mit den Hunden"
+        ],
+        "note": {
+          "en": "Dative plural: `den` plus an extra -n on the noun: `die Hunde` becomes `den Hunden`.",
+          "fa": "جمع در حالت داتیو: `den` و یک `-n` اضافه روی اسم: `die Hunde` ← `den Hunden`.",
+          "de": "Dativ Plural: `den` und ein zusätzliches -n am Nomen: aus `die Hunde` wird `den Hunden`."
+        }
+      },
+      {
+        "de": "Gehst du am Samstag mit mir ins Kino?",
+        "en": "Are you going to the cinema with me on Saturday?",
+        "fa": "شنبه با من سینما می‌آیی؟",
+        "highlight": [
+          "mit mir"
+        ],
+        "note": {
+          "en": "After `mit` the pronoun `ich` becomes the dative `mir`.",
+          "fa": "بعد از `mit`، ضمیر `ich` به شکل داتیو `mir` درمی‌آید.",
+          "de": "Nach `mit` wird das Pronomen `ich` zum Dativ `mir`."
+        }
+      }
+    ],
+    "exceptions": [
+      {
+        "title": {
+          "en": "Movement does not change the case here",
+          "fa": "حرکت اینجا حالت را عوض نمی‌کند",
+          "de": "Bewegung ändert hier den Fall nicht"
+        },
+        "body": {
+          "en": "With `in`, `an` and `auf` movement means accusative. Many learners carry this over to `mit`, `zu` and `nach`. These five are dative **always**, even with `gehen` and `fahren`.",
+          "fa": "با `in`، `an` و `auf` حرکت یعنی حالت مفعولی. خیلی‌ها این را به `mit`، `zu` و `nach` هم تعمیم می‌دهند. این پنج حرف اضافه **همیشه** داتیو می‌گیرند، حتی با `gehen` و `fahren`.",
+          "de": "Bei `in`, `an` und `auf` bedeutet Bewegung Akkusativ. Viele übertragen das auf `mit`, `zu` und `nach`. Diese fünf verlangen **immer** den Dativ, auch mit `gehen` und `fahren`."
+        },
+        "wrong": "Ich fahre mit den Bus.",
+        "right": "Ich fahre mit dem Bus."
+      },
+      {
+        "title": {
+          "en": "Persian has no articles to change",
+          "fa": "فارسی آرتیکلی ندارد که عوض شود",
+          "de": "Persisch hat keine Artikel, die sich ändern"
+        },
+        "body": {
+          "en": "In Persian «پیش خاله‌ام» needs no ending. In German the possessive must show the dative: masculine/neuter `meinem`, feminine `meiner`, plural `meinen`.",
+          "fa": "در فارسی «پیش خاله‌ام» هیچ پایانه‌ای نمی‌خواهد. در آلمانی آرتیکل ملکی باید حالت داتیو را نشان دهد: مذکر و خنثی `meinem`، مؤنث `meiner`، جمع `meinen`.",
+          "de": "Das Persische hat keine Artikel und keine Kasusendungen. Im Deutschen muss der Possessivartikel den Dativ zeigen: maskulin/neutral `meinem`, feminin `meiner`, Plural `meinen`."
+        },
+        "wrong": "Ich wohne bei meine Tante.",
+        "right": "Ich wohne bei meiner Tante."
+      },
+      {
+        "title": {
+          "en": "nach for cities, zu for people",
+          "fa": "`nach` برای شهرها، `zu` برای آدم‌ها",
+          "de": "nach für Städte, zu für Personen"
+        },
+        "body": {
+          "en": "Persian uses «به» for everything. German uses `nach` before cities and countries without article, but `zu` before people and places like the station. Careful: `nach der Schule` means \"after school\", not \"to school\".",
+          "fa": "فارسی برای همه «به» می‌گوید. آلمانی قبل از شهرها و کشورهای بدون آرتیکل `nach` می‌گذارد، اما قبل از آدم‌ها و مکان‌هایی مثل ایستگاه `zu`. حواست باشد: `nach der Schule` یعنی «بعد از مدرسه»، نه «به مدرسه».",
+          "de": "Vor Städten und Ländern ohne Artikel steht `nach`, vor Personen und Orten wie dem Bahnhof `zu`. Achtung: `nach der Schule` bedeutet „wenn die Schule vorbei ist“, nicht „zur Schule“."
+        },
+        "wrong": "Ich fahre zu Berlin.",
+        "right": "Ich fahre nach Berlin."
+      },
+      {
+        "title": {
+          "en": "zu Hause or nach Hause?",
+          "fa": "`zu Hause` یا `nach Hause`؟",
+          "de": "zu Hause oder nach Hause?"
+        },
+        "body": {
+          "en": "Both mean \"home\", but `zu Hause` is where you are (**wo?**) and `nach Hause` is where you go (**wohin?**).",
+          "fa": "هر دو یعنی «خانه»، اما `zu Hause` جایی است که هستی (**wo؟**) و `nach Hause` جایی که می‌روی (**wohin؟**).",
+          "de": "Beide meinen das eigene Zuhause, aber `zu Hause` ist der Ort, an dem man ist (**wo?**), `nach Hause` das Ziel (**wohin?**)."
+        },
+        "wrong": "Ich bin nach Hause.",
+        "right": "Ich bin zu Hause."
+      },
+      {
+        "title": {
+          "en": "aus, not von, for your origin",
+          "fa": "برای «اهل کجا» `aus`، نه `von`",
+          "de": "aus, nicht von, für die Herkunft"
+        },
+        "body": {
+          "en": "`aus` (always dative, like the five) tells where you come from. `von` is for a person or a place you are coming back from. Countries with article keep it: `aus dem Iran`, `aus der Türkei`.",
+          "fa": "`aus` (مثل آن پنج تا همیشه داتیو) می‌گوید اهل کجایی. `von` برای یک آدم یا جایی است که از آن برمی‌گردی. کشورهای با آرتیکل آرتیکلشان را نگه می‌دارند: `aus dem Iran`، `aus der Türkei`.",
+          "de": "`aus` (wie die fünf immer mit Dativ) nennt die Herkunft. `von` steht bei einer Person oder einem Ort, von dem man zurückkommt. Länder mit Artikel behalten ihn: `aus dem Iran`, `aus der Türkei`."
+        },
+        "wrong": "Ich komme von Iran.",
+        "right": "Ich komme aus dem Iran."
+      }
+    ],
+    "regional": [
+      {
+        "region": "AT",
+        "title": {
+          "en": "Same grammar, a few different words",
+          "fa": "دستور یکی است، چند کلمه فرق دارد",
+          "de": "Gleiche Grammatik, ein paar andere Wörter"
+        },
+        "body": {
+          "en": "The dative after `mit`, `nach`, `zu`, `bei` and `von` works exactly the same in Austria. What you will notice are words and set phrases. `auf Urlaub` and `Semmel` are **standard Austrian German**: fine in writing and in the ÖSD exam (Österreichisches Sprachdiplom), which accepts Austrian standard forms.",
+          "fa": "حالت داتیو بعد از `mit`، `nach`، `zu`، `bei` و `von` در اتریش دقیقاً همین‌طور است. چیزی که به چشمت می‌آید کلمه‌ها و عبارت‌های ثابت است. `auf Urlaub` و `Semmel` **آلمانی معیار اتریشی** هستند: در نوشتن و در آزمون ÖSD (Österreichisches Sprachdiplom) که شکل‌های معیار اتریشی را می‌پذیرد، درست حساب می‌شوند.",
+          "de": "Der Dativ nach `mit`, `nach`, `zu`, `bei` und `von` funktioniert in Österreich genauso. Anders sind einzelne Wörter und Wendungen. `auf Urlaub` und `Semmel` sind **österreichisches Standarddeutsch**: richtig beim Schreiben und in der ÖSD-Prüfung (Österreichisches Sprachdiplom), die österreichische Standardformen akzeptiert."
+        },
+        "pairs": [
+          {
+            "germany": "Wir fahren in Urlaub.",
+            "regional": "Wir fahren auf Urlaub."
+          },
+          {
+            "germany": "Ich hole Brötchen beim Bäcker.",
+            "regional": "Ich hole Semmeln beim Bäcker."
+          }
+        ]
       }
     ],
     "exerciseIds": [
@@ -138,17 +388,42 @@
           "de": "Zwei Fragen, zwei Fälle"
         },
         "body": {
-          "en": "Some prepositions can be followed by the dative or the accusative. At A1 you only need `in`, `an` and `auf`. Ask yourself:\n\n- **Wo?** (where? no movement) → dative: `Ich bin in der Stadt.`\n- **Wohin?** (where to? movement) → accusative: `Ich fahre in die Stadt.`",
-          "fa": "بعد از بعضی حروف اضافه می‌تواند داتیو یا مفعولی بیاید. در سطح A1 فقط `in`، `an` و `auf` را لازم داری. از خودت بپرس:\n\n- **Wo؟** (کجا؟ بدون حرکت) ← داتیو: `Ich bin in der Stadt.`\n- **Wohin؟** (به کجا؟ همراه حرکت) ← مفعولی: `Ich fahre in die Stadt.`",
-          "de": "Nach manchen Präpositionen kann der Dativ oder der Akkusativ stehen. Auf A1 brauchst du nur `in`, `an` und `auf`. Frage dich:\n\n- **Wo?** (kein Wechsel des Ortes) → Dativ: `Ich bin in der Stadt.`\n- **Wohin?** (Bewegung zu einem Ort) → Akkusativ: `Ich fahre in die Stadt.`"
+          "en": "Some prepositions can be followed by the dative or the accusative; they are called two-way prepositions. At A1 you mainly need `in`, `an` and `auf`. Ask yourself:\n\n- **Wo?** (where? no change of place) → dative: `Ich bin in der Stadt.`\n- **Wohin?** (where to? movement to a new place) → accusative: `Ich fahre in die Stadt.`\n\nThe feminine and plural article only change in the dative (`der`, `den`); in the accusative only the masculine changes (`den`).",
+          "fa": "بعد از بعضی حروف اضافه می‌تواند حالت داتیو یا حالت مفعولی بیاید؛ به این‌ها حروف اضافه‌ی دوحالته می‌گویند. در سطح A1 بیشتر `in`، `an` و `auf` را لازم داری. از خودت بپرس:\n\n- **Wo؟** (کجا؟ جا عوض نمی‌شود) ← حالت داتیو: `Ich bin in der Stadt.`\n- **Wohin؟** (به کجا؟ حرکت به جای تازه) ← حالت مفعولی: `Ich fahre in die Stadt.`\n\nآرتیکل مؤنث و جمع فقط در داتیو عوض می‌شود (`der`، `den`)؛ در حالت مفعولی فقط مذکر عوض می‌شود (`den`).",
+          "de": "Nach manchen Präpositionen kann der Dativ oder der Akkusativ stehen; man nennt sie Wechselpräpositionen. Auf A1 brauchst du vor allem `in`, `an` und `auf`. Frage dich:\n\n- **Wo?** (kein Wechsel des Ortes) → Dativ: `Ich bin in der Stadt.`\n- **Wohin?** (Bewegung zu einem neuen Ort) → Akkusativ: `Ich fahre in die Stadt.`\n\nFeminin und Plural ändern den Artikel nur im Dativ (`der`, `den`); im Akkusativ ändert sich nur das Maskulinum (`den`)."
         },
         "table": {
-          "headers": ["gloss:preposition", "wo?", "wohin?"],
+          "headers": [
+            "gloss:preposition",
+            "wo?",
+            "wohin?"
+          ],
           "rows": [
-            ["gloss:case", "gloss:dative", "gloss:accusative"],
-            ["in", "in **der** Stadt", "in **die** Stadt"],
-            ["an", "an **dem** Meer", "an **das** Meer"],
-            ["auf", "auf **dem** Markt", "auf **den** Markt"]
+            [
+              "gloss:case",
+              "gloss:dative",
+              "gloss:accusative"
+            ],
+            [
+              "in",
+              "in **der** Stadt",
+              "in **die** Stadt"
+            ],
+            [
+              "in",
+              "**im** Kino",
+              "**ins** Kino"
+            ],
+            [
+              "an",
+              "**am** Meer",
+              "**ans** Meer"
+            ],
+            [
+              "auf",
+              "auf **dem** Markt",
+              "auf **den** Markt"
+            ]
           ]
         }
       },
@@ -171,9 +446,72 @@
           "de": "Das Verb hilft dir"
         },
         "body": {
-          "en": "Verbs of staying answer **wo?** and take the dative: `sein`, `wohnen`, `bleiben`.\n\nVerbs of moving answer **wohin?** and take the accusative: `gehen`, `fahren`.\n\n- `Ich bin im Kino.` / `Ich gehe ins Kino.`\n- `Ich bleibe im Haus.` / `Ich gehe ins Haus.`",
-          "fa": "فعل‌های ماندن به **wo؟** پاسخ می‌دهند و داتیو می‌گیرند: `sein`، `wohnen`، `bleiben`.\n\nفعل‌های حرکت به **wohin؟** پاسخ می‌دهند و مفعولی می‌گیرند: `gehen`، `fahren`.\n\n- `Ich bin im Kino.` / `Ich gehe ins Kino.`\n- `Ich bleibe im Haus.` / `Ich gehe ins Haus.`",
-          "de": "Verben des Bleibens antworten auf **wo?** und verlangen den Dativ: `sein`, `wohnen`, `bleiben`.\n\nVerben der Bewegung antworten auf **wohin?** und verlangen den Akkusativ: `gehen`, `fahren`.\n\n- `Ich bin im Kino.` / `Ich gehe ins Kino.`\n- `Ich bleibe im Haus.` / `Ich gehe ins Haus.`"
+          "en": "Verbs of staying answer **wo?** and take the dative: `sein`, `wohnen`, `bleiben`, `arbeiten`, `liegen`, `stehen`, `sitzen`.\n\nVerbs of moving or putting answer **wohin?** and take the accusative: `gehen`, `fahren`, `fliegen`, `legen`, `stellen`.\n\n- `Ich bin im Kino.` / `Ich gehe ins Kino.`\n- `Das Handy liegt auf dem Tisch.` / `Ich lege das Handy auf den Tisch.`",
+          "fa": "فعل‌های ماندن به **wo؟** پاسخ می‌دهند و حالت داتیو می‌گیرند: `sein`، `wohnen`، `bleiben`، `arbeiten`، `liegen`، `stehen`، `sitzen`.\n\nفعل‌های حرکت یا گذاشتن به **wohin؟** پاسخ می‌دهند و حالت مفعولی می‌گیرند: `gehen`، `fahren`، `fliegen`، `legen`، `stellen`.\n\n- `Ich bin im Kino.` / `Ich gehe ins Kino.`\n- `Das Handy liegt auf dem Tisch.` / `Ich lege das Handy auf den Tisch.`",
+          "de": "Verben des Bleibens antworten auf **wo?** und verlangen den Dativ: `sein`, `wohnen`, `bleiben`, `arbeiten`, `liegen`, `stehen`, `sitzen`.\n\nVerben der Bewegung oder des Hinlegens antworten auf **wohin?** und verlangen den Akkusativ: `gehen`, `fahren`, `fliegen`, `legen`, `stellen`.\n\n- `Ich bin im Kino.` / `Ich gehe ins Kino.`\n- `Das Handy liegt auf dem Tisch.` / `Ich lege das Handy auf den Tisch.`"
+        }
+      },
+      {
+        "heading": {
+          "en": "Step by step",
+          "fa": "قدم به قدم",
+          "de": "Schritt für Schritt"
+        },
+        "body": {
+          "en": "- Is the preposition `in`, `an` or `auf` (or one of the six below)? If it is `mit`, `zu`, `bei` and so on, it has its own fixed case.\n- Look at the verb: does someone or something go to a **new** place? Then **wohin?** → accusative.\n- Movement inside the same place is still **wo?** → dative: `Wir laufen im Park.` (we run around in the park) vs. `Wir laufen in den Park.` (we run into the park).\n- Find the gender of the noun and pick the article: `der/den`, `die/der`, `das/dem`, plural `die/den`.",
+          "fa": "- حرف اضافه `in`، `an` یا `auf` است (یا یکی از شش تای پایین)؟ اگر `mit`، `zu`، `bei` و مانند این‌هاست، حالتش ثابت است.\n- به فعل نگاه کن: کسی یا چیزی به جای **تازه‌ای** می‌رود؟ پس **wohin؟** ← حالت مفعولی.\n- حرکت در همان یک جا هنوز **wo؟** است ← حالت داتیو: `Wir laufen im Park.` (توی پارک می‌دویم) در برابر `Wir laufen in den Park.` (به داخل پارک می‌دویم).\n- جنسیت دستوری اسم را پیدا کن و آرتیکل را انتخاب کن: `der/den`، `die/der`، `das/dem`، جمع `die/den`.",
+          "de": "- Ist die Präposition `in`, `an` oder `auf` (oder eine der sechs unten)? Bei `mit`, `zu`, `bei` usw. ist der Fall fest.\n- Schau auf das Verb: Geht jemand oder etwas an einen **neuen** Ort? Dann **wohin?** → Akkusativ.\n- Bewegung innerhalb desselben Ortes bleibt **wo?** → Dativ: `Wir laufen im Park.` (wir laufen dort herum) gegenüber `Wir laufen in den Park.` (wir laufen hinein).\n- Bestimme das Genus des Nomens und wähle den Artikel: `der/den`, `die/der`, `das/dem`, Plural `die/den`."
+        }
+      },
+      {
+        "heading": {
+          "en": "Six more two-way prepositions",
+          "fa": "شش حرف اضافه‌ی دوحالته‌ی دیگر",
+          "de": "Sechs weitere Wechselpräpositionen"
+        },
+        "body": {
+          "en": "The same wo?/wohin? rule works for `neben` (next to), `vor` (in front of), `hinter` (behind), `über` (above), `unter` (under) and `zwischen` (between). You will use them a lot when you describe a room.",
+          "fa": "همین قاعده‌ی wo؟/wohin؟ برای `neben` (کنار)، `vor` (جلوی)، `hinter` (پشت)، `über` (بالای)، `unter` (زیر) و `zwischen` (بین) هم صدق می‌کند. وقتی یک اتاق را توصیف می‌کنی زیاد به کارشان می‌بری.",
+          "de": "Dieselbe Regel wo?/wohin? gilt für `neben`, `vor`, `hinter`, `über`, `unter` und `zwischen`. Du brauchst sie oft, wenn du ein Zimmer beschreibst."
+        },
+        "table": {
+          "headers": [
+            "gloss:preposition",
+            "wo?",
+            "wohin?"
+          ],
+          "rows": [
+            [
+              "neben",
+              "neben **dem** Bett",
+              "neben **das** Bett"
+            ],
+            [
+              "vor",
+              "vor **dem** Haus",
+              "vor **das** Haus"
+            ],
+            [
+              "hinter",
+              "hinter **der** Tür",
+              "hinter **die** Tür"
+            ],
+            [
+              "über",
+              "über **dem** Tisch",
+              "über **den** Tisch"
+            ],
+            [
+              "unter",
+              "unter **dem** Bett",
+              "unter **das** Bett"
+            ],
+            [
+              "zwischen",
+              "zwischen **den** Stühlen",
+              "zwischen **die** Stühle"
+            ]
+          ]
         }
       }
     ],
@@ -182,43 +520,241 @@
         "de": "Ich bin in der Küche.",
         "en": "I am in the kitchen.",
         "fa": "من در آشپزخانه هستم.",
-        "highlight": ["in der"]
+        "highlight": [
+          "in der"
+        ],
+        "note": {
+          "en": "`sein` means no movement (**wo?**), so dative: `die Küche` becomes `der Küche`.",
+          "fa": "`sein` یعنی بدون حرکت (**wo؟**)، پس حالت داتیو: `die Küche` ← `der Küche`.",
+          "de": "`sein` bedeutet keine Bewegung (**wo?**), also Dativ: aus `die Küche` wird `der Küche`."
+        }
       },
       {
         "de": "Ich gehe in die Küche.",
         "en": "I am going into the kitchen.",
         "fa": "من به آشپزخانه می‌روم.",
-        "highlight": ["in die"]
+        "highlight": [
+          "in die"
+        ],
+        "note": {
+          "en": "`gehen` to a new place (**wohin?**), so accusative; feminine stays `die`.",
+          "fa": "`gehen` به جای تازه (**wohin؟**)، پس حالت مفعولی؛ مؤنث `die` می‌ماند.",
+          "de": "`gehen` an einen neuen Ort (**wohin?**), also Akkusativ; feminin bleibt `die`."
+        }
       },
       {
-        "de": "Er ist im Park.",
-        "en": "He is in the park.",
-        "fa": "او در پارک است.",
-        "highlight": ["im"]
+        "de": "Die Kinder spielen im Park.",
+        "en": "The children are playing in the park.",
+        "fa": "بچه‌ها در پارک بازی می‌کنند.",
+        "highlight": [
+          "im"
+        ],
+        "note": {
+          "en": "They play inside the park and stay there: dative, `in dem` = `im`.",
+          "fa": "توی پارک بازی می‌کنند و همان‌جا می‌مانند: حالت داتیو، `in dem` = `im`.",
+          "de": "Sie spielen im Park und bleiben dort: Dativ, `in dem` = `im`."
+        }
       },
       {
-        "de": "Er geht in den Park.",
-        "en": "He is going into the park.",
-        "fa": "او به پارک می‌رود.",
-        "highlight": ["in den"]
+        "de": "Gehst du heute noch in den Park?",
+        "en": "Are you still going to the park today?",
+        "fa": "امروز هنوز به پارک می‌روی؟",
+        "highlight": [
+          "in den"
+        ],
+        "note": {
+          "en": "`der Park` is masculine; movement makes it accusative `den`.",
+          "fa": "`der Park` مذکر است؛ حرکت آن را به حالت مفعولی `den` تبدیل می‌کند.",
+          "de": "`der Park` ist maskulin; die Bewegung macht daraus den Akkusativ `den`."
+        }
       },
       {
         "de": "Wir sind am Meer.",
         "en": "We are at the sea.",
         "fa": "ما کنار دریا هستیم.",
-        "highlight": ["am"]
+        "highlight": [
+          "am"
+        ],
+        "note": {
+          "en": "`an` = at the edge of; no movement, so `an dem` = `am`.",
+          "fa": "`an` = کنارِ؛ حرکتی نیست، پس `an dem` = `am`.",
+          "de": "`an` = am Rand von etwas; keine Bewegung, also `an dem` = `am`."
+        }
       },
       {
-        "de": "Wir fahren ans Meer.",
-        "en": "We are going to the sea.",
-        "fa": "ما به کنار دریا می‌رویم.",
-        "highlight": ["ans"]
+        "de": "Im Sommer fahren wir ans Meer.",
+        "en": "In summer we are going to the sea.",
+        "fa": "تابستان به کنار دریا می‌رویم.",
+        "highlight": [
+          "ans"
+        ],
+        "note": {
+          "en": "`an das` = `ans` (accusative neuter). The verb `fahren` stays in position 2 after `Im Sommer`.",
+          "fa": "`an das` = `ans` (حالت مفعولی خنثی). فعل `fahren` بعد از `Im Sommer` در جایگاه دوم می‌ماند.",
+          "de": "`an das` = `ans` (Akkusativ neutral). Das Verb `fahren` bleibt nach `Im Sommer` auf Position 2."
+        }
       },
       {
         "de": "Sie geht auf den Markt.",
         "en": "She is going to the market.",
         "fa": "او به بازار می‌رود.",
-        "highlight": ["auf den"]
+        "highlight": [
+          "auf den"
+        ],
+        "note": {
+          "en": "With markets German uses `auf`; movement + masculine gives `den`.",
+          "fa": "برای بازار آلمانی `auf` می‌گوید؛ حرکت + مذکر ← `den`.",
+          "de": "Beim Markt sagt man `auf`; Bewegung + maskulin ergibt `den`."
+        }
+      },
+      {
+        "de": "Das Handy liegt auf dem Tisch.",
+        "en": "The phone is lying on the table.",
+        "fa": "گوشی روی میز است.",
+        "highlight": [
+          "auf dem"
+        ],
+        "note": {
+          "en": "`liegen` describes a position (**wo?**), so dative `dem`.",
+          "fa": "`liegen` یک وضعیت را توصیف می‌کند (**wo؟**)، پس حالت داتیو `dem`.",
+          "de": "`liegen` beschreibt eine Position (**wo?**), also Dativ `dem`."
+        }
+      },
+      {
+        "de": "Ich lege das Handy auf den Tisch.",
+        "en": "I put the phone on the table.",
+        "fa": "گوشی را روی میز می‌گذارم.",
+        "highlight": [
+          "auf den"
+        ],
+        "note": {
+          "en": "`legen` moves the phone to a new place (**wohin?**), so accusative `den`.",
+          "fa": "`legen` گوشی را به جای تازه‌ای می‌برد (**wohin؟**)، پس حالت مفعولی `den`.",
+          "de": "`legen` bringt das Handy an einen neuen Ort (**wohin?**), also Akkusativ `den`."
+        }
+      },
+      {
+        "de": "Meine Eltern wohnen nicht im Zentrum.",
+        "en": "My parents don't live in the centre.",
+        "fa": "پدر و مادرم در مرکز شهر زندگی نمی‌کنند.",
+        "highlight": [
+          "im"
+        ],
+        "note": {
+          "en": "`wohnen` is a verb of staying, so dative: `in dem Zentrum` = `im Zentrum`.",
+          "fa": "`wohnen` فعل ماندن است، پس حالت داتیو: `in dem Zentrum` = `im Zentrum`.",
+          "de": "`wohnen` ist ein Verb des Bleibens, also Dativ: `in dem Zentrum` = `im Zentrum`."
+        }
+      }
+    ],
+    "exceptions": [
+      {
+        "title": {
+          "en": "Persian changes the preposition, German changes the article",
+          "fa": "فارسی حرف اضافه را عوض می‌کند، آلمانی آرتیکل را",
+          "de": "Persisch wechselt die Präposition, Deutsch den Artikel"
+        },
+        "body": {
+          "en": "In Persian you say «در آشپزخانه» and «به آشپزخانه»: two different words. German keeps `in` and changes only the article. Watch the article, not the preposition.",
+          "fa": "در فارسی می‌گویی «در آشپزخانه» و «به آشپزخانه»: دو کلمه‌ی متفاوت. آلمانی `in` را نگه می‌دارد و فقط آرتیکل را عوض می‌کند. حواست به آرتیکل باشد، نه به حرف اضافه.",
+          "de": "Im Persischen gibt es für „in der Küche“ und „in die Küche“ zwei verschiedene Präpositionen. Im Deutschen bleibt `in`, nur der Artikel ändert sich. Achte auf den Artikel."
+        },
+        "wrong": "Ich gehe in der Küche.",
+        "right": "Ich gehe in die Küche."
+      },
+      {
+        "title": {
+          "en": "ankommen answers wo?",
+          "fa": "`ankommen` به wo؟ پاسخ می‌دهد",
+          "de": "ankommen antwortet auf wo?"
+        },
+        "body": {
+          "en": "`ankommen` (to arrive) feels like movement, but it names the place where you **are** at the end. So it takes the dative.",
+          "fa": "`ankommen` (رسیدن) حس حرکت دارد، اما جایی را نام می‌برد که در پایان **هستی**. پس حالت داتیو می‌گیرد.",
+          "de": "`ankommen` klingt nach Bewegung, nennt aber den Ort, an dem man am Ende **ist**. Deshalb steht der Dativ."
+        },
+        "wrong": "Wir kommen am Abend in das Hotel an.",
+        "right": "Wir kommen am Abend im Hotel an."
+      },
+      {
+        "title": {
+          "en": "ins only for neuter nouns",
+          "fa": "`ins` فقط برای اسم خنثی",
+          "de": "ins nur bei neutralen Nomen"
+        },
+        "body": {
+          "en": "`ins` = `in das`, so it only works with `das` words. Persian has no grammatical gender, so learn every noun with its article: `die Küche` → `in die Küche`, `das Kino` → `ins Kino`.",
+          "fa": "`ins` = `in das`، پس فقط با اسم‌های `das` می‌آید. فارسی جنسیت دستوری ندارد، پس هر اسم را با آرتیکلش یاد بگیر: `die Küche` ← `in die Küche`، `das Kino` ← `ins Kino`.",
+          "de": "`ins` = `in das`, es passt also nur zu `das`-Wörtern. Lerne jedes Nomen mit Artikel: `die Küche` → `in die Küche`, `das Kino` → `ins Kino`."
+        },
+        "wrong": "Ich gehe ins Küche.",
+        "right": "Ich gehe in die Küche."
+      },
+      {
+        "title": {
+          "en": "Cities: in for wo?, nach for wohin?",
+          "fa": "شهرها: `in` برای wo؟، `nach` برای wohin؟",
+          "de": "Städte: in für wo?, nach für wohin?"
+        },
+        "body": {
+          "en": "Cities and most countries have no article. Being there: `in Wien`. Going there: `nach Wien`, not `in`. Countries with article use `in` both ways: `in der Schweiz` / `in die Schweiz`.",
+          "fa": "شهرها و بیشتر کشورها آرتیکل ندارند. بودن در آنجا: `in Wien`. رفتن به آنجا: `nach Wien`، نه `in`. کشورهای با آرتیکل هر دو بار `in` می‌گیرند: `in der Schweiz` / `in die Schweiz`.",
+          "de": "Städte und die meisten Länder haben keinen Artikel. Dort sein: `in Wien`. Dorthin fahren: `nach Wien`, nicht `in`. Länder mit Artikel nehmen in beiden Fällen `in`: `in der Schweiz` / `in die Schweiz`."
+        },
+        "wrong": "Ich fliege morgen in Wien.",
+        "right": "Ich fliege morgen nach Wien."
+      }
+    ],
+    "regional": [
+      {
+        "region": "AT",
+        "title": {
+          "en": "am Land, auf Urlaub",
+          "fa": "`am Land`، `auf Urlaub`",
+          "de": "am Land, auf Urlaub"
+        },
+        "body": {
+          "en": "The dative/accusative rule is the same in Austria, but some places take a different preposition. `am Land` and `auf Urlaub` are **standard Austrian German**: correct in writing and accepted in the ÖSD exam (Österreichisches Sprachdiplom). `auf der Uni` is very common in everyday Austrian speech; in an exam `an der Universität` is always safe.",
+          "fa": "قاعده‌ی داتیو/مفعولی در اتریش همین است، اما بعضی مکان‌ها حرف اضافه‌ی دیگری می‌گیرند. `am Land` و `auf Urlaub` **آلمانی معیار اتریشی** هستند: در نوشتن درست‌اند و در آزمون ÖSD (Österreichisches Sprachdiplom) پذیرفته می‌شوند. `auf der Uni` در گفتار روزمره‌ی اتریش خیلی رایج است؛ در آزمون `an der Universität` همیشه بی‌خطر است.",
+          "de": "Die Regel Dativ/Akkusativ ist in Österreich gleich, aber manche Orte haben eine andere Präposition. `am Land` und `auf Urlaub` sind **österreichisches Standarddeutsch**: richtig beim Schreiben und in der ÖSD-Prüfung (Österreichisches Sprachdiplom) akzeptiert. `auf der Uni` hört man im österreichischen Alltag sehr oft; in der Prüfung ist `an der Universität` immer sicher."
+        },
+        "pairs": [
+          {
+            "germany": "Wir wohnen auf dem Land.",
+            "regional": "Wir wohnen am Land."
+          },
+          {
+            "germany": "Sie ist im Urlaub.",
+            "regional": "Sie ist auf Urlaub."
+          },
+          {
+            "germany": "Er ist an der Uni.",
+            "regional": "Er ist auf der Uni."
+          }
+        ]
+      },
+      {
+        "region": "AT",
+        "title": {
+          "en": "sitzen, stehen, liegen with sein",
+          "fa": "`sitzen`، `stehen`، `liegen` با `sein`",
+          "de": "sitzen, stehen, liegen mit sein"
+        },
+        "body": {
+          "en": "The wo? verbs `sitzen`, `stehen` and `liegen` form the Perfekt with `sein` in Austria (also in South Germany). This is **standard Austrian German**. The dative after the preposition does not change.",
+          "fa": "فعل‌های wo؟ یعنی `sitzen`، `stehen` و `liegen` در اتریش ماضی نقلی را با `sein` می‌سازند (در جنوب آلمان هم). این **آلمانی معیار اتریشی** است. حالت داتیو بعد از حرف اضافه عوض نمی‌شود.",
+          "de": "Die wo?-Verben `sitzen`, `stehen` und `liegen` bilden in Österreich das Perfekt mit `sein` (auch in Süddeutschland). Das ist **österreichisches Standarddeutsch**. Der Dativ nach der Präposition bleibt gleich."
+        },
+        "pairs": [
+          {
+            "germany": "Ich habe im Garten gesessen.",
+            "regional": "Ich bin im Garten gesessen."
+          },
+          {
+            "germany": "Das Buch hat auf dem Tisch gelegen.",
+            "regional": "Das Buch ist auf dem Tisch gelegen."
+          }
+        ]
       }
     ],
     "exerciseIds": [
@@ -256,22 +792,60 @@
           "de": "Die Fragewörter"
         },
         "body": {
-          "en": "- `wer`: who (a person)\n- `was`: what (a thing or an action)\n- `wo`: where (a place, no movement)\n- `woher`: where from\n- `wohin`: where to\n- `wann`: when (time)\n- `wie`: how\n- `warum`: why\n- `wie viel`: how much (`wie viele` = how many)",
-          "fa": "- `wer`: چه کسی (یک آدم)\n- `was`: چه چیزی (یک چیز یا یک کار)\n- `wo`: کجا (یک مکان، بدون حرکت)\n- `woher`: از کجا\n- `wohin`: به کجا\n- `wann`: کی (زمان)\n- `wie`: چطور\n- `warum`: چرا\n- `wie viel`: چقدر (`wie viele` = چند تا)",
-          "de": "- `wer`: fragt nach einer Person\n- `was`: fragt nach einer Sache oder einer Handlung\n- `wo`: fragt nach dem Ort (keine Bewegung)\n- `woher`: fragt nach dem Ausgangsort\n- `wohin`: fragt nach dem Ziel\n- `wann`: fragt nach der Zeit\n- `wie`: fragt nach der Art und Weise\n- `warum`: fragt nach dem Grund\n- `wie viel`: fragt nach der Menge (`wie viele` bei Dingen, die man zählt)"
+          "en": "- `wer`: who (a person)\n- `was`: what (a thing or an action)\n- `wo`: where (a place, no movement)\n- `woher`: where from\n- `wohin`: where to\n- `wann`: when (time)\n- `wie`: how (also `wie alt`, `wie lange`, `wie spät`)\n- `warum`: why\n- `wie viel`: how much (`wie viele` = how many)\n- `welcher`, `welche`, `welches`: which (ends like `der`, `die`, `das`)",
+          "fa": "- `wer`: چه کسی (یک آدم)\n- `was`: چه چیزی (یک چیز یا یک کار)\n- `wo`: کجا (یک مکان، بدون حرکت)\n- `woher`: از کجا\n- `wohin`: به کجا\n- `wann`: کی (زمان)\n- `wie`: چطور (همچنین `wie alt`، `wie lange`، `wie spät`)\n- `warum`: چرا\n- `wie viel`: چقدر (`wie viele` = چند تا)\n- `welcher`، `welche`، `welches`: کدام (پایانه‌اش مثل `der`، `die`، `das`)",
+          "de": "- `wer`: fragt nach einer Person\n- `was`: fragt nach einer Sache oder einer Handlung\n- `wo`: fragt nach dem Ort (keine Bewegung)\n- `woher`: fragt nach dem Ausgangsort\n- `wohin`: fragt nach dem Ziel\n- `wann`: fragt nach der Zeit\n- `wie`: fragt nach der Art und Weise (auch `wie alt`, `wie lange`, `wie spät`)\n- `warum`: fragt nach dem Grund\n- `wie viel`: fragt nach der Menge (`wie viele` bei Dingen, die man zählt)\n- `welcher`, `welche`, `welches`: fragt nach einer Auswahl (Endung wie `der`, `die`, `das`)"
         },
         "table": {
-          "headers": ["gloss:question-word", "gloss:example"],
+          "headers": [
+            "gloss:question-word",
+            "gloss:example"
+          ],
           "rows": [
-            ["wer?", "**Wer** ist das?"],
-            ["was?", "**Was** machst du?"],
-            ["wo?", "**Wo** wohnst du?"],
-            ["woher?", "**Woher** kommst du?"],
-            ["wohin?", "**Wohin** gehst du?"],
-            ["wann?", "**Wann** kommt der Zug?"],
-            ["wie?", "**Wie** heißt du?"],
-            ["warum?", "**Warum** lernst du Deutsch?"],
-            ["wie viel?", "**Wie viel** kostet das?"]
+            [
+              "wer?",
+              "**Wer** ist das?"
+            ],
+            [
+              "was?",
+              "**Was** machst du?"
+            ],
+            [
+              "wo?",
+              "**Wo** wohnst du?"
+            ],
+            [
+              "woher?",
+              "**Woher** kommst du?"
+            ],
+            [
+              "wohin?",
+              "**Wohin** gehst du?"
+            ],
+            [
+              "wann?",
+              "**Wann** kommt der Zug?"
+            ],
+            [
+              "wie?",
+              "**Wie** heißt du?"
+            ],
+            [
+              "wie alt?",
+              "**Wie alt** bist du?"
+            ],
+            [
+              "warum?",
+              "**Warum** lernst du Deutsch?"
+            ],
+            [
+              "wie viel?",
+              "**Wie viel** kostet das?"
+            ],
+            [
+              "welche?",
+              "**Welche** Farbe magst du?"
+            ]
           ]
         }
       },
@@ -294,9 +868,86 @@
           "de": "Wortstellung in Fragen"
         },
         "body": {
-          "en": "In a question with a question word, the order is: question word, verb, subject: `Wo wohnst du?`\n\nIn a yes/no question the verb comes first: `Wohnst du in Berlin?` – `Ja, ich wohne in Berlin.` or `Nein, ich wohne in Wien.`",
-          "fa": "در پرسشی که کلمه‌ی پرسشی دارد ترتیب این است: کلمه‌ی پرسشی، فعل، فاعل: `Wo wohnst du?`\n\nدر پرسش بله/خیر فعل اول می‌آید: `Wohnst du in Berlin?` – `Ja, ich wohne in Berlin.` یا `Nein, ich wohne in Wien.`",
-          "de": "In einer Frage mit Fragewort ist die Reihenfolge: Fragewort, Verb, Subjekt: `Wo wohnst du?`\n\nIn einer Ja/Nein-Frage steht das Verb an erster Stelle: `Wohnst du in Berlin?` – `Ja, ich wohne in Berlin.` oder `Nein, ich wohne in Wien.`"
+          "en": "In a question with a question word, the order is: question word, verb, subject: `Wo wohnst du?` The verb is in position 2, exactly as in a statement.\n\nIn a yes/no question the verb comes first: `Wohnst du in Berlin?` – `Ja, ich wohne in Berlin.` or `Nein, ich wohne in Wien.`\n\nIn writing, every question ends with `?`. Your voice usually goes up at the end of a yes/no question and down at the end of a W-question.",
+          "fa": "در پرسشی که کلمه‌ی پرسشی دارد ترتیب این است: کلمه‌ی پرسشی، فعل، فاعل: `Wo wohnst du?` فعل در جایگاه دوم است، درست مثل جمله‌ی خبری.\n\nدر پرسش بله/خیر فعل اول می‌آید: `Wohnst du in Berlin?` – `Ja, ich wohne in Berlin.` یا `Nein, ich wohne in Wien.`\n\nدر نوشتن هر پرسش با `?` تمام می‌شود. صدایت معمولاً در آخر پرسش بله/خیر بالا می‌رود و در آخر پرسش با کلمه‌ی پرسشی پایین می‌آید.",
+          "de": "In einer Frage mit Fragewort ist die Reihenfolge: Fragewort, Verb, Subjekt: `Wo wohnst du?` Das Verb steht auf Position 2, genau wie im Aussagesatz.\n\nIn einer Ja/Nein-Frage steht das Verb an erster Stelle: `Wohnst du in Berlin?` – `Ja, ich wohne in Berlin.` oder `Nein, ich wohne in Wien.`\n\nGeschrieben endet jede Frage mit `?`. Die Stimme geht bei Ja/Nein-Fragen am Ende meist nach oben, bei W-Fragen nach unten."
+        },
+        "table": {
+          "headers": [
+            "gloss:question-word",
+            "gloss:verb",
+            "gloss:subject"
+          ],
+          "rows": [
+            [
+              "**Wo**",
+              "wohnst",
+              "du?"
+            ],
+            [
+              "**Wann**",
+              "beginnt",
+              "der Kurs?"
+            ],
+            [
+              "**Was**",
+              "kostet",
+              "das Buch?"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "wer, wen, wem: question words with cases",
+          "fa": "`wer`، `wen`، `wem`: کلمه‌ی پرسشی هم حالت دارد",
+          "de": "wer, wen, wem: Fragewörter mit Kasus"
+        },
+        "body": {
+          "en": "`wer` changes like `der`: it asks for the subject (`wer`), the direct object (`wen`) or the dative (`wem`). After a preposition the question word takes that preposition's case, and the preposition comes first: `Mit wem…?`, `Für wen…?`. `was` stays `was` in the nominative and accusative.",
+          "fa": "`wer` مثل `der` تغییر می‌کند: برای فاعل (`wer`)، مفعول (`wen`) یا حالت داتیو (`wem`) می‌پرسد. بعد از حرف اضافه، کلمه‌ی پرسشی حالت همان حرف اضافه را می‌گیرد و حرف اضافه اول می‌آید: `Mit wem…?`، `Für wen…?`. `was` در حالت فاعلی و حالت مفعولی همان `was` می‌ماند.",
+          "de": "`wer` verändert sich wie `der`: Es fragt nach dem Subjekt (`wer`), dem Akkusativobjekt (`wen`) oder dem Dativ (`wem`). Nach einer Präposition steht das Fragewort im Fall dieser Präposition, und die Präposition kommt zuerst: `Mit wem…?`, `Für wen…?`. `was` bleibt im Nominativ und Akkusativ `was`."
+        },
+        "table": {
+          "headers": [
+            "gloss:case",
+            "gloss:question-word",
+            "gloss:example"
+          ],
+          "rows": [
+            [
+              "gloss:nominative",
+              "wer?",
+              "**Wer** kommt heute?"
+            ],
+            [
+              "gloss:accusative",
+              "wen?",
+              "**Wen** besuchst du?"
+            ],
+            [
+              "gloss:dative",
+              "wem?",
+              "**Wem** hilfst du?"
+            ],
+            [
+              "gloss:dative",
+              "mit wem?",
+              "**Mit wem** sprichst du?"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "Answering: ja, nein, doch",
+          "fa": "جواب دادن: `ja`، `nein`، `doch`",
+          "de": "Antworten: ja, nein, doch"
+        },
+        "body": {
+          "en": "A yes/no question is answered with `ja` or `nein`. If the question is **negative** (with `nicht` or `kein`) and your answer is positive, say `doch`:\n\n- `Kommst du?` – `Ja, ich komme.`\n- `Kommst du nicht?` – `Doch, ich komme.` / `Nein, ich komme nicht.`\n- `Hast du kein Auto?` – `Doch, ich habe ein Auto.`",
+          "fa": "به پرسش بله/خیر با `ja` یا `nein` جواب می‌دهی. اگر پرسش **منفی** باشد (با `nicht` یا `kein`) و جواب تو مثبت، بگو `doch`:\n\n- `Kommst du?` – `Ja, ich komme.`\n- `Kommst du nicht?` – `Doch, ich komme.` / `Nein, ich komme nicht.`\n- `Hast du kein Auto?` – `Doch, ich habe ein Auto.`",
+          "de": "Auf eine Ja/Nein-Frage antwortet man mit `ja` oder `nein`. Ist die Frage **verneint** (mit `nicht` oder `kein`) und die Antwort positiv, sagt man `doch`:\n\n- `Kommst du?` – `Ja, ich komme.`\n- `Kommst du nicht?` – `Doch, ich komme.` / `Nein, ich komme nicht.`\n- `Hast du kein Auto?` – `Doch, ich habe ein Auto.`"
         }
       }
     ],
@@ -305,43 +956,228 @@
         "de": "Wer ist das?",
         "en": "Who is that?",
         "fa": "این کیست؟",
-        "highlight": ["Wer"]
+        "highlight": [
+          "Wer"
+        ],
+        "note": {
+          "en": "`wer` asks about a person; the verb `ist` comes right after it.",
+          "fa": "`wer` درباره‌ی یک آدم می‌پرسد؛ فعل `ist` بلافاصله بعدش می‌آید.",
+          "de": "`wer` fragt nach einer Person; das Verb `ist` folgt direkt danach."
+        }
       },
       {
-        "de": "Was machst du?",
-        "en": "What are you doing?",
-        "fa": "چه کار می‌کنی؟",
-        "highlight": ["Was"]
+        "de": "Was machst du am Wochenende?",
+        "en": "What are you doing at the weekend?",
+        "fa": "آخر هفته چه کار می‌کنی؟",
+        "highlight": [
+          "Was"
+        ],
+        "note": {
+          "en": "Question word, verb, subject, then the rest: `am Wochenende` goes after `du`.",
+          "fa": "کلمه‌ی پرسشی، فعل، فاعل و بعد بقیه: `am Wochenende` بعد از `du` می‌آید.",
+          "de": "Fragewort, Verb, Subjekt, dann der Rest: `am Wochenende` steht nach `du`."
+        }
       },
       {
-        "de": "Woher kommst du?",
-        "en": "Where do you come from?",
-        "fa": "اهل کجا هستی؟",
-        "highlight": ["Woher"]
+        "de": "Woher kommen Sie?",
+        "en": "Where are you from? (formal)",
+        "fa": "اهل کجا هستید؟",
+        "highlight": [
+          "Woher"
+        ],
+        "note": {
+          "en": "Formal `Sie` takes the verb ending -en: `kommen Sie`. The answer uses `aus`: `Aus dem Iran.`",
+          "fa": "`Sie` رسمی فعل با پایانه‌ی `-en` می‌گیرد: `kommen Sie`. جوابش با `aus` است: `Aus dem Iran.`",
+          "de": "Das höfliche `Sie` hat die Verbendung -en: `kommen Sie`. Die Antwort beginnt mit `aus`: `Aus dem Iran.`"
+        }
       },
       {
-        "de": "Wohin gehst du?",
-        "en": "Where are you going?",
-        "fa": "به کجا می‌روی؟",
-        "highlight": ["Wohin"]
+        "de": "Wohin fährst du im Sommer?",
+        "en": "Where are you going in summer?",
+        "fa": "تابستان کجا می‌روی؟",
+        "highlight": [
+          "Wohin"
+        ],
+        "note": {
+          "en": "`wohin` asks for a goal; the answer often uses `nach` or `in` + accusative.",
+          "fa": "`wohin` مقصد را می‌پرسد؛ جوابش اغلب با `nach` یا `in` + حالت مفعولی است.",
+          "de": "`wohin` fragt nach dem Ziel; die Antwort hat oft `nach` oder `in` + Akkusativ."
+        }
       },
       {
-        "de": "Wann kommt der Zug?",
-        "en": "When does the train arrive?",
-        "fa": "قطار کی می‌رسد؟",
-        "highlight": ["Wann"]
+        "de": "Wann beginnt der Deutschkurs?",
+        "en": "When does the German course start?",
+        "fa": "کلاس آلمانی کی شروع می‌شود؟",
+        "highlight": [
+          "Wann"
+        ],
+        "note": {
+          "en": "The subject `der Deutschkurs` comes after the verb, not before it.",
+          "fa": "فاعل `der Deutschkurs` بعد از فعل می‌آید، نه قبل از آن.",
+          "de": "Das Subjekt `der Deutschkurs` steht nach dem Verb, nicht davor."
+        }
       },
       {
         "de": "Warum lernst du Deutsch?",
         "en": "Why are you learning German?",
         "fa": "چرا آلمانی یاد می‌گیری؟",
-        "highlight": ["Warum"]
+        "highlight": [
+          "Warum"
+        ],
+        "note": {
+          "en": "`warum` asks for a reason; answer with `weil` or simply with a statement.",
+          "fa": "`warum` دلیل را می‌پرسد؛ با `weil` یا یک جمله‌ی ساده جواب بده.",
+          "de": "`warum` fragt nach dem Grund; man antwortet mit `weil` oder mit einem Aussagesatz."
+        }
       },
       {
-        "de": "Wie viel kostet das?",
-        "en": "How much does that cost?",
-        "fa": "این چقدر قیمت دارد؟",
-        "highlight": ["Wie viel"]
+        "de": "Wie viele Geschwister hast du?",
+        "en": "How many brothers and sisters do you have?",
+        "fa": "چند خواهر و برادر داری؟",
+        "highlight": [
+          "Wie viele"
+        ],
+        "note": {
+          "en": "Brothers and sisters can be counted, so `wie viele`; for money say `wie viel`.",
+          "fa": "خواهر و برادر را می‌شود شمرد، پس `wie viele`؛ برای پول بگو `wie viel`.",
+          "de": "Geschwister kann man zählen, also `wie viele`; bei Geld sagt man `wie viel`."
+        }
+      },
+      {
+        "de": "Mit wem wohnst du zusammen?",
+        "en": "Who do you live with?",
+        "fa": "با چه کسی زندگی می‌کنی؟",
+        "highlight": [
+          "Mit wem"
+        ],
+        "note": {
+          "en": "`mit` needs the dative, so `wer` becomes `wem`; the preposition goes first.",
+          "fa": "`mit` حالت داتیو می‌خواهد، پس `wer` ← `wem`؛ حرف اضافه اول می‌آید.",
+          "de": "`mit` verlangt den Dativ, also wird `wer` zu `wem`; die Präposition steht vorn."
+        }
+      },
+      {
+        "de": "Sprichst du Persisch?",
+        "en": "Do you speak Persian?",
+        "fa": "فارسی صحبت می‌کنی؟",
+        "highlight": [
+          "Sprichst du"
+        ],
+        "note": {
+          "en": "Yes/no question: no question word, the verb comes first.",
+          "fa": "پرسش بله/خیر: کلمه‌ی پرسشی ندارد و فعل اول می‌آید.",
+          "de": "Ja/Nein-Frage: kein Fragewort, das Verb steht an erster Stelle."
+        }
+      },
+      {
+        "de": "Hast du keine Zeit? – Doch, ich habe Zeit.",
+        "en": "Don't you have time? – Yes, I do.",
+        "fa": "وقت نداری؟ – چرا، وقت دارم.",
+        "highlight": [
+          "Doch"
+        ],
+        "note": {
+          "en": "After a negative question, `doch` means \"yes, I do\", just like Persian «چرا».",
+          "fa": "بعد از پرسش منفی، `doch` یعنی «چرا، دارم»، درست مثل «چرا» در فارسی.",
+          "de": "Nach einer verneinten Frage bedeutet `doch` eine positive Antwort."
+        }
+      }
+    ],
+    "exceptions": [
+      {
+        "title": {
+          "en": "The verb is not at the end",
+          "fa": "فعل آخر جمله نمی‌آید",
+          "de": "Das Verb steht nicht am Ende"
+        },
+        "body": {
+          "en": "In Persian the verb comes last: «کجا زندگی می‌کنی؟». In a German question the verb comes right after the question word.",
+          "fa": "در فارسی فعل آخر می‌آید: «کجا زندگی می‌کنی؟». در پرسش آلمانی فعل بلافاصله بعد از کلمه‌ی پرسشی می‌آید.",
+          "de": "Im Persischen steht das Verb am Ende. In der deutschen Frage steht es direkt nach dem Fragewort."
+        },
+        "wrong": "Wo du wohnst?",
+        "right": "Wo wohnst du?"
+      },
+      {
+        "title": {
+          "en": "wer is not \"where\"",
+          "fa": "`wer` یعنی «چه کسی»، نه «کجا»",
+          "de": "wer heißt nicht „wo“"
+        },
+        "body": {
+          "en": "If you know English, `wer` looks like \"where\". But `wer` = who, and `wo` = where.",
+          "fa": "اگر انگلیسی بلدی، `wer` شبیه «where» به نظر می‌رسد. اما `wer` = چه کسی و `wo` = کجا.",
+          "de": "Wer Englisch kann, verwechselt `wer` leicht mit „where“. Aber `wer` fragt nach einer Person, `wo` nach dem Ort."
+        },
+        "wrong": "Wer wohnst du?",
+        "right": "Wo wohnst du?"
+      },
+      {
+        "title": {
+          "en": "doch, not ja, after a negative question",
+          "fa": "بعد از پرسش منفی `doch`، نه `ja`",
+          "de": "doch, nicht ja, nach einer verneinten Frage"
+        },
+        "body": {
+          "en": "Persian already does this with «چرا»: «نمی‌آیی؟ – چرا، می‌آیم.» German uses `doch` in the same place. `Ja` after a negative question sounds confusing.",
+          "fa": "فارسی همین کار را با «چرا» می‌کند: «نمی‌آیی؟ – چرا، می‌آیم.» آلمانی در همین جا `doch` می‌گوید. `Ja` بعد از پرسش منفی گیج‌کننده است.",
+          "de": "Auf eine verneinte Frage antwortet man positiv mit `doch`. `Ja` klingt hier unklar."
+        },
+        "wrong": "Kommst du nicht? – Ja, ich komme.",
+        "right": "Kommst du nicht? – Doch, ich komme."
+      },
+      {
+        "title": {
+          "en": "wie viel or wie viele?",
+          "fa": "`wie viel` یا `wie viele`؟",
+          "de": "wie viel oder wie viele?"
+        },
+        "body": {
+          "en": "`wie viel` is for things you do not count (`Wie viel Zeit hast du?`, `Wie viel kostet das?`). With a plural noun use `wie viele`: `Wie viele Kinder hast du?`",
+          "fa": "`wie viel` برای چیزهایی است که نمی‌شمری (`Wie viel Zeit hast du?`، `Wie viel kostet das?`). با اسم جمع از `wie viele` استفاده کن: `Wie viele Kinder hast du?`",
+          "de": "`wie viel` steht bei Dingen, die man nicht zählt (`Wie viel Zeit hast du?`, `Wie viel kostet das?`). Mit einem Nomen im Plural nimmt man `wie viele`: `Wie viele Kinder hast du?`"
+        }
+      },
+      {
+        "title": {
+          "en": "Wo … hin? Wo … her?",
+          "fa": "`Wo … hin?` و `Wo … her?`",
+          "de": "Wo … hin? Wo … her?"
+        },
+        "body": {
+          "en": "In everyday speech `wohin` and `woher` are often split: `Wo gehst du hin?` = `Wohin gehst du?`, `Wo kommst du her?` = `Woher kommst du?` Both are correct; understand the split form, but write the one-word form in the exam.",
+          "fa": "در گفتار روزمره `wohin` و `woher` اغلب جدا می‌شوند: `Wo gehst du hin?` = `Wohin gehst du?` و `Wo kommst du her?` = `Woher kommst du?` هر دو درست‌اند؛ شکل جدا را بفهم، اما در آزمون شکل یک‌کلمه‌ای را بنویس.",
+          "de": "In der gesprochenen Sprache trennt man `wohin` und `woher` oft: `Wo gehst du hin?` = `Wohin gehst du?`, `Wo kommst du her?` = `Woher kommst du?` Beides ist richtig; in der Prüfung schreibst du am besten die Form mit einem Wort."
+        }
+      }
+    ],
+    "regional": [
+      {
+        "region": "AT",
+        "title": {
+          "en": "Same questions, Austrian answers",
+          "fa": "همان پرسش‌ها، جواب‌های اتریشی",
+          "de": "Gleiche Fragen, österreichische Antworten"
+        },
+        "body": {
+          "en": "Questions are built exactly the same way in Austria. The difference is in what you hear back:\n\n- `Jänner` for January is **standard Austrian German**, used officially; it is correct in the ÖSD exam (Österreichisches Sprachdiplom), which accepts Austrian standard forms.\n- `viertel neun` (8:15) and `dreiviertel neun` (8:45) are common everyday Austrian usage (also in East and South Germany). Understand them; `Viertel nach acht` is always safe.\n- `Grüß Gott` is the standard greeting before you ask something; `Servus` is informal.",
+          "fa": "پرسش‌ها در اتریش دقیقاً همین‌طور ساخته می‌شوند. فرق در جوابی است که می‌شنوی:\n\n- `Jänner` برای ژانویه **آلمانی معیار اتریشی** است و رسمی هم به کار می‌رود؛ در آزمون ÖSD (Österreichisches Sprachdiplom) که شکل‌های معیار اتریشی را می‌پذیرد درست است.\n- `viertel neun` (۸:۱۵) و `dreiviertel neun` (۸:۴۵) در زبان روزمره‌ی اتریش رایج‌اند (در شرق و جنوب آلمان هم). آن‌ها را بفهم؛ `Viertel nach acht` همیشه بی‌خطر است.\n- `Grüß Gott` سلام معیار قبل از پرسیدن است؛ `Servus` خودمانی است.",
+          "de": "Fragen bildet man in Österreich genauso. Anders ist, was du als Antwort hörst:\n\n- `Jänner` ist **österreichisches Standarddeutsch** und wird auch offiziell benutzt; in der ÖSD-Prüfung (Österreichisches Sprachdiplom), die österreichische Standardformen akzeptiert, ist es richtig.\n- `viertel neun` (8:15) und `dreiviertel neun` (8:45) sind im österreichischen Alltag üblich (auch in Ost- und Süddeutschland). Verstehe sie; `Viertel nach acht` ist immer sicher.\n- `Grüß Gott` ist der übliche Gruß, bevor man etwas fragt; `Servus` ist informell."
+        },
+        "pairs": [
+          {
+            "germany": "Wann hast du Geburtstag? – Im Januar.",
+            "regional": "Wann hast du Geburtstag? – Im Jänner."
+          },
+          {
+            "germany": "Wann beginnt der Kurs? – Um Viertel nach acht.",
+            "regional": "Wann beginnt der Kurs? – Um viertel neun."
+          },
+          {
+            "germany": "Guten Tag, wie geht es Ihnen?",
+            "regional": "Grüß Gott, wie geht es Ihnen?"
+          }
+        ]
       }
     ],
     "exerciseIds": [

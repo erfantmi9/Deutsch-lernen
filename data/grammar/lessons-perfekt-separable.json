@@ -21,17 +21,54 @@
           "de": "haben oder sein + Partizip II"
         },
         "body": {
-          "en": "In spoken German you usually talk about the past with the **Perfekt**. It has two parts:\n\n- `haben` or `sein` in the right form, in position 2\n- the **Partizip II** at the end of the sentence\n\nTogether they make a frame around the rest of the sentence: `Ich habe gestern Pizza gegessen.` In a yes/no question `haben` or `sein` comes first: `Hast du gut geschlafen?`",
-          "fa": "در آلمانیِ گفتاری معمولاً برای صحبت درباره‌ی گذشته از **ماضی نقلی (Perfekt)** استفاده می‌شود. این زمان دو بخش دارد:\n\n- `haben` یا `sein` به شکل صرف‌شده، در جایگاه دوم\n- **اسم مفعول (Partizip II)** در آخر جمله\n\nاین دو با هم یک چارچوب دور بقیه‌ی جمله می‌سازند: `Ich habe gestern Pizza gegessen.` در پرسش بله/خیر، `haben` یا `sein` اول می‌آید: `Hast du gut geschlafen?`",
-          "de": "Im gesprochenen Deutsch sprichst du über die Vergangenheit meistens im **Perfekt**. Es hat zwei Teile:\n\n- `haben` oder `sein` in der richtigen Form, auf Position 2\n- das **Partizip II** am Satzende\n\nZusammen bilden sie eine Klammer um den Rest des Satzes: `Ich habe gestern Pizza gegessen.` In einer Ja/Nein-Frage steht `haben` oder `sein` am Anfang: `Hast du gut geschlafen?`"
+          "en": "In spoken German you usually talk about the past with the **Perfekt**. It has two parts:\n\n- `haben` or `sein`, conjugated, in position 2\n- the **Partizip II** at the very end of the sentence\n\nTogether they make a frame around the rest of the sentence: `Ich habe gestern Pizza gegessen.` Only the auxiliary changes with the person (`ich habe`, `du hast`, `er hat` …); the Partizip II always stays the same.\n\n- Yes/no question: the auxiliary comes first: `Hast du gut geschlafen?`\n- W-question: first the question word, then the auxiliary: `Was hast du gemacht?`\n- Negation: `nicht` usually stands right before the Partizip II: `Ich habe das nicht gewusst.`",
+          "fa": "در آلمانیِ گفتاری معمولاً برای صحبت درباره‌ی گذشته از **ماضی نقلی (Perfekt)** استفاده می‌شود. این زمان دو بخش دارد:\n\n- `haben` یا `sein` به شکل صرف‌شده، در جایگاه دوم\n- **اسم مفعول (Partizip II)** در آخرِ آخرِ جمله\n\nاین دو با هم یک چارچوب دور بقیه‌ی جمله می‌سازند: `Ich habe gestern Pizza gegessen.` فقط فعل کمکی با شخص عوض می‌شود (`ich habe`، `du hast`، `er hat` …)؛ اسم مفعول همیشه همان می‌ماند.\n\n- پرسش بله/خیر: فعل کمکی اول می‌آید: `Hast du gut geschlafen?`\n- پرسش با کلمه‌ی پرسشی: اول کلمه‌ی پرسشی، بعد فعل کمکی: `Was hast du gemacht?`\n- نفی: `nicht` معمولاً درست قبل از اسم مفعول می‌آید: `Ich habe das nicht gewusst.`",
+          "de": "Im gesprochenen Deutsch sprichst du über die Vergangenheit meistens im **Perfekt**. Es hat zwei Teile:\n\n- `haben` oder `sein`, konjugiert, auf Position 2\n- das **Partizip II** ganz am Satzende\n\nZusammen bilden sie eine Klammer um den Rest des Satzes: `Ich habe gestern Pizza gegessen.` Nur das Hilfsverb ändert sich mit der Person (`ich habe`, `du hast`, `er hat` …), das Partizip II bleibt immer gleich.\n\n- Ja/Nein-Frage: Das Hilfsverb steht am Anfang: `Hast du gut geschlafen?`\n- W-Frage: zuerst das Fragewort, dann das Hilfsverb: `Was hast du gemacht?`\n- Verneinung: `nicht` steht meistens direkt vor dem Partizip II: `Ich habe das nicht gewusst.`"
         },
         "table": {
-          "headers": ["1", "gloss:auxiliary", "…", "gloss:partizip2"],
+          "headers": [
+            "1",
+            "gloss:auxiliary",
+            "…",
+            "gloss:partizip2"
+          ],
           "rows": [
-            ["Ich", "**habe**", "gestern Pizza", "**gegessen**."],
-            ["Gestern", "**habe**", "ich Pizza", "**gegessen**."],
-            ["Wir", "**sind**", "nach Berlin", "**gefahren**."],
-            ["Er", "**hat**", "einen Brief", "**geschrieben**."]
+            [
+              "Ich",
+              "**habe**",
+              "gestern Pizza",
+              "**gegessen**."
+            ],
+            [
+              "Gestern",
+              "**habe**",
+              "ich Pizza",
+              "**gegessen**."
+            ],
+            [
+              "Wir",
+              "**sind**",
+              "nach Berlin",
+              "**gefahren**."
+            ],
+            [
+              "Er",
+              "**hat**",
+              "einen Brief",
+              "**geschrieben**."
+            ],
+            [
+              "Was",
+              "**hast**",
+              "du am Sonntag",
+              "**gemacht**?"
+            ],
+            [
+              "Ich",
+              "**habe**",
+              "den Film nicht",
+              "**gesehen**."
+            ]
           ]
         }
       },
@@ -42,19 +79,108 @@
           "de": "Das Partizip II bilden"
         },
         "body": {
-          "en": "- **Regular verbs**: `ge-` + stem + `-t`: `machen` → `gemacht`, `kaufen` → `gekauft`. If the stem ends in -t or -d, the ending is `-et`: `arbeiten` → `gearbeitet`.\n- **Irregular verbs**: `ge-` + stem + `-en`, often with a changed stem: `sehen` → `gesehen`, `trinken` → `getrunken`, `gehen` → `gegangen`. Learn these forms together with the verb.\n\nVerbs ending in `-ieren` have no `ge-`: `studieren` → `studiert`.",
-          "fa": "- **فعل‌های باقاعده**: `ge-` + ریشه + `-t`: `machen` ← `gemacht`، `kaufen` ← `gekauft`. اگر ریشه به t یا d ختم شود، پایانه `-et` است: `arbeiten` ← `gearbeitet`.\n- **فعل‌های بی‌قاعده**: `ge-` + ریشه + `-en`، اغلب با ریشه‌ی تغییریافته: `sehen` ← `gesehen`، `trinken` ← `getrunken`، `gehen` ← `gegangen`. این شکل‌ها را همراه با خود فعل حفظ کن.\n\nفعل‌هایی که به `-ieren` ختم می‌شوند `ge-` نمی‌گیرند: `studieren` ← `studiert`.",
-          "de": "- **Regelmäßige Verben**: `ge-` + Stamm + `-t`: `machen` → `gemacht`, `kaufen` → `gekauft`. Endet der Stamm auf -t oder -d, ist die Endung `-et`: `arbeiten` → `gearbeitet`.\n- **Unregelmäßige Verben**: `ge-` + Stamm + `-en`, oft mit verändertem Stamm: `sehen` → `gesehen`, `trinken` → `getrunken`, `gehen` → `gegangen`. Lerne diese Formen zusammen mit dem Verb.\n\nVerben auf `-ieren` haben kein `ge-`: `studieren` → `studiert`."
+          "en": "- **Regular verbs**: `ge-` + stem + `-t`: `machen` → `gemacht`, `kaufen` → `gekauft`, `wohnen` → `gewohnt`. If the stem ends in -t or -d, the ending is `-et`: `arbeiten` → `gearbeitet`, `warten` → `gewartet`.\n- **Irregular verbs**: `ge-` + stem + `-en`, often with a changed vowel: `sehen` → `gesehen`, `trinken` → `getrunken`, `gehen` → `gegangen`, `schreiben` → `geschrieben`.\n- **Mixed verbs**: a changed stem, but the ending `-t`: `bringen` → `gebracht`, `denken` → `gedacht`, `wissen` → `gewusst`, `kennen` → `gekannt`.\n\nYou cannot see from the infinitive whether a verb is irregular. Learn the Partizip II together with the verb, just as you learn the article together with a noun.",
+          "fa": "- **فعل‌های باقاعده**: `ge-` + ریشه + `-t`: `machen` ← `gemacht`، `kaufen` ← `gekauft`، `wohnen` ← `gewohnt`. اگر ریشه به t یا d ختم شود، پایانه `-et` است: `arbeiten` ← `gearbeitet`، `warten` ← `gewartet`.\n- **فعل‌های بی‌قاعده**: `ge-` + ریشه + `-en`، اغلب با واکه‌ی تغییریافته: `sehen` ← `gesehen`، `trinken` ← `getrunken`، `gehen` ← `gegangen`، `schreiben` ← `geschrieben`.\n- **فعل‌های مختلط**: ریشه عوض می‌شود، ولی پایانه `-t` است: `bringen` ← `gebracht`، `denken` ← `gedacht`، `wissen` ← `gewusst`، `kennen` ← `gekannt`.\n\nاز روی مصدر نمی‌شود فهمید که فعلی بی‌قاعده است یا نه. اسم مفعول را همراه با خود فعل حفظ کن، همان‌طور که آرتیکل را همراه با اسم حفظ می‌کنی.",
+          "de": "- **Regelmäßige Verben**: `ge-` + Stamm + `-t`: `machen` → `gemacht`, `kaufen` → `gekauft`, `wohnen` → `gewohnt`. Endet der Stamm auf -t oder -d, ist die Endung `-et`: `arbeiten` → `gearbeitet`, `warten` → `gewartet`.\n- **Unregelmäßige Verben**: `ge-` + Stamm + `-en`, oft mit verändertem Vokal: `sehen` → `gesehen`, `trinken` → `getrunken`, `gehen` → `gegangen`, `schreiben` → `geschrieben`.\n- **Gemischte Verben**: veränderter Stamm, aber die Endung `-t`: `bringen` → `gebracht`, `denken` → `gedacht`, `wissen` → `gewusst`, `kennen` → `gekannt`.\n\nAm Infinitiv siehst du nicht, ob ein Verb unregelmäßig ist. Lerne das Partizip II zusammen mit dem Verb, so wie den Artikel zusammen mit dem Nomen."
         },
         "table": {
-          "headers": ["gloss:infinitive", "gloss:partizip2"],
+          "headers": [
+            "gloss:infinitive",
+            "gloss:partizip2"
+          ],
           "rows": [
-            ["machen", "**ge**mach**t**"],
-            ["kaufen", "**ge**kauf**t**"],
-            ["arbeiten", "**ge**arbeit**et**"],
-            ["sehen", "**ge**seh**en**"],
-            ["trinken", "**ge**trunk**en**"],
-            ["gehen", "**ge**gang**en**"]
+            [
+              "machen",
+              "**ge**mach**t**"
+            ],
+            [
+              "kaufen",
+              "**ge**kauf**t**"
+            ],
+            [
+              "arbeiten",
+              "**ge**arbeit**et**"
+            ],
+            [
+              "sehen",
+              "**ge**seh**en**"
+            ],
+            [
+              "trinken",
+              "**ge**trunk**en**"
+            ],
+            [
+              "gehen",
+              "**ge**gang**en**"
+            ],
+            [
+              "schreiben",
+              "**ge**schrieb**en**"
+            ],
+            [
+              "bringen",
+              "**ge**brach**t**"
+            ],
+            [
+              "wissen",
+              "**ge**wuss**t**"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "No ge-, or ge- in the middle",
+          "fa": "بدون ge- یا با ge- در وسط",
+          "de": "Kein ge- oder ge- in der Mitte"
+        },
+        "body": {
+          "en": "Two groups of verbs get **no** `ge-`:\n\n- verbs ending in `-ieren`: `studieren` → `studiert`, `telefonieren` → `telefoniert`, `reparieren` → `repariert`\n- verbs with a non-separable prefix `be-`, `ver-`, `er-`, `ent-` or `ge-`: `bezahlen` → `bezahlt`, `besuchen` → `besucht`, `verstehen` → `verstanden`, `vergessen` → `vergessen`, `erzählen` → `erzählt`, `gefallen` → `gefallen`\n\nWith **separable verbs** `ge` goes between the prefix and the stem, and it is all one word: `einkaufen` → `eingekauft`, `aufstehen` → `aufgestanden`, `anrufen` → `angerufen`.\n\nA quick test: if the verb is stressed on its first syllable (`**MA**chen`, `**EIN**kaufen`), there is a `ge`. If the stress comes later (`be**ZAH**len`, `stu**DIE**ren`), there is none.",
+          "fa": "دو گروه از فعل‌ها اصلاً `ge-` **نمی‌گیرند**:\n\n- فعل‌هایی که به `-ieren` ختم می‌شوند: `studieren` ← `studiert`، `telefonieren` ← `telefoniert`، `reparieren` ← `repariert`\n- فعل‌هایی با پیشوندِ جدانشدنیِ `be-`، `ver-`، `er-`، `ent-` یا `ge-`: `bezahlen` ← `bezahlt`، `besuchen` ← `besucht`، `verstehen` ← `verstanden`، `vergessen` ← `vergessen`، `erzählen` ← `erzählt`، `gefallen` ← `gefallen`\n\nدر **فعل‌های جداشدنی**، `ge` بین پیشوند و ریشه می‌آید و همه یک کلمه است: `einkaufen` ← `eingekauft`، `aufstehen` ← `aufgestanden`، `anrufen` ← `angerufen`.\n\nیک آزمون سریع: اگر تکیه‌ی فعل روی هجای اول باشد (`**MA**chen`، `**EIN**kaufen`)، `ge` دارد. اگر تکیه دیرتر بیاید (`be**ZAH**len`، `stu**DIE**ren`)، ندارد.",
+          "de": "Zwei Gruppen von Verben bekommen **kein** `ge-`:\n\n- Verben auf `-ieren`: `studieren` → `studiert`, `telefonieren` → `telefoniert`, `reparieren` → `repariert`\n- Verben mit einem untrennbaren Präfix `be-`, `ver-`, `er-`, `ent-` oder `ge-`: `bezahlen` → `bezahlt`, `besuchen` → `besucht`, `verstehen` → `verstanden`, `vergessen` → `vergessen`, `erzählen` → `erzählt`, `gefallen` → `gefallen`\n\nBei **trennbaren Verben** steht `ge` zwischen Präfix und Stamm, und alles ist ein Wort: `einkaufen` → `eingekauft`, `aufstehen` → `aufgestanden`, `anrufen` → `angerufen`.\n\nEin schneller Test: Ist das Verb auf der ersten Silbe betont (`**MA**chen`, `**EIN**kaufen`), gibt es ein `ge`. Kommt die Betonung später (`be**ZAH**len`, `stu**DIE**ren`), gibt es keins."
+        },
+        "table": {
+          "headers": [
+            "gloss:infinitive",
+            "gloss:partizip2"
+          ],
+          "rows": [
+            [
+              "studieren",
+              "studier**t**"
+            ],
+            [
+              "telefonieren",
+              "telefonier**t**"
+            ],
+            [
+              "bezahlen",
+              "bezahl**t**"
+            ],
+            [
+              "besuchen",
+              "besuch**t**"
+            ],
+            [
+              "verstehen",
+              "verstand**en**"
+            ],
+            [
+              "vergessen",
+              "vergess**en**"
+            ],
+            [
+              "erzählen",
+              "erzähl**t**"
+            ],
+            [
+              "einkaufen",
+              "ein**ge**kauf**t**"
+            ],
+            [
+              "anrufen",
+              "an**ge**ruf**en**"
+            ]
           ]
         }
       },
@@ -65,21 +191,133 @@
           "de": "haben oder sein?"
         },
         "body": {
-          "en": "Most verbs form the Perfekt with `haben`. These verbs use `sein`:\n\n- movement from one place to another: `gehen`, `fahren`, `kommen`, `laufen`\n- a change of state: `aufstehen` (from lying to standing)\n- and also `sein` and `bleiben`: `Ich bin zu Hause geblieben.`",
-          "fa": "بیشتر فعل‌ها ماضی نقلی را با `haben` می‌سازند. این فعل‌ها با `sein` ساخته می‌شوند:\n\n- حرکت از جایی به جای دیگر: `gehen`، `fahren`، `kommen`، `laufen`\n- تغییر حالت: `aufstehen` (از حالت خوابیده به ایستاده)\n- و همچنین `sein` و `bleiben`: `Ich bin zu Hause geblieben.`",
-          "de": "Die meisten Verben bilden das Perfekt mit `haben`. Diese Verben benutzen `sein`:\n\n- Bewegung von einem Ort zu einem anderen: `gehen`, `fahren`, `kommen`, `laufen`\n- eine Veränderung des Zustands: `aufstehen` (vom Liegen zum Stehen)\n- und außerdem `sein` und `bleiben`: `Ich bin zu Hause geblieben.`"
+          "en": "Most verbs form the Perfekt with `haben`, among them almost all verbs with an accusative object (`Ich habe einen Kaffee getrunken.`) and all reflexive verbs (`Ich habe mich gefreut.`). These verbs use `sein`:\n\n- **movement from one place to another**: `gehen`, `fahren`, `kommen`, `laufen`, `fliegen`, `ankommen`, `umziehen`\n- **a change of state**: `aufstehen`, `aufwachen`, `einschlafen`, `werden`\n- **and also** `sein`, `bleiben` and `passieren`: `Ich bin zu Hause geblieben.`, `Was ist passiert?`\n\nAsk yourself: does someone go from A to B, or become something different? Then it is `sein`.\n\n`sitzen`, `stehen` and `liegen` (no movement, just being somewhere) take `haben` in Germany, but `sein` in Austria (and South Germany). See the regional notes below.",
+          "fa": "بیشتر فعل‌ها ماضی نقلی را با `haben` می‌سازند، از جمله تقریباً همه‌ی فعل‌هایی که مفعول در حالت مفعولی دارند (`Ich habe einen Kaffee getrunken.`) و همه‌ی فعل‌های انعکاسی (`Ich habe mich gefreut.`). این فعل‌ها با `sein` ساخته می‌شوند:\n\n- **حرکت از جایی به جای دیگر**: `gehen`، `fahren`، `kommen`، `laufen`، `fliegen`، `ankommen`، `umziehen`\n- **تغییر حالت**: `aufstehen`، `aufwachen`، `einschlafen`، `werden`\n- **و همچنین** `sein`، `bleiben` و `passieren`: `Ich bin zu Hause geblieben.`، `Was ist passiert?`\n\nاز خودت بپرس: آیا کسی از نقطه‌ی A به B می‌رود، یا به حالت دیگری درمی‌آید؟ پس `sein` است.\n\n`sitzen`، `stehen` و `liegen` (بدون حرکت، فقط بودن در جایی) در آلمان با `haben` می‌آیند، ولی در اتریش (و جنوب آلمان) با `sein`. یادداشت‌های منطقه‌ای پایین را ببین.",
+          "de": "Die meisten Verben bilden das Perfekt mit `haben`, darunter fast alle Verben mit Akkusativobjekt (`Ich habe einen Kaffee getrunken.`) und alle reflexiven Verben (`Ich habe mich gefreut.`). Diese Verben benutzen `sein`:\n\n- **Bewegung von einem Ort zu einem anderen**: `gehen`, `fahren`, `kommen`, `laufen`, `fliegen`, `ankommen`, `umziehen`\n- **eine Veränderung des Zustands**: `aufstehen`, `aufwachen`, `einschlafen`, `werden`\n- **und außerdem** `sein`, `bleiben` und `passieren`: `Ich bin zu Hause geblieben.`, `Was ist passiert?`\n\nFrag dich: Geht jemand von A nach B, oder wird etwas anders? Dann ist es `sein`.\n\n`sitzen`, `stehen` und `liegen` (keine Bewegung, nur irgendwo sein) haben in Deutschland `haben`, aber in Österreich (und Süddeutschland) `sein`. Siehe die regionalen Hinweise unten."
         },
         "table": {
-          "headers": ["gloss:infinitive", "gloss:auxiliary", "gloss:partizip2"],
+          "headers": [
+            "gloss:infinitive",
+            "gloss:auxiliary",
+            "gloss:partizip2"
+          ],
           "rows": [
-            ["gehen", "**sein**", "gegangen"],
-            ["fahren", "**sein**", "gefahren"],
-            ["kommen", "**sein**", "gekommen"],
-            ["aufstehen", "**sein**", "aufgestanden"],
-            ["bleiben", "**sein**", "geblieben"],
-            ["sein", "**sein**", "gewesen"],
-            ["essen", "haben", "gegessen"],
-            ["schlafen", "haben", "geschlafen"]
+            [
+              "gehen",
+              "**sein**",
+              "gegangen"
+            ],
+            [
+              "fahren",
+              "**sein**",
+              "gefahren"
+            ],
+            [
+              "kommen",
+              "**sein**",
+              "gekommen"
+            ],
+            [
+              "fliegen",
+              "**sein**",
+              "geflogen"
+            ],
+            [
+              "aufstehen",
+              "**sein**",
+              "aufgestanden"
+            ],
+            [
+              "einschlafen",
+              "**sein**",
+              "eingeschlafen"
+            ],
+            [
+              "werden",
+              "**sein**",
+              "geworden"
+            ],
+            [
+              "bleiben",
+              "**sein**",
+              "geblieben"
+            ],
+            [
+              "sein",
+              "**sein**",
+              "gewesen"
+            ],
+            [
+              "passieren",
+              "**sein**",
+              "passiert"
+            ],
+            [
+              "essen",
+              "haben",
+              "gegessen"
+            ],
+            [
+              "schlafen",
+              "haben",
+              "geschlafen"
+            ],
+            [
+              "kaufen",
+              "haben",
+              "gekauft"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "Perfekt or Präteritum?",
+          "fa": "ماضی نقلی یا گذشته‌ی ساده؟",
+          "de": "Perfekt oder Präteritum?"
+        },
+        "body": {
+          "en": "German has a second past tense, the **Präteritum** (`ich ging`, `ich kaufte`). In everyday speech you hardly need it: for most verbs people use the Perfekt. Only a few very common verbs are usually in the Präteritum, also when speaking:\n\n- `sein` → `war`, `haben` → `hatte`\n- the modal verbs: `konnte`, `musste`, `wollte`, `durfte`, `sollte`\n- often also `es gab` (from `es gibt`)\n\nSo a normal story mixes both: `Ich war gestern in der Stadt und habe Schuhe gekauft.` The Präteritum of other verbs you will mostly meet in books, newspapers and fairy tales.",
+          "fa": "آلمانی یک زمان گذشته‌ی دیگر هم دارد: **گذشته‌ی ساده (Präteritum)** (`ich ging`، `ich kaufte`). در صحبت روزمره تقریباً به آن نیازی نداری: برای بیشتر فعل‌ها از ماضی نقلی استفاده می‌شود. فقط چند فعل خیلی رایج معمولاً، حتی در گفتار، به شکل گذشته‌ی ساده می‌آیند:\n\n- `sein` ← `war`، `haben` ← `hatte`\n- فعل‌های مودال: `konnte`، `musste`، `wollte`، `durfte`، `sollte`\n- و اغلب `es gab` (از `es gibt`)\n\nپس یک تعریفِ معمولی هر دو را با هم دارد: `Ich war gestern in der Stadt und habe Schuhe gekauft.` گذشته‌ی ساده‌ی فعل‌های دیگر را بیشتر در کتاب، روزنامه و قصه‌ها می‌بینی.",
+          "de": "Das Deutsche hat eine zweite Vergangenheitsform, das **Präteritum** (`ich ging`, `ich kaufte`). Im Alltag brauchst du es beim Sprechen kaum: Bei den meisten Verben benutzt man das Perfekt. Nur ein paar sehr häufige Verben stehen meistens im Präteritum, auch beim Sprechen:\n\n- `sein` → `war`, `haben` → `hatte`\n- die Modalverben: `konnte`, `musste`, `wollte`, `durfte`, `sollte`\n- oft auch `es gab` (von `es gibt`)\n\nEine normale Erzählung mischt also beides: `Ich war gestern in der Stadt und habe Schuhe gekauft.` Das Präteritum anderer Verben findest du vor allem in Büchern, Zeitungen und Märchen."
+        },
+        "table": {
+          "headers": [
+            "gloss:infinitive",
+            "gloss:praeteritum",
+            "gloss:example"
+          ],
+          "rows": [
+            [
+              "sein",
+              "war",
+              "Ich **war** gestern krank."
+            ],
+            [
+              "haben",
+              "hatte",
+              "Wir **hatten** keine Zeit."
+            ],
+            [
+              "können",
+              "konnte",
+              "Ich **konnte** nicht kommen."
+            ],
+            [
+              "müssen",
+              "musste",
+              "Er **musste** lange arbeiten."
+            ],
+            [
+              "wollen",
+              "wollte",
+              "Sie **wollte** ins Kino gehen."
+            ],
+            [
+              "geben",
+              "gab",
+              "Es **gab** keinen Kaffee mehr."
+            ]
           ]
         }
       }
@@ -89,37 +327,274 @@
         "de": "Ich habe gestern Deutsch gelernt.",
         "en": "I studied German yesterday.",
         "fa": "من دیروز آلمانی یاد گرفتم.",
-        "highlight": ["habe", "gelernt"]
+        "highlight": [
+          "habe",
+          "gelernt"
+        ],
+        "note": {
+          "en": "`lernen` is regular: `ge-` + `lern` + `-t`; `habe` is in position 2, `gelernt` at the end.",
+          "fa": "`lernen` باقاعده است: `ge-` + `lern` + `-t`؛ `habe` در جایگاه دوم و `gelernt` در آخر جمله است.",
+          "de": "`lernen` ist regelmäßig: `ge-` + `lern` + `-t`; `habe` steht auf Position 2, `gelernt` am Ende."
+        }
       },
       {
-        "de": "Wir sind am Wochenende nach Hamburg gefahren.",
-        "en": "We went to Hamburg at the weekend.",
-        "fa": "ما آخر هفته به هامبورگ رفتیم.",
-        "highlight": ["sind", "gefahren"]
+        "de": "Wir sind am Wochenende nach Salzburg gefahren.",
+        "en": "We went to Salzburg at the weekend.",
+        "fa": "ما آخر هفته به سالزبورگ رفتیم.",
+        "highlight": [
+          "sind",
+          "gefahren"
+        ],
+        "note": {
+          "en": "Going from one place to another (`nach Salzburg`) takes `sein`.",
+          "fa": "رفتن از جایی به جای دیگر (`nach Salzburg`) با `sein` ساخته می‌شود.",
+          "de": "Eine Bewegung von A nach B (`nach Salzburg`) bildet das Perfekt mit `sein`."
+        }
       },
       {
         "de": "Hast du schon gegessen?",
         "en": "Have you eaten yet?",
         "fa": "غذا خورده‌ای؟",
-        "highlight": ["Hast", "gegessen"]
+        "highlight": [
+          "Hast",
+          "gegessen"
+        ],
+        "note": {
+          "en": "Yes/no question: the auxiliary `Hast` comes first; `essen` → `gegessen` is irregular.",
+          "fa": "پرسش بله/خیر: فعل کمکی `Hast` اول می‌آید؛ `essen` ← `gegessen` بی‌قاعده است.",
+          "de": "Ja/Nein-Frage: Das Hilfsverb `Hast` steht am Anfang; `essen` → `gegessen` ist unregelmäßig."
+        }
+      },
+      {
+        "de": "Was hast du am Samstag gemacht?",
+        "en": "What did you do on Saturday?",
+        "fa": "شنبه چه کار کردی؟",
+        "highlight": [
+          "hast",
+          "gemacht"
+        ],
+        "note": {
+          "en": "W-question: question word in position 1, auxiliary in position 2, Partizip II at the end.",
+          "fa": "پرسش با کلمه‌ی پرسشی: کلمه‌ی پرسشی در جایگاه اول، فعل کمکی در جایگاه دوم، اسم مفعول در آخر.",
+          "de": "W-Frage: Fragewort auf Position 1, Hilfsverb auf Position 2, Partizip II am Ende."
+        }
       },
       {
         "de": "Sie ist um sechs Uhr aufgestanden.",
         "en": "She got up at six o'clock.",
         "fa": "او ساعت شش بیدار شد.",
-        "highlight": ["ist", "aufgestanden"]
+        "highlight": [
+          "ist",
+          "aufgestanden"
+        ],
+        "note": {
+          "en": "`aufstehen` is a change of state (lying → standing), so `sein`; as a separable verb it has `ge` in the middle.",
+          "fa": "`aufstehen` تغییر حالت است (از خوابیده به ایستاده)، پس `sein`؛ چون فعل جداشدنی است، `ge` وسطش می‌آید.",
+          "de": "`aufstehen` ist eine Zustandsveränderung (vom Liegen zum Stehen), also `sein`; als trennbares Verb hat es `ge` in der Mitte."
+        }
       },
       {
-        "de": "Mein Bruder hat einen Brief geschrieben.",
-        "en": "My brother wrote a letter.",
-        "fa": "برادرم یک نامه نوشت.",
-        "highlight": ["hat", "geschrieben"]
+        "de": "Ich habe den Film noch nicht gesehen.",
+        "en": "I haven't seen the film yet.",
+        "fa": "من هنوز آن فیلم را ندیده‌ام.",
+        "highlight": [
+          "habe",
+          "nicht",
+          "gesehen"
+        ],
+        "note": {
+          "en": "`nicht` stands right before the Partizip II at the end.",
+          "fa": "`nicht` درست قبل از اسم مفعول در آخر جمله می‌آید.",
+          "de": "`nicht` steht direkt vor dem Partizip II am Ende."
+        }
       },
       {
         "de": "Gestern bin ich zu Hause geblieben.",
         "en": "Yesterday I stayed at home.",
         "fa": "دیروز در خانه ماندم.",
-        "highlight": ["bin", "geblieben"]
+        "highlight": [
+          "bin",
+          "geblieben"
+        ],
+        "note": {
+          "en": "`bleiben` takes `sein` although nobody moves; the time word is in position 1, so `ich` comes after `bin`.",
+          "fa": "`bleiben` با `sein` می‌آید، با اینکه حرکتی در کار نیست؛ قید زمان در جایگاه اول است، پس `ich` بعد از `bin` می‌آید.",
+          "de": "`bleiben` hat `sein`, obwohl sich niemand bewegt; die Zeitangabe steht auf Position 1, darum kommt `ich` nach `bin`."
+        }
+      },
+      {
+        "de": "Wir haben die Rechnung schon bezahlt.",
+        "en": "We have already paid the bill.",
+        "fa": "ما صورت‌حساب را قبلاً پرداخت کرده‌ایم.",
+        "highlight": [
+          "haben",
+          "bezahlt"
+        ],
+        "note": {
+          "en": "`bezahlen` has the prefix `be-`, so there is no `ge-`: `bezahlt`.",
+          "fa": "`bezahlen` پیشوند `be-` دارد، پس `ge-` نمی‌گیرد: `bezahlt`.",
+          "de": "`bezahlen` hat das Präfix `be-`, darum gibt es kein `ge-`: `bezahlt`."
+        }
+      },
+      {
+        "de": "Mein Bruder hat in Wien Medizin studiert.",
+        "en": "My brother studied medicine in Vienna.",
+        "fa": "برادرم در وین پزشکی خوانده است.",
+        "highlight": [
+          "hat",
+          "studiert"
+        ],
+        "note": {
+          "en": "Verbs ending in `-ieren` have no `ge-`: `studieren` → `studiert`.",
+          "fa": "فعل‌هایی که به `-ieren` ختم می‌شوند `ge-` نمی‌گیرند: `studieren` ← `studiert`.",
+          "de": "Verben auf `-ieren` haben kein `ge-`: `studieren` → `studiert`."
+        }
+      },
+      {
+        "de": "Ich war gestern krank und hatte Fieber.",
+        "en": "I was ill yesterday and had a temperature.",
+        "fa": "دیروز مریض بودم و تب داشتم.",
+        "highlight": [
+          "war",
+          "hatte"
+        ],
+        "note": {
+          "en": "With `sein` and `haben` people usually use the Präteritum (`war`, `hatte`), even when speaking.",
+          "fa": "برای `sein` و `haben` معمولاً حتی در گفتار هم از گذشته‌ی ساده (`war`، `hatte`) استفاده می‌شود.",
+          "de": "Bei `sein` und `haben` benutzt man meistens das Präteritum (`war`, `hatte`), auch beim Sprechen."
+        }
+      }
+    ],
+    "exceptions": [
+      {
+        "title": {
+          "en": "The Partizip II goes to the very end",
+          "fa": "اسم مفعول به آخرِ جمله می‌رود",
+          "de": "Das Partizip II steht ganz am Ende"
+        },
+        "body": {
+          "en": "Persian puts the whole verb at the end; English keeps both parts together (`I have eaten a pizza`). German does neither: the auxiliary is in position 2, the Partizip II at the very end, and everything else goes in between.",
+          "fa": "فارسی کل فعل را به آخر جمله می‌برد و انگلیسی دو بخش را کنار هم نگه می‌دارد. آلمانی هیچ‌کدام را نمی‌کند: فعل کمکی در جایگاه دوم، اسم مفعول در آخرِ جمله، و بقیه‌ی جمله بین این دو.",
+          "de": "Im Persischen steht das ganze Verb am Ende, im Englischen stehen beide Teile zusammen. Das Deutsche macht beides nicht: Das Hilfsverb steht auf Position 2, das Partizip II ganz am Ende, alles andere dazwischen."
+        },
+        "wrong": "Ich habe gegessen eine Pizza.",
+        "right": "Ich habe eine Pizza gegessen."
+      },
+      {
+        "title": {
+          "en": "Movement takes sein, not haben",
+          "fa": "حرکت با sein می‌آید، نه با haben",
+          "de": "Bewegung mit sein, nicht mit haben"
+        },
+        "body": {
+          "en": "In Persian this tense is built the same way for every verb, so there is nothing to choose. In German you must decide each time. Verbs of movement from A to B and of a change of state take `sein`: `Ich bin nach Wien gefahren.`, `Er ist eingeschlafen.`",
+          "fa": "در فارسی ماضی نقلی برای همه‌ی فعل‌ها یک‌جور ساخته می‌شود و چیزی برای انتخاب نیست. در آلمانی باید هر بار تصمیم بگیری. فعل‌های حرکت از A به B و تغییر حالت با `sein` می‌آیند: `Ich bin nach Wien gefahren.`، `Er ist eingeschlafen.`",
+          "de": "Im Persischen wird diese Zeitform bei allen Verben gleich gebildet, es gibt nichts zu wählen. Im Deutschen musst du jedes Mal entscheiden. Verben der Bewegung von A nach B und der Zustandsveränderung haben `sein`: `Ich bin nach Wien gefahren.`, `Er ist eingeschlafen.`"
+        },
+        "wrong": "Ich habe nach Wien gefahren.",
+        "right": "Ich bin nach Wien gefahren."
+      },
+      {
+        "title": {
+          "en": "No ge- with be-, ver-, er- and -ieren",
+          "fa": "بدون ge- با be-، ver-، er- و -ieren",
+          "de": "Kein ge- bei be-, ver-, er- und -ieren"
+        },
+        "body": {
+          "en": "Don't add `ge-` automatically. Verbs with an unstressed prefix (`be-`, `ver-`, `er-`, `ent-`) and verbs ending in `-ieren` never get it: `besucht`, `vergessen`, `erzählt`, `telefoniert`.",
+          "fa": "`ge-` را خودکار اضافه نکن. فعل‌هایی با پیشوند بی‌تکیه (`be-`، `ver-`، `er-`، `ent-`) و فعل‌هایی که به `-ieren` ختم می‌شوند هیچ‌وقت آن را نمی‌گیرند: `besucht`، `vergessen`، `erzählt`، `telefoniert`.",
+          "de": "Setz `ge-` nicht automatisch davor. Verben mit unbetontem Präfix (`be-`, `ver-`, `er-`, `ent-`) und Verben auf `-ieren` bekommen es nie: `besucht`, `vergessen`, `erzählt`, `telefoniert`."
+        },
+        "wrong": "Ich habe die Rechnung gebezahlt.",
+        "right": "Ich habe die Rechnung bezahlt."
+      },
+      {
+        "title": {
+          "en": "Separable verbs: ge goes inside",
+          "fa": "فعل‌های جداشدنی: ge وسط می‌آید",
+          "de": "Trennbare Verben: ge steht in der Mitte"
+        },
+        "body": {
+          "en": "With separable verbs `ge` is not put in front of the whole verb but after the prefix: `ein-ge-kauft`, `an-ge-rufen`, `auf-ge-standen`. It is written as one word.",
+          "fa": "در فعل‌های جداشدنی، `ge` اول کل فعل نمی‌آید، بلکه بعد از پیشوند: `ein-ge-kauft`، `an-ge-rufen`، `auf-ge-standen`. همه سرهم یک کلمه نوشته می‌شود.",
+          "de": "Bei trennbaren Verben steht `ge` nicht vor dem ganzen Verb, sondern nach dem Präfix: `ein-ge-kauft`, `an-ge-rufen`, `auf-ge-standen`. Man schreibt alles als ein Wort."
+        },
+        "wrong": "Ich habe heute geeinkauft.",
+        "right": "Ich habe heute eingekauft."
+      },
+      {
+        "title": {
+          "en": "Mixed verbs: new stem, but -t",
+          "fa": "فعل‌های مختلط: ریشه‌ی تازه، ولی -t",
+          "de": "Gemischte Verben: neuer Stamm, aber -t"
+        },
+        "body": {
+          "en": "Some verbs change their stem but still end in `-t`: `bringen` → `gebracht`, `denken` → `gedacht`, `wissen` → `gewusst`. Learn these by heart, together with `haben` → `gehabt` and `sein` → `gewesen` (`Ich bin in Graz gewesen.`).",
+          "fa": "بعضی فعل‌ها ریشه‌شان عوض می‌شود ولی باز هم با `-t` تمام می‌شوند: `bringen` ← `gebracht`، `denken` ← `gedacht`، `wissen` ← `gewusst`. این‌ها را حفظ کن، همراه با `haben` ← `gehabt` و `sein` ← `gewesen` (`Ich bin in Graz gewesen.`).",
+          "de": "Manche Verben ändern ihren Stamm, enden aber trotzdem auf `-t`: `bringen` → `gebracht`, `denken` → `gedacht`, `wissen` → `gewusst`. Lern sie auswendig, zusammen mit `haben` → `gehabt` und `sein` → `gewesen` (`Ich bin in Graz gewesen.`)."
+        },
+        "wrong": "Er hat Blumen gebringt.",
+        "right": "Er hat Blumen gebracht."
+      }
+    ],
+    "regional": [
+      {
+        "region": "AT",
+        "title": {
+          "en": "Ich bin gesessen: sitzen, stehen, liegen with sein",
+          "fa": "Ich bin gesessen: sitzen، stehen، liegen با sein",
+          "de": "Ich bin gesessen: sitzen, stehen, liegen mit sein"
+        },
+        "body": {
+          "en": "In Austria (as in South Germany) `sitzen`, `stehen` and `liegen` form the Perfekt with `sein`. In Germany the usual form is `haben`. Both are correct standard German.\n\n- `Ich bin gesessen` is **standard Austrian German**: you can write it, and it is accepted in the ÖSD exam (Österreichisches Sprachdiplom) and the Goethe exam.\n- If you live in Austria, use `sein`; from Germans you will hear `haben`.\n- This is only about being somewhere. Reflexive verbs like `sich setzen` take `haben` everywhere: `Ich habe mich gesetzt.`",
+          "fa": "در اتریش (مثل جنوب آلمان) فعل‌های `sitzen`، `stehen` و `liegen` ماضی نقلی را با `sein` می‌سازند. در آلمان معمولاً `haben` به کار می‌رود. هر دو آلمانیِ معیار و درست هستند.\n\n- `Ich bin gesessen` **آلمانیِ معیارِ اتریشی** است: می‌توانی آن را بنویسی و در آزمون ÖSD (Österreichisches Sprachdiplom) و آزمون گوته پذیرفته می‌شود.\n- اگر در اتریش زندگی می‌کنی، `sein` را به کار ببر؛ از آلمانی‌ها `haben` می‌شنوی.\n- این فقط درباره‌ی بودن در جایی است. فعل‌های انعکاسی مثل `sich setzen` همه‌جا با `haben` می‌آیند: `Ich habe mich gesetzt.`",
+          "de": "In Österreich (wie in Süddeutschland) bilden `sitzen`, `stehen` und `liegen` das Perfekt mit `sein`. In Deutschland ist `haben` üblich. Beides ist korrektes Standarddeutsch.\n\n- `Ich bin gesessen` ist **österreichisches Standarddeutsch**: Du kannst es schreiben, und es wird in der ÖSD-Prüfung (Österreichisches Sprachdiplom) und der Goethe-Prüfung akzeptiert.\n- Wenn du in Österreich lebst, benutz `sein`; von Deutschen hörst du `haben`.\n- Das gilt nur für das Sein an einem Ort. Reflexive Verben wie `sich setzen` haben überall `haben`: `Ich habe mich gesetzt.`"
+        },
+        "pairs": [
+          {
+            "germany": "Ich habe zwei Stunden im Café gesessen.",
+            "regional": "Ich bin zwei Stunden im Café gesessen."
+          },
+          {
+            "germany": "Wir haben lange an der Haltestelle gestanden.",
+            "regional": "Wir sind lange an der Haltestelle gestanden."
+          },
+          {
+            "germany": "Das Handy hat auf dem Tisch gelegen.",
+            "regional": "Das Handy ist auf dem Tisch gelegen."
+          },
+          {
+            "germany": "Wo hast du gestanden?",
+            "regional": "Wo bist du gestanden?"
+          }
+        ]
+      },
+      {
+        "region": "AT",
+        "title": {
+          "en": "Even more Perfekt; heuer, Jänner, in der Früh",
+          "fa": "باز هم بیشتر ماضی نقلی؛ heuer، Jänner، in der Früh",
+          "de": "Noch mehr Perfekt; heuer, Jänner, in der Früh"
+        },
+        "body": {
+          "en": "In Austria the Präteritum is even rarer in speech than in North Germany: people tell almost everything in the Perfekt. `war`, `hatte` and the modal verbs (`konnte`, `musste`) are still common.\n\nIn past-tense sentences you will often hear these **standard Austrian** words, which are fine in writing and in the ÖSD exam:\n\n- `heuer` = this year\n- `Jänner` = January (also in official texts; `Feber` for February exists too, but is less common and informal)\n- `in der Früh` = in the morning\n- `auf Urlaub` instead of `in Urlaub`",
+          "fa": "در اتریش گذشته‌ی ساده در گفتار حتی از شمال آلمان هم کمتر است: مردم تقریباً همه‌چیز را با ماضی نقلی تعریف می‌کنند. `war`، `hatte` و فعل‌های مودال (`konnte`، `musste`) هنوز رایج‌اند.\n\nدر جمله‌های گذشته این کلمه‌های **معیارِ اتریشی** را زیاد می‌شنوی که در نوشتن و در آزمون ÖSD هم درست‌اند:\n\n- `heuer` = امسال\n- `Jänner` = ژانویه (در متن‌های رسمی هم؛ `Feber` برای فوریه هم هست، ولی کمتر رایج و غیررسمی است)\n- `in der Früh` = صبح\n- `auf Urlaub` به‌جای `in Urlaub`",
+          "de": "In Österreich ist das Präteritum beim Sprechen noch seltener als in Norddeutschland: Man erzählt fast alles im Perfekt. `war`, `hatte` und die Modalverben (`konnte`, `musste`) sind aber weiter üblich.\n\nIn Sätzen über die Vergangenheit hörst du oft diese Wörter aus dem **österreichischen Standarddeutsch**, die auch schriftlich und in der ÖSD-Prüfung richtig sind:\n\n- `heuer` = dieses Jahr\n- `Jänner` = Januar (auch in offiziellen Texten; `Feber` für Februar gibt es auch, es ist aber seltener und umgangssprachlich)\n- `in der Früh` = am Morgen\n- `auf Urlaub` statt `in Urlaub`"
+        },
+        "pairs": [
+          {
+            "germany": "Im Januar sind wir nach Graz gefahren.",
+            "regional": "Im Jänner sind wir nach Graz gefahren."
+          },
+          {
+            "germany": "Dieses Jahr sind wir in Urlaub gefahren.",
+            "regional": "Heuer sind wir auf Urlaub gefahren."
+          },
+          {
+            "germany": "Heute Morgen habe ich Kaffee getrunken.",
+            "regional": "Heute in der Früh habe ich Kaffee getrunken."
+          }
+        ]
       }
     ],
     "exerciseIds": [
@@ -157,17 +632,48 @@
           "de": "Das Präfix steht am Ende"
         },
         "body": {
-          "en": "Many verbs have a short prefix: `aufstehen`, `einkaufen`, `anrufen`. In a sentence the verb splits. The conjugated part takes its normal place (position 2, or position 1 in a yes/no question), and the prefix goes to the very end: `Ich stehe um sieben Uhr auf.`, `Kommst du mit?`\n\nThe stress is on the prefix: `**AUF**stehen`, `**EIN**kaufen`.",
-          "fa": "بسیاری از فعل‌ها یک پیشوند کوتاه دارند: `aufstehen`، `einkaufen`، `anrufen`. در جمله این فعل‌ها جدا می‌شوند: بخش صرف‌شده سر جای همیشگی‌اش می‌آید (جایگاه دوم، یا جایگاه اول در پرسش بله/خیر) و پیشوند به آخر جمله می‌رود: `Ich stehe um sieben Uhr auf.`، `Kommst du mit?`\n\nتکیه‌ی صدا روی پیشوند است: `**AUF**stehen`، `**EIN**kaufen`.",
-          "de": "Viele Verben haben ein kurzes Präfix: `aufstehen`, `einkaufen`, `anrufen`. Im Satz wird das Verb getrennt. Der konjugierte Teil steht an seinem normalen Platz (Position 2 oder Position 1 in einer Ja/Nein-Frage), und das Präfix steht ganz am Ende: `Ich stehe um sieben Uhr auf.`, `Kommst du mit?`\n\nDie Betonung liegt auf dem Präfix: `**AUF**stehen`, `**EIN**kaufen`."
+          "en": "Many verbs have a short prefix: `aufstehen`, `einkaufen`, `anrufen`. In a main clause the verb splits. The conjugated part takes its normal place (position 2, or position 1 in a yes/no question), and the prefix goes to the very end: `Ich stehe um sieben Uhr auf.`, `Kommst du mit?`\n\nThe prefix is part of the meaning: `kommen` = to come, `ankommen` = to arrive; `hören` = to hear, `aufhören` = to stop. If you forget it, you say something else. `nicht` comes before the prefix: `Ich rufe dich heute nicht an.`\n\nThe stress is on the prefix: `**AUF**stehen`, `**EIN**kaufen`.",
+          "fa": "بسیاری از فعل‌ها یک پیشوند کوتاه دارند: `aufstehen`، `einkaufen`، `anrufen`. در جمله‌ی اصلی این فعل‌ها جدا می‌شوند: بخش صرف‌شده سر جای همیشگی‌اش می‌آید (جایگاه دوم، یا جایگاه اول در پرسش بله/خیر) و پیشوند به آخرِ آخرِ جمله می‌رود: `Ich stehe um sieben Uhr auf.`، `Kommst du mit?`\n\nپیشوند بخشی از معناست: `kommen` = آمدن، `ankommen` = رسیدن؛ `hören` = شنیدن، `aufhören` = دست کشیدن. اگر آن را جا بیندازی، چیز دیگری گفته‌ای. این کمی شبیه فعل‌های مرکب فارسی مثل «زنگ زدن» است: دو بخش با یک معنا؛ فقط در آلمانی این دو بخش از هم دور می‌شوند. `nicht` قبل از پیشوند می‌آید: `Ich rufe dich heute nicht an.`\n\nتکیه‌ی صدا روی پیشوند است: `**AUF**stehen`، `**EIN**kaufen`.",
+          "de": "Viele Verben haben ein kurzes Präfix: `aufstehen`, `einkaufen`, `anrufen`. Im Hauptsatz wird das Verb getrennt. Der konjugierte Teil steht an seinem normalen Platz (Position 2 oder Position 1 in einer Ja/Nein-Frage), und das Präfix steht ganz am Ende: `Ich stehe um sieben Uhr auf.`, `Kommst du mit?`\n\nDas Präfix gehört zur Bedeutung: `kommen` und `ankommen`, `hören` und `aufhören` sind verschiedene Verben. Wenn du es vergisst, sagst du etwas anderes. `nicht` steht vor dem Präfix: `Ich rufe dich heute nicht an.`\n\nDie Betonung liegt auf dem Präfix: `**AUF**stehen`, `**EIN**kaufen`."
         },
         "table": {
-          "headers": ["1", "2", "…", "gloss:prefix"],
+          "headers": [
+            "1",
+            "2",
+            "…",
+            "gloss:prefix"
+          ],
           "rows": [
-            ["Ich", "**stehe**", "um sieben Uhr", "**auf**."],
-            ["Wir", "**kaufen**", "heute im Supermarkt", "**ein**."],
-            ["Am Abend", "**rufe**", "ich meine Mutter", "**an**."],
-            ["Wann", "**kommt**", "der Zug", "**an**?"]
+            [
+              "Ich",
+              "**stehe**",
+              "um sieben Uhr",
+              "**auf**."
+            ],
+            [
+              "Wir",
+              "**kaufen**",
+              "heute im Supermarkt",
+              "**ein**."
+            ],
+            [
+              "Am Abend",
+              "**rufe**",
+              "ich meine Mutter",
+              "**an**."
+            ],
+            [
+              "Wann",
+              "**kommt**",
+              "der Zug",
+              "**an**?"
+            ],
+            [
+              "Heute",
+              "**rufe**",
+              "ich dich nicht",
+              "**an**."
+            ]
           ]
         }
       },
@@ -178,21 +684,67 @@
           "de": "Häufige Präfixe"
         },
         "body": {
-          "en": "These prefixes are separable: `an-`, `auf-`, `aus-`, `ein-`, `mit-`, `zu-`, `ab-`, and also `fern-` in `fernsehen`.\n\nThe prefixes `be-`, `ver-` and `er-` are **not** separable and are not stressed: `Ich bezahle.`, `Ich verstehe dich.`, `Er erzählt eine Geschichte.`",
-          "fa": "این پیشوندها جداشدنی هستند: `an-`، `auf-`، `aus-`، `ein-`، `mit-`، `zu-`، `ab-` و همچنین `fern-` در `fernsehen`.\n\nپیشوندهای `be-`، `ver-` و `er-` جدا **نمی‌شوند** و تکیه هم نمی‌گیرند: `Ich bezahle.`، `Ich verstehe dich.`، `Er erzählt eine Geschichte.`",
-          "de": "Diese Präfixe sind trennbar: `an-`, `auf-`, `aus-`, `ein-`, `mit-`, `zu-`, `ab-` und auch `fern-` in `fernsehen`.\n\nDie Präfixe `be-`, `ver-` und `er-` sind **nicht** trennbar und nicht betont: `Ich bezahle.`, `Ich verstehe dich.`, `Er erzählt eine Geschichte.`"
+          "en": "These prefixes are separable: `an-`, `auf-`, `aus-`, `ein-`, `mit-`, `zu-`, `ab-`, `zurück-`, and also `fern-` in `fernsehen`. Most of them are also small words of their own (`an`, `auf`, `mit`, `zu`, `zurück`): a good hint that they can stand alone at the end.\n\nThe prefixes `be-`, `ver-`, `er-`, `ent-` and `ge-` are **never** separable and never stressed: `Ich bezahle.`, `Ich verstehe dich.`, `Er erzählt eine Geschichte.`, `Das Buch gehört mir.`\n\nMany learner dictionaries mark the split with a line: `an|rufen`, `auf|stehen`.",
+          "fa": "این پیشوندها جداشدنی هستند: `an-`، `auf-`، `aus-`، `ein-`، `mit-`، `zu-`، `ab-`، `zurück-` و همچنین `fern-` در `fernsehen`. بیشترشان خودشان هم کلمه‌ی مستقل‌اند (`an`، `auf`، `mit`، `zu`، `zurück`): نشانه‌ی خوبی است که می‌توانند تنها در آخر جمله بایستند.\n\nپیشوندهای `be-`، `ver-`، `er-`، `ent-` و `ge-` **هیچ‌وقت** جدا نمی‌شوند و تکیه هم نمی‌گیرند: `Ich bezahle.`، `Ich verstehe dich.`، `Er erzählt eine Geschichte.`، `Das Buch gehört mir.`\n\nبسیاری از فرهنگ‌لغت‌های زبان‌آموزی جای جدا شدن را با یک خط نشان می‌دهند: `an|rufen`، `auf|stehen`.",
+          "de": "Diese Präfixe sind trennbar: `an-`, `auf-`, `aus-`, `ein-`, `mit-`, `zu-`, `ab-`, `zurück-` und auch `fern-` in `fernsehen`. Die meisten sind auch eigene kleine Wörter (`an`, `auf`, `mit`, `zu`, `zurück`): ein guter Hinweis, dass sie allein am Ende stehen können.\n\nDie Präfixe `be-`, `ver-`, `er-`, `ent-` und `ge-` sind **nie** trennbar und nie betont: `Ich bezahle.`, `Ich verstehe dich.`, `Er erzählt eine Geschichte.`, `Das Buch gehört mir.`\n\nViele Lernwörterbücher markieren die Trennstelle mit einem Strich: `an|rufen`, `auf|stehen`."
         },
         "table": {
-          "headers": ["gloss:prefix", "gloss:infinitive", "gloss:example"],
+          "headers": [
+            "gloss:prefix",
+            "gloss:infinitive",
+            "gloss:example"
+          ],
           "rows": [
-            ["an-", "anrufen", "Ich **rufe** dich **an**."],
-            ["auf-", "aufstehen", "Er **steht** früh **auf**."],
-            ["aus-", "aussteigen", "Wir **steigen** hier **aus**."],
-            ["ein-", "einkaufen", "Sie **kauft** heute **ein**."],
-            ["mit-", "mitkommen", "**Kommst** du **mit**?"],
-            ["zu-", "zumachen", "Er **macht** die Tür **zu**."],
-            ["ab-", "abholen", "Ich **hole** dich **ab**."],
-            ["fern-", "fernsehen", "Ihr **seht** am Abend **fern**."]
+            [
+              "an-",
+              "anrufen",
+              "Ich **rufe** dich **an**."
+            ],
+            [
+              "auf-",
+              "aufstehen",
+              "Er **steht** früh **auf**."
+            ],
+            [
+              "aus-",
+              "aussteigen",
+              "Wir **steigen** hier **aus**."
+            ],
+            [
+              "ein-",
+              "einkaufen",
+              "Sie **kauft** heute **ein**."
+            ],
+            [
+              "ein-",
+              "einladen",
+              "Wir **laden** euch **ein**."
+            ],
+            [
+              "mit-",
+              "mitkommen",
+              "**Kommst** du **mit**?"
+            ],
+            [
+              "zu-",
+              "zumachen",
+              "Er **macht** die Tür **zu**."
+            ],
+            [
+              "ab-",
+              "abholen",
+              "Ich **hole** dich **ab**."
+            ],
+            [
+              "zurück-",
+              "zurückkommen",
+              "Sie **kommt** morgen **zurück**."
+            ],
+            [
+              "fern-",
+              "fernsehen",
+              "Ihr **seht** am Abend **fern**."
+            ]
           ]
         }
       },
@@ -203,20 +755,101 @@
           "de": "Mit Modalverben und im Perfekt"
         },
         "body": {
-          "en": "With a modal verb the separable verb stays together and goes to the end as an infinitive: `Ich muss morgen früh aufstehen.`, `Kannst du mich abholen?`\n\nIn the Partizip II, `-ge-` goes between the prefix and the verb, and it is all one word: `aufgestanden`, `eingekauft`, `angerufen`. Verbs with `be-`, `ver-` or `er-` get no `ge-` at all: `bezahlt`, `verstanden`.",
-          "fa": "با فعل مودال، فعل جداشدنی جدا نمی‌شود و به‌صورت مصدر به آخر جمله می‌رود: `Ich muss morgen früh aufstehen.`، `Kannst du mich abholen?`\n\nدر اسم مفعول (Partizip II)، `-ge-` بین پیشوند و فعل می‌آید و همه یک کلمه است: `aufgestanden`، `eingekauft`، `angerufen`. فعل‌هایی که `be-`، `ver-` یا `er-` دارند اصلاً `ge-` نمی‌گیرند: `bezahlt`، `verstanden`.",
-          "de": "Mit einem Modalverb bleibt das trennbare Verb zusammen und steht als Infinitiv am Ende: `Ich muss morgen früh aufstehen.`, `Kannst du mich abholen?`\n\nIm Partizip II steht `-ge-` zwischen Präfix und Verb, und alles ist ein Wort: `aufgestanden`, `eingekauft`, `angerufen`. Verben mit `be-`, `ver-` oder `er-` bekommen gar kein `ge-`: `bezahlt`, `verstanden`."
+          "en": "With a modal verb the separable verb stays together and goes to the end as an infinitive: `Ich muss morgen früh aufstehen.`, `Kannst du mich abholen?`\n\nIn the Partizip II, `ge` goes between the prefix and the verb, and it is all one word: `aufgestanden`, `eingekauft`, `angerufen`. Verbs of movement and change still take `sein`: `Der Zug ist angekommen.` Verbs with `be-`, `ver-` or `er-` get no `ge-` at all: `bezahlt`, `verstanden`.",
+          "fa": "با فعل مودال، فعل جداشدنی جدا نمی‌شود و به‌صورت مصدر به آخر جمله می‌رود: `Ich muss morgen früh aufstehen.`، `Kannst du mich abholen?`\n\nدر اسم مفعول (Partizip II)، `ge` بین پیشوند و فعل می‌آید و همه یک کلمه است: `aufgestanden`، `eingekauft`، `angerufen`. فعل‌های حرکت و تغییر حالت اینجا هم با `sein` می‌آیند: `Der Zug ist angekommen.` فعل‌هایی که `be-`، `ver-` یا `er-` دارند اصلاً `ge-` نمی‌گیرند: `bezahlt`، `verstanden`.",
+          "de": "Mit einem Modalverb bleibt das trennbare Verb zusammen und steht als Infinitiv am Ende: `Ich muss morgen früh aufstehen.`, `Kannst du mich abholen?`\n\nIm Partizip II steht `ge` zwischen Präfix und Verb, und alles ist ein Wort: `aufgestanden`, `eingekauft`, `angerufen`. Verben der Bewegung und der Veränderung haben auch hier `sein`: `Der Zug ist angekommen.` Verben mit `be-`, `ver-` oder `er-` bekommen gar kein `ge-`: `bezahlt`, `verstanden`."
         },
         "table": {
-          "headers": ["gloss:infinitive", "gloss:auxiliary", "gloss:partizip2"],
+          "headers": [
+            "gloss:infinitive",
+            "gloss:auxiliary",
+            "gloss:partizip2"
+          ],
           "rows": [
-            ["aufstehen", "sein", "auf**ge**standen"],
-            ["ankommen", "sein", "an**ge**kommen"],
-            ["mitkommen", "sein", "mit**ge**kommen"],
-            ["einkaufen", "haben", "ein**ge**kauft"],
-            ["anrufen", "haben", "an**ge**rufen"],
-            ["abholen", "haben", "ab**ge**holt"],
-            ["fernsehen", "haben", "fern**ge**sehen"]
+            [
+              "aufstehen",
+              "sein",
+              "auf**ge**standen"
+            ],
+            [
+              "ankommen",
+              "sein",
+              "an**ge**kommen"
+            ],
+            [
+              "mitkommen",
+              "sein",
+              "mit**ge**kommen"
+            ],
+            [
+              "einkaufen",
+              "haben",
+              "ein**ge**kauft"
+            ],
+            [
+              "anrufen",
+              "haben",
+              "an**ge**rufen"
+            ],
+            [
+              "abholen",
+              "haben",
+              "ab**ge**holt"
+            ],
+            [
+              "einladen",
+              "haben",
+              "ein**ge**laden"
+            ],
+            [
+              "fernsehen",
+              "haben",
+              "fern**ge**sehen"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "Imperative and weil-clauses: one verb, every pattern",
+          "fa": "امری و جمله‌ی weil: یک فعل در همه‌ی الگوها",
+          "de": "Imperativ und weil-Sätze: ein Verb, alle Muster"
+        },
+        "body": {
+          "en": "In the **imperative** the verb comes first and the prefix still goes to the end: `Steh auf!`, `Ruf mich an!`, `Kommen Sie bitte mit!`\n\nAfter `weil` the conjugated verb goes to the end of its clause. There the prefix and the verb meet again and are written as **one word**: `Ich bin müde, weil ich jeden Tag um sechs Uhr aufstehe.`\n\nRule of thumb: if the verb is at the very end of the clause, it is one word; if it is in position 1 or 2, the prefix is separated. The table shows `anrufen` in every pattern.",
+          "fa": "در **امری** فعل اول می‌آید و پیشوند باز هم به آخر جمله می‌رود: `Steh auf!`، `Ruf mich an!`، `Kommen Sie bitte mit!`\n\nبعد از `weil` فعل صرف‌شده به آخرِ جمله‌ی خودش می‌رود. آن‌جا پیشوند و فعل دوباره به هم می‌رسند و **سرهم** نوشته می‌شوند: `Ich bin müde, weil ich jeden Tag um sechs Uhr aufstehe.`\n\nقاعده‌ی سرانگشتی: اگر فعل در آخرِ جمله باشد، یک کلمه است؛ اگر در جایگاه اول یا دوم باشد، پیشوند جدا می‌شود. جدول، `anrufen` را در همه‌ی الگوها نشان می‌دهد.",
+          "de": "Im **Imperativ** steht das Verb am Anfang, und das Präfix steht trotzdem am Ende: `Steh auf!`, `Ruf mich an!`, `Kommen Sie bitte mit!`\n\nNach `weil` steht das konjugierte Verb am Ende seines Satzes. Dort treffen sich Präfix und Verb wieder und werden **zusammen** geschrieben: `Ich bin müde, weil ich jeden Tag um sechs Uhr aufstehe.`\n\nFaustregel: Steht das Verb ganz am Ende des Satzes, ist es ein Wort; steht es auf Position 1 oder 2, wird das Präfix getrennt. Die Tabelle zeigt `anrufen` in allen Mustern."
+        },
+        "table": {
+          "headers": [
+            "gloss:pattern",
+            "gloss:example"
+          ],
+          "rows": [
+            [
+              "gloss:main-clause",
+              "Ich **rufe** dich heute **an**."
+            ],
+            [
+              "gloss:yes-no-question",
+              "**Rufst** du mich morgen **an**?"
+            ],
+            [
+              "gloss:imperative",
+              "**Ruf** mich bitte **an**!"
+            ],
+            [
+              "gloss:modal-verb",
+              "Ich muss dich **anrufen**."
+            ],
+            [
+              "gloss:perfekt",
+              "Ich habe dich **angerufen**."
+            ],
+            [
+              "weil",
+              "Ich bin froh, weil du mich **anrufst**."
+            ]
           ]
         }
       }
@@ -226,37 +859,243 @@
         "de": "Ich stehe jeden Tag um sieben Uhr auf.",
         "en": "I get up at seven o'clock every day.",
         "fa": "من هر روز ساعت هفت بیدار می‌شوم.",
-        "highlight": ["stehe", "auf"]
+        "highlight": [
+          "stehe",
+          "auf"
+        ],
+        "note": {
+          "en": "`stehe` is in position 2, the prefix `auf` at the very end.",
+          "fa": "`stehe` در جایگاه دوم است و پیشوند `auf` در آخرِ جمله.",
+          "de": "`stehe` steht auf Position 2, das Präfix `auf` ganz am Ende."
+        }
       },
       {
         "de": "Wir kaufen am Samstag im Supermarkt ein.",
         "en": "We do the shopping at the supermarket on Saturday.",
         "fa": "ما شنبه در سوپرمارکت خرید می‌کنیم.",
-        "highlight": ["kaufen", "ein"]
+        "highlight": [
+          "kaufen",
+          "ein"
+        ],
+        "note": {
+          "en": "Everything else (time, place) goes between `kaufen` and `ein`.",
+          "fa": "بقیه‌ی جمله (زمان، مکان) بین `kaufen` و `ein` قرار می‌گیرد.",
+          "de": "Alles andere (Zeit, Ort) steht zwischen `kaufen` und `ein`."
+        }
       },
       {
         "de": "Rufst du mich heute Abend an?",
         "en": "Will you call me this evening?",
         "fa": "امشب به من زنگ می‌زنی؟",
-        "highlight": ["Rufst", "an"]
+        "highlight": [
+          "Rufst",
+          "an"
+        ],
+        "note": {
+          "en": "Yes/no question: the verb comes first, the prefix still goes to the end.",
+          "fa": "پرسش بله/خیر: فعل اول می‌آید و پیشوند باز هم به آخر جمله می‌رود.",
+          "de": "Ja/Nein-Frage: Das Verb steht am Anfang, das Präfix trotzdem am Ende."
+        }
+      },
+      {
+        "de": "Wann holst du die Kinder ab?",
+        "en": "When are you picking up the children?",
+        "fa": "کی دنبال بچه‌ها می‌روی؟",
+        "highlight": [
+          "holst",
+          "ab"
+        ],
+        "note": {
+          "en": "W-question: question word in position 1, `holst` in position 2, `ab` at the end.",
+          "fa": "پرسش با کلمه‌ی پرسشی: کلمه‌ی پرسشی در جایگاه اول، `holst` در جایگاه دوم، `ab` در آخر.",
+          "de": "W-Frage: Fragewort auf Position 1, `holst` auf Position 2, `ab` am Ende."
+        }
+      },
+      {
+        "de": "Heute komme ich nicht mit.",
+        "en": "I'm not coming along today.",
+        "fa": "امروز همراهتان نمی‌آیم.",
+        "highlight": [
+          "komme",
+          "nicht",
+          "mit"
+        ],
+        "note": {
+          "en": "`nicht` stands just before the prefix `mit`.",
+          "fa": "`nicht` درست قبل از پیشوند `mit` می‌آید.",
+          "de": "`nicht` steht direkt vor dem Präfix `mit`."
+        }
+      },
+      {
+        "de": "Mach bitte das Fenster zu!",
+        "en": "Please close the window!",
+        "fa": "لطفاً پنجره را ببند!",
+        "highlight": [
+          "Mach",
+          "zu"
+        ],
+        "note": {
+          "en": "Imperative: the verb comes first, the prefix `zu` goes to the end.",
+          "fa": "امری: فعل اول می‌آید و پیشوند `zu` به آخر جمله می‌رود.",
+          "de": "Imperativ: Das Verb steht am Anfang, das Präfix `zu` am Ende."
+        }
       },
       {
         "de": "Ich muss morgen früh aufstehen.",
         "en": "I have to get up early tomorrow.",
         "fa": "من فردا باید زود بیدار شوم.",
-        "highlight": ["muss", "aufstehen"]
+        "highlight": [
+          "muss",
+          "aufstehen"
+        ],
+        "note": {
+          "en": "With a modal verb, `aufstehen` stays in one piece as an infinitive at the end.",
+          "fa": "با فعل مودال، `aufstehen` به‌صورت مصدر و یکپارچه در آخر جمله می‌ماند.",
+          "de": "Mit einem Modalverb bleibt `aufstehen` als Infinitiv zusammen am Ende."
+        }
+      },
+      {
+        "de": "Er ist müde, weil er um fünf Uhr aufsteht.",
+        "en": "He is tired because he gets up at five o'clock.",
+        "fa": "او خسته است، چون ساعت پنج بیدار می‌شود.",
+        "highlight": [
+          "weil",
+          "aufsteht"
+        ],
+        "note": {
+          "en": "After `weil` the verb goes to the end, so prefix and verb are one word again: `aufsteht`.",
+          "fa": "بعد از `weil` فعل به آخر می‌رود، پس پیشوند و فعل دوباره یک کلمه می‌شوند: `aufsteht`.",
+          "de": "Nach `weil` steht das Verb am Ende, darum sind Präfix und Verb wieder ein Wort: `aufsteht`."
+        }
       },
       {
         "de": "Der Zug ist pünktlich angekommen.",
         "en": "The train arrived on time.",
         "fa": "قطار سر وقت رسید.",
-        "highlight": ["ist", "angekommen"]
+        "highlight": [
+          "ist",
+          "angekommen"
+        ],
+        "note": {
+          "en": "Perfekt: `ge` goes between prefix and stem (`an-ge-kommen`); arriving is movement, so `sein`.",
+          "fa": "ماضی نقلی: `ge` بین پیشوند و ریشه می‌آید (`an-ge-kommen`)؛ رسیدن حرکت است، پس `sein`.",
+          "de": "Perfekt: `ge` steht zwischen Präfix und Stamm (`an-ge-kommen`); Ankommen ist Bewegung, also `sein`."
+        }
       },
       {
         "de": "Gestern habe ich lange ferngesehen.",
         "en": "Yesterday I watched TV for a long time.",
         "fa": "دیروز مدت زیادی تلویزیون تماشا کردم.",
-        "highlight": ["habe", "ferngesehen"]
+        "highlight": [
+          "habe",
+          "ferngesehen"
+        ],
+        "note": {
+          "en": "`fernsehen` → `ferngesehen`, with `haben` because nobody moves from A to B.",
+          "fa": "`fernsehen` ← `ferngesehen`، با `haben`، چون کسی از جایی به جای دیگر نمی‌رود.",
+          "de": "`fernsehen` → `ferngesehen`, mit `haben`, weil sich niemand von A nach B bewegt."
+        }
+      }
+    ],
+    "exceptions": [
+      {
+        "title": {
+          "en": "Don't keep the prefix on the verb",
+          "fa": "پیشوند را به فعل نچسبان",
+          "de": "Das Präfix nicht am Verb lassen"
+        },
+        "body": {
+          "en": "In Persian the parts of a compound verb stay together. In a German main clause a separable verb splits: the verb is in position 2, the prefix at the very end.",
+          "fa": "در فارسی بخش‌های فعل مرکب کنار هم می‌مانند. در جمله‌ی اصلیِ آلمانی فعل جداشدنی از هم جدا می‌شود: فعل در جایگاه دوم، پیشوند در آخرِ جمله.",
+          "de": "Im Persischen bleiben die Teile eines zusammengesetzten Verbs zusammen. Im deutschen Hauptsatz wird ein trennbares Verb getrennt: das Verb auf Position 2, das Präfix ganz am Ende."
+        },
+        "wrong": "Ich aufstehe um sieben Uhr.",
+        "right": "Ich stehe um sieben Uhr auf."
+      },
+      {
+        "title": {
+          "en": "Don't forget the prefix at the end",
+          "fa": "پیشوندِ آخر جمله را فراموش نکن",
+          "de": "Das Präfix am Ende nicht vergessen"
+        },
+        "body": {
+          "en": "In a long sentence the prefix is far away and easy to forget. But without it the meaning changes or the sentence makes no sense: `Der Zug kommt.` (is coming) vs `Der Zug kommt um acht Uhr an.` (arrives).",
+          "fa": "در جمله‌ی بلند پیشوند خیلی دور است و راحت فراموش می‌شود. ولی بدون آن معنا عوض می‌شود یا جمله بی‌معنا می‌شود: `Der Zug kommt.` (می‌آید) در برابر `Der Zug kommt um acht Uhr an.` (می‌رسد).",
+          "de": "In einem langen Satz ist das Präfix weit weg und schnell vergessen. Ohne Präfix ändert sich aber die Bedeutung, oder der Satz ergibt keinen Sinn: `Der Zug kommt.` gegenüber `Der Zug kommt um acht Uhr an.`"
+        },
+        "wrong": "Ich rufe dich morgen Nachmittag.",
+        "right": "Ich rufe dich morgen Nachmittag an."
+      },
+      {
+        "title": {
+          "en": "be-, ver-, er-, ent-, ge- never split",
+          "fa": "be-، ver-، er-، ent-، ge- هیچ‌وقت جدا نمی‌شوند",
+          "de": "be-, ver-, er-, ent-, ge- trennt man nie"
+        },
+        "body": {
+          "en": "These prefixes are unstressed and always stay on the verb. In the Perfekt these verbs have no `ge-` at all: `verstanden`, `bezahlt`, `erzählt`.",
+          "fa": "این پیشوندها تکیه ندارند و همیشه به فعل چسبیده می‌مانند. در ماضی نقلی هم این فعل‌ها اصلاً `ge-` نمی‌گیرند: `verstanden`، `bezahlt`، `erzählt`.",
+          "de": "Diese Präfixe sind unbetont und bleiben immer am Verb. Im Perfekt haben diese Verben gar kein `ge-`: `verstanden`, `bezahlt`, `erzählt`."
+        },
+        "wrong": "Ich stehe dich nicht ver.",
+        "right": "Ich verstehe dich nicht."
+      },
+      {
+        "title": {
+          "en": "Partizip II: ge after the prefix",
+          "fa": "اسم مفعول: ge بعد از پیشوند",
+          "de": "Partizip II: ge nach dem Präfix"
+        },
+        "body": {
+          "en": "`ge` does not go in front of the whole verb but after the prefix: `an-ge-rufen`, `ein-ge-kauft`, `ab-ge-holt`.",
+          "fa": "`ge` اول کل فعل نمی‌آید، بلکه بعد از پیشوند: `an-ge-rufen`، `ein-ge-kauft`، `ab-ge-holt`.",
+          "de": "`ge` steht nicht vor dem ganzen Verb, sondern nach dem Präfix: `an-ge-rufen`, `ein-ge-kauft`, `ab-ge-holt`."
+        },
+        "wrong": "Ich habe dich geanrufen.",
+        "right": "Ich habe dich angerufen."
+      },
+      {
+        "title": {
+          "en": "At the end it is one word",
+          "fa": "در آخر جمله یک کلمه است",
+          "de": "Am Ende ist es ein Wort"
+        },
+        "body": {
+          "en": "When the verb stands at the end – after a modal verb or in a `weil`-clause – prefix and verb are written together: `Ich muss aufstehen.`, `…, weil ich früh aufstehe.`",
+          "fa": "وقتی فعل در آخر جمله است (بعد از فعل مودال یا در جمله‌ی `weil`)، پیشوند و فعل سرهم نوشته می‌شوند: `Ich muss aufstehen.`، `…, weil ich früh aufstehe.`",
+          "de": "Wenn das Verb am Ende steht – nach einem Modalverb oder im `weil`-Satz –, schreibt man Präfix und Verb zusammen: `Ich muss aufstehen.`, `…, weil ich früh aufstehe.`"
+        },
+        "wrong": "Ich bin müde, weil ich um sechs Uhr stehe auf.",
+        "right": "Ich bin müde, weil ich um sechs Uhr aufstehe."
+      }
+    ],
+    "regional": [
+      {
+        "region": "AT",
+        "title": {
+          "en": "Same grammar; shops sperren auf and zu",
+          "fa": "دستور یکسان؛ مغازه‌ها sperren auf و zu",
+          "de": "Gleiche Grammatik; Geschäfte sperren auf und zu"
+        },
+        "body": {
+          "en": "Separable verbs work exactly the same in Austria. A typical Austrian pair: shops `sperren auf` (open) and `sperren zu` (close), from `aufsperren` and `zusperren`. This is **standard Austrian German**, fine in writing and in the ÖSD exam. In Germany you hear `macht auf` / `macht zu`, which Austrians understand and use too. It is still a separable verb: `Das Geschäft sperrt um 9 Uhr auf.`, Perfekt `hat zugesperrt`.",
+          "fa": "فعل‌های جداشدنی در اتریش دقیقاً همین‌طور کار می‌کنند. یک جفت فعل اتریشیِ رایج: مغازه‌ها `sperren auf` (باز می‌کنند) و `sperren zu` (می‌بندند)، از `aufsperren` و `zusperren`. این **آلمانیِ معیارِ اتریشی** است و در نوشتن و آزمون ÖSD هم درست است. در آلمان `macht auf` / `macht zu` می‌شنوی که اتریشی‌ها هم می‌فهمند و به کار می‌برند. این هم فعل جداشدنی است: `Das Geschäft sperrt um 9 Uhr auf.`، ماضی نقلی: `hat zugesperrt`.",
+          "de": "Trennbare Verben funktionieren in Österreich genauso. Ein typisch österreichisches Paar: Geschäfte `sperren auf` und `sperren zu`, von `aufsperren` und `zusperren`. Das ist **österreichisches Standarddeutsch**, also auch schriftlich und in der ÖSD-Prüfung richtig. In Deutschland hörst du `macht auf` / `macht zu`, das man in Österreich auch versteht und benutzt. Es bleibt ein trennbares Verb: `Das Geschäft sperrt um 9 Uhr auf.`, Perfekt `hat zugesperrt`."
+        },
+        "pairs": [
+          {
+            "germany": "Der Supermarkt macht um acht Uhr auf.",
+            "regional": "Der Supermarkt sperrt um acht Uhr auf."
+          },
+          {
+            "germany": "Wann macht die Apotheke zu?",
+            "regional": "Wann sperrt die Apotheke zu?"
+          },
+          {
+            "germany": "Die Bäckerei hat schon zugemacht.",
+            "regional": "Die Bäckerei hat schon zugesperrt."
+          }
+        ]
       }
     ],
     "exerciseIds": [

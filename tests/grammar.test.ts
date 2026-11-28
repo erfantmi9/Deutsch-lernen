@@ -39,7 +39,9 @@ function makeLesson(overrides: Partial<GrammarLesson> = {}): GrammarLesson {
       { heading: i3, body: i3 },
       { heading: i3, body: i3, table: { headers: ["gloss:case", "x"], rows: [["gloss:nominative", "der"]] } },
     ],
-    examples: ["a", "b", "c", "d"].map((x) => ({ de: `Das ist ${x}.`, en: "x", fa: "ی", highlight: [x] })),
+    examples: ["a", "b", "c", "d", "e", "f", "g", "h"].map((x) => ({ de: `Das ist ${x}.`, en: "x", fa: "ی", highlight: [x], note: i3 })),
+    exceptions: [1, 2, 3].map(() => ({ title: i3, body: i3 })),
+    regional: [{ region: "AT", title: i3, body: i3, pairs: [{ germany: "Januar", regional: "Jänner" }] }],
     exerciseIds: Array.from({ length: 8 }, (_, i) => `t-0${i + 1}`),
     ...overrides,
   };
@@ -100,16 +102,27 @@ describe("checkGrammarData", () => {
   it("passes a consistent data set", () => {
     expect(errors([makeLesson()], makeExercises())).toEqual([]);
   });
-  it("requires at least 8 exercises, 4 examples and 2-3 sections", () => {
+  it("requires 8+ exercises, 8+ examples, 2-5 sections, 3+ exceptions and a regional note", () => {
     const lesson = makeLesson({
       exerciseIds: ["t-01"],
       examples: [],
       sections: [{ heading: i3, body: i3 }],
+      exceptions: [],
+      regional: undefined,
     });
     const messages = errors([lesson], makeExercises(1)).map((p) => p.problem.message);
     expect(messages.some((m) => m.includes("at least 8 exercises"))).toBe(true);
-    expect(messages.some((m) => m.includes("at least 4 examples"))).toBe(true);
-    expect(messages.some((m) => m.includes("2-3 sections"))).toBe(true);
+    expect(messages.some((m) => m.includes("at least 8 examples"))).toBe(true);
+    expect(messages.some((m) => m.includes("2-5 sections"))).toBe(true);
+    expect(messages.some((m) => m.includes("at least 3 exceptions"))).toBe(true);
+    expect(messages.some((m) => m.includes("regional note"))).toBe(true);
+  });
+  it("rejects a half wrong/right pair and an unknown region", () => {
+    const base = makeLesson();
+    expect(GrammarLessonSchema.safeParse({ ...base, exceptions: [{ title: i3, body: i3, wrong: "x" }] }).success).toBe(false);
+    expect(GrammarLessonSchema.safeParse({ ...base, regional: [{ region: "LI", title: i3, body: i3 }] }).success).toBe(false);
+    // Only Germany vs. Austria: Swiss notes are not part of the course.
+    expect(GrammarLessonSchema.safeParse({ ...base, regional: [{ region: "CH", title: i3, body: i3 }] }).success).toBe(false);
   });
   it("flags unknown, foreign and unlisted exercises", () => {
     const lesson = makeLesson({ exerciseIds: [...makeLesson().exerciseIds.slice(0, 7), "missing"] });
@@ -170,12 +183,14 @@ describe("shipped grammar data", () => {
   it("has no validation errors or warnings", () => {
     expect(checkGrammarData(grammarLessons, grammarExercises, glossary)).toEqual([]);
   });
-  it("gives every lesson 8+ exercises, 4+ examples and 2-3 sections", () => {
+  it("gives every lesson 8+ exercises, 8+ examples, 2-5 sections, 3+ exceptions and a regional note", () => {
     for (const l of grammarLessons) {
       expect(getLessonExercises(l).length).toBeGreaterThanOrEqual(8);
-      expect(l.examples.length).toBeGreaterThanOrEqual(4);
+      expect(l.examples.length).toBeGreaterThanOrEqual(8);
       expect(l.sections.length).toBeGreaterThanOrEqual(2);
-      expect(l.sections.length).toBeLessThanOrEqual(3);
+      expect(l.sections.length).toBeLessThanOrEqual(5);
+      expect(l.exceptions?.length ?? 0).toBeGreaterThanOrEqual(3);
+      expect(l.regional?.length ?? 0).toBeGreaterThanOrEqual(1);
     }
   });
   it("uses all three exercise types", () => {

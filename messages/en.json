@@ -228,6 +228,29 @@
       "essential": "Essential",
       "common": "Common",
       "useful": "Good to know"
+    },
+    "needsPractice": "Needs practice",
+    "filterTitles": {
+      "usage": "Level",
+      "type": "Type",
+      "topic": "Topic"
+    },
+    "clearFilters": "Clear filters",
+    "verbCount": "{count, plural, one {# verb} other {# verbs}}",
+    "usageGroups": {
+      "essential": "You need these in almost every sentence. Start here.",
+      "common": "Frequent in everyday talk and in the A1 exam.",
+      "useful": "Learn these last, once the basics feel easy."
+    },
+    "tips": {
+      "separable": "<de>{prefix}</de> moves to the end of the sentence",
+      "stemChange": "Vowel change <de>{change}</de> in the du and er forms",
+      "stemChangeSg": "Vowel change <de>{change}</de> in ich, du and er",
+      "sein": "Perfekt with <de>sein</de>, not <de>haben</de>",
+      "modal": "The second verb goes to the end as an infinitive",
+      "reflexive": "Always with <de>mich, dich, sich …</de>",
+      "irregular": "Irregular Partizip: <de>{partizip}</de>",
+      "regular": "Follows the regular pattern"
     }
   },
   "Dialogues": {
@@ -519,7 +542,17 @@
       "prepositions": "Prepositions",
       "sentences": "Sentences & questions"
     },
-    "groupCount": "{count, plural, one {# lesson} other {# lessons}}"
+    "groupCount": "{count, plural, one {# lesson} other {# lessons}}",
+    "exceptions": "Exceptions and common traps",
+    "exceptionsIntro": "Where the rule bends, and the mistakes learners make most.",
+    "regional": "German in Austria",
+    "regionalIntro": "Standard German is understood everywhere, but this is what you will hear differently in Austria.",
+    "regions": {
+      "DE": "Germany",
+      "AT": "Austria"
+    },
+    "wrongForm": "Wrong",
+    "rightForm": "Right"
   },
   "Sentences": {
     "loading": "Loading…",

@@ -31,7 +31,7 @@ npm run build
 | Adjectives, adverbs, prepositions, phrases | `data/vocab/a1/{adjectives,adverbs,prepositions,phrases}.json` | `lib/schemas/vocabExtended.ts` | see `data/vocab/README.md` |
 | Verbs | `data/verbs/a1.json` | `lib/schemas/verb.ts` | every form written out, never computed |
 | Sentences (word order) | `data/sentences/*.json` | `lib/schemas/sentence.ts` | the validator checks the word list is a permutation of the answer |
-| Grammar lessons | `data/grammar/lessons*.json` | `lib/schemas/grammar.ts` | sections, tables, examples |
+| Grammar lessons | `data/grammar/lessons*.json` | `lib/schemas/grammar.ts` | 2–5 sections, 8+ examples with a `note`, 3+ `exceptions`, 1+ `regional` note (Austria vs. Germany only, no Switzerland: only real, well-known differences; say whether it is standard or dialect) |
 | Grammar exercises | `data/grammar/exercises/*.json` | same | every lesson lists its `exerciseIds` |
 | Glossary | `data/glossary.json` | same | grammar terms in 3 languages |
 | Numbers, ordinals, calendar | `data/numbers/*.json` | `lib/schemas/numbers.ts` | cross-checked against `lib/numbers.ts` |

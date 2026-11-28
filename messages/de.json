@@ -228,6 +228,29 @@
       "essential": "Unverzichtbar",
       "common": "Häufig",
       "useful": "Gut zu wissen"
+    },
+    "needsPractice": "Üben",
+    "filterTitles": {
+      "usage": "Stufe",
+      "type": "Art",
+      "topic": "Thema"
+    },
+    "clearFilters": "Filter zurücksetzen",
+    "verbCount": "{count, plural, one {# Verb} other {# Verben}}",
+    "usageGroups": {
+      "essential": "Die brauchst du in fast jedem Satz. Fang hier an.",
+      "common": "Häufig im Alltag und in der A1-Prüfung.",
+      "useful": "Gut zu wissen. Lern sie zuletzt."
+    },
+    "tips": {
+      "separable": "<de>{prefix}</de> steht am Satzende",
+      "stemChange": "Vokalwechsel <de>{change}</de> bei du und er",
+      "stemChangeSg": "Vokalwechsel <de>{change}</de> bei ich, du und er",
+      "sein": "Perfekt mit <de>sein</de>, nicht mit <de>haben</de>",
+      "modal": "Das zweite Verb steht im Infinitiv am Ende",
+      "reflexive": "Immer mit <de>mich, dich, sich …</de>",
+      "irregular": "Unregelmäßiges Partizip: <de>{partizip}</de>",
+      "regular": "Folgt dem regelmäßigen Muster"
     }
   },
   "Dialogues": {
@@ -519,7 +542,17 @@
       "prepositions": "Präpositionen",
       "sentences": "Sätze & Fragen"
     },
-    "groupCount": "{count, plural, one {# Lektion} other {# Lektionen}}"
+    "groupCount": "{count, plural, one {# Lektion} other {# Lektionen}}",
+    "exceptions": "Ausnahmen und typische Fehler",
+    "exceptionsIntro": "Wo die Regel nicht ganz passt, und die häufigsten Fehler.",
+    "regional": "Deutsch in Österreich",
+    "regionalIntro": "Hochdeutsch versteht man überall, aber das hörst du in Österreich anders.",
+    "regions": {
+      "DE": "Deutschland",
+      "AT": "Österreich"
+    },
+    "wrongForm": "Falsch",
+    "rightForm": "Richtig"
   },
   "Sentences": {
     "loading": "Lädt…",

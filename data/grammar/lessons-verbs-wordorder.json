@@ -21,18 +21,54 @@
           "de": "du, ihr und Sie"
         },
         "body": {
-          "en": "- **du**: the verb stem without an ending: `Komm!`, `Mach!`, `Lern!`\n- **ihr**: the same as the present tense, without `ihr`: `Kommt!`, `Macht!`\n- **Sie**: the infinitive, then `Sie`: `Kommen Sie!`, `Machen Sie!`\n\nWhen the stem ends in -t or -d, the du-form adds an -e: `Warte!`, `Arbeite!`. A separable prefix goes to the end: `Steh auf!`, `Steht auf!`, `Stehen Sie auf!`",
-          "fa": "- **du**: ریشه‌ی فعل بدون پایانه: `Komm!`، `Mach!`، `Lern!`\n- **ihr**: مثل زمان حال، اما بدون `ihr`: `Kommt!`، `Macht!`\n- **Sie**: مصدر و بعد `Sie`: `Kommen Sie!`، `Machen Sie!`\n\nوقتی ریشه به t یا d ختم می‌شود، شکل du یک e- می‌گیرد: `Warte!`، `Arbeite!`. پیشوند جداشدنی به آخر جمله می‌رود: `Steh auf!`، `Steht auf!`، `Stehen Sie auf!`",
-          "de": "- **du**: der Verbstamm ohne Endung: `Komm!`, `Mach!`, `Lern!`\n- **ihr**: wie im Präsens, aber ohne `ihr`: `Kommt!`, `Macht!`\n- **Sie**: der Infinitiv, dann `Sie`: `Kommen Sie!`, `Machen Sie!`\n\nEndet der Stamm auf -t oder -d, bekommt die du-Form ein -e: `Warte!`, `Arbeite!`. Ein trennbares Präfix steht am Ende: `Steh auf!`, `Steht auf!`, `Stehen Sie auf!`"
+          "en": "- **du**: the verb stem without an ending and without `du`: `Komm!`, `Mach!`, `Lern!`\n- **ihr**: the ihr-form of the present tense, without `ihr`: `Kommt!`, `Macht!`\n- **Sie**: the infinitive, then `Sie`: `Kommen Sie!`, `Machen Sie!` Here `Sie` is never left out.\n\nWhen the stem ends in -t or -d, the du-form adds an -e: `Warte!`, `Arbeite!`, `Antworte!`. A separable prefix goes to the end: `Steh auf!`, `Steht auf!`, `Stehen Sie auf!`",
+          "fa": "- **du**: ریشه‌ی فعل بدون پایانه و بدون `du`: `Komm!`، `Mach!`، `Lern!`\n- **ihr**: شکل ihr در زمان حال، اما بدون `ihr`: `Kommt!`، `Macht!`\n- **Sie**: مصدر و بعد `Sie`: `Kommen Sie!`، `Machen Sie!` اینجا `Sie` هیچ‌وقت حذف نمی‌شود.\n\nوقتی ریشه به t یا d ختم می‌شود، شکل du یک e- می‌گیرد: `Warte!`، `Arbeite!`، `Antworte!`. پیشوند جداشدنی به آخر جمله می‌رود: `Steh auf!`، `Steht auf!`، `Stehen Sie auf!`",
+          "de": "- **du**: der Verbstamm ohne Endung und ohne `du`: `Komm!`, `Mach!`, `Lern!`\n- **ihr**: die ihr-Form im Präsens, aber ohne `ihr`: `Kommt!`, `Macht!`\n- **Sie**: der Infinitiv, dann `Sie`: `Kommen Sie!`, `Machen Sie!` Das `Sie` fällt hier nie weg.\n\nEndet der Stamm auf -t oder -d, bekommt die du-Form ein -e: `Warte!`, `Arbeite!`, `Antworte!`. Ein trennbares Präfix steht am Ende: `Steh auf!`, `Steht auf!`, `Stehen Sie auf!`"
         },
         "table": {
-          "headers": ["gloss:verb", "du", "ihr", "Sie"],
+          "headers": [
+            "gloss:verb",
+            "du",
+            "ihr",
+            "Sie"
+          ],
           "rows": [
-            ["kommen", "Komm!", "Kommt!", "Kommen Sie!"],
-            ["machen", "Mach!", "Macht!", "Machen Sie!"],
-            ["lernen", "Lern!", "Lernt!", "Lernen Sie!"],
-            ["warten", "Warte!", "Wartet!", "Warten Sie!"],
-            ["aufstehen", "Steh auf!", "Steht auf!", "Stehen Sie auf!"]
+            [
+              "kommen",
+              "Komm!",
+              "Kommt!",
+              "Kommen Sie!"
+            ],
+            [
+              "machen",
+              "Mach!",
+              "Macht!",
+              "Machen Sie!"
+            ],
+            [
+              "lernen",
+              "Lern!",
+              "Lernt!",
+              "Lernen Sie!"
+            ],
+            [
+              "warten",
+              "Wart**e**!",
+              "Wartet!",
+              "Warten Sie!"
+            ],
+            [
+              "arbeiten",
+              "Arbeit**e**!",
+              "Arbeitet!",
+              "Arbeiten Sie!"
+            ],
+            [
+              "aufstehen",
+              "Steh **auf**!",
+              "Steht **auf**!",
+              "Stehen Sie **auf**!"
+            ]
           ]
         }
       },
@@ -43,18 +79,100 @@
           "de": "Verben, die sich verändern"
         },
         "body": {
-          "en": "Verbs with a stem change e → i or e → ie also change in the du-form: `Sprich!`, `Iss!`, `Lies!`, `Nimm!`. Verbs with a → ä do not change: `Fahr!`, `Schlaf!`.\n\n`sein` is irregular in all three forms: `Sei!`, `Seid!`, `Seien Sie!`",
-          "fa": "فعل‌هایی که تغییر ریشه‌ی e ← i یا e ← ie دارند، در شکل du هم تغییر می‌کنند: `Sprich!`، `Iss!`، `Lies!`، `Nimm!`. فعل‌هایی که a ← ä دارند تغییر نمی‌کنند: `Fahr!`، `Schlaf!`.\n\n`sein` در هر سه شکل بی‌قاعده است: `Sei!`، `Seid!`، `Seien Sie!`",
-          "de": "Verben mit Stammwechsel e → i oder e → ie verändern sich auch in der du-Form: `Sprich!`, `Iss!`, `Lies!`, `Nimm!`. Verben mit a → ä verändern sich nicht: `Fahr!`, `Schlaf!`.\n\n`sein` ist in allen drei Formen unregelmäßig: `Sei!`, `Seid!`, `Seien Sie!`"
+          "en": "Verbs with a stem change e → i or e → ie also change in the du-form, and they never take an -e: `Sprich!`, `Iss!`, `Lies!`, `Nimm!`, `Gib!`. Verbs with a → ä keep their a: `Fahr!`, `Schlaf!`.\n\n`sein` is irregular in all three forms: `Sei!`, `Seid!`, `Seien Sie!`. `haben` is regular: `Hab keine Angst!`",
+          "fa": "فعل‌هایی که تغییر ریشه‌ی e ← i یا e ← ie دارند، در شکل du هم تغییر می‌کنند و هیچ‌وقت e- نمی‌گیرند: `Sprich!`، `Iss!`، `Lies!`، `Nimm!`، `Gib!`. فعل‌هایی که a ← ä دارند، همان a را نگه می‌دارند: `Fahr!`، `Schlaf!`.\n\n`sein` در هر سه شکل بی‌قاعده است: `Sei!`، `Seid!`، `Seien Sie!`. `haben` باقاعده است: `Hab keine Angst!`",
+          "de": "Verben mit Stammwechsel e → i oder e → ie verändern sich auch in der du-Form und bekommen nie ein -e: `Sprich!`, `Iss!`, `Lies!`, `Nimm!`, `Gib!`. Verben mit a → ä behalten ihr a: `Fahr!`, `Schlaf!`.\n\n`sein` ist in allen drei Formen unregelmäßig: `Sei!`, `Seid!`, `Seien Sie!`. `haben` ist regelmäßig: `Hab keine Angst!`"
         },
         "table": {
-          "headers": ["gloss:verb", "du", "ihr", "Sie"],
+          "headers": [
+            "gloss:verb",
+            "du",
+            "ihr",
+            "Sie"
+          ],
           "rows": [
-            ["sprechen", "**Sprich**!", "Sprecht!", "Sprechen Sie!"],
-            ["essen", "**Iss**!", "Esst!", "Essen Sie!"],
-            ["lesen", "**Lies**!", "Lest!", "Lesen Sie!"],
-            ["fahren", "Fahr!", "Fahrt!", "Fahren Sie!"],
-            ["sein", "**Sei**!", "**Seid**!", "**Seien** Sie!"]
+            [
+              "sprechen",
+              "**Sprich**!",
+              "Sprecht!",
+              "Sprechen Sie!"
+            ],
+            [
+              "essen",
+              "**Iss**!",
+              "Esst!",
+              "Essen Sie!"
+            ],
+            [
+              "lesen",
+              "**Lies**!",
+              "Lest!",
+              "Lesen Sie!"
+            ],
+            [
+              "nehmen",
+              "**Nimm**!",
+              "Nehmt!",
+              "Nehmen Sie!"
+            ],
+            [
+              "geben",
+              "**Gib**!",
+              "Gebt!",
+              "Geben Sie!"
+            ],
+            [
+              "fahren",
+              "Fahr!",
+              "Fahrt!",
+              "Fahren Sie!"
+            ],
+            [
+              "sein",
+              "**Sei**!",
+              "**Seid**!",
+              "**Seien** Sie!"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "Where the words go",
+          "fa": "کلمه‌ها کجا می‌روند؟",
+          "de": "Wo die Wörter stehen"
+        },
+        "body": {
+          "en": "The imperative verb stands **first**. In the Sie-form `Sie` follows directly. Then comes the rest of the sentence, and a separable prefix closes it, as in any sentence.\n\nNegation sits in the middle, as usual: `Fahr nicht so schnell!`, `Mach keinen Lärm!`\n\nAt the end you can write `!` or `.`: a friendly request often ends with a full stop.",
+          "fa": "فعل امر **اول** جمله می‌آید. در شکل Sie، کلمه‌ی `Sie` بلافاصله بعد از آن می‌آید. بعد بقیه‌ی جمله می‌آید و پیشوند جداشدنی، مثل هر جمله‌ی دیگری، جمله را می‌بندد.\n\nنفی مثل همیشه وسط جمله است: `Fahr nicht so schnell!`، `Mach keinen Lärm!`\n\nآخر جمله می‌توانی `!` یا `.` بگذاری: یک درخواست دوستانه اغلب با نقطه تمام می‌شود.",
+          "de": "Das Imperativ-Verb steht **am Anfang**. In der Sie-Form folgt direkt `Sie`. Danach kommt der Rest des Satzes, und ein trennbares Präfix schließt ihn ab, wie in jedem Satz.\n\nDie Verneinung steht wie immer in der Mitte: `Fahr nicht so schnell!`, `Mach keinen Lärm!`\n\nAm Ende kann `!` oder `.` stehen: Eine freundliche Bitte endet oft mit einem Punkt."
+        },
+        "table": {
+          "headers": [
+            "1",
+            "2",
+            "…",
+            "gloss:prefix"
+          ],
+          "rows": [
+            [
+              "**Mach**",
+              "bitte",
+              "das Fenster",
+              "**zu**!"
+            ],
+            [
+              "**Ruf**",
+              "mich",
+              "morgen",
+              "**an**!"
+            ],
+            [
+              "**Bringen**",
+              "Sie",
+              "bitte Ihren Pass",
+              "**mit**!"
+            ]
           ]
         }
       },
@@ -65,9 +183,21 @@
           "de": "Höflich klingen"
         },
         "body": {
-          "en": "An imperative alone can sound strict. Add `bitte` to make it friendly: `Komm bitte!`, `Sprechen Sie bitte langsam.` Use the Sie-form with people you do not know well.",
-          "fa": "امر به‌تنهایی می‌تواند خشک به نظر برسد. با افزودن `bitte` آن را دوستانه کن: `Komm bitte!`، `Sprechen Sie bitte langsam.` با کسانی که خوب نمی‌شناسی از شکل Sie استفاده کن.",
-          "de": "Ein Imperativ allein kann streng klingen. Mit `bitte` klingt er freundlich: `Komm bitte!`, `Sprechen Sie bitte langsam.` Benutze die Sie-Form bei Personen, die du nicht gut kennst."
+          "en": "An imperative alone can sound strict. Small words make it friendlier:\n\n- `bitte` comes right after the verb (or after `Sie`): `Komm bitte!`, `Sprechen Sie bitte langsam.`\n- `mal` makes it casual and light: `Schau mal!`, `Hör mal!`\n- `doch` turns it into a friendly suggestion: `Komm doch mit!`\n\nUse the Sie-form with people you do not know well. Even more polite is a question instead of an imperative: `Können Sie mir bitte helfen?`",
+          "fa": "امر به‌تنهایی می‌تواند خشک به نظر برسد. چند کلمه‌ی کوچک آن را دوستانه‌تر می‌کند:\n\n- `bitte` درست بعد از فعل (یا بعد از `Sie`) می‌آید: `Komm bitte!`، `Sprechen Sie bitte langsam.`\n- `mal` جمله را خودمانی و سبک می‌کند: `Schau mal!`، `Hör mal!`\n- `doch` آن را به یک پیشنهاد دوستانه تبدیل می‌کند: `Komm doch mit!`\n\nبا کسانی که خوب نمی‌شناسی از شکل Sie استفاده کن. از آن هم مؤدبانه‌تر، پرسیدن به جای امر است: `Können Sie mir bitte helfen?`",
+          "de": "Ein Imperativ allein kann streng klingen. Kleine Wörter machen ihn freundlicher:\n\n- `bitte` steht direkt nach dem Verb (oder nach `Sie`): `Komm bitte!`, `Sprechen Sie bitte langsam.`\n- `mal` macht ihn locker und leicht: `Schau mal!`, `Hör mal!`\n- `doch` macht daraus einen freundlichen Vorschlag: `Komm doch mit!`\n\nBenutze die Sie-Form bei Personen, die du nicht gut kennst. Noch höflicher ist eine Frage statt eines Imperativs: `Können Sie mir bitte helfen?`"
+        }
+      },
+      {
+        "heading": {
+          "en": "Let's … and instructions on signs",
+          "fa": "«بیا… کنیم» و دستورها روی تابلوها",
+          "de": "Lass uns … und Hinweise auf Schildern"
+        },
+        "body": {
+          "en": "- **Let's**: use the wir-form with the verb first: `Gehen wir!`, `Fangen wir an!`, `Machen wir eine Pause!`\n- **Signs, instructions and recipes** often use the infinitive at the end instead of an imperative: `Bitte nicht rauchen.`, `Bitte langsam fahren.`, `Die Zwiebeln klein schneiden.`\n\nThe infinitive form speaks to nobody in particular, so it fits notices for everyone.",
+          "fa": "- **«بیا… کنیم»**: شکل wir را به کار ببر و فعل را اول بگذار: `Gehen wir!`، `Fangen wir an!`، `Machen wir eine Pause!`\n- **تابلوها، راهنماها و دستور پخت‌ها** اغلب به جای امر، مصدر را در آخر جمله می‌آورند: `Bitte nicht rauchen.`، `Bitte langsam fahren.`، `Die Zwiebeln klein schneiden.`\n\nشکل مصدری با شخص خاصی حرف نمی‌زند، پس برای اطلاعیه‌هایی که برای همه است مناسب است.",
+          "de": "- **Lass uns …**: Nimm die wir-Form mit dem Verb am Anfang: `Gehen wir!`, `Fangen wir an!`, `Machen wir eine Pause!`\n- **Schilder, Anleitungen und Rezepte** benutzen oft den Infinitiv am Ende statt eines Imperativs: `Bitte nicht rauchen.`, `Bitte langsam fahren.`, `Die Zwiebeln klein schneiden.`\n\nDie Infinitiv-Form spricht niemanden direkt an, darum passt sie gut für Hinweise an alle."
         }
       }
     ],
@@ -76,43 +206,242 @@
         "de": "Komm bitte!",
         "en": "Please come.",
         "fa": "لطفاً بیا.",
-        "highlight": ["Komm"]
+        "highlight": [
+          "Komm"
+        ],
+        "note": {
+          "en": "du-form: just the stem `komm`, no ending and no `du`; `bitte` follows the verb.",
+          "fa": "شکل du: فقط ریشه‌ی `komm`، بدون پایانه و بدون `du`؛ `bitte` بعد از فعل می‌آید.",
+          "de": "du-Form: nur der Stamm `komm`, ohne Endung und ohne `du`; `bitte` folgt dem Verb."
+        }
       },
       {
         "de": "Macht die Hausaufgaben!",
         "en": "Do your homework! (several people)",
         "fa": "تکلیف‌هایتان را انجام دهید! (چند نفر)",
-        "highlight": ["Macht"]
+        "highlight": [
+          "Macht"
+        ],
+        "note": {
+          "en": "ihr-form: the present-tense form `ihr macht` without `ihr`.",
+          "fa": "شکل ihr: همان `ihr macht` در زمان حال، بدون `ihr`.",
+          "de": "ihr-Form: die Präsensform `ihr macht` ohne `ihr`."
+        }
       },
       {
         "de": "Sprechen Sie bitte langsam.",
         "en": "Please speak slowly. (formal)",
         "fa": "لطفاً آهسته صحبت کنید. (رسمی)",
-        "highlight": ["Sprechen Sie"]
+        "highlight": [
+          "Sprechen Sie"
+        ],
+        "note": {
+          "en": "Sie-form: infinitive + `Sie`; the full stop makes it a calm request.",
+          "fa": "شکل Sie: مصدر + `Sie`؛ نقطه‌ی آخر آن را به یک درخواست آرام تبدیل می‌کند.",
+          "de": "Sie-Form: Infinitiv + `Sie`; der Punkt macht daraus eine ruhige Bitte."
+        }
       },
       {
         "de": "Sei leise!",
         "en": "Be quiet!",
         "fa": "ساکت باش!",
-        "highlight": ["Sei"]
+        "highlight": [
+          "Sei"
+        ],
+        "note": {
+          "en": "`sein` is irregular: the du-form is `Sei!`, not a form of `bist`.",
+          "fa": "`sein` بی‌قاعده است: شکل du می‌شود `Sei!`، نه چیزی شبیه `bist`.",
+          "de": "`sein` ist unregelmäßig: Die du-Form ist `Sei!`, keine Form von `bist`."
+        }
       },
       {
         "de": "Lies den Text.",
         "en": "Read the text.",
         "fa": "متن را بخوان.",
-        "highlight": ["Lies"]
+        "highlight": [
+          "Lies"
+        ],
+        "note": {
+          "en": "`lesen` changes e → ie (`du liest`), so the du-form is `Lies!`, without -e.",
+          "fa": "`lesen` تغییر e ← ie دارد (`du liest`)، پس شکل du می‌شود `Lies!`، بدون e-.",
+          "de": "`lesen` hat e → ie (`du liest`), darum heißt die du-Form `Lies!`, ohne -e."
+        }
       },
       {
         "de": "Steh auf!",
         "en": "Get up!",
         "fa": "بلند شو!",
-        "highlight": ["Steh", "auf"]
+        "highlight": [
+          "Steh",
+          "auf"
+        ],
+        "note": {
+          "en": "Separable verb: `steh` comes first, the prefix `auf` goes to the end.",
+          "fa": "فعل جداشدنی: `steh` اول می‌آید و پیشوند `auf` به آخر می‌رود.",
+          "de": "Trennbares Verb: `steh` steht vorn, das Präfix `auf` am Ende."
+        }
       },
       {
         "de": "Warte hier!",
         "en": "Wait here.",
         "fa": "اینجا صبر کن.",
-        "highlight": ["Warte"]
+        "highlight": [
+          "Warte"
+        ],
+        "note": {
+          "en": "The stem `wart` ends in -t, so the du-form needs an -e: `Warte!`",
+          "fa": "ریشه‌ی `wart` به t ختم می‌شود، پس شکل du یک e- لازم دارد: `Warte!`",
+          "de": "Der Stamm `wart` endet auf -t, darum braucht die du-Form ein -e: `Warte!`"
+        }
+      },
+      {
+        "de": "Ruf mich morgen an!",
+        "en": "Call me tomorrow!",
+        "fa": "فردا به من زنگ بزن!",
+        "highlight": [
+          "Ruf",
+          "an"
+        ],
+        "note": {
+          "en": "`anrufen` is separable: the object `mich` and the time sit between `Ruf` and `an`.",
+          "fa": "`anrufen` جداشدنی است: مفعول `mich` و زمان بین `Ruf` و `an` می‌نشینند.",
+          "de": "`anrufen` ist trennbar: Das Objekt `mich` und die Zeit stehen zwischen `Ruf` und `an`."
+        }
+      },
+      {
+        "de": "Fahr nicht so schnell!",
+        "en": "Don't drive so fast!",
+        "fa": "این‌قدر تند نران!",
+        "highlight": [
+          "Fahr",
+          "nicht"
+        ],
+        "note": {
+          "en": "`fahren` keeps its a (no ä) in the imperative; `nicht` goes in the middle.",
+          "fa": "`fahren` در امر همان a را نگه می‌دارد (بدون ä)؛ `nicht` وسط جمله می‌آید.",
+          "de": "`fahren` behält im Imperativ sein a (kein ä); `nicht` steht in der Mitte."
+        }
+      },
+      {
+        "de": "Gehen wir!",
+        "en": "Let's go!",
+        "fa": "برویم!",
+        "highlight": [
+          "Gehen wir"
+        ],
+        "note": {
+          "en": "For “let's”, use the wir-form with the verb first.",
+          "fa": "برای «بیا… کنیم» شکل wir را با فعل در اول جمله به کار ببر.",
+          "de": "Für „Lass uns …“ nimmt man die wir-Form mit dem Verb am Anfang."
+        }
+      }
+    ],
+    "exceptions": [
+      {
+        "title": {
+          "en": "e → i verbs: no -e in the du-form",
+          "fa": "فعل‌های e ← i: در شکل du بدون e-",
+          "de": "Verben mit e → i: kein -e in der du-Form"
+        },
+        "body": {
+          "en": "Verbs with the stem change e → i/ie take the changed stem in the du-form, with no ending. A form like “Lese” is a common mistake.",
+          "fa": "فعل‌هایی که تغییر ریشه‌ی e ← i/ie دارند، در شکل du ریشه‌ی تغییرکرده را بدون پایانه می‌گیرند. شکلی مثل «Lese» یک اشتباه رایج است.",
+          "de": "Verben mit Stammwechsel e → i/ie nehmen in der du-Form den veränderten Stamm ohne Endung. Eine Form wie „Lese“ ist ein häufiger Fehler."
+        },
+        "wrong": "Lese den Text!",
+        "right": "Lies den Text!"
+      },
+      {
+        "title": {
+          "en": "a → ä verbs: no umlaut",
+          "fa": "فعل‌های a ← ä: بدون اومْلاوت",
+          "de": "Verben mit a → ä: kein Umlaut"
+        },
+        "body": {
+          "en": "`du fährst` has an umlaut, but the imperative does not: it is built from the infinitive stem `fahr-`.",
+          "fa": "`du fährst` اومْلاوت دارد، اما فعل امر ندارد: امر از ریشه‌ی مصدر یعنی `fahr-` ساخته می‌شود.",
+          "de": "`du fährst` hat einen Umlaut, der Imperativ aber nicht: Er kommt vom Infinitivstamm `fahr-`."
+        },
+        "wrong": "Fähr langsam!",
+        "right": "Fahr langsam!"
+      },
+      {
+        "title": {
+          "en": "Do not drop Sie",
+          "fa": "Sie را حذف نکن",
+          "de": "Sie nicht weglassen"
+        },
+        "body": {
+          "en": "In Persian the polite imperative needs no pronoun («بیایید»). In German the Sie-form always needs `Sie` after the verb; without it the sentence is wrong.",
+          "fa": "در فارسی امر مؤدبانه ضمیر لازم ندارد («بیایید»). در آلمانی شکل Sie همیشه `Sie` را بعد از فعل لازم دارد؛ بدون آن جمله غلط است.",
+          "de": "Im Persischen braucht der höfliche Imperativ kein Pronomen. Im Deutschen braucht die Sie-Form immer `Sie` nach dem Verb; ohne `Sie` ist der Satz falsch."
+        },
+        "wrong": "Kommen bitte herein!",
+        "right": "Kommen Sie bitte herein!"
+      },
+      {
+        "title": {
+          "en": "ihr or Sie?",
+          "fa": "ihr یا Sie؟",
+          "de": "ihr oder Sie?"
+        },
+        "body": {
+          "en": "Persian «شما» is both plural and polite. German splits it: `ihr` is for several friends or family members (`Kommt!`), `Sie` for one or more people you address formally (`Kommen Sie!`). A teacher says to the class `Macht die Bücher auf!`, but to a group of new colleagues `Kommen Sie bitte mit!`",
+          "fa": "«شما» در فارسی هم جمع است و هم مؤدبانه. آلمانی این دو را جدا می‌کند: `ihr` برای چند دوست یا عضو خانواده است (`Kommt!`) و `Sie` برای یک یا چند نفر که با آن‌ها رسمی صحبت می‌کنی (`Kommen Sie!`). معلم به کلاس می‌گوید `Macht die Bücher auf!`، اما به گروهی از همکاران تازه می‌گوید `Kommen Sie bitte mit!`",
+          "de": "Das persische Wort für „ihr/Sie“ ist zugleich Plural und Höflichkeitsform. Deutsch trennt das: `ihr` ist für mehrere Freunde oder Familienmitglieder (`Kommt!`), `Sie` für eine oder mehrere Personen, die man siezt (`Kommen Sie!`). Eine Lehrerin sagt zur Klasse `Macht die Bücher auf!`, zu neuen Kollegen aber `Kommen Sie bitte mit!`"
+        }
+      }
+    ],
+    "regional": [
+      {
+        "region": "AT",
+        "title": {
+          "en": "Same grammar, Austrian words",
+          "fa": "همان دستور، کلمه‌های اتریشی",
+          "de": "Gleiche Grammatik, österreichische Wörter"
+        },
+        "body": {
+          "en": "The imperative is built exactly the same way in Austria. What changes are everyday words you often hear in requests. These are **standard Austrian German**: fine in writing and accepted in the ÖSD exam (Österreichisches Sprachdiplom).",
+          "fa": "امر در اتریش دقیقاً به همان شکل ساخته می‌شود. چیزی که فرق می‌کند، کلمه‌های روزمره‌ای است که در درخواست‌ها زیاد می‌شنوی. این‌ها **آلمانی معیار اتریشی** هستند: در نوشتن درست‌اند و در آزمون ÖSD (Österreichisches Sprachdiplom) پذیرفته می‌شوند.",
+          "de": "Der Imperativ wird in Österreich genauso gebildet. Anders sind Alltagswörter, die man in Bitten oft hört. Sie sind **österreichisches Standarddeutsch**: richtig im Schriftlichen und im ÖSD (Österreichisches Sprachdiplom) anerkannt."
+        },
+        "pairs": [
+          {
+            "germany": "Kauf bitte zwei Brötchen!",
+            "regional": "Kauf bitte zwei Semmeln!"
+          },
+          {
+            "germany": "Gib mir bitte eine Tüte!",
+            "regional": "Gib mir bitte ein Sackerl!"
+          },
+          {
+            "germany": "Bring bitte Tomaten mit!",
+            "regional": "Bring bitte Paradeiser mit!"
+          }
+        ]
+      },
+      {
+        "region": "AT",
+        "title": {
+          "en": "Gemma! – “Let's go!” in Vienna",
+          "fa": "Gemma! – «برویم!» در وین",
+          "de": "Gemma! – „Gehen wir!“ in Wien"
+        },
+        "body": {
+          "en": "In spoken Viennese you hear the wir-imperative shortened. This is **colloquial**: understand it, but write `Gehen wir!` and `Schauen wir mal!` in the exam.",
+          "fa": "در زبان گفتاری وین، امرِ شکل wir کوتاه‌شده شنیده می‌شود. این **محاوره‌ای** است: آن را بفهم، اما در آزمون `Gehen wir!` و `Schauen wir mal!` بنویس.",
+          "de": "Im gesprochenen Wienerisch hört man den wir-Imperativ verkürzt. Das ist **umgangssprachlich**: Verstehen ja, aber in der Prüfung `Gehen wir!` und `Schauen wir mal!` schreiben."
+        },
+        "pairs": [
+          {
+            "germany": "Gehen wir!",
+            "regional": "Gemma!"
+          },
+          {
+            "germany": "Schauen wir mal!",
+            "regional": "Schau ma mal!"
+          }
+        ]
       }
     ],
     "exerciseIds": [
@@ -138,9 +467,9 @@
       "de": "Modalverben"
     },
     "summary": {
-      "en": "können, müssen, wollen, dürfen, möchten: say what you can, must, want and may do.",
-      "fa": "können، müssen، wollen، dürfen، möchten: بگو چه کاری می‌توانی، باید، می‌خواهی و اجازه داری انجام بدهی.",
-      "de": "können, müssen, wollen, dürfen, möchten: Sage, was du kannst, musst, willst und darfst."
+      "en": "können, müssen, wollen, dürfen, sollen, möchten and mögen: say what you can, must, want, may and should do, and what you like.",
+      "fa": "können، müssen، wollen، dürfen، sollen، möchten و mögen: بگو چه کاری می‌توانی، باید، می‌خواهی، اجازه داری و بهتر است انجام بدهی، و چه چیزی را دوست داری.",
+      "de": "können, müssen, wollen, dürfen, sollen, möchten und mögen: Sage, was du kannst, musst, willst, darfst und sollst, und was du magst."
     },
     "sections": [
       {
@@ -150,19 +479,68 @@
           "de": "Die Formen"
         },
         "body": {
-          "en": "Modal verbs change their vowel in the singular, and ich and er/sie/es have no ending: `ich kann`, `er kann` (never “kannt”). The plural forms look like the infinitive.",
-          "fa": "فعل‌های مودال در مفرد حرف صدادارشان را عوض می‌کنند و ich و er/sie/es پایانه ندارند: `ich kann`، `er kann` (هرگز «kannt» نه). شکل‌های جمع مثل مصدر هستند.",
-          "de": "Modalverben ändern im Singular ihren Vokal, und bei ich und er/sie/es steht keine Endung: `ich kann`, `er kann` (nie „kannt“). Die Pluralformen sehen aus wie der Infinitiv."
+          "en": "Most modal verbs change their vowel in the singular, and ich and er/sie/es have **no ending**: `ich kann`, `er kann` (never “kannt”). The plural forms look like the infinitive.\n\n`möchten` is different: it keeps its vowel and has the usual endings, `ich möchte`, `du möchtest`, `er möchte`.",
+          "fa": "بیشتر فعل‌های مودال در مفرد حرف صدادارشان را عوض می‌کنند و ich و er/sie/es **پایانه ندارند**: `ich kann`، `er kann` (هرگز «kannt» نه). شکل‌های جمع مثل مصدر هستند.\n\n`möchten` فرق دارد: حرف صدادارش را نگه می‌دارد و پایانه‌های معمولی دارد: `ich möchte`، `du möchtest`، `er möchte`.",
+          "de": "Die meisten Modalverben ändern im Singular ihren Vokal, und bei ich und er/sie/es steht **keine Endung**: `ich kann`, `er kann` (nie „kannt“). Die Pluralformen sehen aus wie der Infinitiv.\n\n`möchten` ist anders: Es behält seinen Vokal und hat die üblichen Endungen: `ich möchte`, `du möchtest`, `er möchte`."
         },
         "table": {
-          "headers": ["gloss:pronoun", "können", "müssen", "wollen", "dürfen", "möchten"],
+          "headers": [
+            "gloss:pronoun",
+            "können",
+            "müssen",
+            "wollen",
+            "dürfen",
+            "möchten"
+          ],
           "rows": [
-            ["ich", "kann", "muss", "will", "darf", "möchte"],
-            ["du", "kannst", "musst", "willst", "darfst", "möchtest"],
-            ["er / sie / es", "kann", "muss", "will", "darf", "möchte"],
-            ["wir", "können", "müssen", "wollen", "dürfen", "möchten"],
-            ["ihr", "könnt", "müsst", "wollt", "dürft", "möchtet"],
-            ["sie / Sie", "können", "müssen", "wollen", "dürfen", "möchten"]
+            [
+              "ich",
+              "**kann**",
+              "**muss**",
+              "**will**",
+              "**darf**",
+              "möchte"
+            ],
+            [
+              "du",
+              "kannst",
+              "musst",
+              "willst",
+              "darfst",
+              "möchtest"
+            ],
+            [
+              "er / sie / es",
+              "**kann**",
+              "**muss**",
+              "**will**",
+              "**darf**",
+              "möchte"
+            ],
+            [
+              "wir",
+              "können",
+              "müssen",
+              "wollen",
+              "dürfen",
+              "möchten"
+            ],
+            [
+              "ihr",
+              "könnt",
+              "müsst",
+              "wollt",
+              "dürft",
+              "möchtet"
+            ],
+            [
+              "sie / Sie",
+              "können",
+              "müssen",
+              "wollen",
+              "dürfen",
+              "möchten"
+            ]
           ]
         }
       },
@@ -173,9 +551,9 @@
           "de": "Was sie bedeuten"
         },
         "body": {
-          "en": "- `können`: can, to be able to: `Ich kann schwimmen.`\n- `müssen`: must, to have to: `Du musst arbeiten.`\n- `wollen`: to want (strongly): `Wir wollen nach Berlin fahren.`\n- `möchten`: would like (polite): `Ich möchte einen Kaffee.`\n- `dürfen`: may, to be allowed to: `Darf ich hier sitzen?`\n\nCareful with negation: `Du musst nicht kommen.` means you do not have to come. `Du darfst nicht kommen.` means you are not allowed to come.",
-          "fa": "- `können`: توانستن: `Ich kann schwimmen.`\n- `müssen`: باید، مجبور بودن: `Du musst arbeiten.`\n- `wollen`: خواستن (با قاطعیت): `Wir wollen nach Berlin fahren.`\n- `möchten`: دوست داشتن، «می‌خواهم» مؤدبانه: `Ich möchte einen Kaffee.`\n- `dürfen`: اجازه داشتن: `Darf ich hier sitzen?`\n\nدر نفی دقت کن: `Du musst nicht kommen.` یعنی لازم نیست بیایی. `Du darfst nicht kommen.` یعنی اجازه نداری بیایی.",
-          "de": "- `können`: fähig sein, etwas zu tun: `Ich kann schwimmen.`\n- `müssen`: eine Pflicht haben: `Du musst arbeiten.`\n- `wollen`: etwas stark wünschen: `Wir wollen nach Berlin fahren.`\n- `möchten`: höflicher Wunsch: `Ich möchte einen Kaffee.`\n- `dürfen`: erlaubt sein: `Darf ich hier sitzen?`\n\nVorsicht bei der Verneinung: `Du musst nicht kommen.` heißt, es ist nicht nötig. `Du darfst nicht kommen.` heißt, es ist verboten."
+          "en": "- `können`: can, to be able to, also “it is possible”: `Ich kann schwimmen.`, `Hier kann man gut essen.`\n- `müssen`: must, to have to: `Du musst arbeiten.`\n- `wollen`: to want (a firm wish or plan): `Wir wollen nach Wien fahren.`\n- `möchten`: would like (polite): `Ich möchte einen Kaffee.` In a shop or café say `Ich möchte …`; `Ich will …` sounds demanding.\n- `dürfen`: may, to be allowed to: `Darf ich hier sitzen?`\n\nCareful with negation: `Du musst nicht kommen.` means you do not have to come. `Du darfst nicht kommen.` means you are not allowed to come.",
+          "fa": "- `können`: توانستن، و همچنین «ممکن است»: `Ich kann schwimmen.`، `Hier kann man gut essen.`\n- `müssen`: باید، مجبور بودن: `Du musst arbeiten.`\n- `wollen`: خواستن (خواسته یا برنامه‌ی قاطع): `Wir wollen nach Wien fahren.`\n- `möchten`: «می‌خواهم» مؤدبانه: `Ich möchte einen Kaffee.` در مغازه یا کافه بگو `Ich möchte …`؛ `Ich will …` طلبکارانه به نظر می‌رسد.\n- `dürfen`: اجازه داشتن: `Darf ich hier sitzen?`\n\nدر نفی دقت کن: `Du musst nicht kommen.` یعنی لازم نیست بیایی. `Du darfst nicht kommen.` یعنی اجازه نداری بیایی.",
+          "de": "- `können`: fähig sein, auch „es ist möglich“: `Ich kann schwimmen.`, `Hier kann man gut essen.`\n- `müssen`: eine Pflicht haben: `Du musst arbeiten.`\n- `wollen`: ein fester Wunsch oder Plan: `Wir wollen nach Wien fahren.`\n- `möchten`: höflicher Wunsch: `Ich möchte einen Kaffee.` Im Geschäft oder Café sagt man `Ich möchte …`; `Ich will …` klingt fordernd.\n- `dürfen`: erlaubt sein: `Darf ich hier sitzen?`\n\nVorsicht bei der Verneinung: `Du musst nicht kommen.` heißt, es ist nicht nötig. `Du darfst nicht kommen.` heißt, es ist verboten."
         }
       },
       {
@@ -185,9 +563,94 @@
           "de": "Der Satzrahmen"
         },
         "body": {
-          "en": "The modal verb is in position 2. The second verb stays in the infinitive and goes to the end: `Ich kann gut schwimmen.`, `Wir müssen heute arbeiten.`\n\nIn a yes/no question the modal verb comes first: `Kannst du heute kommen?` Without a second verb the modal verb can stand alone with an object: `Ich möchte einen Kaffee.`",
-          "fa": "فعل مودال در جایگاه دوم است. فعل دوم مصدر می‌ماند و به آخر جمله می‌رود: `Ich kann gut schwimmen.`، `Wir müssen heute arbeiten.`\n\nدر پرسش بله/خیر فعل مودال اول می‌آید: `Kannst du heute kommen?` اگر فعل دومی نباشد، فعل مودال می‌تواند همراه یک مفعول تنها بیاید: `Ich möchte einen Kaffee.`",
-          "de": "Das Modalverb steht auf Position 2. Das zweite Verb bleibt im Infinitiv und steht am Ende: `Ich kann gut schwimmen.`, `Wir müssen heute arbeiten.`\n\nIn einer Ja/Nein-Frage steht das Modalverb am Anfang: `Kannst du heute kommen?` Ohne zweites Verb kann das Modalverb mit einem Objekt allein stehen: `Ich möchte einen Kaffee.`"
+          "en": "The modal verb is in position 2. The second verb stays in the **infinitive** and goes to the **end**. Everything else sits between them: `Ich kann gut schwimmen.`, `Wir müssen heute arbeiten.`\n\nIn a yes/no question the modal verb comes first: `Kannst du heute kommen?` A separable verb stays in one piece at the end: `Ich muss früh aufstehen.`\n\nWithout a second verb the modal verb can stand alone with an object: `Ich möchte einen Kaffee.`",
+          "fa": "فعل مودال در جایگاه دوم است. فعل دوم به شکل **مصدر** می‌ماند و به **آخر** جمله می‌رود. بقیه‌ی جمله بین این دو می‌نشیند: `Ich kann gut schwimmen.`، `Wir müssen heute arbeiten.`\n\nدر پرسش بله/خیر فعل مودال اول می‌آید: `Kannst du heute kommen?` فعل جداشدنی در آخر جمله یک‌تکه می‌ماند: `Ich muss früh aufstehen.`\n\nاگر فعل دومی نباشد، فعل مودال می‌تواند همراه یک مفعول تنها بیاید: `Ich möchte einen Kaffee.`",
+          "de": "Das Modalverb steht auf Position 2. Das zweite Verb bleibt im **Infinitiv** und steht am **Ende**. Alles andere steht dazwischen: `Ich kann gut schwimmen.`, `Wir müssen heute arbeiten.`\n\nIn einer Ja/Nein-Frage steht das Modalverb am Anfang: `Kannst du heute kommen?` Ein trennbares Verb bleibt am Ende zusammen: `Ich muss früh aufstehen.`\n\nOhne zweites Verb kann das Modalverb mit einem Objekt allein stehen: `Ich möchte einen Kaffee.`"
+        },
+        "table": {
+          "headers": [
+            "1",
+            "2",
+            "…",
+            "gloss:infinitive"
+          ],
+          "rows": [
+            [
+              "Ich",
+              "**kann**",
+              "gut",
+              "**schwimmen**."
+            ],
+            [
+              "Heute",
+              "**muss**",
+              "ich lange",
+              "**arbeiten**."
+            ],
+            [
+              "Was",
+              "**möchtest**",
+              "du",
+              "**trinken**?"
+            ],
+            [
+              "Ich",
+              "**muss**",
+              "morgen früh",
+              "**aufstehen**."
+            ]
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "sollen and mögen",
+          "fa": "sollen و mögen",
+          "de": "sollen und mögen"
+        },
+        "body": {
+          "en": "- `sollen`: someone else wants it (a task, advice, a rule): `Der Arzt sagt, ich soll viel trinken.` In a question it offers help: `Soll ich das Fenster aufmachen?`\n- `mögen`: to like, usually with a noun and no second verb: `Ich mag Tee.`, `Magst du Katzen?`\n\nLike the other modal verbs they have no ending in ich and er/sie/es: `ich soll`, `er mag`. `möchten` comes from `mögen`, but it means “would like”, not “like”.",
+          "fa": "- `sollen`: کس دیگری آن را می‌خواهد (یک وظیفه، توصیه یا قانون): `Der Arzt sagt, ich soll viel trinken.` در پرسش برای پیشنهاد کمک است: `Soll ich das Fenster aufmachen?`\n- `mögen`: دوست داشتن، معمولاً با یک اسم و بدون فعل دوم: `Ich mag Tee.`، `Magst du Katzen?`\n\nمثل بقیه‌ی فعل‌های مودال، در ich و er/sie/es پایانه ندارند: `ich soll`، `er mag`. `möchten` از `mögen` می‌آید، اما معنایش «دلم می‌خواهد» است، نه «دوست دارم».",
+          "de": "- `sollen`: Jemand anderes will es (eine Aufgabe, ein Rat, eine Regel): `Der Arzt sagt, ich soll viel trinken.` In einer Frage bietet es Hilfe an: `Soll ich das Fenster aufmachen?`\n- `mögen`: gern haben, meist mit einem Nomen und ohne zweites Verb: `Ich mag Tee.`, `Magst du Katzen?`\n\nWie die anderen Modalverben haben sie bei ich und er/sie/es keine Endung: `ich soll`, `er mag`. `möchten` kommt von `mögen`, bedeutet aber „gern haben wollen“, nicht „gern haben“."
+        },
+        "table": {
+          "headers": [
+            "gloss:pronoun",
+            "sollen",
+            "mögen"
+          ],
+          "rows": [
+            [
+              "ich",
+              "**soll**",
+              "**mag**"
+            ],
+            [
+              "du",
+              "sollst",
+              "magst"
+            ],
+            [
+              "er / sie / es",
+              "**soll**",
+              "**mag**"
+            ],
+            [
+              "wir",
+              "sollen",
+              "mögen"
+            ],
+            [
+              "ihr",
+              "sollt",
+              "mögt"
+            ],
+            [
+              "sie / Sie",
+              "sollen",
+              "mögen"
+            ]
+          ]
         }
       }
     ],
@@ -195,44 +658,248 @@
       {
         "de": "Ich kann gut schwimmen.",
         "en": "I can swim well.",
-        "fa": "من خوب شنا می‌کنم.",
-        "highlight": ["kann"]
+        "fa": "من خوب می‌توانم شنا کنم.",
+        "highlight": [
+          "kann",
+          "schwimmen"
+        ],
+        "note": {
+          "en": "`kann` is in position 2, the infinitive `schwimmen` at the end.",
+          "fa": "`kann` در جایگاه دوم است و مصدر `schwimmen` در آخر جمله.",
+          "de": "`kann` steht auf Position 2, der Infinitiv `schwimmen` am Ende."
+        }
       },
       {
         "de": "Du musst heute arbeiten.",
         "en": "You have to work today.",
         "fa": "تو امروز باید کار کنی.",
-        "highlight": ["musst"]
+        "highlight": [
+          "musst",
+          "arbeiten"
+        ],
+        "note": {
+          "en": "The du-form `musst` ends in -st like other verbs; the singular has no umlaut.",
+          "fa": "شکل du یعنی `musst` مثل فعل‌های دیگر به st- ختم می‌شود؛ مفرد اومْلاوت ندارد.",
+          "de": "Die du-Form `musst` endet wie andere Verben auf -st; der Singular hat keinen Umlaut."
+        }
       },
       {
-        "de": "Wir wollen nach Berlin fahren.",
-        "en": "We want to go to Berlin.",
-        "fa": "ما می‌خواهیم به برلین برویم.",
-        "highlight": ["wollen"]
+        "de": "Wir wollen im Sommer nach Wien fahren.",
+        "en": "We want to go to Vienna in the summer.",
+        "fa": "ما می‌خواهیم تابستان به وین برویم.",
+        "highlight": [
+          "wollen",
+          "fahren"
+        ],
+        "note": {
+          "en": "`wollen` expresses a firm plan; the time comes before the place.",
+          "fa": "`wollen` یک برنامه‌ی قطعی را نشان می‌دهد؛ زمان قبل از مکان می‌آید.",
+          "de": "`wollen` drückt einen festen Plan aus; die Zeit steht vor dem Ort."
+        }
       },
       {
         "de": "Darf ich hier sitzen?",
         "en": "May I sit here?",
         "fa": "اجازه هست اینجا بنشینم؟",
-        "highlight": ["Darf"]
+        "highlight": [
+          "Darf",
+          "sitzen"
+        ],
+        "note": {
+          "en": "Yes/no question: the modal verb comes first, the infinitive still goes to the end.",
+          "fa": "پرسش بله/خیر: فعل مودال اول می‌آید و مصدر باز هم به آخر می‌رود.",
+          "de": "Ja/Nein-Frage: Das Modalverb steht vorn, der Infinitiv trotzdem am Ende."
+        }
       },
       {
         "de": "Ich möchte einen Kaffee, bitte.",
         "en": "I would like a coffee, please.",
-        "fa": "من یک قهوه می‌خواهم، لطفاً.",
-        "highlight": ["möchte"]
+        "fa": "یک قهوه می‌خواهم، لطفاً.",
+        "highlight": [
+          "möchte"
+        ],
+        "note": {
+          "en": "`möchte` can stand without a second verb; `einen Kaffee` is the object in the accusative.",
+          "fa": "`möchte` می‌تواند بدون فعل دوم بیاید؛ `einen Kaffee` مفعول در حالت مفعولی است.",
+          "de": "`möchte` kann ohne zweites Verb stehen; `einen Kaffee` ist das Objekt im Akkusativ."
+        }
       },
       {
-        "de": "Kannst du heute kommen?",
-        "en": "Can you come today?",
-        "fa": "می‌توانی امروز بیایی؟",
-        "highlight": ["Kannst"]
+        "de": "Kannst du mir helfen?",
+        "en": "Can you help me?",
+        "fa": "می‌توانی به من کمک کنی؟",
+        "highlight": [
+          "Kannst",
+          "helfen"
+        ],
+        "note": {
+          "en": "A question with `können` is a friendly way to ask for help.",
+          "fa": "پرسیدن با `können` روشی دوستانه برای کمک خواستن است.",
+          "de": "Eine Frage mit `können` ist eine freundliche Bitte um Hilfe."
+        }
       },
       {
         "de": "Ihr müsst nicht warten.",
         "en": "You do not have to wait.",
         "fa": "لازم نیست شما صبر کنید.",
-        "highlight": ["müsst"]
+        "highlight": [
+          "müsst nicht"
+        ],
+        "note": {
+          "en": "`nicht müssen` means “not necessary”, not “forbidden”.",
+          "fa": "`nicht müssen` یعنی «لازم نیست»، نه «ممنوع است».",
+          "de": "`nicht müssen` heißt „nicht nötig“, nicht „verboten“."
+        }
+      },
+      {
+        "de": "Hier darf man nicht rauchen.",
+        "en": "You are not allowed to smoke here.",
+        "fa": "اینجا سیگار کشیدن ممنوع است.",
+        "highlight": [
+          "darf",
+          "nicht",
+          "rauchen"
+        ],
+        "note": {
+          "en": "`nicht dürfen` = forbidden; `man` takes the same form as `er`: `man darf`.",
+          "fa": "`nicht dürfen` یعنی ممنوع؛ `man` همان شکل `er` را می‌گیرد: `man darf`.",
+          "de": "`nicht dürfen` = verboten; `man` hat dieselbe Form wie `er`: `man darf`."
+        }
+      },
+      {
+        "de": "Was soll ich mitbringen?",
+        "en": "What should I bring?",
+        "fa": "چه چیزی با خودم بیاورم؟",
+        "highlight": [
+          "soll",
+          "mitbringen"
+        ],
+        "note": {
+          "en": "`sollen` asks what someone else wants; `mitbringen` stays in one piece at the end.",
+          "fa": "`sollen` می‌پرسد کس دیگری چه می‌خواهد؛ `mitbringen` در آخر جمله یک‌تکه می‌ماند.",
+          "de": "`sollen` fragt, was jemand anderes will; `mitbringen` bleibt am Ende zusammen."
+        }
+      },
+      {
+        "de": "Mein Bruder mag keinen Fisch.",
+        "en": "My brother doesn't like fish.",
+        "fa": "برادرم ماهی دوست ندارد.",
+        "highlight": [
+          "mag"
+        ],
+        "note": {
+          "en": "`mögen` usually takes a noun, not a second verb; `er mag` has no ending.",
+          "fa": "`mögen` معمولاً یک اسم می‌گیرد، نه فعل دوم؛ `er mag` پایانه ندارد.",
+          "de": "`mögen` steht meist mit einem Nomen, nicht mit einem zweiten Verb; `er mag` hat keine Endung."
+        }
+      }
+    ],
+    "exceptions": [
+      {
+        "title": {
+          "en": "No ending in ich and er/sie/es",
+          "fa": "بدون پایانه در ich و er/sie/es",
+          "de": "Keine Endung bei ich und er/sie/es"
+        },
+        "body": {
+          "en": "Normal verbs add -t for er/sie/es (`er macht`). Modal verbs do not: `er kann`, `sie muss`, `es darf`.",
+          "fa": "فعل‌های معمولی برای er/sie/es یک t- می‌گیرند (`er macht`). فعل‌های مودال نه: `er kann`، `sie muss`، `es darf`.",
+          "de": "Normale Verben bekommen bei er/sie/es ein -t (`er macht`). Modalverben nicht: `er kann`, `sie muss`, `es darf`."
+        },
+        "wrong": "Er kannt gut kochen.",
+        "right": "Er kann gut kochen."
+      },
+      {
+        "title": {
+          "en": "Only one verb is conjugated",
+          "fa": "فقط یک فعل صرف می‌شود",
+          "de": "Nur ein Verb wird konjugiert"
+        },
+        "body": {
+          "en": "In Persian both verbs carry the person («می‌توانم شنا کنم»). In German only the modal verb is conjugated; the second verb stays in the infinitive.",
+          "fa": "در فارسی هر دو فعل شخص را نشان می‌دهند («می‌توانم شنا کنم»). در آلمانی فقط فعل مودال صرف می‌شود و فعل دوم به شکل مصدر می‌ماند.",
+          "de": "Im Persischen tragen beide Verben die Person. Im Deutschen wird nur das Modalverb konjugiert; das zweite Verb bleibt im Infinitiv."
+        },
+        "wrong": "Ich kann gut schwimme.",
+        "right": "Ich kann gut schwimmen."
+      },
+      {
+        "title": {
+          "en": "The infinitive goes to the very end",
+          "fa": "مصدر به آخرِ آخر می‌رود",
+          "de": "Der Infinitiv steht ganz am Ende"
+        },
+        "body": {
+          "en": "Do not put the two verbs next to each other as in English. Time, place and objects go between them.",
+          "fa": "دو فعل را مثل انگلیسی کنار هم نگذار. زمان، مکان و مفعول بین آن‌ها قرار می‌گیرند.",
+          "de": "Stell die beiden Verben nicht wie im Englischen nebeneinander. Zeit, Ort und Objekte stehen dazwischen."
+        },
+        "wrong": "Ich muss arbeiten heute.",
+        "right": "Ich muss heute arbeiten."
+      },
+      {
+        "title": {
+          "en": "No zu after a modal verb",
+          "fa": "بعد از فعل مودال zu نمی‌آید",
+          "de": "Kein zu nach einem Modalverb"
+        },
+        "body": {
+          "en": "English says “have to work”, but German modal verbs take the bare infinitive, without `zu`.",
+          "fa": "انگلیسی می‌گوید «have to work»، اما فعل‌های مودال آلمانی مصدر ساده را بدون `zu` می‌گیرند.",
+          "de": "Englisch sagt „have to work“, aber deutsche Modalverben stehen mit dem reinen Infinitiv, ohne `zu`."
+        },
+        "wrong": "Ich muss zu arbeiten.",
+        "right": "Ich muss arbeiten."
+      },
+      {
+        "title": {
+          "en": "“must not” is nicht dürfen",
+          "fa": "«نباید» یعنی nicht dürfen",
+          "de": "„must not“ heißt nicht dürfen"
+        },
+        "body": {
+          "en": "`Du musst nicht …` only means it is not necessary. For a ban use `nicht dürfen`: `Du darfst hier nicht parken.` Persian «نباید» can mean both, so check which one you mean.",
+          "fa": "`Du musst nicht …` فقط یعنی لازم نیست. برای ممنوعیت `nicht dürfen` را به کار ببر: `Du darfst hier nicht parken.` «نباید» در فارسی می‌تواند هر دو معنا را داشته باشد، پس ببین منظورت کدام است.",
+          "de": "`Du musst nicht …` heißt nur: Es ist nicht nötig. Für ein Verbot nimmt man `nicht dürfen`: `Du darfst hier nicht parken.` Im Persischen kann ein Wort beides bedeuten, also prüfe, was du meinst."
+        }
+      }
+    ],
+    "regional": [
+      {
+        "region": "AT",
+        "title": {
+          "en": "mögen often means “want”",
+          "fa": "mögen اغلب یعنی «خواستن»",
+          "de": "mögen heißt oft „wollen“"
+        },
+        "body": {
+          "en": "In everyday Austrian speech `mögen` is often used for wanting or feeling like something: `Ich mag nicht.` = I don't feel like it. This is **colloquial**: understand it, but in the exam use `möchten`, `wollen` or `Ich habe keine Lust.`",
+          "fa": "در گفتار روزمره‌ی اتریشی، `mögen` اغلب به معنای خواستن یا «حوصله‌ی چیزی را داشتن» به کار می‌رود: `Ich mag nicht.` یعنی حوصله ندارم / نمی‌خواهم. این **محاوره‌ای** است: آن را بفهم، اما در آزمون از `möchten`، `wollen` یا `Ich habe keine Lust.` استفاده کن.",
+          "de": "Im österreichischen Alltag benutzt man `mögen` oft für „wollen“ oder „Lust haben“: `Ich mag nicht.` = Ich habe keine Lust. Das ist **umgangssprachlich**: Verstehen ja, aber in der Prüfung `möchten`, `wollen` oder `Ich habe keine Lust.` benutzen."
+        },
+        "pairs": [
+          {
+            "germany": "Ich habe keine Lust.",
+            "regional": "Ich mag nicht."
+          },
+          {
+            "germany": "Willst du noch ein Stück Kuchen?",
+            "regional": "Magst du noch ein Stück Kuchen?"
+          }
+        ]
+      },
+      {
+        "region": "AT",
+        "title": {
+          "en": "Past tense: modal verbs keep the Präteritum",
+          "fa": "گذشته: فعل‌های مودال Präteritum را نگه می‌دارند",
+          "de": "Vergangenheit: Modalverben bleiben im Präteritum"
+        },
+        "body": {
+          "en": "In Austria people talk about the past almost only with the Perfekt, even more than in northern Germany. Modal verbs are an exception: like `war` and `hatte`, you hear them in the simple past everywhere, e.g. `Ich musste arbeiten.`, `Ich konnte nicht kommen.` That is **standard** in Austria too, and fine in the ÖSD exam.",
+          "fa": "در اتریش مردم تقریباً فقط با Perfekt (ماضی نقلی) درباره‌ی گذشته حرف می‌زنند، حتی بیشتر از شمال آلمان. فعل‌های مودال استثنا هستند: مثل `war` و `hatte`، آن‌ها را همه‌جا در گذشته‌ی ساده می‌شنوی، مثلاً `Ich musste arbeiten.`، `Ich konnte nicht kommen.` این در اتریش هم **معیار** است و در آزمون ÖSD درست است.",
+          "de": "In Österreich spricht man über die Vergangenheit fast nur im Perfekt, noch mehr als in Norddeutschland. Modalverben sind eine Ausnahme: Wie `war` und `hatte` hört man sie überall im Präteritum, z. B. `Ich musste arbeiten.`, `Ich konnte nicht kommen.` Das ist auch in Österreich **Standard** und im ÖSD richtig."
+        }
       }
     ],
     "exerciseIds": [
@@ -270,16 +937,48 @@
           "de": "Das Verb steht auf Position 2"
         },
         "body": {
-          "en": "In a statement the conjugated verb is always the second element. The first element can be the subject or something else, such as the time. If something else comes first, the subject moves behind the verb.",
-          "fa": "در جمله‌ی خبری فعل صرف‌شده همیشه عنصر دوم است. عنصر اول می‌تواند فاعل یا چیز دیگری مثل زمان باشد. اگر چیز دیگری اول بیاید، فاعل پشت فعل می‌رود.",
-          "de": "In einem Aussagesatz ist das konjugierte Verb immer das zweite Element. Das erste Element kann das Subjekt sein oder etwas anderes, zum Beispiel die Zeit. Steht etwas anderes vorn, rutscht das Subjekt hinter das Verb."
+          "en": "In a statement the conjugated verb is always the **second element**. The first element can be the subject or something else, such as the time. If something else comes first, the subject moves **right behind** the verb.\n\nAn element can be one word or a group of words: `Am Montag`, `Mein Bruder`, `Um acht Uhr`. Count elements, not words.",
+          "fa": "در جمله‌ی خبری فعل صرف‌شده همیشه **عنصر دوم** است. عنصر اول می‌تواند فاعل یا چیز دیگری مثل زمان باشد. اگر چیز دیگری اول بیاید، فاعل **درست پشت** فعل می‌رود.\n\nیک عنصر می‌تواند یک کلمه یا یک گروه کلمه باشد: `Am Montag`، `Mein Bruder`، `Um acht Uhr`. عنصرها را بشمار، نه کلمه‌ها را.",
+          "de": "In einem Aussagesatz ist das konjugierte Verb immer das **zweite Element**. Das erste Element kann das Subjekt sein oder etwas anderes, zum Beispiel die Zeit. Steht etwas anderes vorn, steht das Subjekt **direkt hinter** dem Verb.\n\nEin Element kann ein Wort oder eine Wortgruppe sein: `Am Montag`, `Mein Bruder`, `Um acht Uhr`. Zähle Elemente, nicht Wörter."
         },
         "table": {
-          "headers": ["1", "2", "3", "4"],
+          "headers": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
           "rows": [
-            ["Ich", "**lerne**", "heute", "Deutsch."],
-            ["Heute", "**lerne**", "ich", "Deutsch."],
-            ["Morgen", "**fahre**", "ich", "nach Berlin."]
+            [
+              "Ich",
+              "**lerne**",
+              "heute",
+              "Deutsch."
+            ],
+            [
+              "Heute",
+              "**lerne**",
+              "ich",
+              "Deutsch."
+            ],
+            [
+              "Morgen",
+              "**fahre**",
+              "ich",
+              "nach Berlin."
+            ],
+            [
+              "Am Montag",
+              "**habe**",
+              "ich",
+              "keine Zeit."
+            ],
+            [
+              "Mein Bruder",
+              "**wohnt**",
+              "jetzt",
+              "in Wien."
+            ]
           ]
         }
       },
@@ -290,21 +989,101 @@
           "de": "Fragen"
         },
         "body": {
-          "en": "- Question word first, then the verb, then the subject: `Wo wohnst du?`\n- Yes/no question: the verb comes first: `Wohnst du in Berlin?`",
-          "fa": "- اول کلمه‌ی پرسشی، بعد فعل، بعد فاعل: `Wo wohnst du?`\n- پرسش بله/خیر: فعل اول می‌آید: `Wohnst du in Berlin?`",
-          "de": "- Zuerst das Fragewort, dann das Verb, dann das Subjekt: `Wo wohnst du?`\n- Ja/Nein-Frage: Das Verb steht an erster Stelle: `Wohnst du in Berlin?`"
+          "en": "- Question word first, then the verb, then the subject: `Wo wohnst du?`\n- Yes/no question: the verb comes first: `Wohnst du in Berlin?`\n\nWith a modal verb the infinitive still goes to the end: `Wann kannst du kommen?`, `Kannst du morgen kommen?` A question word can also be a group: `Wie viel kostet das?`, `Um wie viel Uhr beginnt der Kurs?`",
+          "fa": "- اول کلمه‌ی پرسشی، بعد فعل، بعد فاعل: `Wo wohnst du?`\n- پرسش بله/خیر: فعل اول می‌آید: `Wohnst du in Berlin?`\n\nبا فعل مودال، مصدر باز هم به آخر جمله می‌رود: `Wann kannst du kommen?`، `Kannst du morgen kommen?` کلمه‌ی پرسشی می‌تواند یک گروه کلمه هم باشد: `Wie viel kostet das?`، `Um wie viel Uhr beginnt der Kurs?`",
+          "de": "- Zuerst das Fragewort, dann das Verb, dann das Subjekt: `Wo wohnst du?`\n- Ja/Nein-Frage: Das Verb steht an erster Stelle: `Wohnst du in Berlin?`\n\nMit einem Modalverb steht der Infinitiv trotzdem am Ende: `Wann kannst du kommen?`, `Kannst du morgen kommen?` Das Fragewort kann auch eine Wortgruppe sein: `Wie viel kostet das?`, `Um wie viel Uhr beginnt der Kurs?`"
         }
       },
       {
         "heading": {
-          "en": "Verbs at the end",
-          "fa": "فعل‌ها در آخر جمله",
-          "de": "Verben am Ende"
+          "en": "Verbs at the end: the sentence bracket",
+          "fa": "فعل‌ها در آخر جمله: قاب جمله",
+          "de": "Verben am Ende: die Satzklammer"
         },
         "body": {
-          "en": "- Modal verb: the second verb goes to the end: `Ich muss heute arbeiten.`\n- Separable verb: the prefix goes to the end: `Ich stehe um sieben Uhr auf.`\n- After `weil` the conjugated verb goes to the end: `Ich lerne Deutsch, weil ich in Berlin wohne.`\n- Several details: time, manner, place: `Ich fahre morgen mit dem Zug nach Berlin.`\n\nTrain these patterns with the sentence-building exercises.",
-          "fa": "- فعل مودال: فعل دوم به آخر جمله می‌رود: `Ich muss heute arbeiten.`\n- فعل جداشدنی: پیشوند به آخر جمله می‌رود: `Ich stehe um sieben Uhr auf.`\n- بعد از `weil` فعل صرف‌شده به آخر جمله می‌رود: `Ich lerne Deutsch, weil ich in Berlin wohne.`\n- چند جزء: زمان، شیوه، مکان: `Ich fahre morgen mit dem Zug nach Berlin.`\n\nاین الگوها را با تمرین‌های جمله‌سازی تمرین کن.",
-          "de": "- Modalverb: Das zweite Verb steht am Ende: `Ich muss heute arbeiten.`\n- Trennbares Verb: Das Präfix steht am Ende: `Ich stehe um sieben Uhr auf.`\n- Nach `weil` steht das konjugierte Verb am Ende: `Ich lerne Deutsch, weil ich in Berlin wohne.`\n- Mehrere Angaben: Zeit, Art und Weise, Ort: `Ich fahre morgen mit dem Zug nach Berlin.`\n\nTrainiere diese Muster mit den Satzbau-Übungen."
+          "en": "Many sentences have two verb parts. The conjugated part is in position 2, the other part goes to the very **end**. Everything else sits in between, like inside a bracket.\n\n- Modal verb: the infinitive goes to the end: `Ich muss heute arbeiten.`\n- Separable verb: the prefix goes to the end: `Ich stehe um sieben Uhr auf.`\n- Perfekt: the Partizip II goes to the end: `Ich habe gestern Pizza gegessen.`\n\nAfter `weil` the conjugated verb itself goes to the end: `Ich lerne Deutsch, weil ich in Berlin wohne.`",
+          "fa": "خیلی از جمله‌ها دو بخش فعلی دارند. بخش صرف‌شده در جایگاه دوم است و بخش دیگر به **آخرِ** جمله می‌رود. بقیه‌ی جمله بین این دو قرار می‌گیرد، مثل درون یک قاب.\n\n- فعل مودال: مصدر به آخر جمله می‌رود: `Ich muss heute arbeiten.`\n- فعل جداشدنی: پیشوند به آخر جمله می‌رود: `Ich stehe um sieben Uhr auf.`\n- ماضی نقلی: اسم مفعول (Partizip II) به آخر جمله می‌رود: `Ich habe gestern Pizza gegessen.`\n\nبعد از `weil` خود فعل صرف‌شده به آخر جمله می‌رود: `Ich lerne Deutsch, weil ich in Berlin wohne.`",
+          "de": "Viele Sätze haben zwei Verbteile. Der konjugierte Teil steht auf Position 2, der andere Teil ganz am **Ende**. Alles andere steht dazwischen, wie in einer Klammer.\n\n- Modalverb: Der Infinitiv steht am Ende: `Ich muss heute arbeiten.`\n- Trennbares Verb: Das Präfix steht am Ende: `Ich stehe um sieben Uhr auf.`\n- Perfekt: Das Partizip II steht am Ende: `Ich habe gestern Pizza gegessen.`\n\nNach `weil` steht das konjugierte Verb selbst am Ende: `Ich lerne Deutsch, weil ich in Berlin wohne.`"
+        },
+        "table": {
+          "headers": [
+            "gloss:pattern",
+            "1",
+            "2",
+            "…",
+            "gloss:verb"
+          ],
+          "rows": [
+            [
+              "gloss:infinitive",
+              "Ich",
+              "**muss**",
+              "heute",
+              "**arbeiten**."
+            ],
+            [
+              "gloss:separable-verb",
+              "Ich",
+              "**stehe**",
+              "um sieben Uhr",
+              "**auf**."
+            ],
+            [
+              "gloss:perfekt",
+              "Ich",
+              "**habe**",
+              "gestern Pizza",
+              "**gegessen**."
+            ]
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "und, aber, denn or weil?",
+          "fa": "und، aber، denn یا weil؟",
+          "de": "und, aber, denn oder weil?"
+        },
+        "body": {
+          "en": "`und`, `aber`, `oder` and `denn` join two main clauses. They stand **before** position 1 (people call this position 0) and change nothing: the verb stays in position 2.\n\n`weil` (also `dass` and `wenn`) starts a subordinate clause: the conjugated verb goes to the **end**. There is always a comma before it.\n\n`denn` and `weil` both mean “because”, but the word order is different.",
+          "fa": "`und`، `aber`، `oder` و `denn` دو جمله‌ی اصلی را به هم وصل می‌کنند. این حرف‌های ربط **قبل از** جایگاه ۱ می‌آیند (به آن جایگاه صفر می‌گویند) و چیزی را عوض نمی‌کنند: فعل در جایگاه دوم می‌ماند.\n\n`weil` (و همین‌طور `dass` و `wenn`) یک جمله‌ی وابسته را شروع می‌کند: فعل صرف‌شده به **آخر** جمله می‌رود. قبل از آن همیشه ویرگول می‌آید.\n\n`denn` و `weil` هر دو یعنی «چون»، اما ترتیب کلمات‌شان فرق دارد.",
+          "de": "`und`, `aber`, `oder` und `denn` verbinden zwei Hauptsätze. Sie stehen **vor** Position 1 (man sagt auch Position 0) und ändern nichts: Das Verb bleibt auf Position 2.\n\n`weil` (auch `dass` und `wenn`) leitet einen Nebensatz ein: Das konjugierte Verb steht am **Ende**. Davor steht immer ein Komma.\n\n`denn` und `weil` bedeuten beide „because“, aber die Wortstellung ist anders."
+        },
+        "table": {
+          "headers": [
+            "gloss:conjunction",
+            "gloss:example"
+          ],
+          "rows": [
+            [
+              "und",
+              "Ich koche **und** du **kaufst** ein."
+            ],
+            [
+              "aber",
+              "Ich bin müde, **aber** ich **gehe** ins Kino."
+            ],
+            [
+              "denn",
+              "Ich bleibe zu Hause, **denn** ich **bin** krank."
+            ],
+            [
+              "weil",
+              "Ich bleibe zu Hause, **weil** ich krank **bin**."
+            ]
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "Step by step: building a sentence",
+          "fa": "گام به گام: ساختن یک جمله",
+          "de": "Schritt für Schritt: einen Satz bauen"
+        },
+        "body": {
+          "en": "- **Step 1**: Find the conjugated verb. It goes in position 2 (first in a yes/no question or an imperative).\n- **Step 2**: Choose what comes first: usually the subject, or a time, or something you want to stress.\n- **Step 3**: If the subject is not first, put it right after the verb.\n- **Step 4**: Put the other details in the middle, usually **time – manner – place** (when? how? where?): `Ich fahre morgen mit dem Zug nach Berlin.`\n- **Step 5**: Put the second verb part (infinitive, prefix, Partizip II) at the very end.",
+          "fa": "- **گام ۱**: فعل صرف‌شده را پیدا کن. جای آن جایگاه دوم است (در پرسش بله/خیر و در امر، اول جمله).\n- **گام ۲**: انتخاب کن چه چیزی اول بیاید: معمولاً فاعل، یا زمان، یا چیزی که می‌خواهی رویش تأکید کنی.\n- **گام ۳**: اگر فاعل اول نیست، آن را درست بعد از فعل بگذار.\n- **گام ۴**: بقیه‌ی جزئیات را وسط بگذار، معمولاً به ترتیب **زمان – شیوه – مکان** (کی؟ چطور؟ کجا؟): `Ich fahre morgen mit dem Zug nach Berlin.`\n- **گام ۵**: بخش دوم فعل (مصدر، پیشوند، اسم مفعول) را آخرِ آخر بگذار.",
+          "de": "- **Schritt 1**: Finde das konjugierte Verb. Es steht auf Position 2 (in einer Ja/Nein-Frage und im Imperativ vorn).\n- **Schritt 2**: Wähle, was vorn steht: meist das Subjekt, eine Zeit oder etwas, das du betonen willst.\n- **Schritt 3**: Steht das Subjekt nicht vorn, kommt es direkt nach dem Verb.\n- **Schritt 4**: Die anderen Angaben stehen in der Mitte, meist **Zeit – Art und Weise – Ort** (wann? wie? wo?): `Ich fahre morgen mit dem Zug nach Berlin.`\n- **Schritt 5**: Der zweite Verbteil (Infinitiv, Präfix, Partizip II) steht ganz am Ende."
         }
       }
     ],
@@ -313,37 +1092,262 @@
         "de": "Heute lerne ich Deutsch.",
         "en": "Today I am learning German.",
         "fa": "امروز من آلمانی یاد می‌گیرم.",
-        "highlight": ["lerne"]
+        "highlight": [
+          "Heute",
+          "lerne",
+          "ich"
+        ],
+        "note": {
+          "en": "The time is in position 1, so the subject `ich` moves behind the verb.",
+          "fa": "زمان در جایگاه ۱ است، پس فاعل `ich` پشت فعل می‌رود.",
+          "de": "Die Zeit steht auf Position 1, darum steht das Subjekt `ich` hinter dem Verb."
+        }
+      },
+      {
+        "de": "Am Wochenende besuche ich meine Oma.",
+        "en": "At the weekend I visit my grandma.",
+        "fa": "آخر هفته به مادربزرگم سر می‌زنم.",
+        "highlight": [
+          "Am Wochenende",
+          "besuche"
+        ],
+        "note": {
+          "en": "`Am Wochenende` is two words but one element, so `besuche` is still in position 2.",
+          "fa": "`Am Wochenende` دو کلمه است اما یک عنصر، پس `besuche` باز هم در جایگاه دوم است.",
+          "de": "`Am Wochenende` sind zwei Wörter, aber ein Element, darum steht `besuche` auf Position 2."
+        }
       },
       {
         "de": "Wo wohnst du?",
         "en": "Where do you live?",
         "fa": "کجا زندگی می‌کنی؟",
-        "highlight": ["wohnst"]
+        "highlight": [
+          "Wo",
+          "wohnst"
+        ],
+        "note": {
+          "en": "Question word first, then the verb, then the subject.",
+          "fa": "اول کلمه‌ی پرسشی، بعد فعل، بعد فاعل.",
+          "de": "Zuerst das Fragewort, dann das Verb, dann das Subjekt."
+        }
+      },
+      {
+        "de": "Wohnst du in Wien?",
+        "en": "Do you live in Vienna?",
+        "fa": "در وین زندگی می‌کنی؟",
+        "highlight": [
+          "Wohnst"
+        ],
+        "note": {
+          "en": "Yes/no question: the verb is in position 1; there is no helper word like English “do”.",
+          "fa": "پرسش بله/خیر: فعل در جایگاه ۱ است؛ هیچ کلمه‌ی کمکی مثل «do» در انگلیسی لازم نیست.",
+          "de": "Ja/Nein-Frage: Das Verb steht auf Position 1; ein Hilfswort wie englisch „do“ gibt es nicht."
+        }
       },
       {
         "de": "Ich muss heute arbeiten.",
         "en": "I have to work today.",
         "fa": "من امروز باید کار کنم.",
-        "highlight": ["muss", "arbeiten"]
+        "highlight": [
+          "muss",
+          "arbeiten"
+        ],
+        "note": {
+          "en": "Sentence bracket: `muss` in position 2, `arbeiten` at the end, `heute` in between.",
+          "fa": "قاب جمله: `muss` در جایگاه دوم، `arbeiten` در آخر و `heute` بین آن دو.",
+          "de": "Satzklammer: `muss` auf Position 2, `arbeiten` am Ende, `heute` dazwischen."
+        }
       },
       {
         "de": "Ich stehe um sieben Uhr auf.",
         "en": "I get up at seven o'clock.",
         "fa": "من ساعت هفت بیدار می‌شوم.",
-        "highlight": ["stehe", "auf"]
+        "highlight": [
+          "stehe",
+          "auf"
+        ],
+        "note": {
+          "en": "`aufstehen` splits: `stehe` in position 2, the prefix `auf` closes the sentence.",
+          "fa": "`aufstehen` جدا می‌شود: `stehe` در جایگاه دوم و پیشوند `auf` جمله را می‌بندد.",
+          "de": "`aufstehen` trennt sich: `stehe` auf Position 2, das Präfix `auf` schließt den Satz."
+        }
+      },
+      {
+        "de": "Meine Schwester hat gestern Pizza gegessen.",
+        "en": "My sister ate pizza yesterday.",
+        "fa": "خواهرم دیروز پیتزا خورد.",
+        "highlight": [
+          "hat",
+          "gegessen"
+        ],
+        "note": {
+          "en": "Perfekt: the auxiliary `hat` in position 2, the Partizip II `gegessen` at the end.",
+          "fa": "ماضی نقلی: فعل کمکی `hat` در جایگاه دوم و اسم مفعول `gegessen` در آخر.",
+          "de": "Perfekt: Das Hilfsverb `hat` auf Position 2, das Partizip II `gegessen` am Ende."
+        }
       },
       {
         "de": "Ich lerne Deutsch, weil ich in Berlin wohne.",
         "en": "I am learning German because I live in Berlin.",
         "fa": "من آلمانی یاد می‌گیرم چون در برلین زندگی می‌کنم.",
-        "highlight": ["wohne"]
+        "highlight": [
+          "weil",
+          "wohne"
+        ],
+        "note": {
+          "en": "After `weil` the conjugated verb `wohne` goes to the end of the clause.",
+          "fa": "بعد از `weil` فعل صرف‌شده‌ی `wohne` به آخر جمله می‌رود.",
+          "de": "Nach `weil` steht das konjugierte Verb `wohne` am Ende des Satzes."
+        }
+      },
+      {
+        "de": "Ich bin müde, aber ich gehe ins Kino.",
+        "en": "I am tired, but I am going to the cinema.",
+        "fa": "خسته‌ام، اما به سینما می‌روم.",
+        "highlight": [
+          "aber",
+          "gehe"
+        ],
+        "note": {
+          "en": "`aber` is in position 0, so `ich gehe` keeps the normal order.",
+          "fa": "`aber` در جایگاه صفر است، پس `ich gehe` ترتیب معمولی‌اش را نگه می‌دارد.",
+          "de": "`aber` steht auf Position 0, darum bleibt `ich gehe` in der normalen Reihenfolge."
+        }
       },
       {
         "de": "Ich fahre morgen mit dem Zug nach Berlin.",
         "en": "Tomorrow I am going to Berlin by train.",
         "fa": "فردا با قطار به برلین می‌روم.",
-        "highlight": ["morgen", "mit dem Zug", "nach Berlin"]
+        "highlight": [
+          "morgen",
+          "mit dem Zug",
+          "nach Berlin"
+        ],
+        "note": {
+          "en": "Details in the middle: time (`morgen`), manner (`mit dem Zug`), place (`nach Berlin`).",
+          "fa": "جزئیات وسط جمله: زمان (`morgen`)، شیوه (`mit dem Zug`)، مکان (`nach Berlin`).",
+          "de": "Angaben in der Mitte: Zeit (`morgen`), Art und Weise (`mit dem Zug`), Ort (`nach Berlin`)."
+        }
+      }
+    ],
+    "exceptions": [
+      {
+        "title": {
+          "en": "Not at the end like in Persian",
+          "fa": "نه در آخر، مثل فارسی",
+          "de": "Nicht am Ende wie im Persischen"
+        },
+        "body": {
+          "en": "In Persian the verb comes last («من امروز آلمانی یاد می‌گیرم»). In a German main clause the conjugated verb is in position 2. Only the second verb part goes to the end.",
+          "fa": "در فارسی فعل آخر جمله می‌آید («من امروز آلمانی یاد می‌گیرم»). در جمله‌ی اصلی آلمانی فعل صرف‌شده در جایگاه دوم است. فقط بخش دوم فعل به آخر می‌رود.",
+          "de": "Im Persischen steht das Verb am Ende. Im deutschen Hauptsatz steht das konjugierte Verb auf Position 2. Nur der zweite Verbteil steht am Ende."
+        },
+        "wrong": "Ich heute Deutsch lerne.",
+        "right": "Ich lerne heute Deutsch."
+      },
+      {
+        "title": {
+          "en": "Something else first: swap verb and subject",
+          "fa": "چیز دیگری اول آمد: جای فعل و فاعل را عوض کن",
+          "de": "Etwas anderes vorn: Verb und Subjekt tauschen"
+        },
+        "body": {
+          "en": "In English and Persian the subject can follow a time word directly. In German the verb must stay in position 2, so the subject moves behind it.",
+          "fa": "در انگلیسی و فارسی فاعل می‌تواند مستقیم بعد از کلمه‌ی زمان بیاید. در آلمانی فعل باید در جایگاه دوم بماند، پس فاعل پشت آن می‌رود.",
+          "de": "Im Englischen und Persischen kann das Subjekt direkt nach einer Zeitangabe stehen. Im Deutschen muss das Verb auf Position 2 bleiben, darum rückt das Subjekt dahinter."
+        },
+        "wrong": "Heute ich lerne Deutsch.",
+        "right": "Heute lerne ich Deutsch."
+      },
+      {
+        "title": {
+          "en": "und, aber, oder, denn do not count",
+          "fa": "und، aber، oder، denn شمرده نمی‌شوند",
+          "de": "und, aber, oder, denn zählen nicht"
+        },
+        "body": {
+          "en": "These four words are in position 0. Do not swap the verb and subject after them.",
+          "fa": "این چهار کلمه در جایگاه صفر هستند. بعد از آن‌ها جای فعل و فاعل را عوض نکن.",
+          "de": "Diese vier Wörter stehen auf Position 0. Nach ihnen tauscht man Verb und Subjekt nicht."
+        },
+        "wrong": "Ich bin müde, aber gehe ich ins Kino.",
+        "right": "Ich bin müde, aber ich gehe ins Kino."
+      },
+      {
+        "title": {
+          "en": "After weil the verb goes to the end",
+          "fa": "بعد از weil فعل به آخر می‌رود",
+          "de": "Nach weil steht das Verb am Ende"
+        },
+        "body": {
+          "en": "In fast everyday speech you may hear `weil` with the verb in position 2. In writing and in the exam, always put the verb at the end.",
+          "fa": "در گفتار سریع روزمره ممکن است `weil` را با فعل در جایگاه دوم بشنوی. در نوشتن و در آزمون همیشه فعل را آخر بگذار.",
+          "de": "Im schnellen Alltagsgespräch hört man manchmal `weil` mit dem Verb auf Position 2. Beim Schreiben und in der Prüfung steht das Verb immer am Ende."
+        },
+        "wrong": "Ich bleibe zu Hause, weil ich bin krank.",
+        "right": "Ich bleibe zu Hause, weil ich krank bin."
+      },
+      {
+        "title": {
+          "en": "A weil clause first counts as position 1",
+          "fa": "جمله‌ی weil در اول، جایگاه ۱ حساب می‌شود",
+          "de": "Ein weil-Satz vorn ist Position 1"
+        },
+        "body": {
+          "en": "If the whole `weil` clause comes first, it fills position 1. The main clause then starts with the verb.",
+          "fa": "اگر کل جمله‌ی `weil` اول بیاید، جایگاه ۱ را پر می‌کند. بعد جمله‌ی اصلی با فعل شروع می‌شود.",
+          "de": "Steht der ganze `weil`-Satz vorn, ist er Position 1. Der Hauptsatz beginnt dann mit dem Verb."
+        },
+        "wrong": "Weil ich krank bin, ich bleibe zu Hause.",
+        "right": "Weil ich krank bin, bleibe ich zu Hause."
+      }
+    ],
+    "regional": [
+      {
+        "region": "AT",
+        "title": {
+          "en": "Same word order, Austrian time and place words",
+          "fa": "همان ترتیب کلمات، کلمه‌های زمان و مکان اتریشی",
+          "de": "Gleiche Wortstellung, österreichische Zeit- und Ortswörter"
+        },
+        "body": {
+          "en": "Word order is exactly the same in Austria. You will often hear Austrian words in position 1 or in the middle of the sentence. `heuer` (this year), `in der Früh` (in the morning) and `am Land` (in the countryside) are **standard Austrian German**: fine in writing and accepted in the ÖSD exam (Österreichisches Sprachdiplom).",
+          "fa": "ترتیب کلمات در اتریش دقیقاً همان است. اما اغلب کلمه‌های اتریشی را در جایگاه ۱ یا وسط جمله می‌شنوی. `heuer` (امسال)، `in der Früh` (صبح) و `am Land` (در روستا/بیرون شهر) **آلمانی معیار اتریشی** هستند: در نوشتن درست‌اند و در آزمون ÖSD (Österreichisches Sprachdiplom) پذیرفته می‌شوند.",
+          "de": "Die Wortstellung ist in Österreich genau gleich. Oft hört man aber österreichische Wörter auf Position 1 oder in der Satzmitte. `heuer` (dieses Jahr), `in der Früh` (morgens) und `am Land` (auf dem Land) sind **österreichisches Standarddeutsch**: richtig im Schriftlichen und im ÖSD (Österreichisches Sprachdiplom) anerkannt."
+        },
+        "pairs": [
+          {
+            "germany": "Dieses Jahr fahren wir nach Italien.",
+            "regional": "Heuer fahren wir nach Italien."
+          },
+          {
+            "germany": "Morgens trinke ich Kaffee.",
+            "regional": "In der Früh trinke ich Kaffee."
+          },
+          {
+            "germany": "Meine Eltern wohnen auf dem Land.",
+            "regional": "Meine Eltern wohnen am Land."
+          }
+        ]
+      },
+      {
+        "region": "AT",
+        "title": {
+          "en": "nachdem meaning “because”",
+          "fa": "nachdem به معنای «چون»",
+          "de": "nachdem im Sinn von „weil“"
+        },
+        "body": {
+          "en": "In Austria `nachdem` can also mean “because” (like `weil` or `da`). In Germany it only means “after”. The word order is the same as with `weil`: the verb goes to the end of the clause. This is common in Austria; in the exam `weil` is always the safe choice.",
+          "fa": "در اتریش `nachdem` می‌تواند به معنای «چون» هم باشد (مثل `weil` یا `da`). در آلمان فقط یعنی «بعد از اینکه». ترتیب کلمات مثل `weil` است: فعل به آخر جمله می‌رود. این در اتریش رایج است؛ اما در آزمون `weil` همیشه انتخاب مطمئن است.",
+          "de": "In Österreich kann `nachdem` auch „weil“ bedeuten (wie `weil` oder `da`). In Deutschland ist es nur zeitlich. Die Wortstellung ist wie bei `weil`: Das Verb steht am Ende des Nebensatzes. Das ist in Österreich üblich; in der Prüfung ist `weil` immer die sichere Wahl."
+        },
+        "pairs": [
+          {
+            "germany": "Weil es regnet, bleiben wir zu Hause.",
+            "regional": "Nachdem es regnet, bleiben wir zu Hause."
+          }
+        ]
       }
     ],
     "exerciseIds": [
