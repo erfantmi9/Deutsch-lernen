@@ -228,6 +228,29 @@
       "essential": "ضروری",
       "common": "پرکاربرد",
       "useful": "تکمیلی"
+    },
+    "needsPractice": "نیاز به تمرین",
+    "filterTitles": {
+      "usage": "سطح",
+      "type": "نوع فعل",
+      "topic": "موضوع"
+    },
+    "clearFilters": "پاک کردن فیلترها",
+    "verbCount": "{count, plural, other {# فعل}}",
+    "usageGroups": {
+      "essential": "تقریباً در هر جمله‌ای لازمشان داری. از این‌ها شروع کن.",
+      "common": "در گفت‌وگوی روزمره و آزمون A1 زیاد می‌آیند.",
+      "useful": "دانستنشان خوب است. آخر سر یادشان بگیر."
+    },
+    "tips": {
+      "separable": "<de>{prefix}</de> به آخر جمله می‌رود",
+      "stemChange": "تغییر واکه‌ی <de>{change}</de> در <de>du</de> و <de>er</de>",
+      "stemChangeSg": "تغییر واکه‌ی <de>{change}</de> در <de>ich</de>، <de>du</de> و <de>er</de>",
+      "sein": "ماضی نقلی با <de>sein</de>، نه <de>haben</de>",
+      "modal": "فعل دوم به‌صورت مصدر به آخر جمله می‌رود",
+      "reflexive": "همیشه با <de>mich, dich, sich …</de>",
+      "irregular": "اسم مفعول بی‌قاعده: <de>{partizip}</de>",
+      "regular": "طبق الگوی باقاعده صرف می‌شود"
     }
   },
   "Dialogues": {

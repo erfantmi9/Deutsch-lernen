@@ -1,21 +1,21 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Link, useRouter } from "@/i18n/navigation";
+import { useRouter } from "@/i18n/navigation";
+import { useVerbStore } from "@/stores/verbStore";
 import { filterVerbs, getAvailableCategories, getAvailableTypes, parseVerbCategory, parseVerbType, parseVerbUsage, sortByUsage } from "@/lib/verbs";
 import { VERB_USAGES } from "@/types/verb";
 import type { VerbCategory, VerbType, VerbUsage } from "@/types/verb";
+import VerbCard, { VERB_TYPE_STYLE } from "./VerbCard";
 import VerbDrill from "./VerbDrill";
 import PageHeader from "./PageHeader";
 import VerbsHeader from "./illustrations/headers/VerbsHeader";
 import FilterBar from "./ui/FilterBar";
+import FilterMenu from "./ui/FilterMenu";
 
-type TypeFilter = "all" | VerbType;
-
-// One scrollable line per filter row (like the vocabulary page), so three rows still leave the list in view on a phone.
-const PILL_ROW = "-mx-4 flex gap-2 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none] [&>button]:shrink-0 [&>button]:whitespace-nowrap";
+const USAGE_LEVEL: Record<VerbUsage, number> = { essential: 3, common: 2, useful: 1 };
 
 /**
  * Verb list. The type filter and practice mode live in the URL (?type=…&practice=1) so Back and shared links work.
@@ -51,7 +51,12 @@ export function VerbsExplorerView({
   const locale = useLocale() as "en" | "fa" | "de";
   const router = useRouter();
 
-  const typeFilter: TypeFilter = type ?? "all";
+  // Verbs the drill got wrong are flagged on their card. Persisted state loads on the client only, after mount.
+  const wrongVerbIds = useVerbStore((s) => s.wrongVerbIds);
+  useEffect(() => {
+    void useVerbStore.persist.rehydrate();
+  }, []);
+  const wrong = useMemo(() => new Set(wrongVerbIds), [wrongVerbIds]);
 
   const types = useMemo(() => getAvailableTypes(), []);
   const topics = useMemo(() => getAvailableCategories(), []);
@@ -75,43 +80,9 @@ export function VerbsExplorerView({
     return <VerbDrill pool={visible} onExit={() => router.replace({ pathname: "/verbs", query: query(type, false) }, { scroll: false })} />;
   }
 
-  const chip = (value: TypeFilter, label: string) => (
-    <button
-      key={value}
-      type="button"
-      aria-pressed={typeFilter === value}
-      onClick={() =>
-        router.replace({ pathname: "/verbs", query: query(value === "all" ? null : value, false) }, { scroll: false })
-      }
-      className="pill"
-    >
-      {label}
-    </button>
-  );
-
-  const topicChip = (value: VerbCategory | null, label: string) => (
-    <button
-      key={value ?? "all"}
-      type="button"
-      aria-pressed={topic === value}
-      onClick={() => router.replace({ pathname: "/verbs", query: query(type, false, value) }, { scroll: false })}
-      className="pill"
-    >
-      {label}
-    </button>
-  );
-
-  const usageChip = (value: VerbUsage | null, label: string) => (
-    <button
-      key={value ?? "all"}
-      type="button"
-      aria-pressed={usage === value}
-      onClick={() => router.replace({ pathname: "/verbs", query: query(type, false, topic, value) }, { scroll: false })}
-      className="pill"
-    >
-      {label}
-    </button>
-  );
+  const setFilters = (ty: VerbType | null, to: VerbCategory | null, us: VerbUsage | null) =>
+    router.replace({ pathname: "/verbs", query: query(ty, false, to, us) }, { scroll: false });
+  const anyFilter = type !== null || topic !== null || usage !== null;
 
   return (
     <div className="space-y-4">
@@ -132,17 +103,54 @@ export function VerbsExplorerView({
       />
 
       <FilterBar count={visible.length}>
-        <div role="group" aria-label={t("filterByUsage")} className={PILL_ROW}>
-          {usageChip(null, t("filterAllUsages"))}
-          {VERB_USAGES.map((u) => usageChip(u, t(`usages.${u}`)))}
-        </div>
-        <div role="group" aria-label={t("filterByType")} className={PILL_ROW}>
-          {chip("all", t("filterAll"))}
-          {types.map((ty) => chip(ty, t(`types.${ty}`)))}
-        </div>
-        <div role="group" aria-label={t("filterByTopic")} className={PILL_ROW}>
-          {topicChip(null, t("filterAllTopics"))}
-          {topics.map((c) => topicChip(c, t(`categories.${c}`)))}
+        <div className="relative flex items-center gap-2">
+          <div className="grid flex-1 grid-cols-3 gap-2 sm:flex sm:flex-none">
+            <FilterMenu
+              title={t("filterTitles.usage")}
+              groupLabel={t("filterByUsage")}
+              value={usage}
+              onChange={(us) => setFilters(type, topic, us)}
+              options={[
+                { value: null, label: t("filterAllUsages") },
+                ...VERB_USAGES.map((u) => ({ value: u, label: t(`usages.${u}`) })),
+              ]}
+            />
+            <FilterMenu
+              title={t("filterTitles.type")}
+              groupLabel={t("filterByType")}
+              value={type}
+              onChange={(ty) => setFilters(ty, topic, usage)}
+              options={[
+                { value: null, label: t("filterAll") },
+                ...types.map((ty) => ({
+                  value: ty,
+                  label: t(`types.${ty}`),
+                  icon: <span aria-hidden="true" className={`h-2.5 w-2.5 shrink-0 rounded-full ${VERB_TYPE_STYLE[ty].dot}`} />,
+                })),
+              ]}
+            />
+            <FilterMenu
+              title={t("filterTitles.topic")}
+              groupLabel={t("filterByTopic")}
+              value={topic}
+              onChange={(to) => setFilters(type, to, usage)}
+              options={[
+                { value: null, label: t("filterAllTopics") },
+                ...topics.map((c) => ({ value: c, label: t(`categories.${c}`) })),
+              ]}
+            />
+          </div>
+          {anyFilter && (
+            <button
+              type="button"
+              onClick={() => setFilters(null, null, null)}
+              aria-label={t("clearFilters")}
+              title={t("clearFilters")}
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border bg-surface text-text-muted transition hover:bg-danger-soft hover:text-danger"
+            >
+              <span aria-hidden="true">✕</span>
+            </button>
+          )}
         </div>
       </FilterBar>
 
@@ -159,31 +167,36 @@ export function VerbsExplorerView({
         </div>
       )}
 
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((v) => (
-          <li key={v.id}>
-            <Link
-              href={`/verbs/${v.id}${qs}`}
-              className="card block w-full p-4 text-start transition duration-150 hover:-translate-y-0.5 hover:shadow-lift"
-            >
-              <span className="block text-xl font-extrabold">
-                <bdi dir="ltr" lang="de">
-                  {v.infinitive}
-                </bdi>
-              </span>
-              <span className="block text-sm text-text-muted">{v.translations[locale === "de" ? "en" : locale]}</span>
-              <span className="mt-2 flex flex-wrap gap-1.5">
-                <span className="inline-block rounded-full bg-primary-soft px-3 py-0.5 text-xs font-extrabold uppercase text-primary">
-                  {t(`types.${v.type}`)}
-                </span>
-                <span data-usage={v.usage} className="inline-block rounded-full bg-surface-2 px-3 py-0.5 text-xs font-bold text-text-muted">
-                  {t(`usages.${v.usage}`)}
-                </span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {/* Grouped by how much the learner needs them: the headers carry the usage level, so the cards don't have to. */}
+      {VERB_USAGES.map((u, gi) => {
+        const group = visible.filter((v) => v.usage === u);
+        if (group.length === 0) return null;
+        return (
+          <section key={u} aria-labelledby={`verbs-${u}`} className={gi > 0 ? "space-y-3 pt-4" : "space-y-3"}>
+            <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 px-1">
+              <div className="min-w-0">
+                <h2 id={`verbs-${u}`} className="flex items-center gap-2 text-xl font-extrabold">
+                  <span aria-hidden="true" className="flex gap-1">
+                    {[0, 1, 2].map((i) => (
+                      <span key={i} className={"h-2 w-2 rounded-full " + (i < USAGE_LEVEL[u] ? "bg-brand" : "bg-border")} />
+                    ))}
+                  </span>
+                  {t(`usages.${u}`)}
+                  <span className="text-sm font-bold text-text-muted">{t("verbCount", { count: group.length })}</span>
+                </h2>
+                <p className="text-sm text-text-muted">{t(`usageGroups.${u}`)}</p>
+              </div>
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {group.map((v) => (
+                <li key={v.id}>
+                  <VerbCard verb={v} href={`/verbs/${v.id}${qs}`} locale={locale} needsPractice={wrong.has(v.id)} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
     </div>
   );
 }
