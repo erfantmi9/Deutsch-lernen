@@ -12,6 +12,7 @@ export const SYNCED_KEYS = [
   "deutsch-learner:sentences",
   "deutsch-learner:speak",
   "deutsch-learner:srs",
+  "deutsch-learner:translate",
   "deutsch-learner:verbs",
 ] as const;
 

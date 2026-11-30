@@ -10,6 +10,7 @@ export type NavKey =
   | "sentences"
   | "listen"
   | "speak"
+  | "translate"
   | "review"
   | "dialogues"
   | "reading"
@@ -96,6 +97,13 @@ export const ICONS = {
       <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" />
     </>,
   ),
+  translate: icon(
+    <>
+      <path d="M4 5h8M8 3.5V5M10.5 5c-.5 3-2.5 6-6 8" />
+      <path d="M6 9c1 1.5 2.5 2.8 4.5 3.5" />
+      <path d="m12.5 20 3.5-8.5 3.5 8.5M13.8 17h4.4" />
+    </>,
+  ),
   review: icon(
     <>
       <path d="M4 12a8 8 0 0 1 14-5.3L20 9" />
@@ -174,7 +182,7 @@ export const NAV_ENTRIES: readonly NavEntry[] = [
     type: "group",
     key: "practice",
     icon: ICONS.practice,
-    items: [leaf("arcade", "/arcade"), leaf("sentences", "/sentences"), leaf("listen", "/listen"), leaf("speak", "/speak"), leaf("review", "/review")],
+    items: [leaf("arcade", "/arcade"), leaf("sentences", "/sentences"), leaf("listen", "/listen"), leaf("speak", "/speak"), leaf("translate", "/translate"), leaf("review", "/review")],
   },
   { type: "group", key: "read", icon: ICONS.read, items: [leaf("dialogues", "/dialogues"), leaf("reading", "/reading")] },
   { type: "link", item: leaf("exam", "/exam") },

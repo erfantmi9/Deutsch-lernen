@@ -1,0 +1,376 @@
+{
+  "id": "t06",
+  "order": 6,
+  "title": {
+    "en": "Work and course",
+    "fa": "کار و کلاس",
+    "de": "Arbeit und Kurs"
+  },
+  "words": [
+    "arbeit",
+    "buero",
+    "chef",
+    "kollege",
+    "kurs",
+    "pruefung",
+    "hausaufgabe",
+    "buch",
+    "frage",
+    "pause"
+  ],
+  "verbs": [
+    "koennen",
+    "muessen",
+    "wollen",
+    "duerfen",
+    "lernen"
+  ],
+  "grammar": [
+    {
+      "id": "modal",
+      "tip": {
+        "en": "The modal verb is in position 2 and the second verb goes to the end as an infinitive: Ich muss heute lernen. ich and er/sie/es have no ending: ich kann, er will.",
+        "fa": "فعل وجهی در جایگاه دوم است و فعل دوم به شکل مصدر به آخر جمله می‌رود: Ich muss heute lernen. ich و er/sie/es پایانه ندارند: ich kann، er will."
+      },
+      "example": {
+        "de": "Darf ich eine Frage stellen?",
+        "en": "May I ask a question?",
+        "fa": "اجازه هست یک سؤال بپرسم؟"
+      }
+    },
+    {
+      "id": "word-order",
+      "tip": {
+        "en": "The conjugated verb is always the second element. If a time word comes first, the subject goes right after the verb: Morgen haben wir eine Prüfung.",
+        "fa": "فعل صرف‌شده همیشه جزء دوم جمله است. اگر کلمه‌ی زمان اول بیاید، فاعل درست بعد از فعل می‌آید: Morgen haben wir eine Prüfung."
+      },
+      "example": {
+        "de": "Heute muss ich im Büro bleiben.",
+        "en": "Today I have to stay at the office.",
+        "fa": "امروز باید در دفتر بمانم."
+      }
+    }
+  ],
+  "passages": [
+    {
+      "id": "t06-p01",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "من امروز کار زیادی دارم.",
+          "en": "I have a lot of work today.",
+          "de": [
+            "Ich habe heute viel Arbeit.",
+            "Heute habe ich viel Arbeit.",
+            "Ich habe heute viel zu tun.",
+            "Heute habe ich viel zu tun."
+          ]
+        },
+        {
+          "fa": "من باید در دفتر بمانم.",
+          "en": "I have to stay at the office.",
+          "de": [
+            "Ich muss im Büro bleiben."
+          ]
+        },
+        {
+          "fa": "رئیسم امروز نمی‌تواند بیاید.",
+          "en": "My boss can't come today.",
+          "de": [
+            "Mein Chef kann heute nicht kommen.",
+            "Heute kann mein Chef nicht kommen.",
+            "Meine Chefin kann heute nicht kommen.",
+            "Heute kann meine Chefin nicht kommen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t06-p02",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "همکارم Jan می‌خواهد استراحت کند.",
+          "en": "My colleague Jan wants to take a break.",
+          "de": [
+            "Mein Kollege Jan will eine Pause machen.",
+            "Mein Kollege Jan möchte eine Pause machen.",
+            "Mein Kollege Jan will Pause machen.",
+            "Mein Kollege Jan möchte Pause machen."
+          ]
+        },
+        {
+          "fa": "ما الان اجازه داریم استراحت کنیم؟",
+          "en": "Are we allowed to take a break now?",
+          "de": [
+            "Dürfen wir jetzt eine Pause machen?",
+            "Dürfen wir jetzt Pause machen?"
+          ]
+        },
+        {
+          "fa": "بله، ولی فقط ده دقیقه.",
+          "en": "Yes, but only ten minutes.",
+          "de": [
+            "Ja, aber nur zehn Minuten."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t06-p03",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "Sara می‌خواهد آلمانی یاد بگیرد.",
+          "en": "Sara wants to learn German.",
+          "de": [
+            "Sara will Deutsch lernen.",
+            "Sara möchte Deutsch lernen."
+          ]
+        },
+        {
+          "fa": "دوره سخت است، ولی Sara زیاد یاد می‌گیرد.",
+          "en": "The course is hard, but Sara learns a lot.",
+          "de": [
+            "Der Kurs ist schwer, aber Sara lernt viel.",
+            "Der Kurs ist schwierig, aber Sara lernt viel."
+          ]
+        },
+        {
+          "fa": "او باید هر روز یک ساعت درس بخواند.",
+          "en": "She has to study for an hour every day.",
+          "de": [
+            "Sie muss jeden Tag eine Stunde lernen.",
+            "Jeden Tag muss sie eine Stunde lernen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t06-p04",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "فردا یک امتحان داریم.",
+          "en": "Tomorrow we have an exam.",
+          "de": [
+            "Morgen haben wir eine Prüfung.",
+            "Wir haben morgen eine Prüfung."
+          ]
+        },
+        {
+          "fa": "امروز باید تکلیف‌هایمان را انجام دهیم.",
+          "en": "Today we have to do our homework.",
+          "de": [
+            "Heute müssen wir unsere Hausaufgaben machen.",
+            "Wir müssen heute unsere Hausaufgaben machen."
+          ]
+        },
+        {
+          "fa": "شماها هم می‌خواهید با ما درس بخوانید؟",
+          "en": "Do you (all) want to study with us too?",
+          "de": [
+            "Wollt ihr auch mit uns lernen?",
+            "Möchtet ihr auch mit uns lernen?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t06-p05",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "ببخشید آقای Klein، اجازه هست یک سؤال بپرسم؟",
+          "en": "Excuse me, Mr Klein, may I ask a question?",
+          "de": [
+            "Entschuldigung, Herr Klein, darf ich eine Frage stellen?",
+            "Entschuldigen Sie, Herr Klein, darf ich eine Frage stellen?",
+            "Entschuldigung, Herr Klein, darf ich etwas fragen?",
+            "Entschuldigen Sie, Herr Klein, darf ich etwas fragen?"
+          ]
+        },
+        {
+          "fa": "بله، البته. سؤالتان چیست (رسمی)؟",
+          "en": "Yes, of course. What is your question?",
+          "de": [
+            "Ja, natürlich. Was ist Ihre Frage?",
+            "Ja, klar. Was ist Ihre Frage?",
+            "Ja, sicher. Was ist Ihre Frage?"
+          ]
+        },
+        {
+          "fa": "می‌توانم این کتاب را داشته باشم؟",
+          "en": "Can I have this book?",
+          "de": [
+            "Kann ich dieses Buch haben?",
+            "Darf ich dieses Buch haben?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t06-p06",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "Mia، کی می‌توانی به دفتر بیایی؟",
+          "en": "Mia, when can you come to the office?",
+          "de": [
+            "Mia, wann kannst du ins Büro kommen?"
+          ]
+        },
+        {
+          "fa": "امروز نمی‌توانم، چون امتحان دارم.",
+          "en": "I can't today, because I have an exam.",
+          "de": [
+            "Heute kann ich nicht, denn ich habe eine Prüfung.",
+            "Ich kann heute nicht, denn ich habe eine Prüfung.",
+            "Heute kann ich nicht kommen, denn ich habe eine Prüfung.",
+            "Ich kann heute nicht kommen, denn ich habe eine Prüfung.",
+            "Heute kann ich nicht, weil ich eine Prüfung habe.",
+            "Ich kann heute nicht, weil ich eine Prüfung habe."
+          ]
+        },
+        {
+          "fa": "باشد، فردا بیا! همکارم Jan هم آنجاست.",
+          "en": "All right, come tomorrow! My colleague Jan is there too.",
+          "de": [
+            "Gut, komm morgen! Mein Kollege Jan ist auch da.",
+            "Gut, komm morgen! Mein Kollege Jan ist auch dort.",
+            "Okay, komm morgen! Mein Kollege Jan ist auch da.",
+            "Okay, komm morgen! Mein Kollege Jan ist auch dort."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t06-p07",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "سر کلاس اجازه نداریم فارسی صحبت کنیم.",
+          "en": "We are not allowed to speak Persian in class.",
+          "de": [
+            "Im Kurs dürfen wir nicht Persisch sprechen.",
+            "Wir dürfen im Kurs nicht Persisch sprechen.",
+            "Im Kurs dürfen wir kein Persisch sprechen.",
+            "Wir dürfen im Kurs kein Persisch sprechen.",
+            "Im Kurs dürfen wir nicht Farsi sprechen.",
+            "Im Unterricht dürfen wir nicht Persisch sprechen."
+          ]
+        },
+        {
+          "fa": "ولی در زمان استراحت می‌توانیم فارسی صحبت کنیم.",
+          "en": "But during the break we can speak Persian.",
+          "de": [
+            "Aber in der Pause können wir Persisch sprechen.",
+            "Aber wir können in der Pause Persisch sprechen.",
+            "Aber in der Pause dürfen wir Persisch sprechen.",
+            "Aber wir dürfen in der Pause Persisch sprechen.",
+            "Aber in der Pause können wir Farsi sprechen."
+          ]
+        },
+        {
+          "fa": "حالا باید آلمانی یاد بگیریم!",
+          "en": "Now we have to learn German!",
+          "de": [
+            "Jetzt müssen wir Deutsch lernen!",
+            "Wir müssen jetzt Deutsch lernen!"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t06-p08",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "آقای Wolf رئیس ماست.",
+          "en": "Mr Wolf is our boss.",
+          "de": [
+            "Herr Wolf ist unser Chef."
+          ]
+        },
+        {
+          "fa": "او امروز می‌خواهد با همکارم Jan درباره‌ی کار صحبت کند.",
+          "en": "Today he wants to talk to my colleague Jan about the work.",
+          "de": [
+            "Er will heute mit meinem Kollegen Jan über die Arbeit sprechen.",
+            "Er möchte heute mit meinem Kollegen Jan über die Arbeit sprechen.",
+            "Heute will er mit meinem Kollegen Jan über die Arbeit sprechen.",
+            "Heute möchte er mit meinem Kollegen Jan über die Arbeit sprechen."
+          ]
+        },
+        {
+          "fa": "ولی Jan در دفتر نیست. کجا می‌تواند باشد؟",
+          "en": "But Jan isn't in the office. Where can he be?",
+          "de": [
+            "Aber Jan ist nicht im Büro. Wo kann er sein?",
+            "Aber Jan ist nicht im Büro. Wo könnte er sein?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t06-p09",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "کتابم کجاست؟ باید درس بخوانم.",
+          "en": "Where is my book? I have to study.",
+          "de": [
+            "Wo ist mein Buch? Ich muss lernen."
+          ]
+        },
+        {
+          "fa": "فردا امتحان داری؟",
+          "en": "Do you have an exam tomorrow?",
+          "de": [
+            "Hast du morgen eine Prüfung?"
+          ]
+        },
+        {
+          "fa": "بله، و امروز تکلیف هم دارم.",
+          "en": "Yes, and today I also have homework.",
+          "de": [
+            "Ja, und heute habe ich auch Hausaufgaben.",
+            "Ja, und ich habe heute auch Hausaufgaben."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t06-p10",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "شما (رسمی) سؤالی دارید؟",
+          "en": "Do you have a question?",
+          "de": [
+            "Haben Sie eine Frage?",
+            "Haben Sie Fragen?"
+          ]
+        },
+        {
+          "fa": "بله. اجازه دارم امروز زودتر بروم؟",
+          "en": "Yes. May I leave earlier today?",
+          "de": [
+            "Ja. Darf ich heute früher gehen?"
+          ]
+        },
+        {
+          "fa": "بله، ولی فردا باید به کلاس بیایید (رسمی).",
+          "en": "Yes, but tomorrow you have to come to class.",
+          "de": [
+            "Ja, aber morgen müssen Sie in den Kurs kommen.",
+            "Ja, aber Sie müssen morgen in den Kurs kommen.",
+            "Ja, aber morgen müssen Sie zum Kurs kommen.",
+            "Ja, aber Sie müssen morgen zum Kurs kommen.",
+            "Ja, aber morgen müssen Sie in den Unterricht kommen."
+          ]
+        }
+      ]
+    }
+  ]
+}

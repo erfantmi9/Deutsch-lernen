@@ -1,0 +1,392 @@
+{
+  "id": "t07",
+  "order": 7,
+  "title": {
+    "en": "My day and my weekend",
+    "fa": "روز من و آخر هفته‌ام",
+    "de": "Mein Tag und mein Wochenende"
+  },
+  "words": [
+    "fruehstueck",
+    "kaffee",
+    "zeitung",
+    "wochenende",
+    "abend",
+    "nachmittag",
+    "film",
+    "handy",
+    "fahrrad",
+    "sport"
+  ],
+  "verbs": [
+    "aufstehen",
+    "einkaufen",
+    "anrufen",
+    "fernsehen",
+    "fruehstuecken"
+  ],
+  "grammar": [
+    {
+      "id": "perfekt",
+      "tip": {
+        "en": "For the past use haben or sein in position 2 and the Partizip II at the very end. Verbs of movement or change take sein: ich bin aufgestanden, ich bin gefahren.",
+        "fa": "برای گذشته haben یا sein در جایگاه دوم و اسم مفعول (Partizip II) در آخر جمله می‌آید. فعل‌های حرکت و تغییر حالت با sein می‌آیند: ich bin aufgestanden، ich bin gefahren."
+      },
+      "example": {
+        "de": "Am Samstag bin ich früh aufgestanden.",
+        "en": "On Saturday I got up early.",
+        "fa": "شنبه زود از خواب بلند شدم."
+      }
+    },
+    {
+      "id": "separable",
+      "tip": {
+        "en": "In the present the prefix goes to the end: Ich rufe dich an. In the Perfekt, ge- goes between the prefix and the stem: angerufen, eingekauft, ferngesehen.",
+        "fa": "در زمان حال پیشوند به آخر جمله می‌رود: Ich rufe dich an. در ماضی نقلی ge- بین پیشوند و ریشه می‌آید: angerufen، eingekauft، ferngesehen."
+      },
+      "example": {
+        "de": "Ich habe gestern im Supermarkt eingekauft.",
+        "en": "Yesterday I went shopping at the supermarket.",
+        "fa": "دیروز از سوپرمارکت خرید کردم."
+      }
+    }
+  ],
+  "passages": [
+    {
+      "id": "t07-p01",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "شنبه زود از خواب بلند شدم.",
+          "en": "On Saturday I got up early.",
+          "de": [
+            "Am Samstag bin ich früh aufgestanden.",
+            "Ich bin am Samstag früh aufgestanden."
+          ]
+        },
+        {
+          "fa": "بعد صبحانه خوردم و قهوه نوشیدم.",
+          "en": "Then I had breakfast and drank coffee.",
+          "de": [
+            "Dann habe ich gefrühstückt und Kaffee getrunken.",
+            "Danach habe ich gefrühstückt und Kaffee getrunken.",
+            "Dann habe ich gefrühstückt und einen Kaffee getrunken.",
+            "Danach habe ich gefrühstückt und einen Kaffee getrunken."
+          ]
+        },
+        {
+          "fa": "سر صبحانه روزنامه خواندم.",
+          "en": "At breakfast I read the newspaper.",
+          "de": [
+            "Beim Frühstück habe ich die Zeitung gelesen.",
+            "Ich habe beim Frühstück die Zeitung gelesen.",
+            "Beim Frühstück habe ich Zeitung gelesen.",
+            "Ich habe beim Frühstück Zeitung gelesen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t07-p02",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "بعدازظهر از سوپرمارکت خرید کردم.",
+          "en": "In the afternoon I went shopping at the supermarket.",
+          "de": [
+            "Am Nachmittag habe ich im Supermarkt eingekauft.",
+            "Ich habe am Nachmittag im Supermarkt eingekauft.",
+            "Am Nachmittag bin ich im Supermarkt einkaufen gegangen.",
+            "Ich bin am Nachmittag im Supermarkt einkaufen gegangen."
+          ]
+        },
+        {
+          "fa": "بعد به مادرم زنگ زدم.",
+          "en": "Then I called my mother.",
+          "de": [
+            "Dann habe ich meine Mutter angerufen.",
+            "Danach habe ich meine Mutter angerufen."
+          ]
+        },
+        {
+          "fa": "مادرم خانه نبود.",
+          "en": "My mother wasn't at home.",
+          "de": [
+            "Meine Mutter war nicht zu Hause.",
+            "Meine Mutter ist nicht zu Hause gewesen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t07-p03",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "دیشب تلویزیون تماشا کردیم.",
+          "en": "Last night we watched TV.",
+          "de": [
+            "Gestern Abend haben wir ferngesehen.",
+            "Wir haben gestern Abend ferngesehen."
+          ]
+        },
+        {
+          "fa": "یک فیلم دیدیم.",
+          "en": "We watched a film.",
+          "de": [
+            "Wir haben einen Film gesehen.",
+            "Wir haben einen Film angesehen.",
+            "Wir haben einen Film angeschaut."
+          ]
+        },
+        {
+          "fa": "فیلم خیلی خوب بود.",
+          "en": "The film was very good.",
+          "de": [
+            "Der Film war sehr gut.",
+            "Der Film ist sehr gut gewesen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t07-p04",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "دیروز با دوچرخه به پارک رفتم.",
+          "en": "Yesterday I rode my bike to the park.",
+          "de": [
+            "Gestern bin ich mit dem Fahrrad in den Park gefahren.",
+            "Ich bin gestern mit dem Fahrrad in den Park gefahren.",
+            "Gestern bin ich mit dem Fahrrad zum Park gefahren.",
+            "Ich bin gestern mit dem Fahrrad zum Park gefahren."
+          ]
+        },
+        {
+          "fa": "آنجا با Tom ورزش کردم.",
+          "en": "There I did sport with Tom.",
+          "de": [
+            "Dort habe ich mit Tom Sport gemacht.",
+            "Ich habe dort mit Tom Sport gemacht.",
+            "Da habe ich mit Tom Sport gemacht.",
+            "Dort habe ich mit Tom Sport getrieben.",
+            "Ich habe dort mit Tom Sport getrieben."
+          ]
+        },
+        {
+          "fa": "بعد با هم صبحانه خوردیم.",
+          "en": "Then we had breakfast together.",
+          "de": [
+            "Dann haben wir zusammen gefrühstückt.",
+            "Danach haben wir zusammen gefrühstückt.",
+            "Dann haben wir gemeinsam gefrühstückt.",
+            "Danach haben wir gemeinsam gefrühstückt."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t07-p05",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "Lisa، چرا دیروز به من زنگ نزدی؟",
+          "en": "Lisa, why didn't you call me yesterday?",
+          "de": [
+            "Lisa, warum hast du mich gestern nicht angerufen?",
+            "Lisa, wieso hast du mich gestern nicht angerufen?"
+          ]
+        },
+        {
+          "fa": "گوشی‌ام خراب بود.",
+          "en": "My phone was broken.",
+          "de": [
+            "Mein Handy war kaputt.",
+            "Mein Handy ist kaputt gewesen."
+          ]
+        },
+        {
+          "fa": "امشب به تو زنگ می‌زنم.",
+          "en": "I'll call you this evening.",
+          "de": [
+            "Heute Abend rufe ich dich an.",
+            "Ich rufe dich heute Abend an."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t07-p06",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "آخر هفته چه کار کردی؟",
+          "en": "What did you do at the weekend?",
+          "de": [
+            "Was hast du am Wochenende gemacht?",
+            "Was hast du am Wochenende getan?",
+            "Was hast du letztes Wochenende gemacht?"
+          ]
+        },
+        {
+          "fa": "خرید کردم و تلویزیون تماشا کردم.",
+          "en": "I went shopping and watched TV.",
+          "de": [
+            "Ich habe eingekauft und ferngesehen.",
+            "Ich habe eingekauft und habe ferngesehen."
+          ]
+        },
+        {
+          "fa": "ورزش نکردی؟",
+          "en": "Didn't you do any sport?",
+          "de": [
+            "Hast du keinen Sport gemacht?",
+            "Hast du keinen Sport getrieben?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t07-p07",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "Max، دیشب آن فیلم را دیدی؟",
+          "en": "Max, did you watch the film last night?",
+          "de": [
+            "Max, hast du gestern Abend den Film gesehen?",
+            "Max, hast du den Film gestern Abend gesehen?",
+            "Max, hast du gestern Abend diesen Film gesehen?",
+            "Max, hast du diesen Film gestern Abend gesehen?"
+          ]
+        },
+        {
+          "fa": "نه، Anna به من زنگ زد.",
+          "en": "No, Anna called me.",
+          "de": [
+            "Nein, Anna hat mich angerufen."
+          ]
+        },
+        {
+          "fa": "بعد گوشی‌ام را خاموش کردم.",
+          "en": "Then I switched off my phone.",
+          "de": [
+            "Dann habe ich mein Handy ausgemacht.",
+            "Dann habe ich mein Handy ausgeschaltet.",
+            "Danach habe ich mein Handy ausgemacht.",
+            "Danach habe ich mein Handy ausgeschaltet."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t07-p08",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "Anna امروز دیر از خواب بلند شده است.",
+          "en": "Anna got up late today.",
+          "de": [
+            "Anna ist heute spät aufgestanden.",
+            "Heute ist Anna spät aufgestanden."
+          ]
+        },
+        {
+          "fa": "او برای صبحانه فقط یک قهوه نوشیده است.",
+          "en": "She only had a coffee for breakfast.",
+          "de": [
+            "Zum Frühstück hat sie nur einen Kaffee getrunken.",
+            "Sie hat zum Frühstück nur einen Kaffee getrunken.",
+            "Zum Frühstück hat Anna nur einen Kaffee getrunken.",
+            "Anna hat zum Frühstück nur einen Kaffee getrunken."
+          ]
+        },
+        {
+          "fa": "بعد روزنامه را در قطار خوانده است.",
+          "en": "Then she read the newspaper on the train.",
+          "de": [
+            "Dann hat sie die Zeitung im Zug gelesen.",
+            "Dann hat sie im Zug die Zeitung gelesen.",
+            "Danach hat sie die Zeitung im Zug gelesen.",
+            "Danach hat sie im Zug die Zeitung gelesen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t07-p09",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "شماها آخر هفته چه کار کردید؟",
+          "en": "What did you (all) do at the weekend?",
+          "de": [
+            "Was habt ihr am Wochenende gemacht?",
+            "Was habt ihr am Wochenende getan?",
+            "Was habt ihr letztes Wochenende gemacht?"
+          ]
+        },
+        {
+          "fa": "بعدازظهر خرید کردیم.",
+          "en": "In the afternoon we went shopping.",
+          "de": [
+            "Am Nachmittag haben wir eingekauft.",
+            "Wir haben am Nachmittag eingekauft.",
+            "Am Nachmittag sind wir einkaufen gegangen.",
+            "Wir sind am Nachmittag einkaufen gegangen."
+          ]
+        },
+        {
+          "fa": "شب خسته بودیم و تلویزیون تماشا کردیم.",
+          "en": "In the evening we were tired and watched TV.",
+          "de": [
+            "Am Abend waren wir müde und haben ferngesehen.",
+            "Am Abend sind wir müde gewesen und haben ferngesehen.",
+            "Wir sind am Abend müde gewesen und haben ferngesehen.",
+            "Wir waren am Abend müde und haben ferngesehen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t07-p10",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "Tom امروز ساعت نه صبحانه خورد.",
+          "en": "Tom had breakfast at nine o'clock today.",
+          "de": [
+            "Tom hat heute um neun Uhr gefrühstückt.",
+            "Heute hat Tom um neun Uhr gefrühstückt.",
+            "Tom hat heute um neun gefrühstückt.",
+            "Heute hat Tom um neun gefrühstückt."
+          ]
+        },
+        {
+          "fa": "بعد با دوچرخه به پارک رفت.",
+          "en": "Then he rode his bike to the park.",
+          "de": [
+            "Dann ist er mit dem Fahrrad in den Park gefahren.",
+            "Danach ist er mit dem Fahrrad in den Park gefahren.",
+            "Dann ist er mit dem Fahrrad zum Park gefahren.",
+            "Danach ist er mit dem Fahrrad zum Park gefahren.",
+            "Dann ist Tom mit dem Fahrrad in den Park gefahren.",
+            "Dann ist Tom mit dem Fahrrad zum Park gefahren."
+          ]
+        },
+        {
+          "fa": "آنجا یک ساعت ورزش کرد.",
+          "en": "There he did sport for an hour.",
+          "de": [
+            "Dort hat er eine Stunde Sport gemacht.",
+            "Er hat dort eine Stunde Sport gemacht.",
+            "Da hat er eine Stunde Sport gemacht.",
+            "Dort hat er eine Stunde Sport getrieben.",
+            "Er hat dort eine Stunde Sport getrieben."
+          ]
+        }
+      ]
+    }
+  ]
+}

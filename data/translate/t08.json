@@ -1,0 +1,402 @@
+{
+  "id": "t08",
+  "order": 8,
+  "title": {
+    "en": "Holidays, weather and appointments",
+    "fa": "تعطیلات، آب‌وهوا و قرارها",
+    "de": "Urlaub, Wetter und Termine"
+  },
+  "words": [
+    "urlaub",
+    "sommer",
+    "winter",
+    "woche",
+    "jahr",
+    "geburtstag",
+    "wetter",
+    "sonne",
+    "regen",
+    "strand"
+  ],
+  "verbs": [
+    "reisen",
+    "besuchen",
+    "bleiben",
+    "treffen",
+    "schwimmen"
+  ],
+  "grammar": [
+    {
+      "id": "time-prepositions",
+      "tip": {
+        "en": "am for days and parts of the day, um for clock times, im for months and seasons, von … bis for a period.",
+        "fa": "am برای روزها و بخش‌های روز، um برای ساعت، im برای ماه‌ها و فصل‌ها، و von … bis برای یک بازه‌ی زمانی."
+      },
+      "example": {
+        "de": "Am Sonntag um zehn Uhr treffen wir uns im Café.",
+        "en": "On Sunday at ten o'clock we meet at the café.",
+        "fa": "یکشنبه ساعت ده در کافه همدیگر را می‌بینیم."
+      }
+    },
+    {
+      "id": "conjunctions",
+      "tip": {
+        "en": "und, aber, oder and denn stand in position 0, so the word order after them stays normal. Put a comma before aber and denn.",
+        "fa": "und، aber، oder و denn در جایگاه صفر می‌آیند، پس ترتیب کلمات بعد از آن‌ها عادی می‌ماند. قبل از aber و denn ویرگول بگذار."
+      },
+      "example": {
+        "de": "Ich bleibe zu Hause, denn es regnet.",
+        "en": "I'm staying at home because it's raining.",
+        "fa": "در خانه می‌مانم، چون باران می‌آید."
+      }
+    }
+  ],
+  "passages": [
+    {
+      "id": "t08-p01",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "ما در تابستان به ایتالیا سفر می‌کنیم.",
+          "en": "In summer we are travelling to Italy.",
+          "de": [
+            "Im Sommer reisen wir nach Italien.",
+            "Wir reisen im Sommer nach Italien."
+          ]
+        },
+        {
+          "fa": "در تعطیلات هر روز در دریا شنا می‌کنیم.",
+          "en": "On holiday we swim in the sea every day.",
+          "de": [
+            "Im Urlaub schwimmen wir jeden Tag im Meer.",
+            "Wir schwimmen im Urlaub jeden Tag im Meer.",
+            "Jeden Tag schwimmen wir im Urlaub im Meer.",
+            "In den Ferien schwimmen wir jeden Tag im Meer.",
+            "Wir schwimmen in den Ferien jeden Tag im Meer."
+          ]
+        },
+        {
+          "fa": "اما برادرم در خانه می‌ماند، چون باید کار کند.",
+          "en": "But my brother is staying at home because he has to work.",
+          "de": [
+            "Aber mein Bruder bleibt zu Hause, denn er muss arbeiten.",
+            "Mein Bruder bleibt aber zu Hause, denn er muss arbeiten.",
+            "Aber mein Bruder bleibt zu Hause, weil er arbeiten muss.",
+            "Mein Bruder bleibt aber zu Hause, weil er arbeiten muss."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t08-p02",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "امروز هوا خوب است و خورشید می‌تابد.",
+          "en": "Today the weather is nice and the sun is shining.",
+          "de": [
+            "Heute ist das Wetter schön und die Sonne scheint.",
+            "Das Wetter ist heute schön und die Sonne scheint.",
+            "Heute ist das Wetter gut und die Sonne scheint.",
+            "Das Wetter ist heute gut und die Sonne scheint."
+          ]
+        },
+        {
+          "fa": "Tom، با من به ساحل می‌آیی؟",
+          "en": "Tom, are you coming to the beach with me?",
+          "de": [
+            "Tom, kommst du mit mir an den Strand?",
+            "Tom, kommst du mit mir zum Strand?",
+            "Tom, kommst du mit an den Strand?",
+            "Tom, kommst du mit zum Strand?"
+          ]
+        },
+        {
+          "fa": "نه، چون بعدازظهر باران می‌آید.",
+          "en": "No, because it's going to rain in the afternoon.",
+          "de": [
+            "Nein, denn am Nachmittag regnet es.",
+            "Nein, denn es regnet am Nachmittag.",
+            "Nein, weil es am Nachmittag regnet.",
+            "Nein, denn heute Nachmittag regnet es.",
+            "Nein, denn es regnet heute Nachmittag.",
+            "Nein, weil es heute Nachmittag regnet."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t08-p03",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "تولد من در ماه مه است.",
+          "en": "My birthday is in May.",
+          "de": [
+            "Mein Geburtstag ist im Mai.",
+            "Ich habe im Mai Geburtstag."
+          ]
+        },
+        {
+          "fa": "هر سال پدر و مادرم به دیدنم می‌آیند.",
+          "en": "Every year my parents come to visit me.",
+          "de": [
+            "Jedes Jahr besuchen mich meine Eltern.",
+            "Meine Eltern besuchen mich jedes Jahr.",
+            "Jedes Jahr besuchen mich mein Vater und meine Mutter.",
+            "Mein Vater und meine Mutter besuchen mich jedes Jahr."
+          ]
+        },
+        {
+          "fa": "آن‌ها یک هفته پیش من می‌مانند.",
+          "en": "They stay with me for a week.",
+          "de": [
+            "Sie bleiben eine Woche bei mir."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t08-p04",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "خانم Weber، می‌توانیم این هفته همدیگر را ببینیم؟",
+          "en": "Ms Weber, can we meet this week?",
+          "de": [
+            "Frau Weber, können wir uns diese Woche treffen?",
+            "Frau Weber, können wir uns in dieser Woche treffen?",
+            "Frau Weber, können wir uns diese Woche sehen?"
+          ]
+        },
+        {
+          "fa": "دوشنبه از ساعت نه تا پنج کار می‌کنم.",
+          "en": "On Monday I work from nine to five.",
+          "de": [
+            "Am Montag arbeite ich von neun bis fünf Uhr.",
+            "Ich arbeite am Montag von neun bis fünf Uhr.",
+            "Am Montag arbeite ich von neun bis fünf.",
+            "Ich arbeite am Montag von neun bis fünf.",
+            "Am Montag arbeite ich von neun Uhr bis fünf Uhr.",
+            "Ich arbeite am Montag von neun Uhr bis fünf Uhr."
+          ]
+        },
+        {
+          "fa": "اما سه‌شنبه ساعت سه وقت دارم.",
+          "en": "But on Tuesday at three I have time.",
+          "de": [
+            "Aber am Dienstag habe ich um drei Uhr Zeit.",
+            "Aber ich habe am Dienstag um drei Uhr Zeit.",
+            "Aber am Dienstag um drei Uhr habe ich Zeit.",
+            "Aber am Dienstag habe ich um drei Zeit.",
+            "Aber ich habe am Dienstag um drei Zeit.",
+            "Aber am Dienstag um drei habe ich Zeit."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t08-p05",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "پارسال در زمستان به اتریش سفر کردیم.",
+          "en": "Last year we travelled to Austria in winter.",
+          "de": [
+            "Letztes Jahr sind wir im Winter nach Österreich gereist.",
+            "Wir sind letztes Jahr im Winter nach Österreich gereist.",
+            "Letzten Winter sind wir nach Österreich gereist.",
+            "Wir sind letzten Winter nach Österreich gereist."
+          ]
+        },
+        {
+          "fa": "هوا خیلی سرد بود، اما خورشید می‌تابید.",
+          "en": "It was very cold, but the sun was shining.",
+          "de": [
+            "Es war sehr kalt, aber die Sonne hat geschienen.",
+            "Es ist sehr kalt gewesen, aber die Sonne hat geschienen."
+          ]
+        },
+        {
+          "fa": "ما یک هفته آنجا ماندیم.",
+          "en": "We stayed there for a week.",
+          "de": [
+            "Wir sind eine Woche dort geblieben.",
+            "Wir sind dort eine Woche geblieben.",
+            "Wir sind eine Woche da geblieben."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t08-p06",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "دیروز Lisa و Max را دیدم.",
+          "en": "Yesterday I met Lisa and Max.",
+          "de": [
+            "Gestern habe ich Lisa und Max getroffen.",
+            "Ich habe gestern Lisa und Max getroffen.",
+            "Gestern habe ich Lisa und Max gesehen.",
+            "Ich habe gestern Lisa und Max gesehen."
+          ]
+        },
+        {
+          "fa": "اول در کافه ماندیم، چون باران می‌آمد.",
+          "en": "First we stayed in the café because it was raining.",
+          "de": [
+            "Zuerst sind wir im Café geblieben, denn es hat geregnet.",
+            "Wir sind zuerst im Café geblieben, denn es hat geregnet.",
+            "Zuerst sind wir im Café geblieben, weil es geregnet hat.",
+            "Wir sind zuerst im Café geblieben, weil es geregnet hat."
+          ]
+        },
+        {
+          "fa": "بعد از باران به ساحل رفتیم.",
+          "en": "After the rain we went to the beach.",
+          "de": [
+            "Nach dem Regen sind wir an den Strand gegangen.",
+            "Wir sind nach dem Regen an den Strand gegangen.",
+            "Nach dem Regen sind wir zum Strand gegangen.",
+            "Wir sind nach dem Regen zum Strand gegangen.",
+            "Nach dem Regen sind wir an den Strand gefahren.",
+            "Wir sind nach dem Regen an den Strand gefahren.",
+            "Nach dem Regen sind wir zum Strand gefahren.",
+            "Wir sind nach dem Regen zum Strand gefahren."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t08-p07",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "شما (رسمی) کی به مرخصی می‌روید؟",
+          "en": "When are you (formal) going on holiday?",
+          "de": [
+            "Wann fahren Sie in Urlaub?",
+            "Wann fahren Sie in den Urlaub?",
+            "Wann gehen Sie in Urlaub?",
+            "Wann machen Sie Urlaub?"
+          ]
+        },
+        {
+          "fa": "در تابستان به اسپانیا سفر می‌کنم.",
+          "en": "In summer I'm travelling to Spain.",
+          "de": [
+            "Im Sommer reise ich nach Spanien.",
+            "Ich reise im Sommer nach Spanien."
+          ]
+        },
+        {
+          "fa": "آنجا هر روز در دریا شنا می‌کنم.",
+          "en": "There I swim in the sea every day.",
+          "de": [
+            "Dort schwimme ich jeden Tag im Meer.",
+            "Ich schwimme dort jeden Tag im Meer.",
+            "Da schwimme ich jeden Tag im Meer."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t08-p08",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "Anna، تولدت کی است؟",
+          "en": "Anna, when is your birthday?",
+          "de": [
+            "Anna, wann ist dein Geburtstag?",
+            "Anna, wann hast du Geburtstag?"
+          ]
+        },
+        {
+          "fa": "تولدم جمعه‌ی هفته‌ی بعد است.",
+          "en": "My birthday is next week on Friday.",
+          "de": [
+            "Mein Geburtstag ist nächste Woche am Freitag.",
+            "Ich habe nächste Woche am Freitag Geburtstag."
+          ]
+        },
+        {
+          "fa": "به دیدنم می‌آیی یا وقت نداری؟",
+          "en": "Will you come and visit me, or don't you have time?",
+          "de": [
+            "Besuchst du mich oder hast du keine Zeit?",
+            "Kommst du mich besuchen oder hast du keine Zeit?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t08-p09",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "در زمستان اینجا خیلی سرد است.",
+          "en": "In winter it is very cold here.",
+          "de": [
+            "Im Winter ist es hier sehr kalt.",
+            "Hier ist es im Winter sehr kalt."
+          ]
+        },
+        {
+          "fa": "امروز در خانه می‌مانیم، چون هوا بد است.",
+          "en": "Today we're staying at home because the weather is bad.",
+          "de": [
+            "Heute bleiben wir zu Hause, denn das Wetter ist schlecht.",
+            "Wir bleiben heute zu Hause, denn das Wetter ist schlecht.",
+            "Heute bleiben wir zu Hause, weil das Wetter schlecht ist.",
+            "Wir bleiben heute zu Hause, weil das Wetter schlecht ist."
+          ]
+        },
+        {
+          "fa": "باران سرد است و خورشید نمی‌تابد.",
+          "en": "The rain is cold and the sun isn't shining.",
+          "de": [
+            "Der Regen ist kalt und die Sonne scheint nicht."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t08-p10",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "پارسال در تابستان به یونان سفر کردم.",
+          "en": "Last year I travelled to Greece in summer.",
+          "de": [
+            "Letztes Jahr bin ich im Sommer nach Griechenland gereist.",
+            "Ich bin letztes Jahr im Sommer nach Griechenland gereist.",
+            "Letzten Sommer bin ich nach Griechenland gereist.",
+            "Ich bin letzten Sommer nach Griechenland gereist."
+          ]
+        },
+        {
+          "fa": "هر روز صبح در دریا شنا کردم.",
+          "en": "Every morning I swam in the sea.",
+          "de": [
+            "Jeden Morgen bin ich im Meer geschwommen.",
+            "Ich bin jeden Morgen im Meer geschwommen."
+          ]
+        },
+        {
+          "fa": "در ساحل Maria را دیدم.",
+          "en": "On the beach I met Maria.",
+          "de": [
+            "Am Strand habe ich Maria getroffen.",
+            "Ich habe Maria am Strand getroffen.",
+            "Ich habe am Strand Maria getroffen.",
+            "Am Strand habe ich Maria gesehen.",
+            "Ich habe Maria am Strand gesehen.",
+            "Ich habe am Strand Maria gesehen."
+          ]
+        }
+      ]
+    }
+  ]
+}

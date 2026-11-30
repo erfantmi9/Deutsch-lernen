@@ -1,0 +1,338 @@
+{
+  "id": "t03",
+  "order": 3,
+  "title": {
+    "en": "Shopping and food",
+    "fa": "خرید و غذا",
+    "de": "Einkaufen und Essen"
+  },
+  "words": [
+    "apfel",
+    "brot",
+    "kaese",
+    "ei",
+    "milch",
+    "kartoffel",
+    "tomate",
+    "flasche",
+    "supermarkt",
+    "markt"
+  ],
+  "verbs": [
+    "kaufen",
+    "essen",
+    "trinken",
+    "kosten",
+    "nehmen"
+  ],
+  "grammar": [
+    {
+      "id": "plural",
+      "tip": {
+        "en": "In the plural the article is always die, and ein simply disappears: ein Apfel → Äpfel, das Ei → die Eier. Learn every noun together with its plural.",
+        "fa": "در جمع آرتیکل همیشه die است و ein حذف می‌شود: ein Apfel → Äpfel، das Ei → die Eier. هر اسم را همراه با جمعش یاد بگیر."
+      },
+      "example": {
+        "de": "Die Tomaten kosten drei Euro.",
+        "en": "The tomatoes cost three euros.",
+        "fa": "گوجه‌فرنگی‌ها سه یورو قیمت دارند."
+      }
+    },
+    {
+      "id": "es-gibt",
+      "tip": {
+        "en": "es gibt (there is / there are) is always followed by the accusative: es gibt einen Markt, es gibt keinen Käse. The verb stays gibt, even with a plural.",
+        "fa": "بعد از es gibt (هست، وجود دارد) همیشه حالت آکوزاتیو می‌آید: es gibt einen Markt، es gibt keinen Käse. فعل همیشه gibt می‌ماند، حتی با اسم جمع."
+      },
+      "example": {
+        "de": "Hier gibt es einen Supermarkt.",
+        "en": "There is a supermarket here.",
+        "fa": "اینجا یک سوپرمارکت هست."
+      }
+    }
+  ],
+  "passages": [
+    {
+      "id": "t03-p01",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "اینجا یک سوپرمارکت هست.",
+          "en": "There is a supermarket here.",
+          "de": [
+            "Hier gibt es einen Supermarkt.",
+            "Es gibt hier einen Supermarkt."
+          ]
+        },
+        {
+          "fa": "آنجا نان، پنیر و شیر هست.",
+          "en": "There is bread, cheese and milk there.",
+          "de": [
+            "Dort gibt es Brot, Käse und Milch.",
+            "Es gibt dort Brot, Käse und Milch.",
+            "Da gibt es Brot, Käse und Milch.",
+            "Es gibt da Brot, Käse und Milch."
+          ]
+        },
+        {
+          "fa": "من نان و شیر می‌خرم.",
+          "en": "I buy bread and milk.",
+          "de": [
+            "Ich kaufe Brot und Milch."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t03-p02",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "Anna سه سیب و دو گوجه‌فرنگی می‌خرد.",
+          "en": "Anna buys three apples and two tomatoes.",
+          "de": [
+            "Anna kauft drei Äpfel und zwei Tomaten."
+          ]
+        },
+        {
+          "fa": "سیب‌ها قرمز هستند.",
+          "en": "The apples are red.",
+          "de": [
+            "Die Äpfel sind rot."
+          ]
+        },
+        {
+          "fa": "گوجه‌فرنگی‌ها گران نیستند.",
+          "en": "The tomatoes are not expensive.",
+          "de": [
+            "Die Tomaten sind nicht teuer."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t03-p03",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "امروز اینجا یک بازار هست.",
+          "en": "Today there is a market here.",
+          "de": [
+            "Heute gibt es hier einen Markt.",
+            "Hier gibt es heute einen Markt.",
+            "Es gibt heute hier einen Markt."
+          ]
+        },
+        {
+          "fa": "تخم‌مرغ‌ها ارزان هستند.",
+          "en": "The eggs are cheap.",
+          "de": [
+            "Die Eier sind billig.",
+            "Die Eier sind günstig."
+          ]
+        },
+        {
+          "fa": "ده تخم‌مرغ دو یورو قیمت دارد.",
+          "en": "Ten eggs cost two euros.",
+          "de": [
+            "Zehn Eier kosten zwei Euro."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t03-p04",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "ما امروز سیب‌زمینی و تخم‌مرغ می‌خوریم.",
+          "en": "Today we are eating potatoes and eggs.",
+          "de": [
+            "Wir essen heute Kartoffeln und Eier.",
+            "Heute essen wir Kartoffeln und Eier."
+          ]
+        },
+        {
+          "fa": "آب نیست، اما شیر هست.",
+          "en": "There is no water, but there is milk.",
+          "de": [
+            "Es gibt kein Wasser, aber es gibt Milch.",
+            "Es gibt kein Wasser, aber Milch gibt es.",
+            "Es gibt kein Wasser, aber Milch."
+          ]
+        },
+        {
+          "fa": "Tom یک بطری شیر می‌نوشد.",
+          "en": "Tom drinks a bottle of milk.",
+          "de": [
+            "Tom trinkt eine Flasche Milch."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t03-p05",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "امروز نان و پنیر هست.",
+          "en": "Today there is bread and cheese.",
+          "de": [
+            "Heute gibt es Brot und Käse.",
+            "Es gibt heute Brot und Käse."
+          ]
+        },
+        {
+          "fa": "Lisa دو نان برمی‌دارد.",
+          "en": "Lisa takes two loaves of bread.",
+          "de": [
+            "Lisa nimmt zwei Brote."
+          ]
+        },
+        {
+          "fa": "پنیر چهار یورو قیمت دارد.",
+          "en": "The cheese costs four euros.",
+          "de": [
+            "Der Käse kostet vier Euro."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t03-p06",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "امروز گوجه‌فرنگی نیست.",
+          "en": "There are no tomatoes today.",
+          "de": [
+            "Heute gibt es keine Tomaten.",
+            "Es gibt heute keine Tomaten."
+          ]
+        },
+        {
+          "fa": "اما سیب‌زمینی هست.",
+          "en": "But there are potatoes.",
+          "de": [
+            "Aber es gibt Kartoffeln.",
+            "Es gibt aber Kartoffeln."
+          ]
+        },
+        {
+          "fa": "من دو کیلو سیب‌زمینی می‌خرم.",
+          "en": "I buy two kilos of potatoes.",
+          "de": [
+            "Ich kaufe zwei Kilo Kartoffeln.",
+            "Ich kaufe zwei Kilogramm Kartoffeln."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t03-p07",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "Maria یک بطری شیر و شش تخم‌مرغ می‌خرد.",
+          "en": "Maria buys a bottle of milk and six eggs.",
+          "de": [
+            "Maria kauft eine Flasche Milch und sechs Eier."
+          ]
+        },
+        {
+          "fa": "شیر یک یورو قیمت دارد.",
+          "en": "The milk costs one euro.",
+          "de": [
+            "Die Milch kostet einen Euro."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t03-p08",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "اینجا یک بازار هست.",
+          "en": "There is a market here.",
+          "de": [
+            "Hier gibt es einen Markt.",
+            "Es gibt hier einen Markt."
+          ]
+        },
+        {
+          "fa": "آنجا سیب زیاد هست.",
+          "en": "There are a lot of apples there.",
+          "de": [
+            "Dort gibt es viele Äpfel.",
+            "Es gibt dort viele Äpfel.",
+            "Da gibt es viele Äpfel.",
+            "Es gibt da viele Äpfel."
+          ]
+        },
+        {
+          "fa": "Tom و Lisa دو سیب می‌خورند.",
+          "en": "Tom and Lisa eat two apples.",
+          "de": [
+            "Tom und Lisa essen zwei Äpfel."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t03-p09",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "Peter گوجه‌فرنگی‌ها و پنیر را برمی‌دارد.",
+          "en": "Peter takes the tomatoes and the cheese.",
+          "de": [
+            "Peter nimmt die Tomaten und den Käse."
+          ]
+        },
+        {
+          "fa": "گوجه‌فرنگی‌ها سه یورو قیمت دارند.",
+          "en": "The tomatoes cost three euros.",
+          "de": [
+            "Die Tomaten kosten drei Euro."
+          ]
+        },
+        {
+          "fa": "پنیر دو یورو قیمت دارد.",
+          "en": "The cheese costs two euros.",
+          "de": [
+            "Der Käse kostet zwei Euro."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t03-p10",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "اینجا هیچ سوپرمارکتی نیست.",
+          "en": "There is no supermarket here.",
+          "de": [
+            "Hier gibt es keinen Supermarkt.",
+            "Es gibt hier keinen Supermarkt."
+          ]
+        },
+        {
+          "fa": "ما نان و سیب‌زمینی می‌خوریم.",
+          "en": "We eat bread and potatoes.",
+          "de": [
+            "Wir essen Brot und Kartoffeln."
+          ]
+        },
+        {
+          "fa": "ما دو بطری آب می‌نوشیم.",
+          "en": "We drink two bottles of water.",
+          "de": [
+            "Wir trinken zwei Flaschen Wasser."
+          ]
+        }
+      ]
+    }
+  ]
+}

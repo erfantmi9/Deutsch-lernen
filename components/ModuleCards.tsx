@@ -72,6 +72,7 @@ export default function ModuleCards({
     { key: "reading", href: "/reading", value: readingTotal === 0 ? 0 : readingPassed / readingTotal },
     { key: "listen", href: "/listen", value: null },
     { key: "speak", href: "/speak", value: null },
+    { key: "translate", href: "/translate", value: null },
     { key: "review", href: "/review", value: null },
   ];
 
