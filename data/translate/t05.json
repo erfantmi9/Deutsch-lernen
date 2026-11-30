@@ -1,0 +1,379 @@
+{
+  "id": "t05",
+  "order": 5,
+  "title": {
+    "en": "At the doctor's",
+    "fa": "پیش پزشک",
+    "de": "Beim Arzt"
+  },
+  "words": [
+    "arzt",
+    "aerztin",
+    "kopf",
+    "bauch",
+    "fieber",
+    "tablette",
+    "termin",
+    "praxis",
+    "hand",
+    "ruecken"
+  ],
+  "verbs": [
+    "sprechen",
+    "helfen",
+    "fragen",
+    "schlafen",
+    "geben"
+  ],
+  "grammar": [
+    {
+      "id": "questions",
+      "tip": {
+        "en": "A question word comes first, then the verb, then the subject: Wo ist die Praxis? In a yes/no question the verb comes first: Haben Sie Fieber?",
+        "fa": "اول کلمه‌ی پرسشی، بعد فعل، بعد فاعل: Wo ist die Praxis? در سؤال بله/نه فعل اول می‌آید: Haben Sie Fieber?"
+      },
+      "example": {
+        "de": "Wann haben Sie einen Termin?",
+        "en": "When do you have an appointment?",
+        "fa": "شما (رسمی) کی وقت ملاقات دارید؟"
+      }
+    },
+    {
+      "id": "imperative",
+      "tip": {
+        "en": "The verb comes first. du: the stem (Gib! Frag! Schlaf!), ihr: the ihr-form (Sprecht!), Sie: the infinitive + Sie (Helfen Sie mir!).",
+        "fa": "فعل اول می‌آید. du: ریشه‌ی فعل (Gib! Frag! Schlaf!)، ihr: شکل ihr (Sprecht!)، Sie: مصدر + Sie (Helfen Sie mir!)."
+      },
+      "example": {
+        "de": "Nehmen Sie diese Tablette!",
+        "en": "Take this tablet!",
+        "fa": "این قرص را بخورید (رسمی)!"
+      }
+    }
+  ],
+  "passages": [
+    {
+      "id": "t05-p01",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "ببخشید، مطب کجاست؟",
+          "en": "Excuse me, where is the doctor's practice?",
+          "de": [
+            "Entschuldigung, wo ist die Praxis?",
+            "Entschuldigen Sie, wo ist die Praxis?"
+          ]
+        },
+        {
+          "fa": "من امروز یک وقت ملاقات دارم.",
+          "en": "I have an appointment today.",
+          "de": [
+            "Ich habe heute einen Termin.",
+            "Heute habe ich einen Termin."
+          ]
+        },
+        {
+          "fa": "مطب آنجاست. لطفاً از خانم Berg بپرسید (رسمی).",
+          "en": "The practice is over there. Please ask Ms Berg.",
+          "de": [
+            "Die Praxis ist dort. Fragen Sie bitte Frau Berg.",
+            "Die Praxis ist dort. Bitte fragen Sie Frau Berg.",
+            "Dort ist die Praxis. Fragen Sie bitte Frau Berg.",
+            "Die Praxis ist da. Fragen Sie bitte Frau Berg.",
+            "Da ist die Praxis. Fragen Sie bitte Frau Berg."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t05-p02",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "Anna پزشک است.",
+          "en": "Anna is a doctor.",
+          "de": [
+            "Anna ist Ärztin.",
+            "Anna ist eine Ärztin."
+          ]
+        },
+        {
+          "fa": "کجایتان درد می‌کند (رسمی)؟",
+          "en": "Where does it hurt?",
+          "de": [
+            "Wo haben Sie Schmerzen?",
+            "Wo tut es Ihnen weh?",
+            "Wo tut es weh?",
+            "Was tut Ihnen weh?"
+          ]
+        },
+        {
+          "fa": "شکم‌درد دارم.",
+          "en": "I have a stomach ache.",
+          "de": [
+            "Ich habe Bauchschmerzen.",
+            "Mein Bauch tut weh.",
+            "Ich habe Schmerzen im Bauch.",
+            "Der Bauch tut mir weh."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t05-p03",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "Tom، دستت را به من بده.",
+          "en": "Tom, give me your hand.",
+          "de": [
+            "Tom, gib mir deine Hand.",
+            "Tom, gib mir die Hand."
+          ]
+        },
+        {
+          "fa": "سرت داغ است. تب داری؟",
+          "en": "Your head is hot. Do you have a fever?",
+          "de": [
+            "Dein Kopf ist heiß. Hast du Fieber?"
+          ]
+        },
+        {
+          "fa": "بله، و شب‌ها خوب نمی‌خوابم.",
+          "en": "Yes, and I don't sleep well at night.",
+          "de": [
+            "Ja, und ich schlafe nachts nicht gut.",
+            "Ja, und nachts schlafe ich nicht gut.",
+            "Ja, und ich schlafe nachts schlecht.",
+            "Ja, und nachts schlafe ich schlecht."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t05-p04",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "بچه‌ها، لطفاً بلند صحبت نکنید (جمع)!",
+          "en": "Children, please don't talk so loudly!",
+          "de": [
+            "Kinder, sprecht bitte nicht so laut!",
+            "Kinder, bitte sprecht nicht so laut!",
+            "Kinder, sprecht bitte nicht laut!",
+            "Kinder, bitte sprecht nicht laut!"
+          ]
+        },
+        {
+          "fa": "پدرتان (جمع) کجاست؟",
+          "en": "Where is your father?",
+          "de": [
+            "Wo ist euer Vater?"
+          ]
+        },
+        {
+          "fa": "او پیش دکتر است.",
+          "en": "He is at the doctor's.",
+          "de": [
+            "Er ist beim Arzt.",
+            "Er ist bei der Ärztin.",
+            "Er ist beim Doktor."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t05-p05",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "آقای دکتر، لطفاً به من کمک کنید (رسمی)!",
+          "en": "Doctor, please help me!",
+          "de": [
+            "Herr Doktor, helfen Sie mir bitte!",
+            "Herr Doktor, bitte helfen Sie mir!"
+          ]
+        },
+        {
+          "fa": "کمردرد دارم.",
+          "en": "I have back pain.",
+          "de": [
+            "Ich habe Rückenschmerzen.",
+            "Mein Rücken tut weh.",
+            "Ich habe Schmerzen im Rücken.",
+            "Der Rücken tut mir weh."
+          ]
+        },
+        {
+          "fa": "من به شما (رسمی) یک قرص می‌دهم. زیاد بخوابید!",
+          "en": "I'll give you a tablet. Sleep a lot!",
+          "de": [
+            "Ich gebe Ihnen eine Tablette. Schlafen Sie viel!"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t05-p06",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "Lisa، تو کی پیش دکتر می‌روی؟",
+          "en": "Lisa, when are you going to the doctor?",
+          "de": [
+            "Lisa, wann gehst du zum Arzt?",
+            "Lisa, wann gehst du zur Ärztin?",
+            "Lisa, wann gehst du zum Doktor?"
+          ]
+        },
+        {
+          "fa": "فردا. من یک وقت ملاقات دارم.",
+          "en": "Tomorrow. I have an appointment.",
+          "de": [
+            "Morgen. Ich habe einen Termin."
+          ]
+        },
+        {
+          "fa": "از دکتر سؤال کن! او به تو کمک می‌کند.",
+          "en": "Ask the doctor! The doctor will help you.",
+          "de": [
+            "Frag den Arzt! Er hilft dir.",
+            "Frage den Arzt! Er hilft dir.",
+            "Frag die Ärztin! Sie hilft dir.",
+            "Frag den Doktor! Er hilft dir."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t05-p07",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "Frau Kaya، شما (رسمی) تب دارید؟",
+          "en": "Ms Kaya, do you have a fever?",
+          "de": [
+            "Frau Kaya, haben Sie Fieber?"
+          ]
+        },
+        {
+          "fa": "بله، و کمردرد هم دارم.",
+          "en": "Yes, and I also have back pain.",
+          "de": [
+            "Ja, und ich habe auch Rückenschmerzen.",
+            "Ja, und mein Rücken tut auch weh.",
+            "Ja, und ich habe auch Schmerzen im Rücken.",
+            "Ja, und der Rücken tut mir auch weh."
+          ]
+        },
+        {
+          "fa": "امروز در خانه بمانید (رسمی) و زیاد بخوابید.",
+          "en": "Stay at home today and sleep a lot.",
+          "de": [
+            "Bleiben Sie heute zu Hause und schlafen Sie viel.",
+            "Bleiben Sie heute daheim und schlafen Sie viel."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t05-p08",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "ببخشید، شما (رسمی) فارسی صحبت می‌کنید؟",
+          "en": "Excuse me, do you speak Persian?",
+          "de": [
+            "Entschuldigung, sprechen Sie Persisch?",
+            "Entschuldigen Sie, sprechen Sie Persisch?",
+            "Entschuldigung, sprechen Sie Farsi?",
+            "Entschuldigen Sie, sprechen Sie Farsi?"
+          ]
+        },
+        {
+          "fa": "نه، ولی خانم Ahmadi فارسی صحبت می‌کند.",
+          "en": "No, but Ms Ahmadi speaks Persian.",
+          "de": [
+            "Nein, aber Frau Ahmadi spricht Persisch.",
+            "Nein, aber Frau Ahmadi spricht Farsi."
+          ]
+        },
+        {
+          "fa": "او در این مطب پزشک است.",
+          "en": "She is a doctor in this practice.",
+          "de": [
+            "Sie ist Ärztin in dieser Praxis.",
+            "Sie ist in dieser Praxis Ärztin.",
+            "In dieser Praxis ist sie Ärztin."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t05-p09",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "Ali، چه شده؟ سردرد داری؟",
+          "en": "Ali, what's wrong? Do you have a headache?",
+          "de": [
+            "Ali, was ist los? Hast du Kopfschmerzen?",
+            "Ali, was hast du? Hast du Kopfschmerzen?",
+            "Ali, was ist los? Tut dir der Kopf weh?"
+          ]
+        },
+        {
+          "fa": "نه، شکم‌درد دارم. لطفاً کمکم کن!",
+          "en": "No, I have a stomach ache. Please help me!",
+          "de": [
+            "Nein, ich habe Bauchschmerzen. Hilf mir bitte!",
+            "Nein, ich habe Bauchschmerzen. Bitte hilf mir!",
+            "Nein, mein Bauch tut weh. Hilf mir bitte!"
+          ]
+        },
+        {
+          "fa": "دستت را به من بده. الان پیش دکتر می‌رویم.",
+          "en": "Give me your hand. We are going to the doctor now.",
+          "de": [
+            "Gib mir deine Hand. Wir gehen jetzt zum Arzt.",
+            "Gib mir deine Hand. Jetzt gehen wir zum Arzt.",
+            "Gib mir die Hand. Wir gehen jetzt zum Arzt.",
+            "Gib mir deine Hand. Wir gehen jetzt zur Ärztin.",
+            "Gib mir deine Hand. Wir gehen jetzt zum Doktor."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t05-p10",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "Frau Weiß، شما (رسمی) کی وقت ملاقات دارید؟",
+          "en": "Ms Weiß, when do you have an appointment?",
+          "de": [
+            "Frau Weiß, wann haben Sie einen Termin?",
+            "Frau Weiß, wann ist Ihr Termin?"
+          ]
+        },
+        {
+          "fa": "نمی‌دانم. از خانم Berg می‌پرسم.",
+          "en": "I don't know. I'll ask Ms Berg.",
+          "de": [
+            "Ich weiß es nicht. Ich frage Frau Berg.",
+            "Ich weiß nicht. Ich frage Frau Berg."
+          ]
+        },
+        {
+          "fa": "باشد. قرص‌هایتان را فراموش نکنید (رسمی)!",
+          "en": "All right. Don't forget your tablets!",
+          "de": [
+            "Gut. Vergessen Sie Ihre Tabletten nicht!",
+            "Okay. Vergessen Sie Ihre Tabletten nicht!",
+            "In Ordnung. Vergessen Sie Ihre Tabletten nicht!"
+          ]
+        }
+      ]
+    }
+  ]
+}

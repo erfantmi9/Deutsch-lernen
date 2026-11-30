@@ -1,0 +1,358 @@
+{
+  "id": "t04",
+  "order": 4,
+  "title": {
+    "en": "Getting around town",
+    "fa": "رفت‌وآمد در شهر",
+    "de": "In der Stadt unterwegs"
+  },
+  "words": [
+    "bahnhof",
+    "bus",
+    "zug",
+    "strasse",
+    "park",
+    "bank",
+    "kino",
+    "krankenhaus",
+    "haltestelle",
+    "apotheke"
+  ],
+  "verbs": [
+    "fahren",
+    "gehen",
+    "arbeiten",
+    "liegen",
+    "warten"
+  ],
+  "grammar": [
+    {
+      "id": "dative",
+      "tip": {
+        "en": "mit, zu, bei, nach and von always take the dative: mit dem Bus, zum Bahnhof (zu + dem), zur Apotheke (zu + der).",
+        "fa": "بعد از mit، zu، bei، nach و von همیشه داتیو می‌آید: mit dem Bus، zum Bahnhof (zu + dem)، zur Apotheke (zu + der)."
+      },
+      "example": {
+        "de": "Ich gehe mit meiner Mutter zur Apotheke.",
+        "en": "I go to the pharmacy with my mother.",
+        "fa": "من با مادرم به داروخانه می‌روم."
+      }
+    },
+    {
+      "id": "wechsel",
+      "tip": {
+        "en": "in, an, auf, neben, hinter: being somewhere (wo?) takes the dative, going somewhere (wohin?) takes the accusative: im Kino, but ins Kino.",
+        "fa": "in، an، auf، neben، hinter: وقتی جایی هستی (wo?) داتیو می‌آید و وقتی به جایی می‌روی (wohin?) آکوزاتیو: im Kino، اما ins Kino."
+      },
+      "example": {
+        "de": "Wir gehen in den Park. Jetzt sind wir im Park.",
+        "en": "We go to the park. Now we are in the park.",
+        "fa": "ما به پارک می‌رویم. حالا در پارک هستیم."
+      }
+    }
+  ],
+  "passages": [
+    {
+      "id": "t04-p01",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "من با اتوبوس به ایستگاه قطار می‌روم.",
+          "en": "I take the bus to the train station.",
+          "de": [
+            "Ich fahre mit dem Bus zum Bahnhof.",
+            "Mit dem Bus fahre ich zum Bahnhof.",
+            "Zum Bahnhof fahre ich mit dem Bus.",
+            "Ich nehme den Bus zum Bahnhof."
+          ]
+        },
+        {
+          "fa": "ایستگاه اتوبوس کنار پارک است.",
+          "en": "The bus stop is next to the park.",
+          "de": [
+            "Die Haltestelle ist neben dem Park.",
+            "Die Bushaltestelle ist neben dem Park.",
+            "Die Haltestelle ist am Park.",
+            "Die Bushaltestelle ist am Park."
+          ]
+        },
+        {
+          "fa": "من در ایستگاه منتظر اتوبوس می‌مانم.",
+          "en": "I wait for the bus at the stop.",
+          "de": [
+            "Ich warte an der Haltestelle auf den Bus.",
+            "An der Haltestelle warte ich auf den Bus.",
+            "Ich warte an der Bushaltestelle auf den Bus.",
+            "An der Bushaltestelle warte ich auf den Bus."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t04-p02",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "مادرم در بیمارستان کار می‌کند.",
+          "en": "My mother works at the hospital.",
+          "de": [
+            "Meine Mutter arbeitet im Krankenhaus.",
+            "Meine Mutter arbeitet in einem Krankenhaus."
+          ]
+        },
+        {
+          "fa": "او هر روز با قطار به شهر می‌رود.",
+          "en": "She goes into town by train every day.",
+          "de": [
+            "Sie fährt jeden Tag mit dem Zug in die Stadt.",
+            "Jeden Tag fährt sie mit dem Zug in die Stadt.",
+            "Sie nimmt jeden Tag den Zug in die Stadt.",
+            "Jeden Tag nimmt sie den Zug in die Stadt."
+          ]
+        },
+        {
+          "fa": "ایستگاه قطار کنار بیمارستان است.",
+          "en": "The train station is next to the hospital.",
+          "de": [
+            "Der Bahnhof ist neben dem Krankenhaus.",
+            "Der Bahnhof liegt neben dem Krankenhaus."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t04-p03",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "امروز به سینما می‌روم.",
+          "en": "Today I am going to the cinema.",
+          "de": [
+            "Heute gehe ich ins Kino.",
+            "Ich gehe heute ins Kino."
+          ]
+        },
+        {
+          "fa": "سینما کنار بانک است.",
+          "en": "The cinema is next to the bank.",
+          "de": [
+            "Das Kino ist neben der Bank.",
+            "Das Kino liegt neben der Bank."
+          ]
+        },
+        {
+          "fa": "Sara الان در سینما است.",
+          "en": "Sara is in the cinema now.",
+          "de": [
+            "Sara ist jetzt im Kino.",
+            "Jetzt ist Sara im Kino."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t04-p04",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "در خیابان ما یک داروخانه و یک بانک هست.",
+          "en": "There is a pharmacy and a bank on our street.",
+          "de": [
+            "In unserer Straße gibt es eine Apotheke und eine Bank.",
+            "Es gibt in unserer Straße eine Apotheke und eine Bank."
+          ]
+        },
+        {
+          "fa": "داروخانه کنار پارک قرار دارد.",
+          "en": "The pharmacy is located next to the park.",
+          "de": [
+            "Die Apotheke liegt neben dem Park.",
+            "Die Apotheke ist neben dem Park."
+          ]
+        },
+        {
+          "fa": "پدرم در بانک کار می‌کند.",
+          "en": "My father works at the bank.",
+          "de": [
+            "Mein Vater arbeitet bei der Bank.",
+            "Mein Vater arbeitet in der Bank.",
+            "Mein Vater arbeitet bei einer Bank.",
+            "Mein Vater arbeitet in einer Bank."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t04-p05",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "Ali در ایستگاه قطار منتظر قطار است.",
+          "en": "Ali is waiting for the train at the station.",
+          "de": [
+            "Ali wartet am Bahnhof auf den Zug.",
+            "Am Bahnhof wartet Ali auf den Zug.",
+            "Ali wartet im Bahnhof auf den Zug."
+          ]
+        },
+        {
+          "fa": "قطار امروز نمی‌آید.",
+          "en": "The train is not coming today.",
+          "de": [
+            "Der Zug kommt heute nicht.",
+            "Heute kommt der Zug nicht."
+          ]
+        },
+        {
+          "fa": "Ali با اتوبوس به خانه می‌رود.",
+          "en": "Ali goes home by bus.",
+          "de": [
+            "Ali fährt mit dem Bus nach Hause.",
+            "Mit dem Bus fährt Ali nach Hause.",
+            "Ali nimmt den Bus nach Hause."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t04-p06",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "Lena پیاده به پارک می‌رود.",
+          "en": "Lena walks to the park.",
+          "de": [
+            "Lena geht in den Park.",
+            "Lena geht zu Fuß in den Park.",
+            "Lena geht zum Park.",
+            "Lena geht zu Fuß zum Park."
+          ]
+        },
+        {
+          "fa": "پارک پشت بیمارستان است.",
+          "en": "The park is behind the hospital.",
+          "de": [
+            "Der Park ist hinter dem Krankenhaus.",
+            "Der Park liegt hinter dem Krankenhaus."
+          ]
+        },
+        {
+          "fa": "خیابان‌های اینجا آرام هستند.",
+          "en": "The streets here are quiet.",
+          "de": [
+            "Die Straßen hier sind ruhig.",
+            "Hier sind die Straßen ruhig."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t04-p07",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "ما در ایستگاه اتوبوس منتظر هستیم.",
+          "en": "We are waiting at the bus stop.",
+          "de": [
+            "Wir warten an der Haltestelle.",
+            "Wir warten an der Bushaltestelle."
+          ]
+        },
+        {
+          "fa": "ما با اتوبوس به بیمارستان می‌رویم.",
+          "en": "We take the bus to the hospital.",
+          "de": [
+            "Wir fahren mit dem Bus zum Krankenhaus.",
+            "Mit dem Bus fahren wir zum Krankenhaus.",
+            "Wir fahren mit dem Bus ins Krankenhaus.",
+            "Mit dem Bus fahren wir ins Krankenhaus.",
+            "Wir nehmen den Bus zum Krankenhaus."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t04-p08",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "سینما پشت پارک قرار دارد.",
+          "en": "The cinema is located behind the park.",
+          "de": [
+            "Das Kino liegt hinter dem Park.",
+            "Das Kino ist hinter dem Park."
+          ]
+        },
+        {
+          "fa": "Max و Eva امشب به سینما می‌روند.",
+          "en": "Max and Eva are going to the cinema tonight.",
+          "de": [
+            "Max und Eva gehen heute Abend ins Kino.",
+            "Heute Abend gehen Max und Eva ins Kino."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t04-p09",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "خواهرم در داروخانه کار می‌کند.",
+          "en": "My sister works at the pharmacy.",
+          "de": [
+            "Meine Schwester arbeitet in der Apotheke.",
+            "Meine Schwester arbeitet in einer Apotheke."
+          ]
+        },
+        {
+          "fa": "داروخانه کنار بیمارستان است.",
+          "en": "The pharmacy is next to the hospital.",
+          "de": [
+            "Die Apotheke ist neben dem Krankenhaus.",
+            "Die Apotheke liegt neben dem Krankenhaus."
+          ]
+        },
+        {
+          "fa": "او با قطار به سر کار می‌رود.",
+          "en": "She goes to work by train.",
+          "de": [
+            "Sie fährt mit dem Zug zur Arbeit.",
+            "Mit dem Zug fährt sie zur Arbeit.",
+            "Sie nimmt den Zug zur Arbeit."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t04-p10",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "بانک در خیابان ما نیست.",
+          "en": "The bank is not on our street.",
+          "de": [
+            "Die Bank ist nicht in unserer Straße.",
+            "Die Bank liegt nicht in unserer Straße."
+          ]
+        },
+        {
+          "fa": "بانک کنار ایستگاه قطار است.",
+          "en": "The bank is next to the train station.",
+          "de": [
+            "Die Bank ist neben dem Bahnhof.",
+            "Die Bank liegt neben dem Bahnhof."
+          ]
+        },
+        {
+          "fa": "من پیاده به بانک می‌روم.",
+          "en": "I walk to the bank.",
+          "de": [
+            "Ich gehe zur Bank.",
+            "Ich gehe zu Fuß zur Bank."
+          ]
+        }
+      ]
+    }
+  ]
+}

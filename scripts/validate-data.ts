@@ -1,6 +1,7 @@
 /* Run with: npm run validate:data  (also runs automatically before `next build`). */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { z } from "zod";
 import type { ZodType } from "zod";
 import { DialogueListSchema } from "../lib/schemas/dialogue";
 import { GlossaryListSchema, GrammarExerciseListSchema, GrammarLessonListSchema } from "../lib/schemas/grammar";
@@ -13,6 +14,10 @@ import { VerbListSchema } from "../lib/schemas/verb";
 import { VocabListSchema } from "../lib/schemas/vocab";
 import { AdjectiveListSchema, AdverbListSchema, PhraseListSchema, PrepositionListSchema } from "../lib/schemas/vocabExtended";
 import { ExamSchema } from "../lib/schemas/exam";
+import { TranslateLessonListSchema } from "../lib/schemas/translate";
+import { buildVerbForms } from "../lib/translateCheck";
+import { checkTranslateLesson } from "../lib/validation/translateRules";
+import type { TranslateLesson } from "../types/translate";
 import { ListeningMessageListSchema, MinimalPairListSchema } from "../lib/schemas/listening";
 import { isDictatable } from "../lib/dictation";
 import { dictationPool } from "../lib/listening";
@@ -87,6 +92,7 @@ const seen: { file: string; id: string }[] = [];
 const loadedFiles = new Set<string>();
 
 // ---- nouns ----
+const nounEntries = new Map<string, VocabEntry>();
 const EXTENDED_VOCAB_FILES = new Set(["adjectives", "adverbs", "prepositions", "phrases"]);
 const vocabFiles = jsonFiles("data/vocab").filter((f) => !EXTENDED_VOCAB_FILES.has(/([^/\\]+)\.json$/u.exec(f)?.[1] ?? ""));
 for (const file of vocabFiles) {
@@ -96,6 +102,7 @@ for (const file of vocabFiles) {
   const m = /data\/vocab\/([^/]+)\/([^/]+)\.json$/.exec(rel);
   for (const e of items) {
     seen.push({ file: rel, id: `noun:${e.id}` });
+    nounEntries.set(e.id, e);
     for (const p of checkNoun(e)) report(rel, e.id, p);
     for (const p of checkNounExample(e)) report(rel, e.id, p);
     if (m && e.category !== m[2]) {
@@ -108,10 +115,12 @@ for (const file of vocabFiles) {
 }
 
 // ---- verbs ----
+const verbEntries: VerbEntry[] = [];
 for (const file of jsonFiles("data/verbs")) {
   const rel = file.replaceAll("\\", "/");
   for (const e of loadFile<VerbEntry>(file, VerbListSchema as unknown as ZodType<VerbEntry[]>)) {
     seen.push({ file: rel, id: `verb:${e.id}` });
+    verbEntries.push(e);
     for (const p of checkVerb(e)) report(rel, e.id, p);
     for (const p of checkVerbExample(e)) report(rel, e.id, p);
   }
@@ -318,6 +327,22 @@ try {
   report(MANIFEST_FILE, "-", { severity: "error", message: `cannot read: ${(e as Error).message}` });
 }
 
+// ---- Übersetzen lessons (one lesson object per file) ----
+const translateLessons: TranslateLesson[] = [];
+const translateForms = buildVerbForms(verbEntries);
+for (const file of jsonFiles("data/translate")) {
+  const rel = file.replaceAll("\\", "/");
+  for (const e of loadFile<TranslateLesson>(file, z.preprocess((v) => [v], TranslateLessonListSchema) as unknown as ZodType<TranslateLesson[]>)) {
+    seen.push({ file: rel, id: `translate:${e.id}` });
+    translateLessons.push(e);
+    if (!rel.endsWith(`/${e.id}.json`)) report(rel, e.id, { severity: "error", message: `file name should be ${e.id}.json` });
+    const ctx = { nouns: nounEntries, verbIds: new Set(verbEntries.map((v) => v.id)), lessonIds: new Set(grammarLessons.map((l) => l.id)), forms: translateForms };
+    for (const p of checkTranslateLesson(e, ctx)) report(rel, e.id, p);
+  }
+}
+const translateOrders = translateLessons.map((l) => l.order);
+if (new Set(translateOrders).size !== translateOrders.length) report("data/translate", "-", { severity: "error", message: "lesson order numbers must be unique" });
+
 // ---- every JSON file in data/ is covered ----
 for (const file of jsonFiles("data")) {
   const rel = file.replaceAll("\\", "/");
@@ -335,6 +360,6 @@ for (const loc of ["fa", "de"]) {
 for (const p of findDuplicateIds(seen)) report("(all files)", "-", p);
 
 console.log(
-  `\nValidated ${vocabFiles.length} noun file(s), ${extendedCount} adjective/adverb/preposition/phrase item(s), ${grammarLessons.length} grammar lesson(s), ${grammarExercises.length} grammar exercise(s), ${glossaryEntries.length} glossary term(s), ${cardinalEntries.length} cardinal(s), ${ordinalEntries.length} ordinal(s), ${calendarItems} calendar item(s), ${dialogueEntries.length} dialogue(s), ${readingEntries.length} reading text(s), ${listeningMessages.length} listening message(s), ${pairs.length} minimal pair(s), ${recordedClips} recording(s), ${examItems} exam item(s), 3 message file(s); ${seen.length} entries in total: ${errors} error(s), ${warnings} warning(s).`,
+  `\nValidated ${vocabFiles.length} noun file(s), ${extendedCount} adjective/adverb/preposition/phrase item(s), ${grammarLessons.length} grammar lesson(s), ${grammarExercises.length} grammar exercise(s), ${glossaryEntries.length} glossary term(s), ${cardinalEntries.length} cardinal(s), ${ordinalEntries.length} ordinal(s), ${calendarItems} calendar item(s), ${dialogueEntries.length} dialogue(s), ${readingEntries.length} reading text(s), ${listeningMessages.length} listening message(s), ${pairs.length} minimal pair(s), ${recordedClips} recording(s), ${examItems} exam item(s), ${translateLessons.length} translation lesson(s), 3 message file(s); ${seen.length} entries in total: ${errors} error(s), ${warnings} warning(s).`,
 );
 process.exit(errors > 0 ? 1 : 0);

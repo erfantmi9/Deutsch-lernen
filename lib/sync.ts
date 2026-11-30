@@ -13,6 +13,7 @@ import { useReadingStore } from "@/stores/readingStore";
 import { useSentenceStore } from "@/stores/sentenceStore";
 import { useSpeakStore } from "@/stores/speakStore";
 import { useSrsStore } from "@/stores/srsStore";
+import { useTranslateStore } from "@/stores/translateStore";
 import { useVerbStore } from "@/stores/verbStore";
 import { SRS_STATE_VERSION } from "@/lib/srsData";
 import type { SrsState } from "@/lib/srsData";
@@ -35,6 +36,7 @@ const STORES = [
   useSentenceStore,
   useSpeakStore,
   useSrsStore,
+  useTranslateStore,
   useVerbStore,
 ] as unknown as PersistedStore[];
 

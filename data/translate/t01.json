@@ -1,0 +1,371 @@
+{
+  "id": "t01",
+  "order": 1,
+  "title": {
+    "en": "Me and my family",
+    "fa": "من و خانواده‌ام",
+    "de": "Ich und meine Familie"
+  },
+  "words": [
+    "vater",
+    "mutter",
+    "bruder",
+    "schwester",
+    "sohn",
+    "tochter",
+    "familie",
+    "freund",
+    "freundin",
+    "nachbar"
+  ],
+  "verbs": [
+    "sein",
+    "haben",
+    "heissen",
+    "wohnen",
+    "kommen"
+  ],
+  "grammar": [
+    {
+      "id": "pronouns",
+      "tip": {
+        "en": "The verb ending goes with the pronoun: ich wohne, du wohnst, er/sie wohnt, wir wohnen. A man is er, a woman is sie, and Sie with a capital S is the polite “you”.",
+        "fa": "پایانه‌ی فعل با ضمیر جور می‌شود: ich wohne، du wohnst، er/sie wohnt، wir wohnen. برای مرد er و برای زن sie می‌گوییم، و Sie با حرف بزرگ یعنی «شما»ی رسمی."
+      },
+      "example": {
+        "de": "Das ist Paul. Er kommt aus Berlin.",
+        "en": "This is Paul. He comes from Berlin.",
+        "fa": "این Paul است. او از Berlin می‌آید."
+      }
+    },
+    {
+      "id": "nom-akk",
+      "tip": {
+        "en": "After haben, the person or thing you have is in the accusative: only masculine nouns change (ein → einen). After sein, the noun stays in the nominative.",
+        "fa": "بعد از haben، کسی یا چیزی که داری در حالت مفعولی (Akkusativ) است: فقط اسم‌های مذکر تغییر می‌کنند (ein ← einen). بعد از sein، اسم در حالت فاعلی (Nominativ) می‌ماند."
+      },
+      "example": {
+        "de": "Paul hat einen Sohn und eine Tochter.",
+        "en": "Paul has a son and a daughter.",
+        "fa": "Paul یک پسر و یک دختر دارد."
+      }
+    }
+  ],
+  "passages": [
+    {
+      "id": "t01-p01",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "من Sara هستم و از Teheran می‌آیم.",
+          "en": "I am Sara and I come from Tehran.",
+          "de": [
+            "Ich bin Sara und komme aus Teheran.",
+            "Ich bin Sara und ich komme aus Teheran.",
+            "Ich heiße Sara und komme aus Teheran.",
+            "Ich heiße Sara und ich komme aus Teheran."
+          ]
+        },
+        {
+          "fa": "الان در Wien زندگی می‌کنم.",
+          "en": "Now I live in Vienna.",
+          "de": [
+            "Jetzt wohne ich in Wien.",
+            "Ich wohne jetzt in Wien.",
+            "Jetzt lebe ich in Wien.",
+            "Ich lebe jetzt in Wien."
+          ]
+        },
+        {
+          "fa": "من یک برادر و یک خواهر دارم.",
+          "en": "I have a brother and a sister.",
+          "de": [
+            "Ich habe einen Bruder und eine Schwester."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t01-p02",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "پدر Sara اسمش Reza است.",
+          "en": "Sara's father is called Reza.",
+          "de": [
+            "Saras Vater heißt Reza.",
+            "Der Vater von Sara heißt Reza."
+          ]
+        },
+        {
+          "fa": "او از Schiras می‌آید.",
+          "en": "He comes from Shiraz.",
+          "de": [
+            "Er kommt aus Schiras."
+          ]
+        },
+        {
+          "fa": "مادر Sara هم در Wien زندگی می‌کند.",
+          "en": "Sara's mother also lives in Vienna.",
+          "de": [
+            "Saras Mutter wohnt auch in Wien.",
+            "Die Mutter von Sara wohnt auch in Wien.",
+            "Auch Saras Mutter wohnt in Wien.",
+            "Saras Mutter lebt auch in Wien.",
+            "Die Mutter von Sara lebt auch in Wien.",
+            "Auch Saras Mutter lebt in Wien."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t01-p03",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "آقا و خانم Weber یک پسر و یک دختر دارند.",
+          "en": "Mr and Mrs Weber have a son and a daughter.",
+          "de": [
+            "Herr und Frau Weber haben einen Sohn und eine Tochter.",
+            "Herr und Frau Weber haben einen Jungen und ein Mädchen."
+          ]
+        },
+        {
+          "fa": "پسر Jonas نام دارد و دختر Mia.",
+          "en": "The son is called Jonas and the daughter Mia.",
+          "de": [
+            "Der Sohn heißt Jonas und die Tochter heißt Mia.",
+            "Der Sohn heißt Jonas und die Tochter Mia.",
+            "Der Sohn heißt Jonas, die Tochter heißt Mia.",
+            "Der Sohn heißt Jonas, die Tochter Mia.",
+            "Der Junge heißt Jonas und das Mädchen heißt Mia.",
+            "Der Junge heißt Jonas und das Mädchen Mia."
+          ]
+        },
+        {
+          "fa": "آن‌ها در Hamburg زندگی می‌کنند.",
+          "en": "They live in Hamburg.",
+          "de": [
+            "Sie wohnen in Hamburg.",
+            "Sie leben in Hamburg."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t01-p04",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "Paul یکی از دوستان Max است.",
+          "en": "Paul is a friend of Max's.",
+          "de": [
+            "Paul ist ein Freund von Max."
+          ]
+        },
+        {
+          "fa": "او از Berlin می‌آید.",
+          "en": "He comes from Berlin.",
+          "de": [
+            "Er kommt aus Berlin."
+          ]
+        },
+        {
+          "fa": "خانواده‌ی Paul یک سگ دارد.",
+          "en": "Paul's family has a dog.",
+          "de": [
+            "Pauls Familie hat einen Hund.",
+            "Die Familie von Paul hat einen Hund."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t01-p05",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "Lena یکی از دوستان Anna است.",
+          "en": "Lena is a friend of Anna's.",
+          "de": [
+            "Lena ist eine Freundin von Anna."
+          ]
+        },
+        {
+          "fa": "همسایه‌ی Lena اسمش Thomas Wolf است.",
+          "en": "Lena's neighbour is called Thomas Wolf.",
+          "de": [
+            "Lenas Nachbar heißt Thomas Wolf.",
+            "Der Nachbar von Lena heißt Thomas Wolf."
+          ]
+        },
+        {
+          "fa": "او از Linz می‌آید و یک دختر دارد.",
+          "en": "He comes from Linz and has a daughter.",
+          "de": [
+            "Er kommt aus Linz und hat eine Tochter.",
+            "Er kommt aus Linz und er hat eine Tochter."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t01-p06",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "روز بخیر، خانم Ahmadi! من Thomas Wolf هستم.",
+          "en": "Good day, Mrs Ahmadi! I am Thomas Wolf.",
+          "de": [
+            "Guten Tag, Frau Ahmadi! Ich bin Thomas Wolf.",
+            "Guten Tag, Frau Ahmadi! Ich heiße Thomas Wolf."
+          ]
+        },
+        {
+          "fa": "من هم اینجا زندگی می‌کنم.",
+          "en": "I live here too.",
+          "de": [
+            "Ich wohne auch hier.",
+            "Auch ich wohne hier.",
+            "Ich lebe auch hier.",
+            "Auch ich lebe hier."
+          ]
+        },
+        {
+          "fa": "شما (رسمی) خیلی خوب آلمانی حرف می‌زنید!",
+          "en": "You speak German very well!",
+          "de": [
+            "Sie sprechen sehr gut Deutsch!",
+            "Sie sprechen Deutsch sehr gut!"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t01-p07",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "Tom یک برادر دارد. اسم او Ben است.",
+          "en": "Tom has a brother. His name is Ben.",
+          "de": [
+            "Tom hat einen Bruder. Er heißt Ben.",
+            "Tom hat einen Bruder. Sein Name ist Ben."
+          ]
+        },
+        {
+          "fa": "پدر Tom پزشک است.",
+          "en": "Tom's father is a doctor.",
+          "de": [
+            "Toms Vater ist Arzt.",
+            "Der Vater von Tom ist Arzt."
+          ]
+        },
+        {
+          "fa": "مادر Tom از Kiel می‌آید.",
+          "en": "Tom's mother comes from Kiel.",
+          "de": [
+            "Toms Mutter kommt aus Kiel.",
+            "Die Mutter von Tom kommt aus Kiel."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t01-p08",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "خواهر Maria در Zürich زندگی می‌کند.",
+          "en": "Maria's sister lives in Zurich.",
+          "de": [
+            "Marias Schwester wohnt in Zürich.",
+            "Die Schwester von Maria wohnt in Zürich.",
+            "Marias Schwester lebt in Zürich.",
+            "Die Schwester von Maria lebt in Zürich."
+          ]
+        },
+        {
+          "fa": "او یک پسر و یک دختر دارد.",
+          "en": "She has a son and a daughter.",
+          "de": [
+            "Sie hat einen Sohn und eine Tochter.",
+            "Sie hat einen Jungen und ein Mädchen."
+          ]
+        },
+        {
+          "fa": "پسر Leo نام دارد و دختر Emma.",
+          "en": "The son is called Leo and the daughter Emma.",
+          "de": [
+            "Der Sohn heißt Leo und die Tochter heißt Emma.",
+            "Der Sohn heißt Leo und die Tochter Emma.",
+            "Der Sohn heißt Leo, die Tochter heißt Emma.",
+            "Der Sohn heißt Leo, die Tochter Emma.",
+            "Der Junge heißt Leo und das Mädchen heißt Emma.",
+            "Der Junge heißt Leo und das Mädchen Emma."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t01-p09",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "David یکی از دوستان Lisa است.",
+          "en": "David is a friend of Lisa's.",
+          "de": [
+            "David ist ein Freund von Lisa."
+          ]
+        },
+        {
+          "fa": "خانواده‌ی David از Kairo می‌آیند.",
+          "en": "David's family comes from Cairo.",
+          "de": [
+            "Davids Familie kommt aus Kairo.",
+            "Die Familie von David kommt aus Kairo."
+          ]
+        },
+        {
+          "fa": "Sara یکی از دوستان Lisa است و در Wien زندگی می‌کند.",
+          "en": "Sara is a friend of Lisa's and lives in Vienna.",
+          "de": [
+            "Sara ist eine Freundin von Lisa und wohnt in Wien.",
+            "Sara ist eine Freundin von Lisa und sie wohnt in Wien.",
+            "Sara ist eine Freundin von Lisa und lebt in Wien.",
+            "Sara ist eine Freundin von Lisa und sie lebt in Wien."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t01-p10",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "آقای Klein همسایه‌ی Anna است.",
+          "en": "Mr Klein is Anna's neighbour.",
+          "de": [
+            "Herr Klein ist Annas Nachbar.",
+            "Herr Klein ist der Nachbar von Anna."
+          ]
+        },
+        {
+          "fa": "او از Bern می‌آید و یک سگ دارد.",
+          "en": "He comes from Bern and has a dog.",
+          "de": [
+            "Er kommt aus Bern und hat einen Hund.",
+            "Er kommt aus Bern und er hat einen Hund."
+          ]
+        },
+        {
+          "fa": "سگ اسمش Bello است.",
+          "en": "The dog is called Bello.",
+          "de": [
+            "Der Hund heißt Bello."
+          ]
+        }
+      ]
+    }
+  ]
+}

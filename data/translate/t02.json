@@ -1,0 +1,360 @@
+{
+  "id": "t02",
+  "order": 2,
+  "title": {
+    "en": "My apartment",
+    "fa": "آپارتمان من",
+    "de": "Meine Wohnung"
+  },
+  "words": [
+    "wohnung",
+    "zimmer",
+    "kueche",
+    "bad",
+    "tisch",
+    "stuhl",
+    "bett",
+    "schrank",
+    "lampe",
+    "fenster"
+  ],
+  "verbs": [
+    "machen",
+    "brauchen",
+    "finden",
+    "suchen",
+    "mieten"
+  ],
+  "grammar": [
+    {
+      "id": "possessives",
+      "tip": {
+        "en": "The possessive takes the ending of the noun after it, just like ein: mein Zimmer, meine Küche, and in the accusative meinen Tisch.",
+        "fa": "آرتیکل ملکی پایانه‌اش را از اسم بعدی می‌گیرد، درست مثل ein: mein Zimmer، meine Küche، و در حالت مفعولی meinen Tisch."
+      },
+      "example": {
+        "de": "Meine Wohnung hat zwei Zimmer.",
+        "en": "My apartment has two rooms.",
+        "fa": "آپارتمان من دو اتاق دارد."
+      }
+    },
+    {
+      "id": "negation",
+      "tip": {
+        "en": "Use kein for a noun with ein or with no article (kein Fenster, keinen Schrank). Use nicht for everything else (nicht groß, das Bett nicht).",
+        "fa": "برای اسمی که ein دارد یا بی‌آرتیکل است kein بگذار (kein Fenster، keinen Schrank). برای بقیه‌ی چیزها nicht به کار ببر (nicht groß، das Bett nicht)."
+      },
+      "example": {
+        "de": "Das Bad hat kein Fenster.",
+        "en": "The bathroom has no window.",
+        "fa": "حمام پنجره ندارد."
+      }
+    }
+  ],
+  "passages": [
+    {
+      "id": "t02-p01",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "Anna و Tom دنبال یک آپارتمان می‌گردند.",
+          "en": "Anna and Tom are looking for an apartment.",
+          "de": [
+            "Anna und Tom suchen eine Wohnung."
+          ]
+        },
+        {
+          "fa": "آپارتمان آن‌ها خیلی کوچک است.",
+          "en": "Their apartment is very small.",
+          "de": [
+            "Ihre Wohnung ist sehr klein."
+          ]
+        },
+        {
+          "fa": "آن‌ها سه اتاق لازم دارند.",
+          "en": "They need three rooms.",
+          "de": [
+            "Sie brauchen drei Zimmer."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t02-p02",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "به نظر Anna آپارتمان خیلی قشنگ است.",
+          "en": "Anna thinks the apartment is very nice.",
+          "de": [
+            "Anna findet die Wohnung sehr schön.",
+            "Anna findet die Wohnung sehr hübsch."
+          ]
+        },
+        {
+          "fa": "اما آشپزخانه بزرگ نیست.",
+          "en": "But the kitchen is not big.",
+          "de": [
+            "Aber die Küche ist nicht groß.",
+            "Die Küche ist aber nicht groß."
+          ]
+        },
+        {
+          "fa": "حمام پنجره ندارد.",
+          "en": "The bathroom has no window.",
+          "de": [
+            "Das Bad hat kein Fenster.",
+            "Das Bad hat keine Fenster.",
+            "Das Badezimmer hat kein Fenster.",
+            "Das Badezimmer hat keine Fenster."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t02-p03",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "Anna و Tom آپارتمان را اجاره می‌کنند.",
+          "en": "Anna and Tom rent the apartment.",
+          "de": [
+            "Anna und Tom mieten die Wohnung."
+          ]
+        },
+        {
+          "fa": "آن‌ها یک میز و یک صندلی لازم دارند.",
+          "en": "They need a table and a chair.",
+          "de": [
+            "Sie brauchen einen Tisch und einen Stuhl."
+          ]
+        },
+        {
+          "fa": "اما کمد لازم ندارند.",
+          "en": "But they don't need a wardrobe.",
+          "de": [
+            "Aber sie brauchen keinen Schrank.",
+            "Sie brauchen aber keinen Schrank.",
+            "Aber sie brauchen keine Schränke.",
+            "Sie brauchen aber keine Schränke."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t02-p04",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "این اتاق من است.",
+          "en": "This is my room.",
+          "de": [
+            "Das ist mein Zimmer.",
+            "Dies ist mein Zimmer."
+          ]
+        },
+        {
+          "fa": "هر روز صبح تختم را مرتب می‌کنم.",
+          "en": "Every morning I make my bed.",
+          "de": [
+            "Jeden Morgen mache ich mein Bett.",
+            "Ich mache jeden Morgen mein Bett.",
+            "Ich mache mein Bett jeden Morgen.",
+            "Morgens mache ich mein Bett.",
+            "Ich mache morgens mein Bett."
+          ]
+        },
+        {
+          "fa": "چراغم خیلی قدیمی است.",
+          "en": "My lamp is very old.",
+          "de": [
+            "Meine Lampe ist sehr alt."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t02-p05",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "Tom کلیدش را پیدا نمی‌کند.",
+          "en": "Tom can't find his key.",
+          "de": [
+            "Tom findet seinen Schlüssel nicht."
+          ]
+        },
+        {
+          "fa": "او همه‌جا دنبالش می‌گردد.",
+          "en": "He is looking for it everywhere.",
+          "de": [
+            "Er sucht ihn überall."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t02-p06",
+      "reserve": false,
+      "lines": [
+        {
+          "fa": "آشپزخانه‌ی ما کوچک است، اما به نظر من قشنگ است.",
+          "en": "Our kitchen is small, but I think it is nice.",
+          "de": [
+            "Unsere Küche ist klein, aber ich finde sie schön.",
+            "Unsere Küche ist klein, aber ich finde sie hübsch."
+          ]
+        },
+        {
+          "fa": "ما آنجا قهوه درست می‌کنیم.",
+          "en": "We make coffee there.",
+          "de": [
+            "Wir machen dort Kaffee.",
+            "Dort machen wir Kaffee.",
+            "Wir machen da Kaffee.",
+            "Da machen wir Kaffee.",
+            "Wir kochen dort Kaffee.",
+            "Dort kochen wir Kaffee."
+          ]
+        },
+        {
+          "fa": "اما ما صندلی نداریم!",
+          "en": "But we don't have a chair!",
+          "de": [
+            "Aber wir haben keinen Stuhl!",
+            "Wir haben aber keinen Stuhl!",
+            "Aber wir haben keine Stühle!",
+            "Wir haben aber keine Stühle!"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t02-p07",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "من در Graz یک آپارتمان اجاره می‌کنم.",
+          "en": "I am renting an apartment in Graz.",
+          "de": [
+            "Ich miete eine Wohnung in Graz.",
+            "In Graz miete ich eine Wohnung."
+          ]
+        },
+        {
+          "fa": "آپارتمانم دو اتاق و یک حمام دارد.",
+          "en": "My apartment has two rooms and a bathroom.",
+          "de": [
+            "Meine Wohnung hat zwei Zimmer und ein Bad.",
+            "Meine Wohnung hat zwei Zimmer und ein Badezimmer."
+          ]
+        },
+        {
+          "fa": "اما آشپزخانه ندارد!",
+          "en": "But it has no kitchen!",
+          "de": [
+            "Aber sie hat keine Küche!",
+            "Sie hat aber keine Küche!",
+            "Aber meine Wohnung hat keine Küche!",
+            "Meine Wohnung hat aber keine Küche!"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t02-p08",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "Lisa برای میزش یک چراغ لازم دارد.",
+          "en": "Lisa needs a lamp for her table.",
+          "de": [
+            "Lisa braucht eine Lampe für ihren Tisch.",
+            "Lisa braucht für ihren Tisch eine Lampe."
+          ]
+        },
+        {
+          "fa": "اتاق او پنجره ندارد.",
+          "en": "Her room has no window.",
+          "de": [
+            "Ihr Zimmer hat kein Fenster.",
+            "Ihr Zimmer hat keine Fenster.",
+            "Lisas Zimmer hat kein Fenster.",
+            "Lisas Zimmer hat keine Fenster."
+          ]
+        },
+        {
+          "fa": "امروز دنبال یک چراغ می‌گردد.",
+          "en": "Today she is looking for a lamp.",
+          "de": [
+            "Heute sucht sie eine Lampe.",
+            "Sie sucht heute eine Lampe.",
+            "Heute sucht Lisa eine Lampe.",
+            "Lisa sucht heute eine Lampe."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t02-p09",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "Max تختش را مرتب نمی‌کند.",
+          "en": "Max doesn't make his bed.",
+          "de": [
+            "Max macht sein Bett nicht."
+          ]
+        },
+        {
+          "fa": "کمد او خیلی پر است.",
+          "en": "His wardrobe is very full.",
+          "de": [
+            "Sein Schrank ist sehr voll."
+          ]
+        },
+        {
+          "fa": "او کتابش را پیدا نمی‌کند.",
+          "en": "He can't find his book.",
+          "de": [
+            "Er findet sein Buch nicht."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t02-p10",
+      "reserve": true,
+      "lines": [
+        {
+          "fa": "ما برای آشپزخانه یک صندلی لازم داریم.",
+          "en": "We need a chair for the kitchen.",
+          "de": [
+            "Wir brauchen einen Stuhl für die Küche.",
+            "Wir brauchen für die Küche einen Stuhl.",
+            "Für die Küche brauchen wir einen Stuhl."
+          ]
+        },
+        {
+          "fa": "صندلی ما خراب است.",
+          "en": "Our chair is broken.",
+          "de": [
+            "Unser Stuhl ist kaputt."
+          ]
+        },
+        {
+          "fa": "حمام هم چراغ ندارد.",
+          "en": "The bathroom has no lamp either.",
+          "de": [
+            "Das Bad hat auch keine Lampe.",
+            "Auch das Bad hat keine Lampe.",
+            "Das Badezimmer hat auch keine Lampe.",
+            "Auch das Badezimmer hat keine Lampe.",
+            "Das Bad hat auch kein Licht.",
+            "Auch das Bad hat kein Licht."
+          ]
+        }
+      ]
+    }
+  ]
+}
