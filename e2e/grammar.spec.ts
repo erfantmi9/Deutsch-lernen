@@ -15,14 +15,13 @@ const LESSON = "dative";
 
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
 const action = (page: Page) => page.locator("[data-action-button]");
-const feedback = (page: Page) => page.locator("main [role=status].min-h-feedback");
-const counter = (page: Page) => page.locator("#practice section dl dd").first();
+const feedback = (page: Page) => page.locator("main [role=status].min-h-feedback-lg");
+const counter = (page: Page) => page.locator("#practice dl dd").first();
 const input = (page: Page) => page.locator("#practice section input:not([type=checkbox])").first();
 
 async function openPractice(page: Page, locale: string) {
-  await page.goto(`/${locale}/grammar/${LESSON}`);
-  await page.locator("#practice").scrollIntoViewIfNeeded();
-  await expect(action(page)).toBeVisible(); // the bar appears once the practice block is on screen
+  await page.goto(`/${locale}/grammar/${LESSON}/practice`);
+  await expect(action(page)).toBeVisible();
 }
 
 /** The exercise currently on screen, found by its sentence. */
@@ -64,15 +63,21 @@ async function expectAnswerLayout(page: Page, heightBefore: number) {
 
 for (const locale of ["en", "fa"] as const) {
   test.describe(`grammar (${locale})`, () => {
-    test("the action bar only shows while practicing; the mobile nav comes back afterwards", async ({ page, isMobile }) => {
+    test("the lesson links to its own practice page, in focus mode: no header, bottom nav or fixed bar", async ({ page }) => {
       await page.goto(`/${locale}/grammar/${LESSON}`);
+      const links = page.locator("main a[data-practice-link]");
+      await expect(links).toHaveCount(2); // at the top and in the "Your turn" card at the end
+      await links.first().click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/grammar/${LESSON}/practice$`));
+      await expect(action(page)).toBeVisible();
+      await expect(page.locator("header.app-header")).toBeHidden();
+      await expect(page.locator("nav.app-bottom-nav")).toBeHidden();
+      await expect(page.locator("[data-bottom-chrome]:visible")).toHaveCount(0); // nothing fixed to the screen edge
       await expect(page.locator("html")).not.toHaveAttribute("data-action-bar", "");
-      if (isMobile) await expect(page.locator("nav.app-bottom-nav")).toBeVisible();
-      await page.locator("#practice").scrollIntoViewIfNeeded();
-      await expect(page.locator("html")).toHaveAttribute("data-action-bar", "");
-      if (isMobile) await expect(page.locator("nav.app-bottom-nav")).toBeHidden();
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await expect(page.locator("html")).not.toHaveAttribute("data-action-bar", "");
+      // The close button goes back to the lesson.
+      await page.locator(`#practice a[href$="/grammar/${LESSON}"]`).first().click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/grammar/${LESSON}$`));
+      await expect(page.locator("header.app-header")).toBeVisible();
     });
 
     test("whole session: feedback + Next stay in view, no layout jump; summary scrolls up and focuses its heading", async ({ page }, testInfo) => {
@@ -112,13 +117,12 @@ for (const locale of ["en", "fa"] as const) {
         if (i < total - 1) await expect(action(page)).toHaveAttribute("aria-disabled", "true");
       }
 
-      // Summary: heading focused and on screen, card top below the header (scrolled to the top), actions in the bar.
-      const heading = page.locator("section ~ *, main").locator("h3[tabindex='-1']").first();
+      // Summary: heading focused and on screen, actions right under it.
+      const heading = page.locator("main h2[tabindex='-1']").first();
       await expect(heading).toBeFocused();
-      await expectBelowHeader(page, page.locator("main .card-hero:has(h3[tabindex='-1'])"));
       await expect(heading).toBeInViewport();
       await expect(action(page)).toBeInViewport();
-      await expect(action(page).locator("xpath=ancestor::*[@data-bottom-chrome]").locator("a[href$='/grammar']")).toBeInViewport();
+      await expect(page.locator(`[data-action-row] a[href$='/grammar/${LESSON}']`)).toBeInViewport();
       await shot(page, testInfo, "grammar", locale, "4-summary");
 
       await action(page).click(); // Practice again
@@ -166,7 +170,7 @@ for (const locale of ["en", "fa"] as const) {
       }
     });
 
-    test("typed question with the keyboard open: question + field above the bar; after answering the keyboard closes and question + feedback fit", async ({ page, isMobile }) => {
+    test("typed question with the keyboard open: nothing moves, question + field + button above the keyboard, Enter answers", async ({ page, isMobile }) => {
       test.skip(!isMobile, "an on-screen keyboard only exists on phones");
       await installFakeKeyboard(page, 290); // ~290px keyboard; it opens/closes with focus, like a phone
       await openPractice(page, locale);
@@ -180,53 +184,45 @@ for (const locale of ["en", "fa"] as const) {
       }
       expect(ex.type).not.toBe("choice");
       const field = input(page);
-      const bar = action(page).locator("xpath=ancestor::*[@data-bottom-chrome]");
       const card = page.locator("#practice form .card-hero");
       const vh = page.viewportSize()!.height;
-      const headerBottom = async () => (await page.locator("header.sticky").boundingBox())!.y + (await page.locator("header.sticky").boundingBox())!.height;
-
-      // Keyboard closed (a typed question reached after answering others is auto-focused, so blur first): umlaut
-      // keys inline in the form, not in the bar.
       await field.evaluate((el) => (el as HTMLInputElement).blur());
-      await expect(page.locator("form [role=group]")).toHaveCount(1);
-      await expect(bar.locator("[role=group]")).toHaveCount(0);
+      await page.waitForTimeout(400);
 
-      // Focus opens the (fake) keyboard.
+      // ä ö ü ß share the in-flow row with the button, keyboard or not.
+      await expect(page.locator("[data-action-row] [role=group]")).toHaveCount(1);
+      const boxes = async () => ({
+        card: (await card.boundingBox())!,
+        field: (await field.boundingBox())!,
+        button: (await action(page).boundingBox())!,
+        scrollY: await page.evaluate(() => scrollY),
+      });
+      const before = await boxes();
+
+      // Focus opens the (fake) keyboard: nothing moves, and all of it is above the keyboard.
       await field.focus();
-      await expect(bar.locator("[role=group]")).toHaveCount(1); // umlaut keys moved into the bar
-      await expect(page.locator("form [role=group]")).toHaveCount(0);
-      await expect(async () => {
-        const b = (await bar.boundingBox())!;
-        expect(Math.abs(b.y + b.height - (vh - 290))).toBeLessThanOrEqual(1); // bar sits right above the keyboard
-        const barTop = b.y;
-        const c = (await card.boundingBox())!;
-        const f = (await field.boundingBox())!;
-        expect(c.y).toBeGreaterThanOrEqual((await headerBottom()) - 0.5); // question card not under the header
-        expect(f.y + f.height).toBeLessThanOrEqual(barTop + 0.5); // field not under the bar
-        expect(f.y + f.height).toBeLessThanOrEqual(vh - 290); // ...and inside the visual viewport
-      }).toPass({ timeout: 4000 });
-      // One row only: the bar did not grow a second row for the umlaut keys.
-      expect((await bar.boundingBox())!.height).toBeLessThan(80);
+      await expect(page.locator("html[data-keyboard]")).toHaveCount(1);
+      await page.waitForTimeout(300);
+      const open = await boxes();
+      expect(open).toEqual(before);
+      expect(open.card.y).toBeGreaterThanOrEqual(0);
+      expect(open.button.y + open.button.height).toBeLessThanOrEqual(vh - 290);
 
-      // Umlaut key: inserts, keeps focus (keyboard stays).
-      await bar.locator("[role=group] button").first().click();
+      // Typing and an umlaut key move nothing either; the umlaut keeps focus (keyboard stays).
+      await page.keyboard.type("abcdefghijklmno", { delay: 10 });
+      for (let i = 0; i < 5; i++) await page.keyboard.press("Backspace");
+      await page.locator("[data-action-row] [role=group] button").first().click();
       await expect(field).toBeFocused();
       await expect(field).toHaveValue(/[äöüß]/);
+      expect(await boxes()).toEqual(before);
 
-      // Answer with the keyboard open (Enter): the field blurs, the keyboard closes, focus parks on the bar button.
+      // Answer with Enter: the field blurs, the keyboard closes, focus parks on the button, the feedback is on screen.
       await field.fill(ex.answer);
       await page.keyboard.press("Enter");
       await expect(page.locator("main .feedback-success, main .feedback-error")).toBeVisible();
       await expect(action(page)).toBeFocused();
-      await expect(async () => {
-        const b = (await bar.boundingBox())!;
-        expect(Math.abs(b.y + b.height - vh)).toBeLessThanOrEqual(1); // keyboard gone, bar back at the bottom
-        const c = (await card.boundingBox())!;
-        const fb = (await feedback(page).locator("> div").boundingBox())!;
-        expect(c.y).toBeGreaterThanOrEqual((await headerBottom()) - 0.5); // question AND feedback in view,
-        expect(fb.y + fb.height).toBeLessThanOrEqual(b.y + 0.5); // above the bar
-      }).toPass({ timeout: 4000 });
-      await expect(page.locator("form [role=group]")).toHaveCount(1); // umlaut keys back inline
+      await expect(page.locator("html[data-keyboard]")).toHaveCount(0);
+      await expect(feedback(page).locator("> div")).toBeInViewport({ ratio: 1 });
     });
   });
 }

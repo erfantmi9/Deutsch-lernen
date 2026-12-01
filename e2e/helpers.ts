@@ -26,7 +26,8 @@ export async function expectClearOfBar(page: Page, target: Locator) {
 export async function expectBelowHeader(page: Page, target: Locator) {
   await expect(async () => {
     const top = (await target.boundingBox())!.y;
-    const headerBottom = (await page.locator("header").first().boundingBox())!.y + (await page.locator("header").first().boundingBox())!.height;
+    const header = await page.locator("header").first().boundingBox(); // null in focus mode (no header)
+    const headerBottom = header ? header.y + header.height : 0;
     expect(top).toBeGreaterThanOrEqual(headerBottom - 0.5);
   }).toPass({ timeout: 3000 });
 }

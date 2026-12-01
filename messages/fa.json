@@ -539,7 +539,10 @@
     "lessonCompleted": "ایول! درس تمام شد و همه‌ی تمرین‌ها را حل کردی.",
     "practiceAgain": "یک دور دیگر",
     "reset": "پاک کردن پیشرفت گرامر",
-    "jumpToPractice": "برو سراغ تمرین",
+    "startPractice": "شروع تمرین",
+    "startPracticeCount": "شروع تمرین ({count, plural, one {# تمرین} other {# تمرین}})",
+    "closePractice": "بستن تمرین و برگشت به {lesson}",
+    "backToLesson": "برگشت به درس",
     "groups": {
       "nouns": "اسم و حالت‌ها",
       "pronouns": "ضمیرها",

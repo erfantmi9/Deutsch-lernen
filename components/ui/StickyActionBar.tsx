@@ -18,6 +18,9 @@ import AnnounceHost from "./AnnounceHost";
  * - It rides above the on-screen keyboard (see useKeyboardOpen; moved with a transform so it never causes layout). While the keyboard is open and a `toolbar` is given
  *   (e.g. the ä ö ü ß keys) the toolbar shares the single row with the button, so the bar stays one row tall.
  * - Its measured height is published as --action-bar-measured so scroll margins and page padding stay right.
+ * - `inline`: the same row, in normal flow instead of fixed (focus-mode practice pages, where the button sits right
+ *   under the answer field). Nothing fixed means nothing has to follow the on-screen keyboard. The toolbar is always
+ *   shown, the bottom nav and page padding are left alone.
  */
 export default function StickyActionBar({
   label,
@@ -29,6 +32,7 @@ export default function StickyActionBar({
   secondary,
   toolbar,
   trailing,
+  inline = false,
   ref,
 }: {
   label: ReactNode;
@@ -48,13 +52,16 @@ export default function StickyActionBar({
   toolbar?: ReactNode;
   /** Optional controls after the button (e.g. the Easy grade, so Again, Hard, Good, Easy keep their order). Never swap them in and out. */
   trailing?: ReactNode;
+  /** In normal flow under the content instead of fixed to the screen edge (see above). */
+  inline?: boolean;
   ref?: Ref<HTMLButtonElement>;
 }) {
   const keyboard = useKeyboardOpen();
   const body = useRef<HTMLDivElement>(null);
-  const withToolbar = keyboard && !!toolbar;
+  const withToolbar = (inline || keyboard) && !!toolbar;
 
   useLayoutEffect(() => {
+    if (inline) return;
     const root = document.documentElement;
     root.dataset.actionBar = "";
     const el = body.current;
@@ -69,7 +76,37 @@ export default function StickyActionBar({
       delete root.dataset.actionBar;
       root.style.removeProperty("--action-bar-measured");
     };
-  }, []);
+  }, [inline]);
+
+  if (inline) {
+    return (
+      <div ref={body} data-action-row className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+        {withToolbar && <div className="min-w-0 flex-1">{toolbar}</div>}
+        <p
+          role={statusLive ? "status" : undefined}
+          aria-live={statusLive ? "polite" : undefined}
+          className={withToolbar ? "sr-only" : "min-h-5 min-w-0 flex-1 text-sm leading-5 text-text-muted line-clamp-2"}
+        >
+          {status}
+          {statusLive && <AnnounceHost />}
+        </p>
+        {!withToolbar && secondary}
+        <button
+          ref={ref}
+          data-action-button
+          type="button"
+          aria-disabled={disabled}
+          onClick={() => {
+            if (!disabled) onAction();
+          }}
+          className="btn btn-primary ms-auto shrink-0 aria-disabled:cursor-not-allowed aria-disabled:opacity-60 aria-disabled:hover:translate-y-0"
+        >
+          {label}
+        </button>
+        {!withToolbar && trailing}
+      </div>
+    );
+  }
 
   return (
     <div

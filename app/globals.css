@@ -331,6 +331,19 @@ html[data-action-bar] {
   /* --action-bar-measured is published by StickyActionBar (it grows when it carries a toolbar). */
   --bottom-chrome-h: calc(var(--action-bar-measured, var(--action-bar-h)) + var(--keyboard-h, 0px) + var(--safe-bottom));
 }
+/*
+ * Focus mode (a page renders [data-focus-mode], e.g. grammar practice): only the exercise on screen. :has() applies it
+ * from the first paint of the server HTML, no flash.
+ */
+html:has([data-focus-mode]) {
+  --header-h: 0px;
+  --bottom-chrome-h: var(--safe-bottom);
+}
+html:has([data-focus-mode]) .app-header,
+html:has([data-focus-mode]) .app-bottom-nav,
+html:has([data-focus-mode]) .signup-nudge {
+  display: none;
+}
 /* NB: not ".bottom-nav": Tailwind would read that as bottom-{spacing nav}. */
 /* Fixed bottom bars ride above an on-screen keyboard with a transform: compositor only, no layout, so following the
    keyboard (and iOS panning while you type) never moves the page. */
