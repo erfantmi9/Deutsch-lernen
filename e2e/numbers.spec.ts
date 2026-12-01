@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import type { Locator, Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { expectClearOfBar, shot } from "./helpers";
+import { expectClearOfBar, installFakeKeyboard, shot } from "./helpers";
 
 // Numbers: the practice drill (one persistent bar button, reserved feedback, no layout jump), the clock and date
 // explorers (sticky readout, settled-value announcements, sliders that do not fight touch scrolling).
@@ -23,7 +23,7 @@ async function openTab(page: Page, locale: "en" | "fa", tab: string) {
 }
 
 async function openDrill(page: Page, locale: "en" | "fa", kind: string) {
-  await openTab(page, locale, "practice");
+  await page.goto(`/${locale}/numbers/practice`);
   await page.getByRole("button", { name: M[locale].Numbers.practice.kinds[kind], exact: true }).click();
   await expect(page.getByRole("button", { name: M[locale].Numbers.practice.kinds[kind], exact: true })).toHaveAttribute("aria-pressed", "true");
 }
@@ -114,6 +114,54 @@ function drillTests(locale: "en" | "fa", tag: string) {
     await input.fill("zw");
     await page.getByRole("button", { name: m.Grammar.insertChar.replace("{char}", "ö") }).first().click();
     await expect(input).toHaveValue("zwö");
+  });
+
+  test(`practice is its own focus-mode page: linked from /numbers, no header / bottom nav / fixed bar, close goes back${tag}`, async ({ page }) => {
+    await page.goto(`/${locale}/numbers`);
+    await page.locator("main a[data-practice-link]").click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/numbers/practice$`));
+    await expect(action(page)).toBeVisible();
+    await expect(page.locator("header.app-header")).toBeHidden();
+    await expect(page.locator("nav.app-bottom-nav")).toBeHidden();
+    await expect(page.locator("[data-bottom-chrome]:visible")).toHaveCount(0);
+    await page.getByRole("link", { name: m.Numbers.closePractice }).click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/numbers$`));
+    await expect(page.locator("header.app-header")).toBeVisible();
+  });
+
+  test(`typed answer with the keyboard open: nothing moves, question + field + button above the keyboard${tag}`, async ({ page, isMobile }) => {
+    test.skip(!isMobile, "an on-screen keyboard only exists on phones");
+    await installFakeKeyboard(page, 290);
+    await openDrill(page, locale, "cardinal");
+    const input = page.locator("form input").first();
+    const card = page.locator("main .card-hero");
+    const vh = page.viewportSize()!.height;
+    await input.evaluate((el) => (el as HTMLInputElement).blur());
+    await page.waitForTimeout(400);
+    const boxes = async () => ({
+      card: (await card.boundingBox())!,
+      field: (await input.boundingBox())!,
+      button: (await action(page).boundingBox())!,
+      scrollY: await page.evaluate(() => scrollY),
+    });
+    const before = await boxes();
+
+    await input.focus();
+    await expect(page.locator("html[data-keyboard]")).toHaveCount(1);
+    await page.waitForTimeout(300);
+    expect(await boxes()).toEqual(before);
+    expect(before.button.y + before.button.height).toBeLessThanOrEqual(vh - 290);
+
+    await page.keyboard.type("dreihundertzwölf", { delay: 10 });
+    for (let i = 0; i < 5; i++) await page.keyboard.press("Backspace");
+    await page.locator("[data-action-row] [role=group] button").first().click();
+    await expect(input).toBeFocused();
+    expect(await boxes()).toEqual(before);
+
+    await page.keyboard.press("Enter");
+    await expect(feedback(page)).not.toBeEmpty();
+    await expect(action(page)).toBeFocused();
+    await expect(feedback(page).locator("> div")).toBeInViewport({ ratio: 1 });
   });
 }
 
