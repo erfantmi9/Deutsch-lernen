@@ -427,220 +427,244 @@ export default function TranslateLessonView({
             : { label: t("check"), action: check, disabled: !complete, status: complete ? null : t("fillAll") };
 
   const fixedKinds = (Object.entries(seenProblems) as [ProblemKind, number][]).filter(([k]) => !isMinorKind(k));
+  const title = `${t("lesson", { n: lesson.order })} · ${lesson.title[locale]}`;
+
+  // ---- learn: a normal page, nothing to type; Start sits in the fixed bar ----
+  if (phase === "learn") {
+    return (
+      <div className="mx-auto w-full max-w-2xl space-y-4">
+        <PageHeader title={title} subtitle={t("subtitle")} compact="always" />
+        <p className="eyebrow">{t("learnTitle")}</p>
+        <LearnStep lesson={lesson} words={words} verbs={verbs} grammarTitles={grammarTitles} />
+        <StickyActionBar ref={actionRef} label={t("start")} onAction={startPractice} statusLive={false} />
+      </div>
+    );
+  }
+
+  // ---- practice and result: focus mode (no site header / bottom nav), nothing fixed to the screen edge ----
+  // Close (back to the learn step, asks first) + title. Not sticky: nothing has to follow the keyboard.
+  const topBar = (
+    <div className="flex items-center gap-3">
+      <button
+        type="button"
+        onClick={() => (phase === "done" ? restart() : setConfirmRestart(true))}
+        disabled={recognition.listening}
+        aria-label={t("backToLearn")}
+        className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border bg-surface text-xl text-text-muted shadow-soft hover:text-text disabled:opacity-50"
+      >
+        <span aria-hidden="true">✕</span>
+      </button>
+      <h1 className="min-w-0 flex-1 truncate text-lg font-extrabold">{title}</h1>
+    </div>
+  );
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-4">
-      <PageHeader title={`${t("lesson", { n: lesson.order })} · ${lesson.title[locale]}`} subtitle={t("subtitle")} compact="always" />
+    <div data-focus-mode className="mx-auto w-full max-w-2xl space-y-3">
+      {topBar}
 
-      {phase === "learn" && (
+      {phase === "practice" && passage && (
         <>
-          <p className="eyebrow">{t("learnTitle")}</p>
-          <LearnStep lesson={lesson} words={words} verbs={verbs} grammarTitles={grammarTitles} />
+          <section className="space-y-3" aria-labelledby="tr-q" data-passage={passage.id}>
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p id="tr-q" className="eyebrow">
+                  {t("passage", { n: checked + (result ? 0 : 1) })} · {t("left", { count: queue.length })}
+                </p>
+                <span className="flex gap-1.5">
+                  {passage.reserve && <span className="pill pointer-events-none min-h-0 py-0.5 text-xs">{t("extra")}</span>}
+                  {(attempts[passage.id] ?? 0) > 0 && <span className="pill pointer-events-none min-h-0 py-0.5 text-xs">{t("retry")}</span>}
+                </span>
+              </div>
+              <div className="h-1.5 overflow-hidden rounded-full bg-border" aria-hidden="true">
+                <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${(doneCount / Math.max(total, 1)) * 100}%` }} />
+              </div>
+            </div>
+            <p className="text-sm text-text-muted">{t("ask")}</p>
+            {/* ä ö ü ß above the lines, like an editor toolbar: always on screen, whichever line is being typed (the row
+                under the last line can sit behind a small phone's keyboard). Kept mounted, so checking moves nothing. */}
+            <SpecialCharBar compact disabled={result !== null} onInsert={insert} />
+
+            <ol className="space-y-3">
+              {passage.lines.map((l, i) => {
+                const lr = result?.lines[i] ?? null;
+                return (
+                  <li key={i} className="space-y-1.5" data-line={i}>
+                    <p lang={tr} className="font-bold">
+                      <span className="sr-only">{t("line", { n: i + 1 })}: </span>
+                      {tr === "fa" ? l.fa : l.en}
+                    </p>
+                    <div className="flex items-start gap-2">
+                      <label className="block min-w-0 flex-1">
+                        <span className="sr-only">{t("line", { n: i + 1 })}</span>
+                        <textarea
+                          ref={(el) => {
+                            inputRefs.current[i] = el;
+                          }}
+                          rows={1}
+                          dir="ltr"
+                          lang="de"
+                          value={inputs[i] ?? ""}
+                          readOnly={result !== null}
+                          autoComplete="off"
+                          autoCorrect="off"
+                          autoCapitalize="sentences"
+                          spellCheck={false}
+                          enterKeyHint={i === passage.lines.length - 1 ? "done" : "next"}
+                          onFocus={() => {
+                            focused.current = i;
+                          }}
+                          onChange={(e) => setInput(i, e.target.value.replace(/\n/gu, " "))}
+                          onKeyDown={(e) => {
+                            if (e.key !== "Enter" || e.shiftKey) return;
+                            e.preventDefault();
+                            if (i < passage.lines.length - 1) inputRefs.current[i + 1]?.focus();
+                            else check();
+                          }}
+                          placeholder={t("placeholder")}
+                          className="w-full resize-none rounded-3xl border-2 border-border bg-surface px-4 py-2.5 text-lg font-bold outline-none read-only:opacity-60 focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/30"
+                        />
+                      </label>
+                      {recognition.supported && (
+                        <button
+                          type="button"
+                          onClick={() => (listeningLine === i ? recognition.stop() : listen(i))}
+                          disabled={result !== null || (recognition.listening && listeningLine !== i)}
+                          aria-pressed={listeningLine === i}
+                          aria-label={listeningLine === i ? t("stop") : `${t("speak")} (${t("line", { n: i + 1 })})`}
+                          className="pill h-12 w-12 shrink-0 justify-center px-0 disabled:opacity-50"
+                          data-mic={i}
+                        >
+                          <span aria-hidden="true">{listeningLine === i ? "■" : "🎤"}</span>
+                        </button>
+                      )}
+                    </div>
+                    {listeningLine === i && (
+                      <p dir="ltr" lang="de" className="text-sm font-bold text-text-muted">
+                        {recognition.interim ? `${recognition.interim}…` : t("listening")}
+                      </p>
+                    )}
+                    {!result && spoken[i] && spoken[i]!.text === inputs[i] && <p className="text-xs text-text-muted">{t("speechNote")}</p>}
+
+                    {lr && (
+                      <div className={"space-y-2 rounded-2xl border p-3 " + (lr.passed || overridden[i] ? "border-success/40" : "border-danger/40")} data-line-result={lr.passed ? "passed" : "failed"}>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-sm text-text-muted">{t("model")}</span>
+                          <span className={"rounded-full px-2.5 py-0.5 text-sm font-extrabold " + (lr.passed ? "bg-success/15 text-success" : "bg-danger-soft text-danger")}>
+                            {t("lineScore", { score: lr.score })}
+                          </span>
+                        </div>
+                        <MarkedLine words={lr.words} />
+                        <ProblemList problems={lr.problems} />
+                        {!lr.passed && (
+                          <p className="text-sm text-text-muted">
+                            {t("yourAnswer")}{" "}
+                            <bdi dir="ltr" lang="de" className="font-bold text-text">
+                              {lr.answer}
+                            </bdi>
+                          </p>
+                        )}
+                        {l.de.length > 1 && (
+                          <details className="text-sm">
+                            <summary className="cursor-pointer font-bold text-primary">{t("others")}</summary>
+                            <ul dir="ltr" lang="de" className="mt-1 list-inside list-disc space-y-0.5">
+                              {l.de
+                                .filter((d) => d !== lr.closest)
+                                .map((d) => (
+                                  <li key={d}>{d}</li>
+                                ))}
+                            </ul>
+                          </details>
+                        )}
+                        {!lr.passed &&
+                          (overridden[i] ? (
+                            <p className="text-sm font-bold text-success">✓ {t("alsoCorrectDone")}</p>
+                          ) : (
+                            <div className="space-y-1">
+                              <button
+                                type="button"
+                                onClick={() => setOverridden((xs) => xs.map((x, k) => (k === i ? true : x)))}
+                                className="pill min-h-10 text-sm"
+                                data-also-correct={i}
+                              >
+                                {t("alsoCorrect")}
+                              </button>
+                              <p className="text-xs text-text-muted">{t("alsoCorrectNote")}</p>
+                            </div>
+                          ))}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+
+          {/* Check / Next right under the last line, in the flow: nothing fixed to push around. Enter on the last line checks too. */}
+          <StickyActionBar
+            inline
+            ref={actionRef}
+            label={bar.label}
+            onAction={bar.action}
+            disabled={bar.disabled}
+            status={bar.status}
+            statusLive={false}
+          />
+
+          <FeedbackRegion ref={feedbackRef} size="sm">
+            {speechProblem ? (
+              <p className="feedback-error">{tSpeak(`problems.${speechProblem}`)}</p>
+            ) : result ? (
+              <div className={passedNow ? "feedback-success" : "feedback-error"} data-passage-score={result.score}>
+                <p className="flex flex-wrap items-baseline gap-x-3 font-extrabold">
+                  <span>
+                    {t("scoreLabel")}: <span className="text-2xl">{t("score", { score: result.score })}</span>
+                  </span>
+                </p>
+                <p className="font-bold">
+                  {passedNow ? (result.score === 10 ? `✓ ${t("perfect")}` : `✓ ${t("passed")}`) : `✗ ${t("failed")}`}
+                  {!passedNow && reserve ? ` ${t("failedExtra")}` : ""}
+                </p>
+              </div>
+            ) : null}
+          </FeedbackRegion>
         </>
       )}
 
-      {phase === "practice" && passage && (
-        <section className="card space-y-4 p-5 sm:p-6" aria-labelledby="tr-q" data-passage={passage.id}>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p id="tr-q" className="eyebrow">
-              {t("passage", { n: checked + (result ? 0 : 1) })} · {t("left", { count: queue.length })}
-            </p>
-            <span className="flex gap-1.5">
-              {passage.reserve && <span className="pill pointer-events-none min-h-0 py-0.5 text-xs">{t("extra")}</span>}
-              {(attempts[passage.id] ?? 0) > 0 && <span className="pill pointer-events-none min-h-0 py-0.5 text-xs">{t("retry")}</span>}
-            </span>
-          </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-border" aria-hidden="true">
-            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${(doneCount / Math.max(total, 1)) * 100}%` }} />
-          </div>
-          <p className="text-sm text-text-muted">{t("ask")}</p>
-
-          <ol className="space-y-4">
-            {passage.lines.map((l, i) => {
-              const lr = result?.lines[i] ?? null;
-              return (
-                <li key={i} className="space-y-2" data-line={i}>
-                  <p lang={tr} className="text-lg font-bold">
-                    <span className="sr-only">{t("line", { n: i + 1 })}: </span>
-                    {tr === "fa" ? l.fa : l.en}
-                  </p>
-                  <div className="flex items-start gap-2">
-                    <label className="block min-w-0 flex-1">
-                      <span className="sr-only">{t("line", { n: i + 1 })}</span>
-                      <textarea
-                        ref={(el) => {
-                          inputRefs.current[i] = el;
-                        }}
-                        rows={1}
-                        dir="ltr"
-                        lang="de"
-                        value={inputs[i] ?? ""}
-                        readOnly={result !== null}
-                        autoComplete="off"
-                        autoCorrect="off"
-                        autoCapitalize="sentences"
-                        spellCheck={false}
-                        enterKeyHint={i === passage.lines.length - 1 ? "done" : "next"}
-                        onFocus={() => {
-                          focused.current = i;
-                        }}
-                        onChange={(e) => setInput(i, e.target.value.replace(/\n/gu, " "))}
-                        onKeyDown={(e) => {
-                          if (e.key !== "Enter" || e.shiftKey) return;
-                          e.preventDefault();
-                          if (i < passage.lines.length - 1) inputRefs.current[i + 1]?.focus();
-                          else check();
-                        }}
-                        placeholder={t("placeholder")}
-                        className="w-full resize-none rounded-3xl border-2 border-border bg-surface px-4 py-2.5 text-lg font-bold outline-none read-only:opacity-60 focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/30"
-                      />
-                    </label>
-                    {recognition.supported && (
-                      <button
-                        type="button"
-                        onClick={() => (listeningLine === i ? recognition.stop() : listen(i))}
-                        disabled={result !== null || (recognition.listening && listeningLine !== i)}
-                        aria-pressed={listeningLine === i}
-                        aria-label={listeningLine === i ? t("stop") : `${t("speak")} (${t("line", { n: i + 1 })})`}
-                        className="pill h-12 w-12 shrink-0 justify-center px-0 disabled:opacity-50"
-                        data-mic={i}
-                      >
-                        <span aria-hidden="true">{listeningLine === i ? "■" : "🎤"}</span>
-                      </button>
-                    )}
-                  </div>
-                  {listeningLine === i && (
-                    <p dir="ltr" lang="de" className="text-sm font-bold text-text-muted">
-                      {recognition.interim ? `${recognition.interim}…` : t("listening")}
-                    </p>
-                  )}
-                  {!result && spoken[i] && spoken[i]!.text === inputs[i] && <p className="text-xs text-text-muted">{t("speechNote")}</p>}
-
-                  {lr && (
-                    <div className={"space-y-2 rounded-2xl border p-3 " + (lr.passed || overridden[i] ? "border-success/40" : "border-danger/40")} data-line-result={lr.passed ? "passed" : "failed"}>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm text-text-muted">{t("model")}</span>
-                        <span className={"rounded-full px-2.5 py-0.5 text-sm font-extrabold " + (lr.passed ? "bg-success/15 text-success" : "bg-danger-soft text-danger")}>
-                          {t("lineScore", { score: lr.score })}
-                        </span>
-                      </div>
-                      <MarkedLine words={lr.words} />
-                      <ProblemList problems={lr.problems} />
-                      {!lr.passed && (
-                        <p className="text-sm text-text-muted">
-                          {t("yourAnswer")}{" "}
-                          <bdi dir="ltr" lang="de" className="font-bold text-text">
-                            {lr.answer}
-                          </bdi>
-                        </p>
-                      )}
-                      {l.de.length > 1 && (
-                        <details className="text-sm">
-                          <summary className="cursor-pointer font-bold text-primary">{t("others")}</summary>
-                          <ul dir="ltr" lang="de" className="mt-1 list-inside list-disc space-y-0.5">
-                            {l.de
-                              .filter((d) => d !== lr.closest)
-                              .map((d) => (
-                                <li key={d}>{d}</li>
-                              ))}
-                          </ul>
-                        </details>
-                      )}
-                      {!lr.passed &&
-                        (overridden[i] ? (
-                          <p className="text-sm font-bold text-success">✓ {t("alsoCorrectDone")}</p>
-                        ) : (
-                          <div className="space-y-1">
-                            <button
-                              type="button"
-                              onClick={() => setOverridden((xs) => xs.map((x, k) => (k === i ? true : x)))}
-                              className="pill min-h-10 text-sm"
-                              data-also-correct={i}
-                            >
-                              {t("alsoCorrect")}
-                            </button>
-                            <p className="text-xs text-text-muted">{t("alsoCorrectNote")}</p>
-                          </div>
-                        ))}
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-          {!result && <SpecialCharBar onInsert={insert} />}
-        </section>
-      )}
-
-      {phase === "practice" && (
-        <FeedbackRegion ref={feedbackRef} size="sm">
-          {speechProblem ? (
-            <p className="feedback-error">{tSpeak(`problems.${speechProblem}`)}</p>
-          ) : result ? (
-            <div className={passedNow ? "feedback-success" : "feedback-error"} data-passage-score={result.score}>
-              <p className="flex flex-wrap items-baseline gap-x-3 font-extrabold">
-                <span>
-                  {t("scoreLabel")}: <span className="text-2xl">{t("score", { score: result.score })}</span>
-                </span>
-              </p>
-              <p className="font-bold">
-                {passedNow ? (result.score === 10 ? `✓ ${t("perfect")}` : `✓ ${t("passed")}`) : `✗ ${t("failed")}`}
-                {!passedNow && reserve ? ` ${t("failedExtra")}` : ""}
-              </p>
-            </div>
-          ) : null}
-        </FeedbackRegion>
-      )}
-
       {phase === "done" && (
-        <section className="card-hero space-y-4 p-6 text-center" data-translate-done>
-          <Mascot mood={average >= 8 ? "celebrating" : "listening"} size={110} className="mx-auto" />
-          <h2 className="text-2xl font-extrabold">{t("done")}</h2>
-          <p className="text-lg font-extrabold text-primary">{t("average", { score: String(average) })}</p>
-          <p>{t("firstTry", { count: firstTry, total: mainIds.length })}</p>
-          <div className="space-y-2 text-start">
-            <h3 className="font-extrabold">{t("fixedTitle")}</h3>
-            {fixedKinds.length === 0 ? (
-              <p className="text-text-muted">{t("fixedNone")}</p>
-            ) : (
-              <ul className="flex flex-wrap gap-2">
-                {fixedKinds.map(([k, n]) => (
-                  <li key={k} className="pill pointer-events-none">
-                    ✓ {t(`problemKinds.${k}`)} <span className="text-xs opacity-70">{t("timesCount", { count: n })}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-          <div className="flex flex-wrap justify-center gap-2">
-            {next && (
-              <Link href={`/translate/${next.id}`} className="pill min-h-11">
-                {t("nextLesson")}: {next.title[locale]}
+        <>
+          <section className="card-hero space-y-4 p-6 text-center" data-translate-done>
+            <Mascot mood={average >= 8 ? "celebrating" : "listening"} size={110} className="mx-auto" />
+            <h2 className="text-2xl font-extrabold">{t("done")}</h2>
+            <p className="text-lg font-extrabold text-primary">{t("average", { score: String(average) })}</p>
+            <p>{t("firstTry", { count: firstTry, total: mainIds.length })}</p>
+            <div className="space-y-2 text-start">
+              <h3 className="font-extrabold">{t("fixedTitle")}</h3>
+              {fixedKinds.length === 0 ? (
+                <p className="text-text-muted">{t("fixedNone")}</p>
+              ) : (
+                <ul className="flex flex-wrap gap-2">
+                  {fixedKinds.map(([k, n]) => (
+                    <li key={k} className="pill pointer-events-none">
+                      ✓ {t(`problemKinds.${k}`)} <span className="text-xs opacity-70">{t("timesCount", { count: n })}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div className="flex flex-wrap justify-center gap-2">
+              {next && (
+                <Link href={`/translate/${next.id}`} className="pill min-h-11">
+                  {t("nextLesson")}: {next.title[locale]}
+                </Link>
+              )}
+              <Link href="/translate" className="pill min-h-11">
+                {t("allLessons")}
               </Link>
-            )}
-            <Link href="/translate" className="pill min-h-11">
-              {t("allLessons")}
-            </Link>
-          </div>
-        </section>
+            </div>
+          </section>
+          <StickyActionBar inline ref={actionRef} label={bar.label} onAction={bar.action} statusLive={false} />
+        </>
       )}
-
-      <StickyActionBar
-        ref={actionRef}
-        label={bar.label}
-        onAction={bar.action}
-        disabled={bar.disabled}
-        status={bar.status}
-        statusLive={false}
-        secondary={
-          phase === "practice" ? (
-            <button type="button" onClick={() => setConfirmRestart(true)} disabled={recognition.listening} className="pill min-h-11 disabled:opacity-50">
-              {t("backToLearn")}
-            </button>
-          ) : null
-        }
-        toolbar={phase === "practice" && !result ? <SpecialCharBar compact onInsert={insert} /> : undefined}
-      />
 
       <ConfirmDialog
         open={confirmRestart}
