@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { useVerbStore } from "@/stores/verbStore";
 import {
   checkAnswer,
@@ -19,7 +20,6 @@ import SpecialCharBar from "./SpecialCharBar";
 import ConfirmDialog from "./ui/ConfirmDialog";
 import FeedbackRegion from "./ui/FeedbackRegion";
 import StickyActionBar from "./ui/StickyActionBar";
-import { revealAboveKeyboard, useKeyboardOpen } from "./ui/useKeyboardOpen";
 import { useScrollIntoViewOnChange } from "./ui/useScrollIntoViewOnChange";
 
 const MODES: readonly DrillMode[] = ["present", "perfekt", "mixed"];
@@ -31,7 +31,13 @@ interface Result {
   expected: string;
 }
 
-export default function VerbDrill({ pool, onExit }: { pool: readonly VerbEntry[]; onExit: () => void }) {
+/**
+ * Verb drill on its own page (/verbs/practice) in focus mode, like grammar and numbers practice: close + score, the
+ * question, haben / sein (Perfekt), the answer field, then ONE in-flow row with ä ö ü ß and Check / Next, the
+ * reserved feedback, and the settings (mode, reset) last. Nothing is fixed to the screen edge, so the on-screen
+ * keyboard has nothing to push around and nothing moves while typing.
+ */
+export default function VerbDrill({ pool, exitHref }: { pool: readonly VerbEntry[]; exitHref: string }) {
   const t = useTranslations("Verbs");
   const locale = useLocale() as "en" | "fa" | "de";
 
@@ -51,9 +57,7 @@ export default function VerbDrill({ pool, onExit }: { pool: readonly VerbEntry[]
   const [confirmReset, setConfirmReset] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const actionRef = useRef<HTMLButtonElement>(null);
-  const formRef = useRef<HTMLFormElement>(null);
-  const keyboard = useKeyboardOpen();
-  // Result appears directly under the question; keep it inside the viewport (above the sticky bar).
+  // Result appears under the question; on a small phone scroll the minimum that shows it.
   const feedbackRef = useScrollIntoViewOnChange<HTMLDivElement>(result, { enabled: result !== null, focus: false, block: "nearest" });
 
   const newQuestion = useCallback(
@@ -86,12 +90,6 @@ export default function VerbDrill({ pool, onExit }: { pool: readonly VerbEntry[]
     if (result) actionRef.current?.focus({ preventScroll: true });
     else inputRef.current?.focus();
   }, [question, result]);
-
-  // Keyboard open (once per opening, never while typing): keep the question + field above the keyboard bar (aligning
-  // the form END keeps the card visible too). No scroll if it already fits.
-  useEffect(() => {
-    if (keyboard) revealAboveKeyboard(formRef.current);
-  }, [keyboard]);
 
   const changeMode = (m: DrillMode) => {
     setMode(m);
@@ -159,155 +157,166 @@ export default function VerbDrill({ pool, onExit }: { pool: readonly VerbEntry[]
   };
 
   return (
-    <section aria-labelledby="drill-title" className="mx-auto w-full max-w-xl space-y-4">
-      <div className="kb-hide flex items-center justify-between">
-        <h2 id="drill-title" className="text-2xl font-extrabold">
+    <div className="mx-auto w-full max-w-xl space-y-3">
+      {/* Close + score. Not sticky: the page is short. */}
+      <div className="flex items-center gap-3">
+        <Link
+          href={exitHref}
+          aria-label={t("closePractice")}
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border bg-surface text-xl text-text-muted shadow-soft hover:text-text"
+        >
+          <span aria-hidden="true">✕</span>
+        </Link>
+        <h1 id="drill-title" className="min-w-0 flex-1 truncate text-lg font-extrabold">
           {t("practiceTitle")}
-        </h2>
-        <button type="button" onClick={onExit} className="btn-ghost">
-          <span aria-hidden="true" className="me-1 rtl:-scale-x-100">←</span> {t("backToList")}
-        </button>
-      </div>
-
-      {/* Mode selector */}
-      <div role="radiogroup" aria-label={t("mode")} className="kb-hide flex gap-1 rounded-full border border-border bg-surface-2 p-1">
-        {MODES.map((m) => (
-          <button
-            key={m}
-            type="button"
-            role="radio"
-            aria-checked={mode === m}
-            onClick={() => changeMode(m)}
-            className="pill flex-1 justify-center border-transparent bg-transparent"
-          >
-            {t(`modes.${m}`)}
-          </button>
-        ))}
-      </div>
-
-      {/* Scoreboard: one compact row so the question and its feedback fit on a phone. */}
-      <dl className="kb-hide flex items-center justify-between gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-sm shadow-soft">
-        {(
-          [
-            [t("score"), score],
-            [t("streak"), streak],
-            [t("best"), bestStreak],
-          ] as const
-        ).map(([label, value]) => (
-          <div key={label} className="flex items-baseline gap-1.5">
-            <dt className="eyebrow">{label}</dt>
-            <dd className="font-extrabold tabular-nums">{value}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <form ref={formRef} onSubmit={onSubmit} className="scroll-target space-y-3" noValidate>
-        {/* Prompt */}
-        <div className="card-hero kb-tight p-4 text-center">
-          <p className="eyebrow mb-1">{kind === "present" ? t("tabs.praesens") : t("tabs.perfekt")}</p>
-          <p dir="ltr" lang="de" className="text-3xl font-extrabold">
-            <span className="text-primary">{PRONOUN[person]}</span>
-            {" · "}
-            {verb.infinitive}
-          </p>
-          <p className="mt-1 text-sm text-text-muted">{translation}</p>
-          {kind === "present" && verb.separable && (
-            <p className="mt-2 rounded-2xl bg-role-verb px-3 py-2 text-xs">{t("separableDrillHint", { prefix: verb.separable.prefix })}</p>
-          )}
-        </div>
-
-        {/* Auxiliary choice (Perfekt) */}
-        {kind === "perfekt" && (
-          <div role="radiogroup" aria-label={t("chooseAux")} className="grid grid-cols-2 gap-3">
-            {(["haben", "sein"] as const).map((a) => (
-              <button
-                key={a}
-                type="button"
-                role="radio"
-                aria-checked={aux === a}
-                disabled={result !== null}
-                onClick={() => setAux(a)}
-                className="pill min-h-12 justify-center text-lg disabled:opacity-60"
-              >
-                <bdi dir="ltr" lang="de">
-                  {a}
-                </bdi>
-                {aux === a && <span aria-hidden="true"> ✓</span>}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* Answer input */}
-        <div>
-          <label htmlFor="verb-answer" className="kb-sr mb-1 block text-sm font-bold text-text-muted">
-            {kind === "present" ? t("typeForm") : t("typePartizip")}
-          </label>
-          <input
-            id="verb-answer"
-            ref={inputRef}
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            disabled={result !== null}
-            dir="ltr"
-            lang="de"
-            autoComplete="off"
-            autoCorrect="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            enterKeyHint="done"
-            className="w-full rounded-full border-2 border-border bg-surface px-6 py-3 text-xl text-text shadow-soft outline-none placeholder:text-text-muted focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/30 disabled:opacity-60"
-          />
-        </div>
-
-        {!keyboard && <SpecialCharBar disabled={result !== null} onInsert={insertChar} />}
-      </form>
-
-      {/* Feedback: directly under the question, live region always mounted, height reserved. */}
-      <FeedbackRegion ref={feedbackRef}>
-        {result && (
-          <div className={"space-y-2 " + (result.correct ? "feedback-success" : "feedback-error")}>
-            <div className="flex items-center gap-3">
-              <Mascot
-                mood={result.correct ? "cheering" : "oops"}
-                size={56}
-                className={"shrink-0 " + (result.correct ? "motion-safe:animate-bounce-soft" : "")}
-              />
-              <p className="font-bold">
-                {result.correct ? `✓ ${t("correct")}` : `✗ ${t("wrong")}`}{" "}
-                <bdi dir="ltr" lang="de" className="font-extrabold text-text">
-                  {PRONOUN[person]} {result.expected}
-                </bdi>
-              </p>
+        </h1>
+        <dl className="flex shrink-0 items-baseline gap-3 text-sm">
+          {(
+            [
+              ["✓", t("score"), score],
+              ["🔥", t("streak"), streak],
+              ["🏆", t("best"), bestStreak],
+            ] as const
+          ).map(([icon, label, value]) => (
+            <div key={label} className="flex items-baseline gap-1">
+              <dt>
+                <span aria-hidden="true">{icon}</span>
+                <span className="sr-only">{label}</span>
+              </dt>
+              <dd className="font-extrabold tabular-nums">{value}</dd>
             </div>
-            {result.umlautHint && <p className="feedback-hint">⚠ {t("umlautHint")}</p>}
-            {result.auxWrong && <p className="feedback-hint">⚠ {t("auxHint", { aux: verb.perfekt.auxiliary })}</p>}
-          </div>
-        )}
-      </FeedbackRegion>
-
-      <div className="text-end">
-        <button type="button" onClick={() => setConfirmReset(true)} className="btn-ghost">
-          {t("reset")}
-        </button>
+          ))}
+        </dl>
       </div>
 
-      <StickyActionBar
-        ref={actionRef}
-        label={
-          result ? (
-            <>
-              {t("next")} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
-            </>
-          ) : (
-            t("check")
-          )
-        }
-        disabled={!result && !canSubmit}
-        onAction={() => (result ? next() : check())}
-        status={result ? null : missing.join(" · ")}
-        toolbar={keyboard ? <SpecialCharBar compact disabled={result !== null} onInsert={insertChar} /> : null}
-      />
+      <section aria-labelledby="drill-title" className="space-y-3">
+        <form onSubmit={onSubmit} className="space-y-3" noValidate>
+          {/* Prompt */}
+          <div className="card-hero px-4 py-3 text-center">
+            <p className="eyebrow mb-1">{kind === "present" ? t("tabs.praesens") : t("tabs.perfekt")}</p>
+            <p dir="ltr" lang="de" className="text-3xl font-extrabold">
+              <span className="text-primary">{PRONOUN[person]}</span>
+              {" · "}
+              {verb.infinitive}
+            </p>
+            <p className="mt-1 text-sm text-text-muted">{translation}</p>
+            {kind === "present" && verb.separable && (
+              <p className="mt-2 rounded-2xl bg-role-verb px-3 py-2 text-xs">{t("separableDrillHint", { prefix: verb.separable.prefix })}</p>
+            )}
+          </div>
+
+          {/* Auxiliary choice (Perfekt) */}
+          {kind === "perfekt" && (
+            <div role="radiogroup" aria-label={t("chooseAux")} data-aux-choice className="grid grid-cols-2 gap-3">
+              {(["haben", "sein"] as const).map((a) => (
+                <button
+                  key={a}
+                  type="button"
+                  role="radio"
+                  aria-checked={aux === a}
+                  disabled={result !== null}
+                  onClick={() => setAux(a)}
+                  className="pill min-h-12 justify-center text-lg disabled:opacity-60"
+                >
+                  <bdi dir="ltr" lang="de">
+                    {a}
+                  </bdi>
+                  {aux === a && <span aria-hidden="true"> ✓</span>}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Answer input */}
+          <div>
+            <label htmlFor="verb-answer" className="sr-only">
+              {kind === "present" ? t("typeForm") : t("typePartizip")}
+            </label>
+            <input
+              id="verb-answer"
+              ref={inputRef}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              // readOnly (not disabled) once answered: the value stays visible and focus moves to the button calmly.
+              readOnly={result !== null}
+              placeholder={kind === "present" ? t("typeForm") : t("typePartizip")}
+              dir="ltr"
+              lang="de"
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              enterKeyHint="done"
+              className="w-full rounded-full border-2 border-border bg-surface px-6 py-3 text-xl text-text shadow-soft outline-none placeholder:text-base placeholder:text-text-muted focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/30 read-only:opacity-60"
+            />
+          </div>
+        </form>
+
+        {/* ä ö ü ß and the button share one row right under the field: reachable with the keyboard open. */}
+        <StickyActionBar
+          inline
+          ref={actionRef}
+          label={
+            result ? (
+              <>
+                {t("next")} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
+              </>
+            ) : (
+              t("check")
+            )
+          }
+          disabled={!result && !canSubmit}
+          onAction={() => (result ? next() : check())}
+          status={result ? null : missing.join(" · ")}
+          toolbar={<SpecialCharBar compact disabled={result !== null} onInsert={insertChar} />}
+        />
+
+        {/* Feedback: live region always mounted, height reserved. */}
+        <FeedbackRegion ref={feedbackRef}>
+          {result && (
+            <div className={"space-y-2 " + (result.correct ? "feedback-success" : "feedback-error")}>
+              <div className="flex items-center gap-3">
+                <Mascot
+                  mood={result.correct ? "cheering" : "oops"}
+                  size={56}
+                  className={"shrink-0 " + (result.correct ? "motion-safe:animate-bounce-soft" : "")}
+                />
+                <p className="font-bold">
+                  {result.correct ? `✓ ${t("correct")}` : `✗ ${t("wrong")}`}{" "}
+                  <bdi dir="ltr" lang="de" className="font-extrabold text-text">
+                    {PRONOUN[person]} {result.expected}
+                  </bdi>
+                </p>
+              </div>
+              {result.umlautHint && <p className="feedback-hint">⚠ {t("umlautHint")}</p>}
+              {result.auxWrong && <p className="feedback-hint">⚠ {t("auxHint", { aux: verb.perfekt.auxiliary })}</p>}
+            </div>
+          )}
+        </FeedbackRegion>
+      </section>
+
+      {/* Settings, below the exercise: the question, field and button stay in the top part of the screen. */}
+      <div className="space-y-3 border-t border-border pt-4">
+        <div role="radiogroup" aria-label={t("mode")} className="flex gap-1 rounded-full border border-border bg-surface-2 p-1">
+          {MODES.map((m) => (
+            <button
+              key={m}
+              type="button"
+              role="radio"
+              aria-checked={mode === m}
+              onClick={() => changeMode(m)}
+              className="pill flex-1 justify-center border-transparent bg-transparent"
+            >
+              {t(`modes.${m}`)}
+            </button>
+          ))}
+        </div>
+        <div className="text-end">
+          <button type="button" onClick={() => setConfirmReset(true)} className="btn-ghost">
+            {t("reset")}
+          </button>
+        </div>
+      </div>
 
       <ConfirmDialog
         open={confirmReset}
@@ -320,6 +329,6 @@ export default function VerbDrill({ pool, onExit }: { pool: readonly VerbEntry[]
           setConfirmReset(false);
         }}
       />
-    </section>
+    </div>
   );
 }

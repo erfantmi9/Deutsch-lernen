@@ -43,10 +43,10 @@ for (const v of VIEWPORTS) {
       });
 
       test(`verb drill feedback clears the bar (${locale})`, async ({ page }) => {
-        await page.goto(`/${locale}/verbs?practice=1`);
+        await page.goto(`/${locale}/verbs/practice`);
         await page.locator("#verb-answer").fill("x");
-        const groups = page.getByRole("radiogroup");
-        if ((await groups.count()) > 1) await groups.nth(1).getByRole("radio").first().click();
+        const aux = page.locator("[data-aux-choice] [role=radio]");
+        if ((await aux.count()) > 0) await aux.first().click();
         await action(page).click();
         await expect(page.locator("main [role=status].min-h-feedback > div")).toBeVisible();
         await expectClearOfBar(page, page.locator("main [role=status].min-h-feedback > div"));

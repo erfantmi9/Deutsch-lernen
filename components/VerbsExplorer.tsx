@@ -3,13 +3,12 @@
 import { useEffect, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { useVerbStore } from "@/stores/verbStore";
 import { filterVerbs, getAvailableCategories, getAvailableTypes, parseVerbCategory, parseVerbType, parseVerbUsage, sortByUsage } from "@/lib/verbs";
 import { VERB_USAGES } from "@/types/verb";
 import type { VerbCategory, VerbType, VerbUsage } from "@/types/verb";
 import VerbCard, { VERB_TYPE_STYLE } from "./VerbCard";
-import VerbDrill from "./VerbDrill";
 import PageHeader from "./PageHeader";
 import VerbsHeader from "./illustrations/headers/VerbsHeader";
 import FilterBar from "./ui/FilterBar";
@@ -18,7 +17,8 @@ import FilterMenu from "./ui/FilterMenu";
 const USAGE_LEVEL: Record<VerbUsage, number> = { essential: 3, common: 2, useful: 1 };
 
 /**
- * Verb list. The type filter and practice mode live in the URL (?type=…&practice=1) so Back and shared links work.
+ * Verb list. The filters live in the URL (?type=…&topic=…&usage=…) so Back and shared links work. Practice has its own
+ * focus-mode page, /verbs/practice with the same filters; the old ?practice=1 links are sent there.
  *
  * Reading the URL (useSearchParams) on a static page renders everything below the nearest Suspense boundary on the client
  * only. So the URL is read in this thin wrapper, and the page passes the view with no filter as the Suspense fallback:
@@ -76,9 +76,11 @@ export function VerbsExplorerView({
   };
   const qs = type ? `?type=${type}` : "";
 
-  if (practicing && visible.length > 0) {
-    return <VerbDrill pool={visible} onExit={() => router.replace({ pathname: "/verbs", query: query(type, false) }, { scroll: false })} />;
-  }
+  // Old links (?practice=1) open the practice page with the same filters.
+  useEffect(() => {
+    if (practicing) router.replace({ pathname: "/verbs/practice", query: query(type, false) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [practicing]);
 
   const setFilters = (ty: VerbType | null, to: VerbCategory | null, us: VerbUsage | null) =>
     router.replace({ pathname: "/verbs", query: query(ty, false, to, us) }, { scroll: false });
@@ -91,14 +93,15 @@ export function VerbsExplorerView({
         subtitle={t("subtitle")}
         illustration={<VerbsHeader size="100%" />}
         actions={
-          <button
-            type="button"
-            onClick={() => router.push({ pathname: "/verbs", query: query(type, true) })}
-            disabled={visible.length === 0}
-            className="btn btn-primary"
-          >
-            {t("practice")} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
-          </button>
+          visible.length > 0 ? (
+            <Link href={{ pathname: "/verbs/practice", query: query(type, false) }} data-practice-link className="btn btn-primary">
+              {t("practice")} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
+            </Link>
+          ) : (
+            <button type="button" disabled className="btn btn-primary">
+              {t("practice")} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
+            </button>
+          )
         }
       />
 

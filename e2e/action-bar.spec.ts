@@ -46,7 +46,7 @@ test.describe("action bar geometry", () => {
   });
 
   // /en/sentences: the first visit shows the mini lesson open, which makes the page taller than the screen.
-  for (const path of ["/en/arcade", "/en/verbs?practice=1", "/en/verbs", "/en/grammar", "/en/sentences", "/en/exam"]) {
+  for (const path of ["/en/arcade", "/en/verbs/practice", "/en/verbs", "/en/grammar", "/en/sentences", "/en/exam"]) {
     test(`the end of the page is not covered by the fixed bar (${path})`, async ({ page }) => {
       await seedQuiz(page, false);
       await page.goto(path);
@@ -67,8 +67,10 @@ test.describe("action bar geometry", () => {
 test("a keyboard that closes WITHOUT any viewport event (iOS offsetTop quirk) is picked up ~300ms after blur", async ({ page, isMobile }) => {
   test.skip(!isMobile, "an on-screen keyboard only exists on phones");
   await installFakeKeyboard(page, 290, { silentClose: true });
-  await page.goto("/en/verbs?practice=1");
-  const field = page.locator("#verb-answer");
+  // A page that still has the fixed bar (the practice pages keep their button in the flow).
+  await page.goto("/en/listen/dictation");
+  await page.locator("[data-action-button]").click(); // Start
+  const field = page.locator("#dictation-answer");
   await field.focus();
   const vh = page.viewportSize()!.height;
   await expect(async () => {
@@ -85,7 +87,7 @@ test("a keyboard that closes WITHOUT any viewport event (iOS offsetTop quirk) is
 test("typing with the keyboard open moves nothing: no scroll, no layout change, keyboard state never flips", async ({ page, isMobile }) => {
   test.skip(!isMobile, "an on-screen keyboard only exists on phones");
   await installFakeKeyboard(page, 290);
-  await page.goto("/en/verbs?practice=1");
+  await page.goto("/en/verbs/practice");
   const field = page.locator("#verb-answer");
   await field.focus();
   await expect(page.locator("html[data-keyboard]")).toHaveCount(1);
@@ -179,10 +181,10 @@ test.describe("one live region speaks per answer", () => {
   });
 
   test("verb drill: after answering only the feedback region has text", async ({ page }) => {
-    await page.goto("/en/verbs?practice=1");
+    await page.goto("/en/verbs/practice");
     await page.locator("#verb-answer").fill("x");
-    const groups = page.getByRole("radiogroup");
-    if ((await groups.count()) > 1) await groups.nth(1).getByRole("radio").first().click();
+    const aux = page.locator("[data-aux-choice] [role=radio]");
+    if ((await aux.count()) > 0) await aux.first().click();
     await action(page).click();
     await expect(page.locator("main .feedback-success, main .feedback-error")).toBeVisible();
     const live = await liveText(page);

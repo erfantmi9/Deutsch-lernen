@@ -24,7 +24,7 @@ for (const locale of ["en", "fa", "de"] as const) {
     for (const form of ["bin", "bist", "ist", "sind", "seid"]) expect(body).toMatch(new RegExp(`\\b${form}\\b`));
     // Filter-dependent links are present (unfiltered) without JavaScript.
     expect(html).toMatch(new RegExp(`href="/${locale}/verbs"`)); // back to list
-    expect(html).toMatch(new RegExp(`href="/${locale}/verbs\\?practice=1"`)); // practice
+    expect(html).toMatch(new RegExp(`href="/${locale}/verbs/practice"`)); // practice
     expect(html).toMatch(/rel="next"/); // previous / next verb navigation
   });
 

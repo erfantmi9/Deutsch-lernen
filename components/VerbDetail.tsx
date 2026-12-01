@@ -75,7 +75,7 @@ function FilterLinks({ verb, part, type }: { verb: VerbEntry; part: Part; type: 
 
   if (part === "practice")
     return (
-      <Link href={`/verbs${qs ? qs + "&" : "?"}practice=1`} className="btn btn-primary">
+      <Link href={`/verbs/practice${qs}`} className="btn btn-primary">
         {t("practice")} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
       </Link>
     );
