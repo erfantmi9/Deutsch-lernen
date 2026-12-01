@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { shot } from "./helpers";
+import { installFakeKeyboard, shot } from "./helpers";
 
 // Übersetzen: learn, then translate Farsi passages line by line, typed or spoken. Speech recognition is faked as in
 // speak.spec.ts: it "hears" whatever the test put in window.__say.
@@ -114,5 +114,56 @@ test.describe("translation workshop", () => {
     await action(page).click();
     await expect(page.locator("[data-translate-diff]").first()).toBeVisible();
     await shot(page, testInfo, "translate", "fa", "checked");
+  });
+  test("translating is in focus mode; with the keyboard open nothing moves and ä ö ü ß stay on screen", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "an on-screen keyboard only exists on phones");
+    await installFakeKeyboard(page, 290);
+    await page.goto("/en/translate/t01");
+    await expect(page.locator("header.app-header")).toBeVisible(); // learn step: a normal page
+    await action(page).click(); // Start translating
+    await expect(page.locator("header.app-header")).toBeHidden();
+    await expect(page.locator("nav.app-bottom-nav")).toBeHidden();
+    await expect(page.locator("[data-bottom-chrome]:visible")).toHaveCount(0);
+
+    const first = lines(page).first();
+    const chars = passage(page).locator("[role=group] button");
+    const vh = page.viewportSize()!.height;
+    await first.evaluate((el) => (el as HTMLTextAreaElement).blur());
+    await page.waitForTimeout(400);
+    const boxes = async () => ({
+      first: (await first.boundingBox())!,
+      chars: (await chars.first().boundingBox())!,
+      button: (await action(page).boundingBox())!,
+      scrollY: await page.evaluate(() => scrollY),
+    });
+    const before = await boxes();
+
+    await first.focus();
+    await expect(page.locator("html[data-keyboard]")).toHaveCount(1);
+    await page.waitForTimeout(300);
+    expect(await boxes()).toEqual(before);
+    expect(before.chars.y + before.chars.height).toBeLessThanOrEqual(vh - 290); // the umlaut keys are above the keyboard
+    expect(before.first.y + before.first.height).toBeLessThanOrEqual(vh - 290);
+
+    await page.keyboard.type("Ich wohne in Wien", { delay: 10 });
+    for (let i = 0; i < 4; i++) await page.keyboard.press("Backspace");
+    await chars.first().click(); // ä
+    await expect(first).toBeFocused();
+    await expect(first).toHaveValue(/ä/);
+    expect(await boxes()).toEqual(before);
+
+    // Enter goes line by line; on the last line it checks.
+    const right = await currentAnswers(page);
+    await first.fill(right[0]);
+    await first.press("Enter");
+    await expect(lines(page).nth(1)).toBeFocused();
+    await lines(page).nth(1).fill(right[1]);
+    await lines(page).nth(1).press("Enter");
+    if ((await lines(page).count()) > 2) {
+      await lines(page).nth(2).fill(right[2]);
+      await lines(page).nth(2).press("Enter");
+    }
+    await expect(page.locator("[data-passage-score]")).toBeVisible();
+    await expect(action(page)).toBeFocused();
   });
 });
