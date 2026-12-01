@@ -1100,6 +1100,7 @@
     },
     "dictation": {
       "title": "Diktat",
+      "closeRound": "Runde schließen, zurück zu den Einstellungen",
       "subtitle": "Hör einen deutschen Satz, schreib ihn auf und sieh Wort für Wort, was richtig war.",
       "levelLabel": "Satzlänge",
       "levels": {
