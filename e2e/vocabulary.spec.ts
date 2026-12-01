@@ -64,7 +64,7 @@ for (const locale of ["en", "fa"] as const) {
       await expect(add).not.toHaveAttribute("aria-busy", "true");
       await add.click();
       await expect(add).toHaveAttribute("aria-pressed", "true");
-      await expect(rows.first().getByText(/In your review deck|در مرور تو هست/)).toHaveCount(1);
+      await expect(rows.first().getByText(/In your flashcards|در فلش‌کارت‌های تو هست/)).toHaveCount(1);
       await shot(page, testInfo, "vocabulary", locale, "topic-open");
       expect(await allLiveRegions(page)).toBe(1);
 

@@ -16,7 +16,7 @@ import FeedbackRegion from "./ui/FeedbackRegion";
 import ResponsiveSheet from "./ui/ResponsiveSheet";
 import ScoreStrip from "./ui/ScoreStrip";
 import StickyActionBar from "./ui/StickyActionBar";
-import { useKeyboardOpen } from "./ui/useKeyboardOpen";
+import { revealAboveKeyboard, useKeyboardOpen } from "./ui/useKeyboardOpen";
 import { useScrollIntoViewOnChange } from "./ui/useScrollIntoViewOnChange";
 
 interface Result {
@@ -155,11 +155,11 @@ export default function GrammarExerciseRunner({
     if (summary) headingRef.current?.focus({ preventScroll: true });
   }, [summary]);
 
-  // Keyboard open on a typed question: bring the question + field above the keyboard bar. Aligning the form's END
-  // keeps the question card visible too (the form is shorter than the space left). .scroll-target margins already
-  // include --keyboard-inset and the bar height.
+  // Keyboard open on a typed question (once per opening, never while typing): bring the question + field above the
+  // keyboard bar. Aligning the form's END keeps the question card visible too (the form is shorter than the space
+  // left). html's scroll-padding includes the bar and the settled keyboard height (--keyboard-h).
   useEffect(() => {
-    if (keyboard && typed) formRef.current?.scrollIntoView({ block: "end", behavior: "smooth" });
+    if (keyboard && typed) revealAboveKeyboard(formRef.current);
   }, [keyboard, typed]);
 
   const answer = (value: string) => {

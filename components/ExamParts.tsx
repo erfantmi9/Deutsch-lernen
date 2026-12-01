@@ -15,7 +15,7 @@ import SpeakButton from "./SpeakButton";
 import SpecialCharBar from "./SpecialCharBar";
 import ConfirmDialog from "./ui/ConfirmDialog";
 import StickyActionBar from "./ui/StickyActionBar";
-import { useKeyboardOpen } from "./ui/useKeyboardOpen";
+import { revealAboveKeyboard, useKeyboardOpen } from "./ui/useKeyboardOpen";
 import { useSpeechSupport } from "./useSpeech";
 
 type Locale = "en" | "fa" | "de";
@@ -397,9 +397,10 @@ export function SchreibenPart({ data, endsAt, onDone, saved, onSave }: PartProps
     });
   };
 
-  // Keyboard open: keep the field you are typing in between the header and the bar (scroll-padding covers both).
+  // Keyboard open (once per opening, never while typing): keep the field you are typing in between the header and the
+  // bar (scroll-padding covers both). No scroll if it already is.
   useEffect(() => {
-    if (keyboard) active.current?.el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (keyboard) revealAboveKeyboard(active.current?.el ?? null, "nearest");
   }, [keyboard]);
 
   const finish = useCallback((timeUp?: boolean) => {

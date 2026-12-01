@@ -82,6 +82,37 @@ test("a keyboard that closes WITHOUT any viewport event (iOS offsetTop quirk) is
   }).toPass({ timeout: 2000 });
 });
 
+test("typing with the keyboard open moves nothing: no scroll, no layout change, keyboard state never flips", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "an on-screen keyboard only exists on phones");
+  await installFakeKeyboard(page, 290);
+  await page.goto("/en/verbs?practice=1");
+  const field = page.locator("#verb-answer");
+  await field.focus();
+  await expect(page.locator("html[data-keyboard]")).toHaveCount(1);
+  await page.waitForTimeout(400); // the one scroll on opening is done
+  // Record every keyboard-state flip and every layout-relevant change from here on.
+  const snapshot = () =>
+    page.evaluate(() => ({
+      scrollY: Math.round(window.scrollY),
+      fieldTop: Math.round(document.querySelector("#verb-answer")!.getBoundingClientRect().top),
+      chrome: getComputedStyle(document.documentElement).scrollPaddingBottom,
+      mainPad: getComputedStyle(document.querySelector("main")!).paddingBottom,
+      keyboard: document.documentElement.hasAttribute("data-keyboard"),
+    }));
+  await page.evaluate(() => {
+    (window as unknown as { flips: number }).flips = 0;
+    new MutationObserver(() => (window as unknown as { flips: number }).flips++).observe(document.documentElement, {
+      attributeFilter: ["data-keyboard"],
+    });
+  });
+  const before = await snapshot();
+  await page.keyboard.type("abcdefghijklmno", { delay: 20 });
+  for (let i = 0; i < 5; i++) await page.keyboard.press("Backspace");
+  await page.waitForTimeout(300);
+  expect(await snapshot()).toEqual(before);
+  expect(await page.evaluate(() => (window as unknown as { flips: number }).flips)).toBe(0);
+});
+
 test.describe("status line", () => {
   // The strings a status can show, in the longest languages, plus synthetic worst cases.
   const STATUS_KEYS: [string, string][] = [
