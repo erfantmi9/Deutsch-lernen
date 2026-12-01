@@ -94,6 +94,10 @@ function marksIn(ops: DictationOp[]): (WordMark | "extra")[] {
 /**
  * Dictation: hear a sentence, type it, see word by word what was right. The sentence can be played as often as wanted,
  * slowly, or in short parts. Small slips (capital letter, ä ö ü ß, one letter) are shown but do not fail the sentence.
+ *
+ * The set-up (difficulty, length) is a normal page. The round and its result are in focus mode, like the practice
+ * pages: listen buttons above the field, then ONE in-flow row with ä ö ü ß and Check / Next. Nothing is fixed to the
+ * screen edge, so the on-screen keyboard has nothing to push around and nothing moves while typing.
  */
 export default function DictationDrill({ pool, babble }: { pool: DictationItem[]; babble: string[] }) {
   const t = useTranslations("Listen.dictation");
@@ -124,6 +128,7 @@ export default function DictationDrill({ pool, babble }: { pool: DictationItem[]
   const [scores, setScores] = useState<{ id: string; score: number; passed: boolean }[]>([]);
   const [finished, setFinished] = useState(false);
   const [pendingLevel, setPendingLevel] = useState<DictationLevel | null>(null);
+  const [confirmExit, setConfirmExit] = useState(false);
 
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const actionRef = useRef<HTMLButtonElement>(null);
@@ -193,6 +198,18 @@ export default function DictationDrill({ pool, babble }: { pool: DictationItem[]
     }
   };
 
+  // Back to the set-up (difficulty, length) from a round or its result.
+  const exitRound = () => {
+    stopSpeaking();
+    checkedRef.current = false;
+    setRound(null);
+    setResult(null);
+    setTyped("");
+    setScores([]);
+    setFinished(false);
+    window.scrollTo({ top: 0 });
+  };
+
   const pickLevel = (l: DictationLevel) => {
     if (round && !finished && (scores.length > 0 || typed !== "")) setPendingLevel(l);
     else if (round === null) setLevel(l);
@@ -251,25 +268,43 @@ export default function DictationDrill({ pool, babble }: { pool: DictationItem[]
   const average = scores.length === 0 ? 0 : scores.reduce((n, s) => n + s.score, 0) / scores.length;
   const percent = Math.round(average * 100);
 
-  return (
-    <div className="mx-auto w-full max-w-xl space-y-4">
-      <BackToListen />
-      <PageHeader title={t("title")} compact="always" />
+  const restartDialog = (
+    <ConfirmDialog
+      open={pendingLevel !== null || confirmExit}
+      title={tUi("restartTitle")}
+      message={tUi("restartMessage", { done: scores.length })}
+      confirmLabel={tUi("restartAction")}
+      onCancel={() => {
+        setPendingLevel(null);
+        setConfirmExit(false);
+      }}
+      onConfirm={() => {
+        if (pendingLevel) start(pendingLevel);
+        else exitRound();
+        setPendingLevel(null);
+        setConfirmExit(false);
+      }}
+    />
+  );
 
-      <SpeechGate recorded={recorded}>
-        <DifficultyPicker />
-        <div role="group" aria-label={t("levelLabel")} className="flex flex-wrap gap-2">
-          {DICTATION_LEVELS.map((l) => (
-            <button key={l} type="button" aria-pressed={level === l} onClick={() => pickLevel(l)} className="pill">
-              {t(`levels.${l}`)}
-              <span className="text-xs font-bold opacity-70" aria-hidden={!ready || undefined}>
-                {ready ? ` · ${counts[l].done}/${counts[l].total}` : ""}
-              </span>
-            </button>
-          ))}
-        </div>
-
-        {round === null ? (
+  // ---- set-up: a normal page (difficulty, length, Start in the fixed bar); nothing to type yet ----
+  if (round === null) {
+    return (
+      <div className="mx-auto w-full max-w-xl space-y-4">
+        <BackToListen />
+        <PageHeader title={t("title")} compact="always" />
+        <SpeechGate recorded={recorded}>
+          <DifficultyPicker />
+          <div role="group" aria-label={t("levelLabel")} className="flex flex-wrap gap-2">
+            {DICTATION_LEVELS.map((l) => (
+              <button key={l} type="button" aria-pressed={level === l} onClick={() => pickLevel(l)} className="pill">
+                {t(`levels.${l}`)}
+                <span className="text-xs font-bold opacity-70" aria-hidden={!ready || undefined}>
+                  {ready ? ` · ${counts[l].done}/${counts[l].total}` : ""}
+                </span>
+              </button>
+            ))}
+          </div>
           <section className="card space-y-3 p-5">
             <p>{t("intro")}</p>
             <ul className="list-inside list-disc space-y-1 text-sm text-text-muted">
@@ -278,7 +313,42 @@ export default function DictationDrill({ pool, babble }: { pool: DictationItem[]
               <li>{t("tipLevel", { count: DICTATION_ROUND })}</li>
             </ul>
           </section>
-        ) : finished ? (
+          <StickyActionBar ref={actionRef} label={tL("start")} onAction={() => start(level)} statusLive={false} />
+        </SpeechGate>
+        {restartDialog}
+      </div>
+    );
+  }
+
+  // ---- the round and its result: focus mode (no site header / bottom nav), nothing fixed to the screen edge ----
+  const progress = finished ? round.length : index + (result ? 1 : 0);
+  return (
+    <div data-focus-mode className="mx-auto w-full max-w-xl space-y-3">
+      {/* Close (back to the set-up, asks first when there is progress) + title + progress. Not sticky. */}
+      <div className="space-y-1.5">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => (finished || (scores.length === 0 && typed === "") ? exitRound() : setConfirmExit(true))}
+            aria-label={t("closeRound")}
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border bg-surface text-xl text-text-muted shadow-soft hover:text-text"
+          >
+            <span aria-hidden="true">✕</span>
+          </button>
+          <h1 className="min-w-0 flex-1 truncate text-lg font-extrabold">
+            {t("title")} · {t(`levels.${level}`)}
+          </h1>
+          <span dir="ltr" className="shrink-0 text-sm font-extrabold tabular-nums">
+            {Math.min(index + 1, round.length)} / {round.length}
+          </span>
+        </div>
+        <div className="h-1.5 overflow-hidden rounded-full bg-border" aria-hidden="true">
+          <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${(progress / round.length) * 100}%` }} />
+        </div>
+      </div>
+
+      <SpeechGate recorded={recorded}>
+        {finished ? (
           <section className="card-hero space-y-4 p-6 text-center">
             <Mascot mood={percent >= 80 ? "celebrating" : "listening"} size={110} className="mx-auto" />
             <h2 className="text-2xl font-extrabold">{tL("done")}</h2>
@@ -301,20 +371,24 @@ export default function DictationDrill({ pool, babble }: { pool: DictationItem[]
           </section>
         ) : (
           sentence && (
-            <section className="card space-y-4 p-5 sm:p-6" aria-labelledby="dictation-q">
-              <p id="dictation-q" className="eyebrow">
+            <section className="space-y-3" aria-labelledby="dictation-q">
+              <p id="dictation-q" className="sr-only">
                 {t("question", { current: index + 1, total: round.length })}
               </p>
               <p className="text-sm text-text-muted">{index === 0 && !result ? t("askFirst") : t("ask")}</p>
 
-              {parts.length > 1 && (
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-bold text-text-muted">{t("parts")}</span>
-                  {parts.map((p, i) => (
-                    <PartButton key={i} text={p} n={i + 1} total={parts.length} src={sentence.audio.parts[i] ?? null} />
-                  ))}
-                </div>
-              )}
+              {/* Listen again (normal, slow) and the sentence in parts: above the field, always on screen. */}
+              <div className="flex flex-wrap items-center gap-2" data-replay>
+                {replay}
+                {parts.length > 1 && (
+                  <>
+                    <span className="ms-1 text-sm font-bold text-text-muted">{t("parts")}</span>
+                    {parts.map((p, i) => (
+                      <PartButton key={i} text={p} n={i + 1} total={parts.length} src={sentence.audio.parts[i] ?? null} />
+                    ))}
+                  </>
+                )}
+              </div>
 
               <label className="block">
                 <span className="sr-only">{t("inputLabel")}</span>
@@ -336,31 +410,40 @@ export default function DictationDrill({ pool, babble }: { pool: DictationItem[]
                   className="w-full resize-none rounded-3xl border-2 border-border bg-surface px-5 py-3 text-lg font-bold outline-none read-only:opacity-60 focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/30"
                 />
               </label>
-              <SpecialCharBar disabled={result !== null} onInsert={insert} />
             </section>
           )
         )}
 
-        {round !== null && (
-          <FeedbackRegion ref={feedbackRef} size="sm">
-            {finished ? (
-              <p className="text-center text-lg font-extrabold text-primary">{t("average", { percent })}</p>
-            ) : (
-              result && (
-                <div className={result.passed ? "feedback-success" : "feedback-error"}>
-                  <p className="font-extrabold">
-                    {result.passed
-                      ? result.minor === 0 && result.errors === 0
-                        ? `✓ ${t("perfect")}`
-                        : `✓ ${t("almost")}`
-                      : `✗ ${t("notYet")}`}{" "}
-                    <span className="font-bold">{t("wordsRight", { correct: result.correct, total: result.total })}</span>
-                  </p>
-                </div>
-              )
-            )}
-          </FeedbackRegion>
-        )}
+        {/* ä ö ü ß and the button share one row right under the field (in the flow: nothing to push around). */}
+        <StickyActionBar
+          inline
+          ref={actionRef}
+          label={bar.label}
+          onAction={bar.action}
+          disabled={bar.disabled}
+          status={bar.status}
+          statusLive={false}
+          toolbar={sentence && !finished ? <SpecialCharBar compact disabled={result !== null} onInsert={insert} /> : undefined}
+        />
+
+        <FeedbackRegion ref={feedbackRef} size="sm">
+          {finished ? (
+            <p className="text-center text-lg font-extrabold text-primary">{t("average", { percent })}</p>
+          ) : (
+            result && (
+              <div className={result.passed ? "feedback-success" : "feedback-error"}>
+                <p className="font-extrabold">
+                  {result.passed
+                    ? result.minor === 0 && result.errors === 0
+                      ? `✓ ${t("perfect")}`
+                      : `✓ ${t("almost")}`
+                    : `✗ ${t("notYet")}`}{" "}
+                  <span className="font-bold">{t("wordsRight", { correct: result.correct, total: result.total })}</span>
+                </p>
+              </div>
+            )
+          )}
+        </FeedbackRegion>
 
         {result && sentence && !finished && (
           <section className="card space-y-3 p-5" aria-label={t("checked")}>
@@ -394,30 +477,8 @@ export default function DictationDrill({ pool, babble }: { pool: DictationItem[]
             </div>
           </section>
         )}
-
-        <StickyActionBar
-          ref={actionRef}
-          label={bar.label}
-          onAction={bar.action}
-          disabled={bar.disabled}
-          status={bar.status}
-          statusLive={false}
-          secondary={replay}
-          toolbar={sentence && !finished && !result ? <SpecialCharBar compact onInsert={insert} /> : replay}
-        />
       </SpeechGate>
-
-      <ConfirmDialog
-        open={pendingLevel !== null}
-        title={tUi("restartTitle")}
-        message={tUi("restartMessage", { done: scores.length })}
-        confirmLabel={tUi("restartAction")}
-        onCancel={() => setPendingLevel(null)}
-        onConfirm={() => {
-          if (pendingLevel) start(pendingLevel);
-          setPendingLevel(null);
-        }}
-      />
+      {restartDialog}
     </div>
   );
 }

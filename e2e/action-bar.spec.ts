@@ -67,21 +67,14 @@ test.describe("action bar geometry", () => {
 test("a keyboard that closes WITHOUT any viewport event (iOS offsetTop quirk) is picked up ~300ms after blur", async ({ page, isMobile }) => {
   test.skip(!isMobile, "an on-screen keyboard only exists on phones");
   await installFakeKeyboard(page, 290, { silentClose: true });
-  // A page that still has the fixed bar (the practice pages keep their button in the flow).
-  await page.goto("/en/listen/dictation");
-  await page.locator("[data-action-button]").click(); // Start
-  const field = page.locator("#dictation-answer");
+  await page.goto("/en/verbs/practice");
+  const field = page.locator("#verb-answer");
   await field.focus();
-  const vh = page.viewportSize()!.height;
-  await expect(async () => {
-    const b = (await bar(page).boundingBox())!;
-    expect(Math.abs(b.y + b.height - (vh - 290))).toBeLessThanOrEqual(1); // keyboard open: bar above it
-  }).toPass({ timeout: 3000 });
+  await expect(page.locator("html[data-keyboard]")).toHaveCount(1); // keyboard open
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--keyboard-h").trim())).toBe("290px");
   await field.evaluate((el) => (el as HTMLInputElement).blur()); // no resize/scroll event follows
-  await expect(async () => {
-    const b = (await bar(page).boundingBox())!;
-    expect(Math.abs(b.y + b.height - vh)).toBeLessThanOrEqual(1); // back at the bottom thanks to the re-measure
-  }).toPass({ timeout: 2000 });
+  await expect(page.locator("html[data-keyboard]")).toHaveCount(0, { timeout: 2000 }); // closed thanks to the re-measure
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--keyboard-h").trim())).toBe("0px");
 });
 
 test("typing with the keyboard open moves nothing: no scroll, no layout change, keyboard state never flips", async ({ page, isMobile }) => {

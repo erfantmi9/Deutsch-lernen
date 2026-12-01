@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { expectClearOfBar, shot } from "./helpers";
+import { expectClearOfBar, installFakeKeyboard, shot } from "./helpers";
 import { dictationPool } from "../lib/listening";
 
 // Listening drill. Headless Chromium has no voices, so window.speechSynthesis is stubbed: voices arrive
@@ -285,7 +285,7 @@ for (const locale of ["en", "fa"] as const) {
       await expect(input).toBeFocused();
       expect(await requested(page)).toEqual([]); // nothing before a tap
 
-      const play = bar(page).locator("[data-speak-button=normal]");
+      const play = page.locator("main [data-replay] [data-speak-button=normal]");
       await expect(play).toHaveAttribute("aria-label", m.Speech.play);
       await play.click();
       await expect(play).toHaveAttribute("data-speaking", "");
@@ -309,6 +309,52 @@ for (const locale of ["en", "fa"] as const) {
       await expect(page.locator("[data-dictation-diff] [data-mark=missing]")).toHaveCount(1);
       await expectClearOfBar(page, feedback(page).locator("> div"));
       await shot(page, testInfo, "listen", locale, "6-dictation-checked");
+    });
+
+    test("dictation round in focus mode: with the keyboard open nothing moves; field, umlauts and Check above it", async ({ page, isMobile }) => {
+      test.skip(!isMobile, "an on-screen keyboard only exists on phones");
+      await installFakeKeyboard(page, 290);
+      await page.goto(`/${locale}/listen/dictation`);
+      await expect(page.locator("header.app-header")).toBeVisible(); // set-up: a normal page
+      await action(page).click(); // Start
+      await expect(page.locator("header.app-header")).toBeHidden();
+      await expect(page.locator("nav.app-bottom-nav")).toBeHidden();
+      await expect(page.locator("[data-bottom-chrome]:visible")).toHaveCount(0);
+
+      const input = page.locator("#dictation-answer");
+      const vh = page.viewportSize()!.height;
+      await input.evaluate((el) => (el as HTMLTextAreaElement).blur());
+      await page.waitForTimeout(400);
+      const boxes = async () => ({
+        play: (await page.locator("main [data-replay] [data-speak-button=normal]").boundingBox())!,
+        field: (await input.boundingBox())!,
+        button: (await action(page).boundingBox())!,
+        scrollY: await page.evaluate(() => scrollY),
+      });
+      const before = await boxes();
+
+      await input.focus();
+      await expect(page.locator("html[data-keyboard]")).toHaveCount(1);
+      await page.waitForTimeout(300);
+      expect(await boxes()).toEqual(before);
+      expect(before.button.y + before.button.height).toBeLessThanOrEqual(vh - 290);
+
+      await page.keyboard.type("Ich wohne in Wien", { delay: 10 });
+      for (let i = 0; i < 4; i++) await page.keyboard.press("Backspace");
+      await page.locator("[data-action-row] [role=group] button").first().click(); // ä
+      await expect(input).toBeFocused();
+      await expect(input).toHaveValue(/ä/);
+      expect(await boxes()).toEqual(before);
+
+      await page.keyboard.press("Enter"); // check
+      await expect(feedback(page).locator("> div")).toBeVisible();
+      await expect(action(page)).toBeFocused();
+
+      // Close goes back to the set-up (asks first: one sentence is done).
+      await page.getByRole("button", { name: m.Listen.dictation.closeRound }).click();
+      await page.locator("dialog[open] .border-t button").last().click();
+      await expect(page.locator("header.app-header")).toBeVisible();
+      await expect(page.locator("#dictation-answer")).toHaveCount(0);
     });
 
     test("messages: every line of the text is played, the answer is checked, the transcript shows the evidence", async ({ page }, testInfo) => {

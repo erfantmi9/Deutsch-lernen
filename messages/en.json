@@ -1100,6 +1100,7 @@
     },
     "dictation": {
       "title": "Dictation",
+      "closeRound": "Close the round, back to the settings",
       "subtitle": "Hear a German sentence, write it down and see word by word what was right.",
       "levelLabel": "Sentence length",
       "levels": {
