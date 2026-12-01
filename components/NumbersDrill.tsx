@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { useNumbersStore } from "@/stores/numbersStore";
 import { formatClock, formatPrice, writtenDate } from "@/lib/numbers";
 import { monthName } from "@/lib/numbersData";
@@ -16,7 +17,6 @@ import SpecialCharBar from "./SpecialCharBar";
 import ConfirmDialog from "./ui/ConfirmDialog";
 import FeedbackRegion from "./ui/FeedbackRegion";
 import StickyActionBar from "./ui/StickyActionBar";
-import { revealAboveKeyboard, useKeyboardOpen } from "./ui/useKeyboardOpen";
 import { useScrollIntoViewOnChange } from "./ui/useScrollIntoViewOnChange";
 
 /** A second activation of the bar button this soon after Next is the tail of a double click / double Enter. */
@@ -29,7 +29,12 @@ interface Outcome extends QuestionResult {
   given?: string;
 }
 
-/** Drills for every number topic: words, digits, prices, dates, reading and setting the clock. */
+/**
+ * Drills for every number topic: words, digits, prices, dates, reading and setting the clock. Lives on its own page
+ * (/numbers/practice) in focus mode, like grammar practice: close + score, the kind pills in one scrollable row, the
+ * question, the answer field, then ONE in-flow row with ä ö ü ß and Check / Next. Nothing is fixed to the screen
+ * edge, so the on-screen keyboard has nothing to push around and nothing moves while typing.
+ */
 export default function NumbersDrill() {
   const t = useTranslations("Numbers");
   const tUi = useTranslations("Ui");
@@ -50,13 +55,11 @@ export default function NumbersDrill() {
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const actionRef = useRef<HTMLButtonElement>(null);
-  const formRef = useRef<HTMLFormElement>(null);
   // Synchronous guard (state is async): a double Enter / double click checks or advances exactly once.
   const doneRef = useRef(false);
   // When Next was last pressed. "Set the clock" has Check enabled at once, so the second click of a double click on
   // Next would otherwise check the fresh question before the learner touched it.
   const advancedAt = useRef(0);
-  const keyboard = useKeyboardOpen();
   const feedbackRef = useScrollIntoViewOnChange<HTMLDivElement>(outcome, { enabled: outcome !== null, focus: false, block: "nearest" });
   const [askReset, setAskReset] = useState(false);
   // A kind pill pressed while an unchecked answer is in progress: confirmed before that answer is thrown away.
@@ -91,11 +94,6 @@ export default function NumbersDrill() {
     if (outcome) actionRef.current?.focus({ preventScroll: true });
     else if (typed) inputRef.current?.focus();
   }, [typed, outcome, question]);
-
-  // Keyboard open (once per opening, never while typing): keep the prompt + field above the keyboard bar.
-  useEffect(() => {
-    if (keyboard) revealAboveKeyboard(formRef.current);
-  }, [keyboard]);
 
   const applyKind = (k: NumberDrillKind) => {
     setKind(k);
@@ -190,58 +188,70 @@ export default function NumbersDrill() {
     }
   })();
 
-  return (
-    <section aria-labelledby="drill-title" className="mx-auto w-full max-w-xl space-y-4">
-      <h2 id="drill-title" className="sr-only">
-        {t("tabs.practice")}
-      </h2>
+  const typedWords = typed && question.kind !== "reverse";
 
-      <div role="group" aria-label={t("practice.kindLabel")} className="kb-hide flex flex-wrap gap-2">
+  return (
+    <div className="mx-auto w-full max-w-xl space-y-3">
+      {/* Close + score. Not sticky: the page is short. */}
+      <div className="flex items-center gap-3">
+        <Link
+          href="/numbers"
+          aria-label={t("closePractice")}
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border bg-surface text-xl text-text-muted shadow-soft hover:text-text"
+        >
+          <span aria-hidden="true">✕</span>
+        </Link>
+        <h1 id="drill-title" className="min-w-0 flex-1 truncate text-lg font-extrabold">
+          {t("practiceTitle")}
+        </h1>
+        <dl className="flex shrink-0 items-baseline gap-3 text-sm">
+          {(
+            [
+              ["✓", t("practice.solved"), solved],
+              ["🔥", t("practice.streak"), streak],
+              ["🏆", t("practice.best"), bestStreak],
+            ] as const
+          ).map(([icon, label, value]) => (
+            <div key={label} className="flex items-baseline gap-1">
+              <dt>
+                <span aria-hidden="true">{icon}</span>
+                <span className="sr-only">{label}</span>
+              </dt>
+              <dd className="font-extrabold tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      {/* Exercise type: one row that scrolls sideways, so the question stays high on the screen. */}
+      <div role="group" aria-label={t("practice.kindLabel")} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
         {NUMBER_DRILL_KINDS.map((k) => (
-          <button key={k} type="button" aria-pressed={kind === k} onClick={() => changeKind(k)} className="pill">
+          <button key={k} type="button" aria-pressed={kind === k} onClick={() => changeKind(k)} className="pill shrink-0 whitespace-nowrap">
             {t(`practice.kinds.${k}`)}
           </button>
         ))}
       </div>
 
-      {/* Scoreboard: one compact row so the question and its feedback fit on a phone. */}
-      <dl className="kb-hide flex items-center justify-between gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-sm shadow-soft">
-        {(
-          [
-            [t("practice.solved"), solved],
-            [t("practice.streak"), streak],
-            [t("practice.best"), bestStreak],
-          ] as const
-        ).map(([label, value]) => (
-          <div key={label} className="flex items-baseline gap-1.5">
-            <dt className="eyebrow">{label}</dt>
-            <dd className="font-extrabold tabular-nums">{value}</dd>
-          </div>
-        ))}
-      </dl>
+      <section aria-labelledby="drill-title" className="space-y-3">
+        <div className="card-hero space-y-2 px-4 py-3 text-center sm:p-6">
+          {question.kind === "clock-set" && <p className="eyebrow">{t(`practice.styles.${question.style}`)}</p>}
+          <p className="font-bold">{t(`practice.prompts.${question.kind}`)}</p>
+          {/* Written-out numbers are one long word (fünftausendfünfhundertfünfundfünfzig): let them wrap on a phone. */}
+          {prompt && <p className="text-3xl font-extrabold [overflow-wrap:anywhere] sm:text-4xl">{prompt}</p>}
+          {question.kind === "clock-read" && (
+            <AnalogClock
+              time={question.time}
+              label={t("clock.label", { time: formatClock(question.time) })}
+              size={224}
+              className="mx-auto"
+            />
+          )}
+        </div>
 
-      <div className="card-hero kb-tight space-y-2 p-4 text-center sm:p-6">
-        <p className="eyebrow">
-          {question.kind === "clock-set" ? t(`practice.styles.${question.style}`) : t(`practice.kinds.${question.kind}`)}
-        </p>
-        <p className="font-bold">{t(`practice.prompts.${question.kind}`)}</p>
-        {/* Written-out numbers are one long word (fünftausendfünfhundertfünfundfünfzig): let them wrap on a phone. */}
-        {prompt && <p className="text-3xl font-extrabold [overflow-wrap:anywhere] sm:text-4xl">{prompt}</p>}
-        {question.kind === "clock-read" && (
-          <AnalogClock
-            time={question.time}
-            label={t("clock.label", { time: formatClock(question.time) })}
-            size={224}
-            className="mx-auto"
-          />
-        )}
-      </div>
-
-      {/* Typed answers */}
-      {typed && (
-        <form ref={formRef} onSubmit={submitTyped} className="scroll-target space-y-3" noValidate>
-          <div>
-            <label htmlFor={inputId} className="kb-sr mb-1 block text-sm font-bold text-text-muted">
+        {/* Typed answers */}
+        {typed && (
+          <form onSubmit={submitTyped} noValidate>
+            <label htmlFor={inputId} className="sr-only">
               {question.kind === "reverse" ? t("practice.typeDigits") : t("practice.typeWords")}
             </label>
             <input
@@ -250,6 +260,7 @@ export default function NumbersDrill() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               readOnly={outcome !== null}
+              placeholder={question.kind === "reverse" ? t("practice.typeDigits") : t("practice.typeWords")}
               dir="ltr"
               lang={question.kind === "reverse" ? undefined : "de"}
               inputMode={question.kind === "reverse" ? "numeric" : "text"}
@@ -258,94 +269,65 @@ export default function NumbersDrill() {
               autoCapitalize="none"
               spellCheck={false}
               enterKeyHint="done"
-              className="w-full rounded-full border-2 border-border bg-surface px-6 py-3 text-xl text-text shadow-soft outline-none placeholder:text-text-muted focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/30 read-only:opacity-60"
+              className="w-full rounded-full border-2 border-border bg-surface px-6 py-3 text-xl text-text shadow-soft outline-none placeholder:text-base placeholder:text-text-muted focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/30 read-only:opacity-60"
             />
-          </div>
-          {question.kind !== "reverse" && !keyboard && <SpecialCharBar disabled={outcome !== null} onInsert={insertChar} />}
-        </form>
-      )}
+          </form>
+        )}
 
-      {/* Read the clock: choose the phrase */}
-      {question.kind === "clock-read" && (
-        <div role="group" aria-label={t("practice.chooseTime")} className="grid gap-3 sm:grid-cols-2">
-          {question.options.map((opt) => {
-            const isAnswer = outcome !== null && opt === question.answer;
-            const isWrongPick = outcome !== null && !outcome.correct && opt === outcome.given;
-            return (
-              <button
-                key={opt}
-                type="button"
-                aria-disabled={outcome !== null}
-                onClick={() => finish(question, opt, opt)}
-                className={
-                  "pill min-h-14 justify-center text-lg text-text aria-disabled:cursor-default " +
-                  (isAnswer
-                    ? "border-success bg-success-soft text-success"
-                    : isWrongPick
-                      ? "border-danger bg-danger-soft text-danger"
-                      : outcome !== null
-                        ? "opacity-60"
-                        : "")
-                }
-              >
-                <bdi dir="ltr" lang="de">
-                  {opt}
-                </bdi>
-                {isAnswer && <span aria-hidden="true"> ✓</span>}
-                {isWrongPick && <span aria-hidden="true"> ✗</span>}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {/* Set the clock */}
-      {question.kind === "clock-set" && (
-        <div className="space-y-4">
-          <div className="flex flex-col items-center gap-3">
-            <AnalogClock
-              time={clock}
-              onChange={outcome ? undefined : setClock}
-              label={t("clock.label", { time: formatClock(clock) })}
-              size={224}
-            />
-            <p className="text-sm text-text-muted">{t("clock.hint")}</p>
-          </div>
-          {/* Kept mounted (locked) after answering: unmounting them collapsed the page by ~200px. Check is in the bar. */}
-          <ClockSliders time={clock} onChange={setClock} disabled={outcome !== null} />
-        </div>
-      )}
-
-      {/* Feedback: the page's one live region, height reserved so nothing jumps when it fills. */}
-      <FeedbackRegion ref={feedbackRef}>
-        {outcome && (
-          <div className={"space-y-2 " + (outcome.correct ? "feedback-success" : "feedback-error")}>
-            <div className="flex items-center gap-3">
-              <Mascot
-                mood={outcome.correct ? "cheering" : "oops"}
-                size={56}
-                className={"shrink-0 " + (outcome.correct ? "motion-safe:animate-bounce-soft" : "")}
-              />
-              <p className="min-w-0 font-bold [overflow-wrap:anywhere]">
-                {outcome.correct ? `✓ ${t("practice.correct")}` : `✗ ${t("practice.wrong")}`}{" "}
-                <bdi dir="ltr" lang="de" className="font-extrabold text-text">
-                  {outcome.expected}
-                </bdi>
-              </p>
-            </div>
-            {question.kind === "clock-set" && !outcome.correct && outcome.given && (
-              <p className="text-sm text-text">{t("practice.yourClock", { time: outcome.given })}</p>
-            )}
-            {outcome.umlaut && <p className="feedback-hint">⚠ {t("practice.umlautHint")}</p>}
+        {/* Read the clock: choose the phrase */}
+        {question.kind === "clock-read" && (
+          <div role="group" aria-label={t("practice.chooseTime")} className="grid gap-3 sm:grid-cols-2">
+            {question.options.map((opt) => {
+              const isAnswer = outcome !== null && opt === question.answer;
+              const isWrongPick = outcome !== null && !outcome.correct && opt === outcome.given;
+              return (
+                <button
+                  key={opt}
+                  type="button"
+                  aria-disabled={outcome !== null}
+                  onClick={() => finish(question, opt, opt)}
+                  className={
+                    "pill min-h-14 justify-center text-lg text-text aria-disabled:cursor-default " +
+                    (isAnswer
+                      ? "border-success bg-success-soft text-success"
+                      : isWrongPick
+                        ? "border-danger bg-danger-soft text-danger"
+                        : outcome !== null
+                          ? "opacity-60"
+                          : "")
+                  }
+                >
+                  <bdi dir="ltr" lang="de">
+                    {opt}
+                  </bdi>
+                  {isAnswer && <span aria-hidden="true"> ✓</span>}
+                  {isWrongPick && <span aria-hidden="true"> ✗</span>}
+                </button>
+              );
+            })}
           </div>
         )}
-      </FeedbackRegion>
 
-      <div className="text-end">
-        <button type="button" onClick={() => setAskReset(true)} aria-haspopup="dialog" className="btn-ghost">
-          {t("practice.reset")}
-        </button>
+        {/* Set the clock */}
+        {question.kind === "clock-set" && (
+          <div className="space-y-4">
+            <div className="flex flex-col items-center gap-3">
+              <AnalogClock
+                time={clock}
+                onChange={outcome ? undefined : setClock}
+                label={t("clock.label", { time: formatClock(clock) })}
+                size={224}
+              />
+              <p className="text-sm text-text-muted">{t("clock.hint")}</p>
+            </div>
+            {/* Kept mounted (locked) after answering: unmounting them collapsed the page by ~200px. */}
+            <ClockSliders time={clock} onChange={setClock} disabled={outcome !== null} />
+          </div>
+        )}
+
+        {/* ä ö ü ß and the button share one row right under the field: reachable with the keyboard open. */}
         <StickyActionBar
+          inline
           ref={actionRef}
           label={
             outcome ? (
@@ -360,8 +342,39 @@ export default function NumbersDrill() {
           disabled={!outcome && missing !== null}
           status={outcome ? null : missing}
           statusLive={false}
-          toolbar={typed && question.kind !== "reverse" ? <SpecialCharBar compact disabled={outcome !== null} onInsert={insertChar} /> : null}
+          toolbar={typedWords ? <SpecialCharBar compact disabled={outcome !== null} onInsert={insertChar} /> : null}
         />
+
+        {/* Feedback: the page's one live region, height reserved so nothing jumps when it fills. */}
+        <FeedbackRegion ref={feedbackRef}>
+          {outcome && (
+            <div className={"space-y-2 " + (outcome.correct ? "feedback-success" : "feedback-error")}>
+              <div className="flex items-center gap-3">
+                <Mascot
+                  mood={outcome.correct ? "cheering" : "oops"}
+                  size={56}
+                  className={"shrink-0 " + (outcome.correct ? "motion-safe:animate-bounce-soft" : "")}
+                />
+                <p className="min-w-0 font-bold [overflow-wrap:anywhere]">
+                  {outcome.correct ? `✓ ${t("practice.correct")}` : `✗ ${t("practice.wrong")}`}{" "}
+                  <bdi dir="ltr" lang="de" className="font-extrabold text-text">
+                    {outcome.expected}
+                  </bdi>
+                </p>
+              </div>
+              {question.kind === "clock-set" && !outcome.correct && outcome.given && (
+                <p className="text-sm text-text">{t("practice.yourClock", { time: outcome.given })}</p>
+              )}
+              {outcome.umlaut && <p className="feedback-hint">⚠ {t("practice.umlautHint")}</p>}
+            </div>
+          )}
+        </FeedbackRegion>
+      </section>
+
+      <div className="text-end">
+        <button type="button" onClick={() => setAskReset(true)} aria-haspopup="dialog" className="btn-ghost">
+          {t("practice.reset")}
+        </button>
         <ConfirmDialog
           open={askReset}
           title={tUi("resetTitle")}
@@ -385,6 +398,6 @@ export default function NumbersDrill() {
           }}
         />
       </div>
-    </section>
+    </div>
   );
 }

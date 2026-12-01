@@ -397,6 +397,8 @@
       "clock": "Uhr",
       "practice": "Üben"
     },
+    "practiceTitle": "Zahlen üben",
+    "closePractice": "Übung schließen, zurück zu Zahlen & Zeit",
     "cardinals": {
       "basicTitle": "0 bis 20",
       "bigTitle": "Zehner und große Zahlen",

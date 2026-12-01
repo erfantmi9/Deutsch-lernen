@@ -397,6 +397,8 @@
       "clock": "Clock",
       "practice": "Practice"
     },
+    "practiceTitle": "Numbers practice",
+    "closePractice": "Close practice, back to Numbers & time",
     "cardinals": {
       "basicTitle": "0 to 20",
       "bigTitle": "Tens and big numbers",

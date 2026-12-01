@@ -397,6 +397,8 @@
       "clock": "ساعت",
       "practice": "تمرین"
     },
+    "practiceTitle": "تمرین اعداد",
+    "closePractice": "بستن تمرین و برگشت به اعداد و زمان",
     "cardinals": {
       "basicTitle": "0 تا 20",
       "bigTitle": "دهگان‌ها و عددهای بزرگ",

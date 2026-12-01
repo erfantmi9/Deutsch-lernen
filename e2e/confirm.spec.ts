@@ -33,8 +33,7 @@ for (const locale of ["en", "fa"] as const) {
     }
 
     test("numbers drill: reset asks; switching kind with an unchecked answer asks", async ({ page }) => {
-      await page.goto(`/${locale}/numbers`);
-      await page.getByRole("group", { name: m.Numbers.tabsLabel }).getByRole("button", { name: m.Numbers.tabs.practice, exact: true }).click();
+      await page.goto(`/${locale}/numbers/practice`);
       await expectAsks(page, page.getByRole("button", { name: m.Numbers.practice.reset, exact: true }));
 
       await page.getByRole("button", { name: m.Numbers.practice.kinds.cardinal, exact: true }).click();
