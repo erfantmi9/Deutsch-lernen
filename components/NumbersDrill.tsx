@@ -16,7 +16,7 @@ import SpecialCharBar from "./SpecialCharBar";
 import ConfirmDialog from "./ui/ConfirmDialog";
 import FeedbackRegion from "./ui/FeedbackRegion";
 import StickyActionBar from "./ui/StickyActionBar";
-import { useKeyboardOpen } from "./ui/useKeyboardOpen";
+import { revealAboveKeyboard, useKeyboardOpen } from "./ui/useKeyboardOpen";
 import { useScrollIntoViewOnChange } from "./ui/useScrollIntoViewOnChange";
 
 /** A second activation of the bar button this soon after Next is the tail of a double click / double Enter. */
@@ -92,9 +92,9 @@ export default function NumbersDrill() {
     else if (typed) inputRef.current?.focus();
   }, [typed, outcome, question]);
 
-  // Keyboard open: keep the prompt + field above the keyboard bar.
+  // Keyboard open (once per opening, never while typing): keep the prompt + field above the keyboard bar.
   useEffect(() => {
-    if (keyboard) formRef.current?.scrollIntoView({ block: "end", behavior: "smooth" });
+    if (keyboard) revealAboveKeyboard(formRef.current);
   }, [keyboard]);
 
   const applyKind = (k: NumberDrillKind) => {

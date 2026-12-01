@@ -47,7 +47,14 @@ export async function generateMetadata({
   };
 }
 
-export const viewport: Viewport = { themeColor: THEME_COLOR, width: "device-width", initialScale: 1, viewportFit: "cover" };
+// interactive-widget: Android Chrome shrinks the layout for the keyboard instead of overlaying it (iOS ignores it).
+export const viewport: Viewport = {
+  themeColor: THEME_COLOR,
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+};
 
 export default async function LocaleLayout({
   children,

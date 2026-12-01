@@ -319,15 +319,29 @@
   --feedback-min-h: 9rem;
   --feedback-min-h-sm: 5.5rem; /* compact quizzes that must fit a 667px phone */
   --feedback-min-h-lg: 11.5rem; /* result + filled sentence + explanation (Grammar) */
-  --keyboard-inset: 0px; /* set at runtime from visualViewport while an on-screen keyboard is open */
+  /* Set at runtime by useKeyboardOpen while an on-screen keyboard is open:
+     --keyboard-inset follows every frame and is used ONLY in transforms (no layout);
+     --keyboard-h is the settled keyboard height, changed only on open / close, and is the one layout may read. */
+  --keyboard-inset: 0px;
+  --keyboard-h: 0px;
   /* Height of whatever is fixed to the bottom of the viewport (nav, or the action bar on drill pages). */
   --bottom-chrome-h: calc(var(--bottom-nav-h) + var(--safe-bottom));
 }
 html[data-action-bar] {
   /* --action-bar-measured is published by StickyActionBar (it grows when it carries a toolbar). */
-  --bottom-chrome-h: calc(var(--action-bar-measured, var(--action-bar-h)) + var(--keyboard-inset, 0px) + var(--safe-bottom));
+  --bottom-chrome-h: calc(var(--action-bar-measured, var(--action-bar-h)) + var(--keyboard-h, 0px) + var(--safe-bottom));
 }
 /* NB: not ".bottom-nav": Tailwind would read that as bottom-{spacing nav}. */
+/* Fixed bottom bars ride above an on-screen keyboard with a transform: compositor only, no layout, so following the
+   keyboard (and iOS panning while you type) never moves the page. */
+.keyboard-follow {
+  transform: translate3d(0, calc(-1 * var(--keyboard-inset, 0px)), 0);
+}
+@media (min-width: 1024px) {
+  .keyboard-follow {
+    transform: none;
+  }
+}
 html[data-action-bar] .app-bottom-nav {
   display: none;
 }

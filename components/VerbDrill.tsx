@@ -19,7 +19,7 @@ import SpecialCharBar from "./SpecialCharBar";
 import ConfirmDialog from "./ui/ConfirmDialog";
 import FeedbackRegion from "./ui/FeedbackRegion";
 import StickyActionBar from "./ui/StickyActionBar";
-import { useKeyboardOpen } from "./ui/useKeyboardOpen";
+import { revealAboveKeyboard, useKeyboardOpen } from "./ui/useKeyboardOpen";
 import { useScrollIntoViewOnChange } from "./ui/useScrollIntoViewOnChange";
 
 const MODES: readonly DrillMode[] = ["present", "perfekt", "mixed"];
@@ -87,9 +87,10 @@ export default function VerbDrill({ pool, onExit }: { pool: readonly VerbEntry[]
     else inputRef.current?.focus();
   }, [question, result]);
 
-  // Keyboard open: keep the question + field above the keyboard bar (aligning the form END keeps the card visible too).
+  // Keyboard open (once per opening, never while typing): keep the question + field above the keyboard bar (aligning
+  // the form END keeps the card visible too). No scroll if it already fits.
   useEffect(() => {
-    if (keyboard) formRef.current?.scrollIntoView({ block: "end", behavior: "smooth" });
+    if (keyboard) revealAboveKeyboard(formRef.current);
   }, [keyboard]);
 
   const changeMode = (m: DrillMode) => {

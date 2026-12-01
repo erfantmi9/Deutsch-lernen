@@ -15,7 +15,7 @@ import AnnounceHost from "./AnnounceHost";
  *   FeedbackRegion only, so there is exactly one live region speaking per answer.
  * - On mobile it is fixed to the bottom and REPLACES the bottom nav (html[data-action-bar] hides it); from lg up it
  *   is sticky inside the content column.
- * - It rides above the on-screen keyboard (see useKeyboardOpen). While the keyboard is open and a `toolbar` is given
+ * - It rides above the on-screen keyboard (see useKeyboardOpen; moved with a transform so it never causes layout). While the keyboard is open and a `toolbar` is given
  *   (e.g. the ä ö ü ß keys) the toolbar shares the single row with the button, so the bar stays one row tall.
  * - Its measured height is published as --action-bar-measured so scroll margins and page padding stay right.
  */
@@ -75,7 +75,10 @@ export default function StickyActionBar({
     <div
       data-bottom-chrome
       className={
-        "fixed inset-x-0 bottom-[var(--keyboard-inset,0px)] z-40 border-t border-border shadow-lift lg:sticky lg:inset-x-auto lg:bottom-4 lg:mt-6 lg:rounded-3xl lg:border lg:pb-0 " +
+        "fixed inset-x-0 bottom-0 z-40 border-t border-border shadow-lift lg:sticky lg:inset-x-auto lg:bottom-4 lg:mt-6 lg:rounded-3xl lg:border lg:pb-0 " +
+        // Above the keyboard via transform, not `bottom`: it follows every frame of the keyboard animation and every iOS
+        // pan without any layout, so typing never moves the page. (--keyboard-inset is 0 while no keyboard is open.)
+        "keyboard-follow " +
         // No backdrop blur while the keyboard is open: re-blurring a bar that moves with the keyboard is very costly on phones.
         (keyboard ? "bg-surface " : "bg-surface/95 backdrop-blur ") +
         // The home-indicator inset only applies when nothing (the keyboard) sits between the bar and the screen edge.
