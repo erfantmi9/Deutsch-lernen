@@ -70,16 +70,15 @@ async function stubSpeech(page: Page) {
 for (const locale of ["en", "fa"] as const) {
   const m = M[locale];
   test.describe(`audit (${locale})`, () => {
-    test("Practice jump scrolls the exercise section below the header and focuses it", async ({ page }, testInfo) => {
+    test("Start practice opens the lesson's practice page with the first question on screen", async ({ page }, testInfo) => {
       await page.goto(`/${locale}/grammar/${LESSON}`);
-      const jump = page.getByRole("button", { name: m.Grammar.jumpToPractice });
-      await expect(jump).toBeVisible();
-      await jump.click();
-      const practice = page.locator("#practice");
-      await expect(practice).toBeFocused();
-      await expect(practice).toBeInViewport();
-      await expectBelowHeader(page, practice.locator("h2"));
-      await shot(page, testInfo, "audit", locale, "1-practice-jump");
+      const start = page.getByRole("link", { name: m.Grammar.startPractice }).first();
+      await expect(start).toBeVisible();
+      await start.click();
+      await expect(page).toHaveURL(new RegExp(`/grammar/${LESSON}/practice$`));
+      await expect(page.locator("#practice form .card-hero")).toBeInViewport();
+      await expect(page.locator("[data-action-button]")).toBeInViewport();
+      await shot(page, testInfo, "audit", locale, "1-practice-page");
     });
 
     test("GrammarTable: focusable named region, logical edge fade follows the scroll", async ({ page }, testInfo) => {

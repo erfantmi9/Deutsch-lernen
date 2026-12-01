@@ -539,7 +539,10 @@
     "lessonCompleted": "Lektion geschafft! Du hast alle Übungen gelöst. Stark!",
     "practiceAgain": "Noch eine Runde",
     "reset": "Grammatikfortschritt zurücksetzen",
-    "jumpToPractice": "Ab zur Übung",
+    "startPractice": "Zur Übung",
+    "startPracticeCount": "Zur Übung ({count, plural, one {# Aufgabe} other {# Aufgaben}})",
+    "closePractice": "Übung schließen, zurück zu {lesson}",
+    "backToLesson": "Zurück zur Lektion",
     "groups": {
       "nouns": "Nomen & Fälle",
       "pronouns": "Pronomen",

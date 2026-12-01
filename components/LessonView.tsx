@@ -6,7 +6,6 @@ import { highlightSegments } from "@/lib/grammarText";
 import type { Locale } from "@/lib/grammarText";
 import type { GlossaryEntry, GrammarExercise, GrammarLesson, Region } from "@/types/grammar";
 import type { I18n3 } from "@/types/common";
-import GrammarExerciseRunner from "./GrammarExerciseRunner";
 import GrammarTable from "./GrammarTable";
 import MiniMarkdown from "./MiniMarkdown";
 import PageHeader from "./PageHeader";
@@ -64,7 +63,7 @@ function RegionFlag({ region }: { region: Region | "DE" }) {
   );
 }
 
-/** One grammar lesson: sections with tables, examples, then the practice runner. */
+/** One grammar lesson: sections with tables, examples, then a link to its practice page (/grammar/[id]/practice). */
 export default function LessonView({
   lesson,
   exercises,
@@ -81,15 +80,7 @@ export default function LessonView({
   const t = useTranslations("Grammar");
   const locale = useLocale() as Locale;
 
-  // Scroll the practice section into view (html scroll-padding keeps it clear of the sticky header) and move focus there,
-  // so keyboard and screen-reader users land on it too.
-  const jumpToPractice = () => {
-    const el = document.getElementById("practice");
-    if (!el) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    el.focus({ preventScroll: true });
-  };
+  const practiceHref = `/grammar/${lesson.id}/practice`;
 
   return (
     <div className="space-y-8">
@@ -101,9 +92,9 @@ export default function LessonView({
         title={lesson.title[locale]}
         subtitle={lesson.summary[locale]}
         actions={
-          <button type="button" className="btn btn-secondary" data-practice-jump onClick={jumpToPractice}>
-            {t("jumpToPractice")} <span aria-hidden="true">↓</span>
-          </button>
+          <Link href={practiceHref} className="btn btn-secondary" data-practice-link>
+            {t("startPractice")} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
+          </Link>
         }
         illustration={
           <div className="mx-auto w-20 sm:w-28">
@@ -250,14 +241,17 @@ export default function LessonView({
         </Link>
       )}
 
-      <section id="practice" tabIndex={-1} aria-labelledby={`${lesson.id}-practice`} className="scroll-target space-y-4">
+      {/* id="practice" stays so old #practice links still land here. */}
+      <section id="practice" tabIndex={-1} aria-labelledby={`${lesson.id}-practice`} className="card-hero scroll-target space-y-4 p-5 sm:p-6">
         <div>
           <h2 id={`${lesson.id}-practice`} className="text-2xl font-extrabold">
             {t("practiceTitle")}
           </h2>
           <p className="text-sm text-text-muted">{t("practiceIntro")}</p>
         </div>
-        <GrammarExerciseRunner lessonId={lesson.id} exercises={exercises} />
+        <Link href={practiceHref} className="btn btn-primary w-full sm:w-auto" data-practice-link>
+          {t("startPracticeCount", { count: exercises.length })} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
+        </Link>
       </section>
 
       <nav aria-label={t("lessonsList")} className="flex flex-wrap items-center justify-between gap-3">

@@ -539,7 +539,10 @@
     "lessonCompleted": "Lesson complete! You cracked every exercise.",
     "practiceAgain": "Another round",
     "reset": "Reset grammar progress",
-    "jumpToPractice": "Jump to practice",
+    "startPractice": "Start practice",
+    "startPracticeCount": "Start practice ({count, plural, one {# exercise} other {# exercises}})",
+    "closePractice": "Close practice, back to {lesson}",
+    "backToLesson": "Back to the lesson",
     "groups": {
       "nouns": "Nouns & cases",
       "pronouns": "Pronouns",
