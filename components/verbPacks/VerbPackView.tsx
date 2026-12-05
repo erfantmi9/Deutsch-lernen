@@ -30,7 +30,6 @@ export default function VerbPackView({ packId }: { packId: string }) {
       {chunks}
     </bdi>
   );
-  const practiceHref = { pathname: "/verbs/practice", query: { pack: pack.id } };
 
   return (
     <div className="space-y-6">
@@ -61,12 +60,7 @@ export default function VerbPackView({ packId }: { packId: string }) {
             {t.rich(`packs.items.${pack.id}.focus`, { de })}
           </p>
         </section>
-        <div className="flex flex-wrap items-center gap-3">
-          <Link href={practiceHref} data-pack-practice className="btn btn-primary">
-            {t("packs.practicePack")} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
-          </Link>
-          <p className="text-sm text-text-muted">{t("packs.passHint", { pass: PACK_PASS, total: SESSION_LENGTH })}</p>
-        </div>
+        <PackSteps packId={pack.id} withHints />
       </header>
 
       <section aria-labelledby="pack-model" className="space-y-3">
@@ -89,11 +83,7 @@ export default function VerbPackView({ packId }: { packId: string }) {
         </ul>
       </section>
 
-      <div className="text-center">
-        <Link href={practiceHref} className="btn btn-primary">
-          {t("packs.practicePack")} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
-        </Link>
-      </div>
+      <PackSteps packId={pack.id} />
 
       <nav aria-label={t("packs.packNav")} className="flex items-stretch justify-between gap-3">
         {prev ? (
@@ -118,5 +108,39 @@ export default function VerbPackView({ packId }: { packId: string }) {
         )}
       </nav>
     </div>
+  );
+}
+
+/**
+ * The pack's two exercises, in order: 1. fill the table (all six forms of each verb), 2. the 15-question practice that
+ * completes the pack. `withHints` (the header): a line under each, and the data-* hooks the e2e tests use.
+ */
+function PackSteps({ packId, withHints = false }: { packId: string; withHints?: boolean }) {
+  const t = useTranslations("Verbs");
+  const arrow = (
+    <span aria-hidden="true" className="rtl:-scale-x-100">
+      →
+    </span>
+  );
+  return (
+    <ol className="grid gap-3 sm:grid-cols-2">
+      <li className="space-y-1">
+        <Link href={`/verbs/packs/${packId}/table`} data-pack-table={withHints || undefined} className="btn btn-primary w-full">
+          <span className="font-bold opacity-80">{t("packs.table.step", { n: 1 })} ·</span> {t("packs.table.title")} {arrow}
+        </Link>
+        {withHints && <p className="px-2 text-sm text-text-muted">{t("packs.table.stepHint")}</p>}
+      </li>
+      <li className="space-y-1">
+        <Link
+          href={{ pathname: "/verbs/practice", query: { pack: packId } }}
+          data-pack-practice={withHints || undefined}
+          className="btn btn-secondary w-full"
+        >
+          <span className="font-bold opacity-80">{t("packs.table.step", { n: 2 })} ·</span>{" "}
+          {t("packs.table.practiceStep", { total: SESSION_LENGTH })} {arrow}
+        </Link>
+        {withHints && <p className="px-2 text-sm text-text-muted">{t("packs.passHint", { pass: PACK_PASS, total: SESSION_LENGTH })}</p>}
+      </li>
+    </ol>
   );
 }

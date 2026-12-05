@@ -405,6 +405,22 @@
           "title": "Reisen",
           "focus": "<de>fliegen</de>, <de>schwimmen</de> und <de>wandern</de> sind Bewegung, also Perfekt mit <de>sein</de>: <de>Wir sind nach Wien geflogen.</de>"
         }
+      },
+      "table": {
+        "step": "Schritt {n, number}",
+        "title": "Tabelle ausfüllen",
+        "stepHint": "Alle sechs Präsensformen jedes Verbs",
+        "intro": "Schreib das Präsens von <de>{verb}</de> für jede Person.",
+        "verbCounter": "Verb",
+        "cellsMissing": "{count, plural, one {# Form fehlt noch} other {# Formen fehlen noch}}",
+        "cellsRight": "{correct, number} von {total, number} Formen richtig",
+        "nextVerb": "Nächstes Verb",
+        "summaryTitle": "Tabellen geschafft!",
+        "summaryScore": "{correct, number} von {total, number} Formen richtig",
+        "toPractice": "Jetzt üben: {total, number} Fragen",
+        "again": "Noch einmal ausfüllen",
+        "close": "Schließen, zurück zum Paket",
+        "practiceStep": "Üben: {total, number} Fragen"
       }
     }
   },

@@ -122,3 +122,19 @@ export function applyResult(stats: DrillStats, verbId: string, correct: boolean)
         : [...stats.wrongVerbIds, verbId],
   };
 }
+
+export interface TableCell {
+  result: CheckResult;
+  /** The form to show (separable verbs with the prefix). */
+  expected: string;
+}
+
+/** "Fill the table": each of the six present-tense forms checked on its own, like a single drill answer. */
+export function checkPresentTable(verb: VerbEntry, inputs: Readonly<Record<Person, string>>): Record<Person, TableCell> {
+  return Object.fromEntries(
+    PERSONS.map((p) => {
+      const { display, accepted } = presentAnswers(verb, p);
+      return [p, { result: checkAnswer(inputs[p] ?? "", accepted), expected: display }];
+    }),
+  ) as Record<Person, TableCell>;
+}

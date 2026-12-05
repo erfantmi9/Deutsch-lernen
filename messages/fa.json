@@ -405,6 +405,22 @@
           "title": "سفر",
           "focus": "<de>fliegen</de>، <de>schwimmen</de> و <de>wandern</de> حرکت‌اند و ماضی نقلی‌شان با <de>sein</de> است: <de>Wir sind nach Wien geflogen.</de>"
         }
+      },
+      "table": {
+        "step": "مرحله‌ی {n, number}",
+        "title": "پر کردن جدول",
+        "stepHint": "هر شش صورت زمان حال هر فعل",
+        "intro": "صورت زمان حال <de>{verb}</de> را برای همه‌ی شخص‌ها بنویس.",
+        "verbCounter": "فعل",
+        "cellsMissing": "{count, plural, other {# خانه هنوز خالی است}}",
+        "cellsRight": "{correct, number} از {total, number} صورت درست",
+        "nextVerb": "فعل بعدی",
+        "summaryTitle": "جدول‌ها تمام شد!",
+        "summaryScore": "{correct, number} از {total, number} صورت درست",
+        "toPractice": "حالا تمرین: {total, number} سؤال",
+        "again": "دوباره پر کن",
+        "close": "بستن، برگشت به بسته",
+        "practiceStep": "تمرین: {total, number} سؤال"
       }
     }
   },

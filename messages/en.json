@@ -405,6 +405,22 @@
           "title": "Travel",
           "focus": "<de>fliegen</de>, <de>schwimmen</de> and <de>wandern</de> are movement, so the Perfekt uses <de>sein</de>: <de>Wir sind nach Wien geflogen.</de>"
         }
+      },
+      "table": {
+        "step": "Step {n, number}",
+        "title": "Fill the table",
+        "stepHint": "All six present-tense forms of each verb",
+        "intro": "Write the present tense of <de>{verb}</de> for every person.",
+        "verbCounter": "Verb",
+        "cellsMissing": "{count, plural, one {# form still empty} other {# forms still empty}}",
+        "cellsRight": "{correct, number} of {total, number} forms right",
+        "nextVerb": "Next verb",
+        "summaryTitle": "Tables done!",
+        "summaryScore": "{correct, number} of {total, number} forms right",
+        "toPractice": "Now practise: {total, number} questions",
+        "again": "Fill them again",
+        "close": "Close, back to the pack",
+        "practiceStep": "Practise: {total, number} questions"
       }
     }
   },

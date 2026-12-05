@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { getPack, nextPack, packNumber, packVerbs, PACK_SECTIONS, VERB_PACKS } from "../lib/verbPacks";
-import { verbs } from "../lib/verbs";
+import { getVerb, verbs } from "../lib/verbs";
+import { checkPresentTable } from "../lib/verbDrill";
+import type { Person } from "../types/verb";
 import en from "../messages/en.json";
 import fa from "../messages/fa.json";
 import de from "../messages/de.json";
@@ -41,5 +43,26 @@ describe("verb packs", () => {
     expect(packNumber(getPack("regular-1")!)).toBe(2);
     expect(getPack("nope")).toBeUndefined();
     expect(getPack(null)).toBeUndefined();
+  });
+});
+
+describe("fill the table (checkPresentTable)", () => {
+  const inputs = (o: Partial<Record<Person, string>>) => ({ ich: "", du: "", er_sie_es: "", wir: "", ihr: "", sie_Sie: "", ...o });
+
+  it("checks each person on its own, umlauts strictly", () => {
+    const fahren = getVerb("fahren")!;
+    const r = checkPresentTable(fahren, inputs({ ich: "fahre", du: "fahrst", er_sie_es: " Fährt ", wir: "fahren", ihr: "fahrt", sie_Sie: "x" }));
+    expect(r.ich.result).toBe("correct");
+    expect(r.du).toEqual({ result: "umlaut", expected: "fährst" });
+    expect(r.er_sie_es.result).toBe("correct");
+    expect(r.sie_Sie.result).toBe("wrong");
+  });
+
+  it("separable verbs: the prefix may be left out; empty cells are wrong", () => {
+    const auf = getVerb("aufstehen")!;
+    const r = checkPresentTable(auf, inputs({ ich: "stehe auf", du: "stehst" }));
+    expect(r.ich.result).toBe("correct");
+    expect(r.du).toEqual({ result: "correct", expected: "stehst auf" });
+    expect(r.wir.result).toBe("wrong");
   });
 });
