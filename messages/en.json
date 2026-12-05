@@ -257,7 +257,15 @@
       "reflexive": "Always with <de>mich, dich, sich …</de>",
       "irregular": "Irregular Partizip: <de>{partizip}</de>",
       "regular": "Follows the regular pattern"
-    }
+    },
+    "question": "Question",
+    "finish": "See results",
+    "summaryTitle": "Round complete!",
+    "summaryScore": "{correct} of {total} correct",
+    "missedTitle": "Verbs to look at again",
+    "noMisses": "No mistakes this round. Great work!",
+    "practiceMissed": "Practise these again",
+    "practiceAgain": "Another round"
   },
   "Dialogues": {
     "title": "Dialogues",

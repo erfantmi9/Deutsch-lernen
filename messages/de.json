@@ -257,7 +257,15 @@
       "reflexive": "Immer mit <de>mich, dich, sich …</de>",
       "irregular": "Unregelmäßiges Partizip: <de>{partizip}</de>",
       "regular": "Folgt dem regelmäßigen Muster"
-    }
+    },
+    "question": "Frage",
+    "finish": "Ergebnis ansehen",
+    "summaryTitle": "Runde geschafft!",
+    "summaryScore": "{correct} von {total} richtig",
+    "missedTitle": "Diese Verben noch einmal ansehen",
+    "noMisses": "Keine Fehler in dieser Runde. Super!",
+    "practiceMissed": "Diese noch einmal üben",
+    "practiceAgain": "Noch eine Runde"
   },
   "Dialogues": {
     "title": "Dialoge",

@@ -22,6 +22,9 @@ export const PRONOUN: Record<Person, string> = {
 
 export const WRONG_WEIGHT = 4;
 
+/** Questions in one practice round; the round ends with a summary. */
+export const SESSION_LENGTH = 15;
+
 /** NFC-normalise, trim, collapse spaces, lower-case. Umlauts and ß are kept (strict). */
 export function normalizeAnswer(s: string): string {
   return s.normalize("NFC").trim().replace(/\s+/gu, " ").toLowerCase();

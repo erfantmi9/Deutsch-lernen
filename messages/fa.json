@@ -257,7 +257,15 @@
       "reflexive": "همیشه با <de>mich, dich, sich …</de>",
       "irregular": "اسم مفعول بی‌قاعده: <de>{partizip}</de>",
       "regular": "طبق الگوی باقاعده صرف می‌شود"
-    }
+    },
+    "question": "سؤال",
+    "finish": "دیدن نتیجه",
+    "summaryTitle": "این دور تمام شد!",
+    "summaryScore": "{correct} از {total} درست",
+    "missedTitle": "فعل‌هایی که باید دوباره ببینی",
+    "noMisses": "این دور هیچ اشتباهی نداشتی. عالی بود!",
+    "practiceMissed": "تمرین دوباره‌ی همین‌ها",
+    "practiceAgain": "یک دور دیگر"
   },
   "Dialogues": {
     "title": "گفتگوها",

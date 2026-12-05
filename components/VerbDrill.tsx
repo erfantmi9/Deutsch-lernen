@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { RefObject } from "react";
 import type { FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -11,6 +12,7 @@ import {
   pickQuestion,
   presentAnswers,
   PRONOUN,
+  SESSION_LENGTH,
 } from "@/lib/verbDrill";
 import type { DrillMode, DrillQuestion } from "@/lib/verbDrill";
 import { perfektForms } from "@/lib/verbs";
@@ -32,16 +34,15 @@ interface Result {
 }
 
 /**
- * Verb drill on its own page (/verbs/practice) in focus mode, like grammar and numbers practice: close + score, the
+ * Verb drill on its own page (/verbs/practice) in focus mode, like grammar and numbers practice: close + round progress, the
  * question, haben / sein (Perfekt), the answer field, then ONE in-flow row with ä ö ü ß and Check / Next, the
  * reserved feedback, and the settings (mode, reset) last. Nothing is fixed to the screen edge, so the on-screen
  * keyboard has nothing to push around and nothing moves while typing.
  */
-export default function VerbDrill({ pool, exitHref }: { pool: readonly VerbEntry[]; exitHref: string }) {
+export default function VerbDrill({ pool, exitHref, title }: { pool: readonly VerbEntry[]; exitHref: string; title?: string }) {
   const t = useTranslations("Verbs");
   const locale = useLocale() as "en" | "fa" | "de";
 
-  const score = useVerbStore((s) => s.score);
   const streak = useVerbStore((s) => s.streak);
   const bestStreak = useVerbStore((s) => s.bestStreak);
   const mode = useVerbStore((s) => s.mode);
@@ -55,6 +56,13 @@ export default function VerbDrill({ pool, exitHref }: { pool: readonly VerbEntry
   const [aux, setAux] = useState<"haben" | "sein" | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  // The round: SESSION_LENGTH questions, then a summary. "Practise these again" narrows the pool to the round's misses.
+  const [answered, setAnswered] = useState(0);
+  const [sessionCorrect, setSessionCorrect] = useState(0);
+  const [missed, setMissed] = useState<VerbEntry[]>([]);
+  const [finished, setFinished] = useState(false);
+  const roundPool = useRef<readonly VerbEntry[] | null>(null);
+  const summaryHeadingRef = useRef<HTMLHeadingElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const actionRef = useRef<HTMLButtonElement>(null);
   // Result appears under the question; on a small phone scroll the minimum that shows it.
@@ -63,13 +71,23 @@ export default function VerbDrill({ pool, exitHref }: { pool: readonly VerbEntry
   const newQuestion = useCallback(
     (m: DrillMode, lastVerbId: string | null) => {
       const { wrongVerbIds } = useVerbStore.getState();
-      setQuestion(pickQuestion(pool, m, wrongVerbIds, lastVerbId));
+      setQuestion(pickQuestion(roundPool.current ?? pool, m, wrongVerbIds, lastVerbId));
       setInput("");
       setAux(null);
       setResult(null);
     },
     [pool],
   );
+
+  /** A new round over the whole pool, or (null-free list) over just these verbs. */
+  const startRound = (only: readonly VerbEntry[] | null) => {
+    roundPool.current = only;
+    setAnswered(0);
+    setSessionCorrect(0);
+    setMissed([]);
+    setFinished(false);
+    newQuestion(mode, null);
+  };
 
   // Hydration guard: persisted state loads on the client only, after mount.
   useEffect(() => {
@@ -86,10 +104,14 @@ export default function VerbDrill({ pool, exitHref }: { pool: readonly VerbEntry
 
   // Focus: input for every new question; the persistent action button once answered (so focus never drops).
   useEffect(() => {
+    if (finished) {
+      summaryHeadingRef.current?.focus();
+      return;
+    }
     if (!question) return;
     if (result) actionRef.current?.focus({ preventScroll: true });
     else inputRef.current?.focus();
-  }, [question, result]);
+  }, [question, result, finished]);
 
   const changeMode = (m: DrillMode) => {
     setMode(m);
@@ -131,9 +153,16 @@ export default function VerbDrill({ pool, exitHref }: { pool: readonly VerbEntry
     }
     setResult(res);
     recordResult(verb.id, res.correct);
+    setAnswered((n) => n + 1);
+    if (res.correct) setSessionCorrect((n) => n + 1);
+    else setMissed((list) => (list.some((v) => v.id === verb.id) ? list : [...list, verb]));
   };
 
-  const next = () => newQuestion(mode, question?.verb.id ?? null);
+  const isLast = answered >= SESSION_LENGTH;
+  const next = () => {
+    if (isLast) setFinished(true);
+    else newQuestion(mode, question?.verb.id ?? null);
+  };
 
   if (!ready || !question) {
     return (
@@ -158,38 +187,65 @@ export default function VerbDrill({ pool, exitHref }: { pool: readonly VerbEntry
 
   return (
     <div className="mx-auto w-full max-w-xl space-y-3">
-      {/* Close + score. Not sticky: the page is short. */}
-      <div className="flex items-center gap-3">
-        <Link
-          href={exitHref}
-          aria-label={t("closePractice")}
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border bg-surface text-xl text-text-muted shadow-soft hover:text-text"
+      {/* Close + round progress. Not sticky: the page is short. */}
+      <div className="space-y-1.5">
+        <div className="flex items-center gap-3">
+          <Link
+            href={exitHref}
+            aria-label={t("closePractice")}
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border bg-surface text-xl text-text-muted shadow-soft hover:text-text"
+          >
+            <span aria-hidden="true">✕</span>
+          </Link>
+          <h1 id="drill-title" className="min-w-0 flex-1 truncate text-lg font-extrabold">
+            {title ?? t("practiceTitle")}
+          </h1>
+          {!finished && (
+            <dl className="flex shrink-0 items-baseline gap-3 text-sm">
+              <div className="flex items-baseline gap-1">
+                <dt className="sr-only">{t("question")}</dt>
+                <dd dir="ltr" data-round-counter className="font-extrabold tabular-nums">
+                  {`${Math.min(answered + (result ? 0 : 1), SESSION_LENGTH)} / ${SESSION_LENGTH}`}
+                </dd>
+              </div>
+              <div className="flex items-baseline gap-1">
+                <dt>
+                  <span aria-hidden="true">🔥</span>
+                  <span className="sr-only">{t("streak")}</span>
+                </dt>
+                <dd className="font-extrabold tabular-nums">{streak}</dd>
+              </div>
+            </dl>
+          )}
+        </div>
+        <div
+          role="progressbar"
+          aria-labelledby="drill-title"
+          aria-valuemin={0}
+          aria-valuemax={SESSION_LENGTH}
+          aria-valuenow={finished ? SESSION_LENGTH : answered}
+          className="h-2 overflow-hidden rounded-full bg-surface-2"
         >
-          <span aria-hidden="true">✕</span>
-        </Link>
-        <h1 id="drill-title" className="min-w-0 flex-1 truncate text-lg font-extrabold">
-          {t("practiceTitle")}
-        </h1>
-        <dl className="flex shrink-0 items-baseline gap-3 text-sm">
-          {(
-            [
-              ["✓", t("score"), score],
-              ["🔥", t("streak"), streak],
-              ["🏆", t("best"), bestStreak],
-            ] as const
-          ).map(([icon, label, value]) => (
-            <div key={label} className="flex items-baseline gap-1">
-              <dt>
-                <span aria-hidden="true">{icon}</span>
-                <span className="sr-only">{label}</span>
-              </dt>
-              <dd className="font-extrabold tabular-nums">{value}</dd>
-            </div>
-          ))}
-        </dl>
+          <div
+            className="h-full rounded-full bg-primary transition-[width] duration-300"
+            style={{ width: `${((finished ? SESSION_LENGTH : answered) / SESSION_LENGTH) * 100}%` }}
+          />
+        </div>
       </div>
 
-      <section aria-labelledby="drill-title" className="space-y-3">
+      {finished && (
+        <Summary
+          correct={sessionCorrect}
+          missed={missed}
+          bestStreak={bestStreak}
+          exitHref={exitHref}
+          headingRef={summaryHeadingRef}
+          onAgain={() => startRound(null)}
+          onMissed={() => startRound(missed)}
+        />
+      )}
+
+      <section aria-labelledby="drill-title" hidden={finished} className="space-y-3">
         <form onSubmit={onSubmit} className="space-y-3" noValidate>
           {/* Prompt */}
           <div className="card-hero px-4 py-3 text-center">
@@ -259,7 +315,7 @@ export default function VerbDrill({ pool, exitHref }: { pool: readonly VerbEntry
           label={
             result ? (
               <>
-                {t("next")} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
+                {isLast ? t("finish") : t("next")} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
               </>
             ) : (
               t("check")
@@ -296,7 +352,7 @@ export default function VerbDrill({ pool, exitHref }: { pool: readonly VerbEntry
       </section>
 
       {/* Settings, below the exercise: the question, field and button stay in the top part of the screen. */}
-      <div className="space-y-3 border-t border-border pt-4">
+      <div hidden={finished} className="space-y-3 border-t border-border pt-4">
         <div role="radiogroup" aria-label={t("mode")} className="flex gap-1 rounded-full border border-border bg-surface-2 p-1">
           {MODES.map((m) => (
             <button
@@ -329,6 +385,84 @@ export default function VerbDrill({ pool, exitHref }: { pool: readonly VerbEntry
           setConfirmReset(false);
         }}
       />
+    </div>
+  );
+}
+
+/** End of a round: score, best streak, the verbs missed (each links to its page), then the next steps. */
+function Summary({
+  correct,
+  missed,
+  bestStreak,
+  exitHref,
+  headingRef,
+  onAgain,
+  onMissed,
+}: {
+  correct: number;
+  missed: readonly VerbEntry[];
+  bestStreak: number;
+  exitHref: string;
+  headingRef: RefObject<HTMLHeadingElement | null>;
+  onAgain: () => void;
+  onMissed: () => void;
+}) {
+  const t = useTranslations("Verbs");
+  const locale = useLocale() as "en" | "fa" | "de";
+  const good = correct / SESSION_LENGTH >= 0.8;
+  return (
+    <div data-round-summary className="space-y-4">
+      <div className="card-hero space-y-4 p-6 text-center">
+        <Mascot mood={good ? "celebrating" : "studying"} size={110} className="mx-auto" />
+        <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-extrabold outline-none">
+          {t("summaryTitle")}
+        </h2>
+        <p className="text-lg">{t("summaryScore", { correct, total: SESSION_LENGTH })}</p>
+        <p className="text-sm text-text-muted">
+          {t("best")}: <span className="font-extrabold tabular-nums">{bestStreak}</span>
+        </p>
+      </div>
+
+      {missed.length > 0 ? (
+        <section aria-labelledby="missed-title" className="card space-y-2 p-4">
+          <h3 id="missed-title" className="font-extrabold">
+            {t("missedTitle")}
+          </h3>
+          <ul className="divide-y divide-border">
+            {missed.map((v) => (
+              <li key={v.id}>
+                <Link href={`/verbs/${v.id}`} className="flex items-baseline justify-between gap-3 py-2 hover:text-primary">
+                  <bdi dir="ltr" lang="de" className="font-bold">
+                    {v.infinitive}
+                  </bdi>
+                  <span className="truncate text-sm text-text-muted">{v.translations[locale === "de" ? "en" : locale]}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : (
+        <p className="feedback-success text-center font-bold">✓ {t("noMisses")}</p>
+      )}
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        {missed.length > 0 && (
+          <button type="button" data-practice-missed onClick={onMissed} className="btn btn-primary sm:col-span-2">
+            {t("practiceMissed")}
+          </button>
+        )}
+        <Link href={exitHref} className="btn btn-secondary">
+          {t("backToList")}
+        </Link>
+        <button
+          type="button"
+          data-practice-again
+          onClick={onAgain}
+          className={missed.length > 0 ? "btn btn-secondary" : "btn btn-primary"}
+        >
+          {t("practiceAgain")}
+        </button>
+      </div>
     </div>
   );
 }

@@ -64,6 +64,30 @@ for (const locale of ["en", "fa"] as const) {
       await expect(page).toHaveURL(new RegExp(`/${locale}/verbs/practice\\?type=irregular$`));
       await expect(page.locator("#verb-answer")).toBeVisible();
     });
+
+    test("a round has 15 questions, then a summary with the missed verbs", async ({ page }) => {
+      await page.goto(`/${locale}/verbs/practice`);
+      const action = page.locator("[data-action-button]");
+      const counter = page.locator("[data-round-counter]");
+      for (let i = 1; i <= 15; i++) {
+        await expect(counter).toHaveText(`${i} / 15`);
+        await page.locator("#verb-answer").fill("x"); // always wrong
+        const aux = page.locator("[data-aux-choice] [role=radio]");
+        if ((await aux.count()) > 0) await aux.first().click();
+        await action.click(); // Check
+        await action.click(); // Next / See results
+      }
+      const summary = page.locator("[data-round-summary]");
+      await expect(summary).toBeVisible();
+      await expect(summary.locator("h2")).toBeFocused();
+      await expect(summary).toContainText("0");
+      await expect(summary.locator("ul a").first()).toHaveAttribute("href", new RegExp(`/${locale}/verbs/`));
+      await expect(page.locator("#verb-answer")).toBeHidden();
+
+      await summary.locator("[data-practice-missed]").click(); // new round over the missed verbs only
+      await expect(counter).toHaveText("1 / 15");
+      await expect(page.locator("#verb-answer")).toBeFocused();
+    });
   });
 }
 
