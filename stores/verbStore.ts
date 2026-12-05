@@ -10,6 +10,9 @@ interface VerbState {
   bestStreak: number;
   wrongVerbIds: string[];
   mode: DrillMode;
+  /** Verb packs (lib/verbPacks.ts) completed with a good round; kept by "reset", which only clears the drill score. */
+  completedPacks: string[];
+  completePack: (packId: string) => void;
   setMode: (mode: DrillMode) => void;
   recordResult: (verbId: string, correct: boolean) => void;
   reset: () => void;
@@ -23,6 +26,12 @@ export const useVerbStore = create<VerbState>()(
       bestStreak: 0,
       wrongVerbIds: [],
       mode: "present",
+      completedPacks: [],
+
+      completePack: (packId) => {
+        const { completedPacks } = get();
+        if (!completedPacks.includes(packId)) set({ completedPacks: [...completedPacks, packId] });
+      },
 
       setMode: (mode) => set({ mode }),
 
@@ -44,6 +53,7 @@ export const useVerbStore = create<VerbState>()(
         bestStreak: s.bestStreak,
         wrongVerbIds: s.wrongVerbIds,
         mode: s.mode,
+        completedPacks: s.completedPacks,
       }),
     },
   ),

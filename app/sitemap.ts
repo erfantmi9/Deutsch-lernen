@@ -5,6 +5,7 @@ import { grammarLessons } from "@/lib/grammar";
 import { readingTexts } from "@/lib/reading";
 import { translateLessons } from "@/lib/translate";
 import { verbs } from "@/lib/verbs";
+import { VERB_PACKS } from "@/lib/verbPacks";
 import { siteUrl } from "@/lib/site";
 import { TOPIC_IDS } from "@/lib/vocabTopics";
 import { allPaths, localePath } from "@/lib/sitePaths";
@@ -18,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     dialogues: dialogues.map((d) => d.id),
     reading: readingTexts.map((r) => r.id),
     verbs: verbs.map((v) => v.id),
+    verbPacks: VERB_PACKS.map((p) => p.id),
     vocabTopics: TOPIC_IDS,
     translate: translateLessons.map((l) => l.id),
   });

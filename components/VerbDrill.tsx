@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { RefObject } from "react";
+import type { ReactNode, RefObject } from "react";
 import type { FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -39,7 +39,21 @@ interface Result {
  * reserved feedback, and the settings (mode, reset) last. Nothing is fixed to the screen edge, so the on-screen
  * keyboard has nothing to push around and nothing moves while typing.
  */
-export default function VerbDrill({ pool, exitHref, title }: { pool: readonly VerbEntry[]; exitHref: string; title?: string }) {
+export default function VerbDrill({
+  pool,
+  exitHref,
+  title,
+  onRoundEnd,
+  summaryExtra,
+}: {
+  pool: readonly VerbEntry[];
+  exitHref: string;
+  title?: string;
+  /** Called once when a round over the whole pool ends (not a round over the misses), with its correct answers. */
+  onRoundEnd?: (correct: number) => void;
+  /** Extra content at the top of the summary, e.g. "pack complete" and a link to the next pack. */
+  summaryExtra?: (correct: number) => ReactNode;
+}) {
   const t = useTranslations("Verbs");
   const locale = useLocale() as "en" | "fa" | "de";
 
@@ -62,6 +76,7 @@ export default function VerbDrill({ pool, exitHref, title }: { pool: readonly Ve
   const [missed, setMissed] = useState<VerbEntry[]>([]);
   const [finished, setFinished] = useState(false);
   const roundPool = useRef<readonly VerbEntry[] | null>(null);
+  const [missesRound, setMissesRound] = useState(false);
   const summaryHeadingRef = useRef<HTMLHeadingElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const actionRef = useRef<HTMLButtonElement>(null);
@@ -79,9 +94,10 @@ export default function VerbDrill({ pool, exitHref, title }: { pool: readonly Ve
     [pool],
   );
 
-  /** A new round over the whole pool, or (null-free list) over just these verbs. */
+  /** A new round: over the whole pool (null), or over just these verbs (the misses of the last round). */
   const startRound = (only: readonly VerbEntry[] | null) => {
     roundPool.current = only;
+    setMissesRound(only !== null);
     setAnswered(0);
     setSessionCorrect(0);
     setMissed([]);
@@ -160,7 +176,10 @@ export default function VerbDrill({ pool, exitHref, title }: { pool: readonly Ve
 
   const isLast = answered >= SESSION_LENGTH;
   const next = () => {
-    if (isLast) setFinished(true);
+    if (isLast) {
+      setFinished(true);
+      if (!missesRound) onRoundEnd?.(sessionCorrect);
+    }
     else newQuestion(mode, question?.verb.id ?? null);
   };
 
@@ -242,6 +261,7 @@ export default function VerbDrill({ pool, exitHref, title }: { pool: readonly Ve
           headingRef={summaryHeadingRef}
           onAgain={() => startRound(null)}
           onMissed={() => startRound(missed)}
+          extra={missesRound ? null : summaryExtra?.(sessionCorrect)}
         />
       )}
 
@@ -398,6 +418,7 @@ function Summary({
   headingRef,
   onAgain,
   onMissed,
+  extra,
 }: {
   correct: number;
   missed: readonly VerbEntry[];
@@ -406,6 +427,7 @@ function Summary({
   headingRef: RefObject<HTMLHeadingElement | null>;
   onAgain: () => void;
   onMissed: () => void;
+  extra?: ReactNode;
 }) {
   const t = useTranslations("Verbs");
   const locale = useLocale() as "en" | "fa" | "de";
@@ -422,6 +444,8 @@ function Summary({
           {t("best")}: <span className="font-extrabold tabular-nums">{bestStreak}</span>
         </p>
       </div>
+
+      {extra}
 
       {missed.length > 0 ? (
         <section aria-labelledby="missed-title" className="card space-y-2 p-4">

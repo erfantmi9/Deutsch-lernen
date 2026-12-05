@@ -6,6 +6,7 @@ export const STATIC_PATHS = [
   "",
   "/arcade",
   "/verbs",
+  "/verbs/packs",
   "/sentences",
   "/grammar",
   "/vocabulary",
@@ -30,6 +31,7 @@ export function allPaths(ids: {
   dialogues: readonly string[];
   reading: readonly string[];
   verbs?: readonly string[];
+  verbPacks?: readonly string[];
   vocabTopics?: readonly string[];
   translate?: readonly string[];
 }): string[] {
@@ -40,6 +42,7 @@ export function allPaths(ids: {
     ...ids.dialogues.map((id) => `/listen/dialogues/${id}`),
     ...ids.reading.map((id) => `/reading/${id}`),
     ...(ids.verbs ?? []).map((id) => `/verbs/${id}`),
+    ...(ids.verbPacks ?? []).map((id) => `/verbs/packs/${id}`),
     ...(ids.vocabTopics ?? []).map((id) => `/vocabulary/${id}`),
     ...(ids.translate ?? []).map((id) => `/translate/${id}`),
   ];

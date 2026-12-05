@@ -265,7 +265,148 @@
     "missedTitle": "Verbs to look at again",
     "noMisses": "No mistakes this round. Great work!",
     "practiceMissed": "Practise these again",
-    "practiceAgain": "Another round"
+    "practiceAgain": "Another round",
+    "packs": {
+      "title": "Verb packs",
+      "subtitle": "162 verbs in 26 small packs. Each pack teaches one pattern. Work through them in order.",
+      "sections": {
+        "present": "Present tense: patterns",
+        "perfekt": "Perfekt: patterns",
+        "vocab": "More verbs"
+      },
+      "sectionHints": {
+        "present": "Endings, stem changes, separable and reflexive verbs.",
+        "perfekt": "Participles with a pattern of their own.",
+        "vocab": "You know the patterns: just new verbs."
+      },
+      "packNumber": "Pack {n}",
+      "verbCount": "{count, plural, one {# verb} other {# verbs}}",
+      "done": "Done",
+      "next": "Next",
+      "nextTitle": "Next step",
+      "allDone": "You've finished every pack! Keep them fresh with free practice.",
+      "start": "Start",
+      "allPacks": "All packs",
+      "openPacks": "Learn step by step with packs",
+      "progress": "{done} of {total} packs",
+      "pattern": "This pack's pattern",
+      "model": "Model table: <de>{verb}</de>",
+      "verbsInPack": "Verbs in this pack",
+      "practicePack": "Practise this pack",
+      "passHint": "Get {pass} of {total} right to complete the pack.",
+      "passed": "Pack “{title}” complete!",
+      "notPassed": "You need {pass} right answers to complete the pack. Try another round!",
+      "nextPack": "Next pack",
+      "previousPack": "Previous pack",
+      "backToPack": "Back to the pack",
+      "packNav": "More packs",
+      "items": {
+        "core": {
+          "title": "Four key verbs",
+          "focus": "Fully irregular and needed in almost every sentence. Learn their tables by heart: <de>ich bin, du bist, er ist</de>."
+        },
+        "regular-1": {
+          "title": "Basic pattern 1",
+          "focus": "Most verbs take these present endings: <de>-e, -st, -t, -en, -t, -en</de>. Learn it once and it works for hundreds of verbs. <de>gehen</de> and <de>kommen</de> form the Perfekt with <de>sein</de>."
+        },
+        "regular-2": {
+          "title": "Basic pattern 2",
+          "focus": "The same endings with more verbs. Now watch the participle: regular verbs take <de>ge-…-t</de> (<de>gesagt</de>), irregular ones <de>-en</de> (<de>getrunken</de>)."
+        },
+        "stem-t": {
+          "title": "Stems ending in -t / -d",
+          "focus": "When the stem ends in <de>-t</de> or <de>-d</de>, an extra <de>e</de> makes it pronounceable: <de>du arbeitest, er arbeitet, ihr arbeitet</de>."
+        },
+        "stem-s": {
+          "title": "Stems ending in -s / -ß / -z",
+          "focus": "When the stem ends in <de>s, ß, z</de>, <de>du</de> only adds <de>-t</de>: <de>du heißt</de> (not <de>heißst</de>), <de>du tanzt</de>."
+        },
+        "e-i": {
+          "title": "e → i",
+          "focus": "With <de>du</de> and <de>er/sie/es</de> the <de>e</de> becomes <de>i</de>: <de>ich spreche, du sprichst, er spricht</de>. The other persons stay regular."
+        },
+        "e-ie": {
+          "title": "e → ie (and more e → i)",
+          "focus": "Same places, but <de>e</de> becomes <de>ie</de>: <de>du liest, er sieht</de>. <de>treffen</de> and <de>vergessen</de> repeat e → i."
+        },
+        "a-ae": {
+          "title": "a → ä",
+          "focus": "With <de>du</de> and <de>er/sie/es</de> the <de>a</de> becomes <de>ä</de> (and <de>au</de> becomes <de>äu</de>): <de>du fährst, er läuft</de>."
+        },
+        "modal": {
+          "title": "Modal verbs",
+          "focus": "The singular is special and <de>ich</de> and <de>er</de> take no ending: <de>ich kann, er kann</de>. The second verb goes to the end as an infinitive: <de>Ich kann gut schwimmen.</de>"
+        },
+        "sep-daily": {
+          "title": "Separable: daily routine",
+          "focus": "In a sentence the prefix splits off and goes to the end: <de>Ich stehe um 7 Uhr auf.</de> In the participle <de>ge</de> goes in the middle: <de>aufgestanden</de>."
+        },
+        "sep-travel": {
+          "title": "Separable: getting around",
+          "focus": "Train and bus verbs. Most are movement, so the Perfekt uses <de>sein</de>: <de>Ich bin umgestiegen.</de>"
+        },
+        "sep-home": {
+          "title": "Separable: at home",
+          "focus": "Learn the opposites together: <de>auf/zu</de> (open/close), <de>an/aus</de> (on/off, put on/take off)."
+        },
+        "sep-forms": {
+          "title": "Separable: class and forms",
+          "focus": "Verbs you hear in class, in the exam and at offices: <de>Füllen Sie das Formular aus.</de> <de>Kreuzen Sie an.</de>"
+        },
+        "sep-people": {
+          "title": "Separable: people",
+          "focus": "Inviting, meeting, bringing along. Note that <de>einladen</de> and <de>mitnehmen</de> also change their stem: <de>er lädt ein, er nimmt mit</de>."
+        },
+        "reflexive": {
+          "title": "Reflexive verbs",
+          "focus": "Always with a reflexive pronoun: <de>ich freue mich, du freust dich, er freut sich, wir freuen uns, ihr freut euch, sie freuen sich</de>."
+        },
+        "position": {
+          "title": "Being somewhere vs putting",
+          "focus": "<de>liegen, stehen, sitzen</de> mean being somewhere and are irregular (<de>gelegen</de>). <de>legen, stellen, setzen</de> mean putting something somewhere and are regular (<de>gelegt</de>)."
+        },
+        "mixed": {
+          "title": "Mixed verbs",
+          "focus": "They take the regular <de>-t</de> but change the stem: <de>bringen → gebracht, denken → gedacht, kennen → gekannt</de>. <de>tun → getan</de>."
+        },
+        "ieren": {
+          "title": "-ieren: no ge-",
+          "focus": "Verbs ending in <de>-ieren</de> take no <de>ge-</de>: <de>Ich habe studiert.</de> <de>Er hat telefoniert.</de>"
+        },
+        "be": {
+          "title": "be-: no ge-",
+          "focus": "The prefix <de>be-</de> never splits off and takes no <de>ge-</de>: <de>besucht, bezahlt</de>. Irregular: <de>bekommen, begonnen</de>."
+        },
+        "er": {
+          "title": "er- and others: no ge-",
+          "focus": "In these verbs <de>er-</de>, <de>wieder-</de> and <de>unter-</de> don't split off and take no <de>ge-</de>: <de>erklärt, wiederholt, unterschrieben</de>."
+        },
+        "ver": {
+          "title": "ver- and ge-: no ge-",
+          "focus": "<de>ver-</de> and <de>ge-</de> don't split off either: <de>verkauft, verdient</de>. Irregular: <de>verloren, gewonnen</de>."
+        },
+        "day": {
+          "title": "Morning to night",
+          "focus": "Everyday regular verbs. You know the pattern, so practise meaning and sentences: <de>Ich habe schon gefrühstückt.</de>"
+        },
+        "money": {
+          "title": "Money and home",
+          "focus": "Paying, renting, sending. All regular: <de>Ich habe bar gezahlt.</de>"
+        },
+        "opinion": {
+          "title": "Opinions and feelings",
+          "focus": "For saying what you think and feel: <de>Ich glaube, …</de>, <de>Ich hoffe, …</de>. <de>schmecken</de> and <de>gehören</de> take the person in the dative: <de>Das schmeckt mir.</de>"
+        },
+        "people": {
+          "title": "Parties and people",
+          "focus": "Celebrating, gifts, thanks. All regular except <de>singen → gesungen</de>."
+        },
+        "travel": {
+          "title": "Travel",
+          "focus": "<de>fliegen</de>, <de>schwimmen</de> and <de>wandern</de> are movement, so the Perfekt uses <de>sein</de>: <de>Wir sind nach Wien geflogen.</de>"
+        }
+      }
+    }
   },
   "Dialogues": {
     "title": "Dialogues",
