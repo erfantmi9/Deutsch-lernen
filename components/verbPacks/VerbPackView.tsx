@@ -73,9 +73,7 @@ export default function VerbPackView({ packId }: { packId: string }) {
         <h2 id="pack-model" className="text-xl font-extrabold">
           {t.rich("packs.model", { verb: model.infinitive, de })}
         </h2>
-        <div className="card p-4">
-          <VerbTable verb={model} />
-        </div>
+        <VerbTable verb={model} heading="h3" />
       </section>
 
       <section aria-labelledby="pack-verbs" className="space-y-3">

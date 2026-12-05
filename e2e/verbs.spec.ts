@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { clickLinkTo } from "./helpers";
 
 const M = { en: JSON.parse(readFileSync("messages/en.json", "utf8")), fa: JSON.parse(readFileSync("messages/fa.json", "utf8")) };
 
@@ -9,9 +10,7 @@ for (const locale of ["en", "fa"] as const) {
     test("selecting a verb shows its conjugation in the viewport", async ({ page }) => {
       await page.goto(`/${locale}/verbs`);
       const firstCard = page.locator("ul li a[href*='/verbs/']").first();
-      await firstCard.click();
-
-      await expect(page).toHaveURL(/\/verbs\/[^/?]+/);
+      await clickLinkTo(page, firstCard, /\/verbs\/[^/?]+/);
       await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
       await expect(page.getByRole("tablist")).toBeInViewport();
       await expect(page.getByRole("table")).toBeInViewport({ ratio: 0.3 });

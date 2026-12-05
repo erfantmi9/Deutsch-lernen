@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { installFakeKeyboard } from "./helpers";
+import { clickLinkTo, installFakeKeyboard } from "./helpers";
 import type { Page } from "@playwright/test";
 
 /** Visible = fully inside the viewport (the practice page has no fixed bar that could cover it). */
@@ -49,8 +49,7 @@ for (const locale of ["en", "fa"] as const) {
 
     test("practice is its own focus-mode page; close keeps the list's filters; old ?practice=1 links still work", async ({ page }) => {
       await page.goto(`/${locale}/verbs?type=irregular`);
-      await page.locator("main a[data-practice-link]").click();
-      await expect(page).toHaveURL(new RegExp(`/${locale}/verbs/practice\\?type=irregular$`));
+      await clickLinkTo(page, page.locator("main a[data-practice-link]"), new RegExp(`/${locale}/verbs/practice\\?type=irregular$`));
       await expect(page.locator("#verb-answer")).toBeVisible();
       await expect(page.locator("header.app-header")).toBeHidden();
       await expect(page.locator("nav.app-bottom-nav")).toBeHidden();

@@ -94,3 +94,15 @@ export async function bottomChromeTop(page: Page): Promise<number> {
     return Math.min(window.innerHeight, ...tops);
   });
 }
+
+/**
+ * Clicks a link and waits for the URL. On pages whose static HTML is a Suspense fallback (e.g. /verbs, which reads the
+ * URL), React swaps the fallback for the client tree after hydration; a click that lands during the swap is lost. So
+ * click again until the URL changes (never clicking once it already has).
+ */
+export async function clickLinkTo(page: Page, link: Locator, url: RegExp) {
+  await expect(async () => {
+    if (!url.test(page.url())) await link.click({ timeout: 2000 });
+    await expect(page).toHaveURL(url, { timeout: 3000 });
+  }).toPass({ timeout: 15_000 });
+}

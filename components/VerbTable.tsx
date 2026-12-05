@@ -21,7 +21,8 @@ function SplitForm({ stem, prefix }: { stem: string; prefix: string }) {
   );
 }
 
-export default function VerbTable({ verb }: { verb: VerbEntry }) {
+/** `heading`: the verb's name is the page's h1 on its own page; inside another page (a pack) a lower level. */
+export default function VerbTable({ verb, heading: Heading = "h1" }: { verb: VerbEntry; heading?: "h1" | "h2" | "h3" }) {
   const t = useTranslations("Verbs");
   const locale = useLocale() as "en" | "fa" | "de";
   const baseId = useId();
@@ -53,11 +54,11 @@ export default function VerbTable({ verb }: { verb: VerbEntry }) {
   return (
     <article className="card-hero space-y-4 p-5">
       <header className="flex flex-wrap items-center gap-3">
-        <h1 className="text-3xl font-extrabold">
+        <Heading className="text-3xl font-extrabold">
           <bdi dir="ltr" lang="de">
             {verb.infinitive}
           </bdi>
-        </h1>
+        </Heading>
         <span className="text-text-muted">{translation}</span>
         <span className="rounded-full bg-primary-soft px-3 py-0.5 text-xs font-extrabold uppercase text-primary">
           {t(`types.${verb.type}`)}

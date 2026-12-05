@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { clickLinkTo } from "./helpers";
 
 for (const locale of ["en", "fa"] as const) {
   test.describe(`verb packs (${locale})`, () => {
@@ -6,8 +7,8 @@ for (const locale of ["en", "fa"] as const) {
       await page.goto(`/${locale}/verbs`);
       const card = page.locator("[data-pack-next]");
       await expect(card).toBeVisible();
-      await card.locator("[data-pack-start]").click();
-      await expect(page).toHaveURL(new RegExp(`/${locale}/verbs/packs/core$`));
+      await clickLinkTo(page, card.locator("[data-pack-start]"), new RegExp(`/${locale}/verbs/packs/core$`));
+      await expect(page.locator("main h1")).toHaveCount(1);
       await expect(page.locator("main h1")).toBeVisible();
       await expect(page.locator("[data-pack-focus]")).toContainText("ich bin");
       await expect(page.locator("main [role=tablist]").first()).toBeVisible(); // model table (sein)
