@@ -33,6 +33,7 @@ export default function VerbsExplorer() {
       topic={parseVerbCategory(params.get("topic"))}
       usage={parseVerbUsage(params.get("usage"))}
       practicing={params.get("practice") === "1"}
+      urlReady
     />
   );
 }
@@ -42,11 +43,14 @@ export function VerbsExplorerView({
   topic = null,
   usage = null,
   practicing,
+  urlReady = false,
 }: {
   type: VerbType | null;
   topic?: VerbCategory | null;
   usage?: VerbUsage | null;
   practicing: boolean;
+  /** Rendered by the wrapper that read the URL, not as the static fallback: marks the swap as done (e2e waits on it). */
+  urlReady?: boolean;
 }) {
   const t = useTranslations("Verbs");
   const locale = useLocale() as "en" | "fa" | "de";
@@ -88,7 +92,7 @@ export function VerbsExplorerView({
   const anyFilter = type !== null || topic !== null || usage !== null;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" data-url-ready={urlReady || undefined}>
       <PageHeader
         title={t("title")}
         subtitle={t("subtitle")}

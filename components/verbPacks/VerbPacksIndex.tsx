@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { nextPack, packNumber, packVerbs, PACK_SECTIONS, VERB_PACKS } from "@/lib/verbPacks";
 import PageHeader from "../PageHeader";
@@ -12,6 +12,7 @@ const PREVIEW = 4;
 /** /verbs/packs: the 26 packs in their three sections, in order; done packs ticked, the suggested next one marked. */
 export default function VerbPacksIndex() {
   const t = useTranslations("Verbs");
+  const format = useFormatter();
   const completed = useCompletedPacks();
   const done = new Set(completed ?? []);
   const suggested = completed ? nextPack(completed) : undefined;
@@ -46,7 +47,7 @@ export default function VerbPacksIndex() {
             </h2>
             <p className="text-sm text-text-muted">{t(`packs.sectionHints.${section}`)}</p>
           </div>
-          <ol className="grid gap-3 sm:grid-cols-2">
+          <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {VERB_PACKS.filter((p) => p.section === section).map((pack) => {
               const n = packNumber(pack);
               const isDone = done.has(pack.id);
@@ -70,7 +71,7 @@ export default function VerbPacksIndex() {
                         (isDone ? "bg-success text-on-primary" : isNext ? "bg-primary text-on-primary" : "bg-surface-2 text-text-muted")
                       }
                     >
-                      {isDone ? "✓" : n}
+                      {isDone ? "✓" : format.number(n)}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-center gap-2">

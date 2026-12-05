@@ -96,13 +96,16 @@ export async function bottomChromeTop(page: Page): Promise<number> {
 }
 
 /**
- * Clicks a link and waits for the URL. On pages whose static HTML is a Suspense fallback (e.g. /verbs, which reads the
- * URL), React swaps the fallback for the client tree after hydration; a click that lands during the swap is lost. So
- * click again until the URL changes (never clicking once it already has).
+ * Opens the verb list and waits until it is interactive. Its static HTML is a Suspense fallback (the page reads the URL),
+ * which React replaces with the client tree after hydration; a click or an open menu during that swap is lost.
  */
-export async function clickLinkTo(page: Page, link: Locator, url: RegExp) {
-  await expect(async () => {
-    if (!url.test(page.url())) await link.click({ timeout: 2000 });
-    await expect(page).toHaveURL(url, { timeout: 3000 });
-  }).toPass({ timeout: 15_000 });
+export async function gotoVerbs(page: Page, url: string) {
+  await page.goto(url);
+  await page.locator("[data-url-ready]").waitFor();
 }
+
+/**
+ * Timeout for a client navigation started on /verbs. The page prefetches dozens of verb links; under all e2e workers the
+ * server answers a prefetch in seconds, and the router waits for the target's prefetch before it changes the URL.
+ */
+export const VERBS_NAV = { timeout: 15_000 };

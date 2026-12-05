@@ -1,13 +1,14 @@
 import { expect, test } from "@playwright/test";
-import { clickLinkTo } from "./helpers";
+import { gotoVerbs, VERBS_NAV } from "./helpers";
 
 for (const locale of ["en", "fa"] as const) {
   test.describe(`verb packs (${locale})`, () => {
     test("the list suggests pack 1; its page teaches the pattern and opens the pack's practice", async ({ page }) => {
-      await page.goto(`/${locale}/verbs`);
+      await gotoVerbs(page, `/${locale}/verbs`);
       const card = page.locator("[data-pack-next]");
       await expect(card).toBeVisible();
-      await clickLinkTo(page, card.locator("[data-pack-start]"), new RegExp(`/${locale}/verbs/packs/core$`));
+      await card.locator("[data-pack-start]").click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/verbs/packs/core$`), VERBS_NAV);
       await expect(page.locator("main h1")).toHaveCount(1);
       await expect(page.locator("main h1")).toBeVisible();
       await expect(page.locator("[data-pack-focus]")).toContainText("ich bin");
@@ -47,8 +48,8 @@ for (const locale of ["en", "fa"] as const) {
       });
       await page.goto(`/${locale}/verbs/packs`);
       await expect(page.locator("[data-pack=core][data-done]")).toBeVisible();
-      await expect(page.locator("[data-packs-progress]")).toContainText("1");
-      await page.goto(`/${locale}/verbs`);
+      await expect(page.locator("[data-packs-progress]")).toContainText(locale === "fa" ? "۱" : "1");
+      await gotoVerbs(page, `/${locale}/verbs`);
       await expect(page.locator("[data-pack-start]")).toHaveAttribute("href", new RegExp(`/${locale}/verbs/packs/regular-1$`));
       await page.goto(`/${locale}/verbs/packs/core`);
       await expect(page.locator("[data-pack-done]")).toBeVisible();

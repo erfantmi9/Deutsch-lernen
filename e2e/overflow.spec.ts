@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 // No horizontal scrolling on the pages of the modules fixed so far. The reference width is the configured viewport
 // (window.innerWidth is useless on mobile emulation: it grows to fit overflowing content and hides the problem).
-const PAGES = ["/arcade", "/verbs", "/verbs/sein", "/verbs/practice", "/grammar", "/grammar/dative", "/grammar/dative/practice", "/numbers", "/numbers/practice", "/sentences", "/exam", "/translate", "/translate/t01"];
+const PAGES = ["/arcade", "/verbs", "/verbs/sein", "/verbs/practice", "/verbs/packs", "/verbs/packs/core", "/verbs/practice?pack=core", "/grammar", "/grammar/dative", "/grammar/dative/practice", "/numbers", "/numbers/practice", "/sentences", "/exam", "/translate", "/translate/t01"];
 
 for (const locale of ["en", "fa", "de"] as const) {
   for (const path of PAGES) {

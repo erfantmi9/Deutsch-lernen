@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode, RefObject } from "react";
 import type { FormEvent } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useVerbStore } from "@/stores/verbStore";
 import {
@@ -42,12 +42,15 @@ interface Result {
 export default function VerbDrill({
   pool,
   exitHref,
+  exitLabel,
   title,
   onRoundEnd,
   summaryExtra,
 }: {
   pool: readonly VerbEntry[];
   exitHref: string;
+  /** The summary's way out (to exitHref); default "Back to the verbs". */
+  exitLabel?: string;
   title?: string;
   /** Called once when a round over the whole pool ends (not a round over the misses), with its correct answers. */
   onRoundEnd?: (correct: number) => void;
@@ -258,6 +261,7 @@ export default function VerbDrill({
           missed={missed}
           bestStreak={bestStreak}
           exitHref={exitHref}
+          exitLabel={exitLabel ?? t("backToList")}
           headingRef={summaryHeadingRef}
           onAgain={() => startRound(null)}
           onMissed={() => startRound(missed)}
@@ -415,6 +419,7 @@ function Summary({
   missed,
   bestStreak,
   exitHref,
+  exitLabel,
   headingRef,
   onAgain,
   onMissed,
@@ -424,6 +429,7 @@ function Summary({
   missed: readonly VerbEntry[];
   bestStreak: number;
   exitHref: string;
+  exitLabel: string;
   headingRef: RefObject<HTMLHeadingElement | null>;
   onAgain: () => void;
   onMissed: () => void;
@@ -431,6 +437,7 @@ function Summary({
 }) {
   const t = useTranslations("Verbs");
   const locale = useLocale() as "en" | "fa" | "de";
+  const format = useFormatter();
   const good = correct / SESSION_LENGTH >= 0.8;
   return (
     <div data-round-summary className="space-y-4">
@@ -441,7 +448,7 @@ function Summary({
         </h2>
         <p className="text-lg">{t("summaryScore", { correct, total: SESSION_LENGTH })}</p>
         <p className="text-sm text-text-muted">
-          {t("best")}: <span className="font-extrabold tabular-nums">{bestStreak}</span>
+          {t("best")}: <span className="font-extrabold tabular-nums">{format.number(bestStreak)}</span>
         </p>
       </div>
 
@@ -476,7 +483,7 @@ function Summary({
           </button>
         )}
         <Link href={exitHref} className="btn btn-secondary">
-          {t("backToList")}
+          {exitLabel}
         </Link>
         <button
           type="button"

@@ -34,6 +34,7 @@ function PackPractice({ pack }: { pack: VerbPack }) {
       pool={pool}
       title={title}
       exitHref={`/verbs/packs/${pack.id}`}
+      exitLabel={t("packs.backToPack")}
       onRoundEnd={(correct) => {
         if (correct >= PACK_PASS) completePack(pack.id);
       }}
@@ -51,12 +52,9 @@ function PackPractice({ pack }: { pack: VerbPack }) {
             )}
           </div>
         ) : (
-          <div data-pack-result="failed" className="space-y-2 text-center">
-            <p className="feedback-hint">{t("packs.notPassed", { pass: PACK_PASS })}</p>
-            <Link href={`/verbs/packs/${pack.id}`} className="btn-ghost">
-              {t("packs.backToPack")}
-            </Link>
-          </div>
+          <p data-pack-result="failed" className="feedback-hint text-center">
+            {t("packs.notPassed", { pass: PACK_PASS })}
+          </p>
         )
       }
     />

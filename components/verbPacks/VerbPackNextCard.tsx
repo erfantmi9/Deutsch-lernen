@@ -16,7 +16,7 @@ export default function VerbPackNextCard() {
   const done = completed?.length ?? 0;
 
   return (
-    <section aria-labelledby="pack-next-title" data-pack-next className="card flex flex-wrap items-center gap-3 border-primary p-4">
+    <section aria-labelledby="pack-next-title" data-pack-next className="card flex flex-col gap-3 border-primary p-4 sm:flex-row sm:items-center">
       <div className="min-w-0 flex-1">
         <h2 id="pack-next-title" className="text-sm font-bold text-text-muted">
           {t("packs.openPacks")}
@@ -30,8 +30,9 @@ export default function VerbPackNextCard() {
           <p className="font-extrabold">✓ {t("packs.allDone")}</p>
         )}
       </div>
-      <div className="flex flex-wrap gap-2">
-        <Link href="/verbs/packs" className="btn btn-secondary">
+      {/* Phone: text on top, the two buttons side by side under it. */}
+      <div className="grid grid-cols-2 gap-2 sm:flex">
+        <Link href="/verbs/packs" className={"btn btn-secondary" + (pack ? "" : " col-span-2")}>
           {t("packs.allPacks")}
         </Link>
         {pack && (
