@@ -4,18 +4,22 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { useLocale, useTranslations } from "next-intl";
 import { buildRolePlayChoices, sameSentence, shuffleTiles, tileWords } from "@/lib/rolePlay";
 import { play } from "@/lib/player";
+import { checkSpeech } from "@/lib/speakCheck";
+import type { SpeakResult } from "@/lib/speakCheck";
 import { stopSpeaking } from "@/lib/speech";
 import { useDialogueStore } from "@/stores/dialogueStore";
 import type { DialogueLine } from "@/types/dialogue";
 import Mascot from "./illustrations/Mascot";
 import SpeakButton from "./SpeakButton";
 import SpeakerAvatar from "./SpeakerAvatar";
+import SpeakDiff from "./speak/SpeakDiff";
+import { useSpeechRecognition } from "./speak/useSpeechRecognition";
+import type { RecognitionProblem } from "./speak/useSpeechRecognition";
 import StickyActionBar from "./ui/StickyActionBar";
 
 type Locale = "en" | "fa" | "de";
-/** choose: pick the reply out of three. build: put the reply's words in order. */
-export type RolePlayLevel = "choose" | "build";
-const LEVELS: readonly RolePlayLevel[] = ["choose", "build"];
+/** choose: pick the reply out of three. build: put the reply's words in order. speak: say it (speech recognition). */
+export type RolePlayLevel = "choose" | "build" | "speak";
 
 interface Round {
   role: string;
@@ -31,7 +35,8 @@ interface Round {
  * The learner plays one speaker. The other speaker's lines appear by themselves and are heard in their recorded voice;
  * at every own line the learner sees what they want to say (in their language) and answers in German: by picking the
  * reply out of three (one of the wrong ones is the same character's line from elsewhere in the scene), or by putting
- * its words in order. Once answered, the right line joins the chat and is heard too.
+ * its words in order, or (where the browser has speech recognition) by saying it: checked word by word like the speaking
+ * drill, again or skip when it is not understood yet. Once answered, the right line joins the chat and is heard too.
  *
  * Layout: the chat scrolls; the answer panel sits sticky right above the StickyActionBar, and every new line is
  * scrolled into view above that panel. The bar status is the screen's single live region.
@@ -53,6 +58,9 @@ export default function RolePlay({
   phoneSpeaker?: string;
 }) {
   const t = useTranslations("Dialogues.roleplay");
+  const ts = useTranslations("Speak");
+  const recognition = useSpeechRecognition();
+  const levels: RolePlayLevel[] = recognition.supported ? ["choose", "build", "speak"] : ["choose", "build"];
   const locale = useLocale() as Locale;
   const translationLocale = locale === "de" ? "en" : locale;
   const recordRolePlay = useDialogueStore((s) => s.recordRolePlay);
@@ -66,6 +74,11 @@ export default function RolePlay({
   /** Build: the tiles placed so far (indices into tileWords(line)). */
   const [built, setBuilt] = useState<number[]>([]);
   const [correctCount, setCorrectCount] = useState(0);
+  /** Speak: the last attempt, a note instead of one (nothing heard, a microphone problem), the German shown as help. */
+  const [spoken, setSpoken] = useState<SpeakResult | null>(null);
+  const [speakNote, setSpeakNote] = useState<"nothing" | RecognitionProblem | null>(null);
+  const [showLine, setShowLine] = useState(false);
+  const [speakPassed, setSpeakPassed] = useState(false);
   // Same-tick double click / double Enter guard (state updates are async, a ref is not).
   const answered = useRef(false);
   const chatRef = useRef<HTMLOListElement>(null);
@@ -96,10 +109,19 @@ export default function RolePlay({
     setPicked(null);
     setBuilt([]);
     setCorrectCount(0);
+    resetSpeak();
     answered.current = false;
-    focusAfter.current = "choice";
+    focusAfter.current = lvl === "speak" ? "action" : "choice";
     toTop.current = true;
   };
+
+  function resetSpeak() {
+    recognition.stop();
+    setSpoken(null);
+    setSpeakNote(null);
+    setShowLine(false);
+    setSpeakPassed(false);
+  }
 
   useEffect(() => () => stopSpeaking(), []);
 
@@ -181,8 +203,8 @@ export default function RolePlay({
           <p id="rp-level" className="text-sm font-bold">
             {t("level")}
           </p>
-          <div role="group" aria-labelledby="rp-level" className="grid gap-2 sm:grid-cols-2">
-            {LEVELS.map((l) => (
+          <div role="group" aria-labelledby="rp-level" className={"grid gap-2 " + (levels.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
+            {levels.map((l) => (
               <button
                 key={l}
                 type="button"
@@ -192,7 +214,7 @@ export default function RolePlay({
                 className="pill min-h-14 flex-col items-start justify-center gap-0 py-2 text-start"
               >
                 <span className="font-extrabold">{t(`levels.${l}`)}</span>
-                <span className="text-xs font-normal text-text-muted">{t(`levelHints.${l}`)}</span>
+                <span className="text-xs font-normal opacity-80">{t(`levelHints.${l}`)}</span>
               </button>
             ))}
           </div>
@@ -214,7 +236,9 @@ export default function RolePlay({
   const words = line ? tileWords(line.de) : [];
   const order = done ? [] : round.tiles[current];
   const isBuild = round.level === "build";
-  const wasRight = picked !== null && line !== null && (isBuild ? sameSentence(picked, line.de) : picked === line.de);
+  const isSpeak = round.level === "speak";
+  const wasRight =
+    picked !== null && line !== null && (isSpeak ? speakPassed : isBuild ? sameSentence(picked, line.de) : picked === line.de);
   const allPlaced = built.length === words.length;
 
   const answer = (given: string) => {
@@ -223,6 +247,35 @@ export default function RolePlay({
     setPicked(given);
     if (isBuild ? sameSentence(given, line.de) : given === line.de) setCorrectCount((n) => n + 1);
     focusAfter.current = "action";
+  };
+
+  /** Speak: the line is answered, said well enough or skipped; it joins the chat either way. */
+  const answerSpoken = (passed: boolean) => {
+    if (answered.current || picked !== null || !line) return;
+    answered.current = true;
+    setSpeakPassed(passed);
+    setPicked(line.de);
+    if (passed) setCorrectCount((n) => n + 1);
+    focusAfter.current = "action";
+  };
+
+  const listen = () => {
+    if (!line || picked !== null) return;
+    stopSpeaking(); // the partner's voice would be heard as the learner's
+    setSpeakNote(null);
+    recognition.start(
+      (alternatives) => {
+        const result = checkSpeech(line.de, alternatives);
+        if (!result) {
+          setSpeakNote("nothing");
+          return;
+        }
+        setSpoken(result);
+        if (result.passed) answerSpoken(true);
+        else focusAfter.current = "action";
+      },
+      (problem) => setSpeakNote(problem),
+    );
   };
 
   const place = (tile: number) => {
@@ -245,7 +298,8 @@ export default function RolePlay({
     setStep(step + 1);
     setPicked(null);
     setBuilt([]);
-    focusAfter.current = finished ? "summary" : "choice";
+    resetSpeak();
+    focusAfter.current = finished ? "summary" : isSpeak ? "action" : "choice";
   };
 
   const otherRole = speakers.find((s) => s !== round.role) ?? round.role;
@@ -253,9 +307,19 @@ export default function RolePlay({
   const status = done
     ? t("summary", { correct: correctCount, total: round.mine.length })
     : picked === null
-      ? isBuild
-        ? t("buildTurn")
-        : t("yourTurn")
+      ? isSpeak
+        ? recognition.listening
+          ? t("listening")
+          : speakNote === "nothing"
+            ? ts("heardNothing")
+            : speakNote
+              ? ts(`problems.${speakNote}`)
+              : spoken
+                ? t("notYet")
+                : t("speakTurn")
+        : isBuild
+          ? t("buildTurn")
+          : t("yourTurn")
       : wasRight
         ? `✓ ${t("correct")}`
         : `✗ ${t("wrong")} ${line!.de}`;
@@ -323,7 +387,30 @@ export default function RolePlay({
             <span className="font-bold text-text-muted">{t("say")}:</span> <span lang={translationLocale}>{line[translationLocale]}</span>
           </p>
 
-          {isBuild ? (
+          {isSpeak ? (
+            <div data-rp-speak className="space-y-2">
+              {showLine ? (
+                <p data-rp-line dir="ltr" lang="de" className="font-bold text-text-muted">
+                  {line.de}
+                </p>
+              ) : (
+                <button type="button" data-rp-show-line onClick={() => setShowLine(true)} className="btn-ghost -ms-2 min-h-9 px-2 text-sm">
+                  {t("showLine")}
+                </button>
+              )}
+              {recognition.listening && (
+                <p dir="ltr" lang="de" className="min-h-7 text-lg text-text-muted" data-rp-interim>
+                  {recognition.interim || "…"}
+                </p>
+              )}
+              {spoken && !recognition.listening && <SpeakDiff result={spoken} />}
+              {picked === null && (spoken || speakNote) && !recognition.listening && (
+                <button type="button" data-rp-skip onClick={() => answerSpoken(false)} className="btn btn-secondary min-h-10 text-sm">
+                  {t("skip")}
+                </button>
+              )}
+            </div>
+          ) : isBuild ? (
             <>
               <div
                 data-rp-built
@@ -411,6 +498,14 @@ export default function RolePlay({
         label={
           done ? (
             t("again")
+          ) : isSpeak && picked === null ? (
+            recognition.listening ? (
+              t("stopListening")
+            ) : (
+              <>
+                <span aria-hidden="true">🎤</span> {spoken || speakNote ? t("speakAgain") : t("speak")}
+              </>
+            )
           ) : isBuild && picked === null ? (
             t("check")
           ) : (
@@ -419,11 +514,15 @@ export default function RolePlay({
             </>
           )
         }
-        disabled={!done && picked === null && !(isBuild && allPlaced)}
+        disabled={!done && picked === null && !(isBuild && allPlaced) && !isSpeak}
         onAction={
           done
             ? () => start(round.role, round.level)
-            : isBuild && picked === null
+            : isSpeak && picked === null
+              ? recognition.listening
+                ? recognition.stop
+                : listen
+              : isBuild && picked === null
               ? () => answer(built.map((tile) => words[tile]).join(" "))
               : next
         }

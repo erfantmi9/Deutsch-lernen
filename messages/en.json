@@ -534,11 +534,13 @@
       "level": "Level",
       "levels": {
         "choose": "Choose the reply",
-        "build": "Build the sentence"
+        "build": "Build the sentence",
+        "speak": "Say it"
       },
       "levelHints": {
         "choose": "Pick the right line out of three",
-        "build": "Put the words in the right order"
+        "build": "Put the words in the right order",
+        "speak": "Say your line out loud (microphone)"
       },
       "say": "You want to say",
       "buildTurn": "Your turn! Tap the words in order.",
@@ -546,7 +548,15 @@
       "tiles": "Words",
       "check": "Check",
       "sound": "Sound",
-      "tryBuild": "Harder: build the sentences"
+      "tryBuild": "Harder: build the sentences",
+      "speakTurn": "Your turn! Tap the microphone and say it in German.",
+      "listening": "Listening… tap to stop.",
+      "notYet": "Not understood yet. Try again, or skip.",
+      "showLine": "Show the German",
+      "skip": "Skip this line",
+      "speak": "Speak",
+      "speakAgain": "Try again",
+      "stopListening": "Stop"
     },
     "quiz": {
       "title": "Comprehension quiz",

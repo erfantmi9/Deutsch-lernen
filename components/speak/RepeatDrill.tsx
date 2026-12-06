@@ -5,7 +5,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { DICTATION_LEVELS, DICTATION_ROUND, levelOf, pickRound } from "@/lib/dictation";
 import type { DictationLevel, DictationSentence } from "@/lib/dictation";
 import { checkSpeech } from "@/lib/speakCheck";
-import type { SpeakMark, SpeakResult } from "@/lib/speakCheck";
+import type { SpeakResult } from "@/lib/speakCheck";
+import SpeakDiff from "./SpeakDiff";
 import { stopSpeaking } from "@/lib/speech";
 import { useSpeakStore } from "@/stores/speakStore";
 import PageHeader from "../PageHeader";
@@ -33,31 +34,6 @@ type Attempt =
   | { kind: "nothing" }
   | { kind: "problem"; problem: RecognitionProblem | "micRefused" }
   | { kind: "recorded"; judged: boolean | null };
-
-const MARK_CLASS: Record<SpeakMark, string> = {
-  ok: "text-success",
-  close: "bg-warning-soft text-warning",
-  missing: "bg-danger-soft text-danger",
-};
-
-function SpeakDiff({ result }: { result: SpeakResult }) {
-  const t = useTranslations("Speak.marks");
-  return (
-    <p dir="ltr" lang="de" className="flex flex-wrap gap-x-1.5 gap-y-2 text-lg font-bold leading-relaxed" data-speak-diff>
-      {result.words.map((w, i) => (
-        <span key={i} data-mark={w.mark} className={"rounded-lg px-1.5 " + MARK_CLASS[w.mark]}>
-          {w.mark !== "ok" && <span className="sr-only">{t(w.mark)}: </span>}
-          {w.expected}
-          {w.heard !== null && (
-            <span className="ms-1 text-sm font-normal opacity-80">
-              (<s>{w.heard}</s>)
-            </span>
-          )}
-        </span>
-      ))}
-    </p>
-  );
-}
 
 /** Plays the learner's own recording. */
 function MyVoiceButton({ url }: { url: string }) {

@@ -534,11 +534,13 @@
       "level": "Niveau",
       "levels": {
         "choose": "Antwort wählen",
-        "build": "Satz bauen"
+        "build": "Satz bauen",
+        "speak": "Sprechen"
       },
       "levelHints": {
         "choose": "Wähl den richtigen Satz aus drei",
-        "build": "Bring die Wörter in die richtige Reihenfolge"
+        "build": "Bring die Wörter in die richtige Reihenfolge",
+        "speak": "Sag deinen Satz laut (Mikrofon)"
       },
       "say": "Du willst sagen",
       "buildTurn": "Du bist dran! Tipp die Wörter der Reihe nach an.",
@@ -546,7 +548,15 @@
       "tiles": "Wörter",
       "check": "Prüfen",
       "sound": "Ton",
-      "tryBuild": "Schwerer: Sätze bauen"
+      "tryBuild": "Schwerer: Sätze bauen",
+      "speakTurn": "Du bist dran! Tipp aufs Mikrofon und sag es auf Deutsch.",
+      "listening": "Ich höre zu … Tippen zum Beenden.",
+      "notYet": "Noch nicht verstanden. Versuch es noch einmal oder überspring den Satz.",
+      "showLine": "Deutschen Satz zeigen",
+      "skip": "Satz überspringen",
+      "speak": "Sprechen",
+      "speakAgain": "Noch einmal",
+      "stopListening": "Stopp"
     },
     "quiz": {
       "title": "Hast du alles verstanden?",
