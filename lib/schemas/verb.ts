@@ -28,6 +28,7 @@ export const VerbEntrySchema = z.object({
   }),
   praeteritum: ConjugationSchema.optional(),
   example: I18n3Schema.extend({ blank: TextSchema.optional() }),
+  perfektExample: I18n3Schema.optional(),
   note: I18n3Schema.optional(),
   uses: z.array(I18n3Schema).min(2).max(3).optional(),
   pitfalls: z

@@ -205,6 +205,9 @@
     "typePartizip": "اسم مفعول (Partizip II) را بنویس",
     "typeMissingWord": "کلمه‌ی جاافتاده را بنویس",
     "sentenceEyebrow": "جای خالی جمله را پر کن",
+    "typeBothWords": "فعل کمکی + اسم مفعول",
+    "perfektSentenceEyebrow": "ماضی نقلی: هر دو جای خالی را پر کن",
+    "auxFormHint": "جای خالی اول «{aux}» است، یکی از صورت‌های {verb}.",
     "chooseAux": "فعل کمکی را انتخاب کن",
     "separableDrillHint": "فعل جداشدنی است: پیشوند «{prefix}» را یادت نرود!",
     "specialChars": "نویسه‌های ویژه",
@@ -270,7 +273,7 @@
     "practiceAgain": "یک دور دیگر",
     "packs": {
       "title": "بسته‌های فعل",
-      "subtitle": "۱۶۲ فعل در ۲۶ بسته‌ی کوچک. هر بسته یک الگو را یاد می‌دهد. به ترتیب جلو برو.",
+      "subtitle": "۱۶۲ فعل در ۳۰ بسته‌ی کوچک. هر بسته یک الگو را یاد می‌دهد. به ترتیب جلو برو.",
       "sections": {
         "present": "زمان حال: الگوها",
         "perfekt": "ماضی نقلی: الگوها",
@@ -278,7 +281,7 @@
       },
       "sectionHints": {
         "present": "پایانه‌ها، تغییر ریشه، فعل‌های جداشدنی و انعکاسی.",
-        "perfekt": "اسم مفعول‌هایی که الگوی خاص دارند.",
+        "perfekt": "ge-…-t، ge-…-en، haben یا sein، فعل‌های جداشدنی، و بعد اسم مفعول‌هایی که الگوی خاص دارند.",
         "vocab": "الگو را بلدی، فقط فعل‌های تازه."
       },
       "packNumber": "بسته‌ی {n, number}",
@@ -363,6 +366,22 @@
           "title": "فعل‌های انعکاسی",
           "focus": "همیشه با ضمیر انعکاسی می‌آیند: <de>ich freue mich, du freust dich, er freut sich, wir freuen uns, ihr freut euch, sie freuen sich</de>."
         },
+        "pf-regular": {
+          "title": "ماضی نقلی: ge-…-t",
+          "focus": "بیشتر فعل‌ها: <de>haben</de> + <de>ge-</de> + ریشه + <de>-t</de>: <de>Ich habe gemacht, gekauft, gelernt.</de> اگر ریشه به -t یا -d ختم شود: <de>-et</de>: <de>gearbeitet, gewartet</de>."
+        },
+        "pf-irregular": {
+          "title": "ماضی نقلی: ge-…-en",
+          "focus": "فعل‌های بی‌قاعده به <de>-en</de> ختم می‌شوند و اغلب حرف صدادارشان عوض می‌شود: <de>essen → gegessen، trinken → getrunken، schreiben → geschrieben</de>. اسم مفعول را همراه خود فعل حفظ کن."
+        },
+        "pf-sein": {
+          "title": "ماضی نقلی با sein",
+          "focus": "فعل‌های رفتن از جایی به جای دیگر و فعل‌های تغییر حالت با <de>sein</de> می‌آیند: <de>Ich bin gegangen. Wir sind gefahren.</de> همین‌طور <de>bleiben</de>، <de>sein</de> و <de>werden</de>: <de>Ich bin geblieben, gewesen, geworden.</de>"
+        },
+        "pf-separable": {
+          "title": "ماضی نقلی: فعل‌های جداشدنی",
+          "focus": "<de>ge-</de> بین پیشوند و ریشه می‌آید: <de>eingekauft، angerufen، aufgestanden</de>. اسم مفعول یک کلمه است و آخر جمله می‌آید."
+        },
         "position": {
           "title": "قرار داشتن در برابر گذاشتن",
           "focus": "<de>liegen, stehen, sitzen</de> یعنی جایی بودن و بی‌قاعده‌اند (<de>gelegen</de>). <de>legen, stellen, setzen</de> یعنی چیزی را جایی گذاشتن و باقاعده‌اند (<de>gelegt</de>)."
@@ -412,7 +431,9 @@
         "step": "مرحله‌ی {n, number}",
         "title": "پر کردن جدول",
         "stepHint": "هر شش صورت زمان حال هر فعل",
+        "stepHintPerfekt": "هر شش صورت ماضی نقلی هر فعل (فعل کمکی + اسم مفعول)",
         "intro": "صورت زمان حال <de>{verb}</de> را برای همه‌ی شخص‌ها بنویس.",
+        "introPerfekt": "ماضی نقلی <de>{verb}</de> را برای همه‌ی شخص‌ها بنویس: فعل کمکی و اسم مفعول.",
         "verbCounter": "فعل",
         "cellsMissing": "{count, plural, other {# خانه هنوز خالی است}}",
         "cellsRight": "{correct, number} از {total, number} صورت درست",

@@ -205,6 +205,9 @@
     "typePartizip": "Type the participle II",
     "typeMissingWord": "Type the missing word",
     "sentenceEyebrow": "Fill the gap",
+    "typeBothWords": "Helper + participle",
+    "perfektSentenceEyebrow": "Perfekt: fill both gaps",
+    "auxFormHint": "The first gap is “{aux}”, a form of {verb}.",
     "chooseAux": "Choose the auxiliary verb",
     "separableDrillHint": "Separable verb: don't forget the prefix “{prefix}”.",
     "specialChars": "Special characters",
@@ -270,7 +273,7 @@
     "practiceAgain": "Another round",
     "packs": {
       "title": "Verb packs",
-      "subtitle": "162 verbs in 26 small packs. Each pack teaches one pattern. Work through them in order.",
+      "subtitle": "162 verbs in 30 small packs. Each pack teaches one pattern. Work through them in order.",
       "sections": {
         "present": "Present tense: patterns",
         "perfekt": "Perfekt: patterns",
@@ -278,7 +281,7 @@
       },
       "sectionHints": {
         "present": "Endings, stem changes, separable and reflexive verbs.",
-        "perfekt": "Participles with a pattern of their own.",
+        "perfekt": "ge-…-t, ge-…-en, haben or sein, separable verbs, then participles with a pattern of their own.",
         "vocab": "You know the patterns: just new verbs."
       },
       "packNumber": "Pack {n}",
@@ -363,6 +366,22 @@
           "title": "Reflexive verbs",
           "focus": "Always with a reflexive pronoun: <de>ich freue mich, du freust dich, er freut sich, wir freuen uns, ihr freut euch, sie freuen sich</de>."
         },
+        "pf-regular": {
+          "title": "Perfekt: ge-…-t",
+          "focus": "Most verbs: <de>haben</de> + <de>ge-</de> + stem + <de>-t</de>: <de>Ich habe gemacht, gekauft, gelernt.</de> Stem ending in -t or -d: <de>-et</de>: <de>gearbeitet, gewartet</de>."
+        },
+        "pf-irregular": {
+          "title": "Perfekt: ge-…-en",
+          "focus": "Irregular verbs end in <de>-en</de>, and the vowel often changes: <de>essen → gegessen, trinken → getrunken, schreiben → geschrieben</de>. Learn the participle with the verb."
+        },
+        "pf-sein": {
+          "title": "Perfekt with sein",
+          "focus": "Verbs of moving from A to B, and of change, take <de>sein</de>: <de>Ich bin gegangen. Wir sind gefahren.</de> Also <de>bleiben</de>, <de>sein</de> and <de>werden</de>: <de>Ich bin geblieben, gewesen, geworden.</de>"
+        },
+        "pf-separable": {
+          "title": "Perfekt: separable verbs",
+          "focus": "<de>ge-</de> goes between the prefix and the stem: <de>eingekauft, angerufen, aufgestanden</de>. The participle is one word, at the end of the sentence."
+        },
         "position": {
           "title": "Being somewhere vs putting",
           "focus": "<de>liegen, stehen, sitzen</de> mean being somewhere and are irregular (<de>gelegen</de>). <de>legen, stellen, setzen</de> mean putting something somewhere and are regular (<de>gelegt</de>)."
@@ -412,7 +431,9 @@
         "step": "Step {n, number}",
         "title": "Fill the table",
         "stepHint": "All six present-tense forms of each verb",
+        "stepHintPerfekt": "All six Perfekt forms of each verb (helper + participle)",
         "intro": "Write the present tense of <de>{verb}</de> for every person.",
+        "introPerfekt": "Write the Perfekt of <de>{verb}</de> for every person: the helper verb and the participle.",
         "verbCounter": "Verb",
         "cellsMissing": "{count, plural, one {# form still empty} other {# forms still empty}}",
         "cellsRight": "{correct, number} of {total, number} forms right",

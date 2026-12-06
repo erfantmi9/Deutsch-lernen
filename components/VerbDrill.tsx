@@ -9,6 +9,8 @@ import { useVerbStore } from "@/stores/verbStore";
 import {
   checkAnswer,
   checkPerfekt,
+  checkPerfektSentence,
+  perfektBlanks,
   pickQuestion,
   presentAnswers,
   PRONOUN,
@@ -31,6 +33,9 @@ interface Result {
   correct: boolean;
   umlautHint: boolean;
   auxWrong: boolean;
+  /** Perfekt sentence: the first word (the form of haben/sein) is wrong; the participle is wrong. */
+  auxFormWrong?: boolean;
+  participleWrong?: boolean;
   expected: string;
 }
 
@@ -47,6 +52,7 @@ export default function VerbDrill({
   title,
   sentences = false,
   roundLength = SESSION_LENGTH,
+  fixedMode,
   onRoundEnd,
   summaryExtra,
   feedbackExtra,
@@ -60,6 +66,8 @@ export default function VerbDrill({
   sentences?: boolean;
   /** Questions in a round (default SESSION_LENGTH). */
   roundLength?: number;
+  /** Always this mode, without the mode switch (Perfekt packs); the saved mode is left as it is. */
+  fixedMode?: DrillMode;
   /** Called once when a round over the whole pool ends (not a round over the misses), with its correct answers. */
   onRoundEnd?: (correct: number) => void;
   /** Extra content at the top of the summary, e.g. "pack complete" and a link to the next pack. */
@@ -72,7 +80,8 @@ export default function VerbDrill({
 
   const streak = useVerbStore((s) => s.streak);
   const bestStreak = useVerbStore((s) => s.bestStreak);
-  const mode = useVerbStore((s) => s.mode);
+  const savedMode = useVerbStore((s) => s.mode);
+  const mode = fixedMode ?? savedMode;
   const setMode = useVerbStore((s) => s.setMode);
   const recordResult = useVerbStore((s) => s.recordResult);
   const reset = useVerbStore((s) => s.reset);
@@ -123,7 +132,7 @@ export default function VerbDrill({
     let cancelled = false;
     Promise.resolve(useVerbStore.persist.rehydrate()).then(() => {
       if (cancelled) return;
-      newQuestion(useVerbStore.getState().mode, null);
+      newQuestion(fixedMode ?? useVerbStore.getState().mode, null);
       setReady(true);
     });
     return () => {
@@ -167,7 +176,18 @@ export default function VerbDrill({
     const { verb, person, kind } = question;
 
     let res: Result;
-    if (kind === "sentence") {
+    if (kind === "perfektSentence") {
+      const blanks = perfektBlanks(verb)!;
+      const outcome = checkPerfektSentence(input, blanks);
+      res = {
+        correct: outcome.correct,
+        umlautHint: outcome.participle === "umlaut",
+        auxWrong: false,
+        auxFormWrong: !outcome.auxCorrect,
+        participleWrong: outcome.participle !== "correct",
+        expected: `${blanks.aux} ${blanks.participle}`,
+      };
+    } else if (kind === "sentence") {
       const { answer } = sentenceBlank(verb)!;
       const outcome = checkAnswer(input, answer);
       res = { correct: outcome === "correct", umlautHint: outcome === "umlaut", auxWrong: false, expected: answer };
@@ -213,7 +233,17 @@ export default function VerbDrill({
   const hasInput = input.trim().length > 0;
   const canSubmit = hasInput && (kind !== "perfekt" || aux !== null);
   const gap = kind === "sentence" ? sentenceBlank(verb) : null;
-  const placeholder = kind === "present" ? t("typeForm") : kind === "sentence" ? t("typeMissingWord") : t("typePartizip");
+  const gaps = kind === "perfektSentence" ? perfektBlanks(verb) : null;
+  const placeholder = {
+    present: t("typeForm"),
+    sentence: t("typeMissingWord"),
+    perfekt: t("typePartizip"),
+    perfektSentence: t("typeBothWords"),
+  }[kind];
+  // Each gap shows its word once answered: green if that word was right.
+  const gapClass = (wrong = !result?.correct) =>
+    "mx-0.5 inline-block min-w-16 border-b-4 px-1 " +
+    (result ? (wrong ? "border-danger text-danger" : "border-success text-success") : "border-primary");
   // Why the primary action is disabled, spelled out.
   const missing = [kind === "perfekt" && aux === null ? t("missingAux") : null, !hasInput ? t("missingAnswer") : null].filter(Boolean);
 
@@ -291,20 +321,42 @@ export default function VerbDrill({
           {/* Prompt */}
           <div className="card-hero px-4 py-3 text-center">
             <p className="eyebrow mb-1">
-              {kind === "sentence" ? t("sentenceEyebrow") : kind === "present" ? t("tabs.praesens") : t("tabs.perfekt")}
+              {
+                {
+                  present: t("tabs.praesens"),
+                  perfekt: t("tabs.perfekt"),
+                  sentence: t("sentenceEyebrow"),
+                  perfektSentence: t("perfektSentenceEyebrow"),
+                }[kind]
+              }
             </p>
-            {gap ? (
+            {gaps ? (
+              <>
+                {/* The Perfekt sentence with the auxiliary and the participle left out: "Gestern ___ ich ___. (essen)". */}
+                <p data-drill-sentence dir="ltr" lang="de" className="text-2xl font-extrabold leading-snug">
+                  {gaps.before}
+                  <span data-drill-gap className={gapClass(result?.auxFormWrong)}>
+                    {result ? gaps.aux : <span className="sr-only">___</span>}
+                  </span>
+                  {gaps.between}
+                  <span data-drill-gap className={gapClass(result?.participleWrong)}>
+                    {result ? gaps.participle : <span className="sr-only">___</span>}
+                  </span>
+                  {gaps.after}
+                </p>
+                <p className="mt-1 text-lg font-bold">
+                  <bdi dir="ltr" lang="de" className="text-primary">
+                    ({verb.infinitive})
+                  </bdi>
+                </p>
+                <p className="mt-1 text-sm text-text-muted">{verb.perfektExample![locale === "de" ? "en" : locale]}</p>
+              </>
+            ) : gap ? (
               <>
                 {/* The sentence with its verb left out, then the verb to use: "Ich ___ um sieben Uhr auf. (aufstehen)". */}
                 <p data-drill-sentence dir="ltr" lang="de" className="text-2xl font-extrabold leading-snug">
                   {gap.before}
-                  <span
-                    data-drill-gap
-                    className={
-                      "mx-0.5 inline-block min-w-16 border-b-4 px-1 " +
-                      (result ? (result.correct ? "border-success text-success" : "border-danger text-danger") : "border-primary")
-                    }
-                  >
+                  <span data-drill-gap className={gapClass()}>
                     {result ? gap.answer : <span className="sr-only">___</span>}
                   </span>
                   {gap.after}
@@ -410,12 +462,19 @@ export default function VerbDrill({
                 <p className="font-bold">
                   {result.correct ? `✓ ${t("correct")}` : `✗ ${t("wrong")}`}{" "}
                   <bdi dir="ltr" lang="de" className="font-extrabold text-text">
-                    {gap ? `${gap.before}${result.expected}${gap.after}` : `${PRONOUN[person]} ${result.expected}`}
+                    {gaps
+                      ? verb.perfektExample!.de
+                      : gap
+                        ? `${gap.before}${result.expected}${gap.after}`
+                        : `${PRONOUN[person]} ${result.expected}`}
                   </bdi>
                 </p>
               </div>
               {result.umlautHint && <p className="feedback-hint">⚠ {t("umlautHint")}</p>}
               {result.auxWrong && <p className="feedback-hint">⚠ {t("auxHint", { aux: verb.perfekt.auxiliary })}</p>}
+              {result.auxFormWrong && gaps && (
+                <p className="feedback-hint">⚠ {t("auxFormHint", { aux: gaps.aux, verb: verb.perfekt.auxiliary })}</p>
+              )}
               {feedbackExtra?.(verb, result.correct)}
             </div>
           )}
@@ -424,20 +483,22 @@ export default function VerbDrill({
 
       {/* Settings, below the exercise: the question, field and button stay in the top part of the screen. */}
       <div hidden={finished} className="space-y-3 border-t border-border pt-4">
-        <div role="radiogroup" aria-label={t("mode")} className="flex gap-1 rounded-full border border-border bg-surface-2 p-1">
-          {MODES.map((m) => (
-            <button
-              key={m}
-              type="button"
-              role="radio"
-              aria-checked={mode === m}
-              onClick={() => changeMode(m)}
-              className="pill flex-1 justify-center border-transparent bg-transparent"
-            >
-              {t(`modes.${m}`)}
-            </button>
-          ))}
-        </div>
+        {fixedMode === undefined && (
+          <div role="radiogroup" aria-label={t("mode")} className="flex gap-1 rounded-full border border-border bg-surface-2 p-1">
+            {MODES.map((m) => (
+              <button
+                key={m}
+                type="button"
+                role="radio"
+                aria-checked={mode === m}
+                onClick={() => changeMode(m)}
+                className="pill flex-1 justify-center border-transparent bg-transparent"
+              >
+                {t(`modes.${m}`)}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="text-end">
           <button type="button" onClick={() => setConfirmReset(true)} className="btn-ghost">
             {t("reset")}

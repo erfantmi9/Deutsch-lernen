@@ -10,7 +10,7 @@ import VerbReviewCard from "./VerbReviewCard";
 
 const PREVIEW = 4;
 
-/** /verbs/packs: the 26 packs in their three sections, in order; done packs ticked, the suggested next one marked. */
+/** /verbs/packs: the packs in their three sections, in order; done packs ticked, the suggested next one marked. */
 export default function VerbPacksIndex() {
   const t = useTranslations("Verbs");
   const format = useFormatter();

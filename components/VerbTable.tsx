@@ -21,16 +21,28 @@ function SplitForm({ stem, prefix }: { stem: string; prefix: string }) {
   );
 }
 
-/** `heading`: the verb's name is the page's h1 on its own page; inside another page (a pack) a lower level. */
-export default function VerbTable({ verb, heading: Heading = "h1" }: { verb: VerbEntry; heading?: "h1" | "h2" | "h3" }) {
+/**
+ * `heading`: the verb's name is the page's h1 on its own page; inside another page (a pack) a lower level.
+ * `initialTab`: the tense shown first (a Perfekt pack opens on the Perfekt).
+ */
+export default function VerbTable({
+  verb,
+  heading: Heading = "h1",
+  initialTab = "praesens",
+}: {
+  verb: VerbEntry;
+  heading?: "h1" | "h2" | "h3";
+  initialTab?: TabKey;
+}) {
   const t = useTranslations("Verbs");
   const locale = useLocale() as "en" | "fa" | "de";
   const baseId = useId();
 
   const tabs: TabKey[] = verb.praeteritum ? ["praesens", "perfekt", "praeteritum"] : ["praesens", "perfekt"];
-  const [tab, setTab] = useState<TabKey>("praesens");
+  const [tab, setTab] = useState<TabKey>(initialTab);
   const active: TabKey = tabs.includes(tab) ? tab : "praesens";
 
+  const example = active === "perfekt" && verb.perfektExample ? verb.perfektExample : verb.example;
   const changed = new Set<Person>(getChangedPersons(verb));
   const forms: Conjugation =
     active === "perfekt" ? perfektForms(verb) : active === "praeteritum" && verb.praeteritum ? verb.praeteritum : verb.present;
@@ -178,14 +190,15 @@ export default function VerbTable({ verb, heading: Heading = "h1" }: { verb: Ver
         </div>
       )}
 
-      <div className="text-sm">
+      {/* The example follows the tense: on the Perfekt tab, the Perfekt sentence. */}
+      <div className="text-sm" data-verb-example={example === verb.example ? "present" : "perfekt"}>
         <p className="eyebrow mb-1 text-primary">{t("example")}</p>
         <p className="font-semibold italic">
           <bdi dir="ltr" lang="de">
-            {verb.example.de}
+            {example.de}
           </bdi>
         </p>
-        <p className="text-text-muted">{verb.example[locale === "de" ? "en" : locale]}</p>
+        <p className="text-text-muted">{example[locale === "de" ? "en" : locale]}</p>
       </div>
     </article>
   );

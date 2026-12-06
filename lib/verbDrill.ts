@@ -1,8 +1,8 @@
 import { PERSONS } from "../types/verb";
-import type { Person, VerbEntry } from "../types/verb";
+import type { Conjugation, Person, VerbEntry } from "../types/verb";
 
 export type DrillMode = "present" | "perfekt" | "mixed";
-export type DrillKind = "present" | "perfekt" | "sentence";
+export type DrillKind = "present" | "perfekt" | "sentence" | "perfektSentence";
 export type CheckResult = "correct" | "umlaut" | "wrong";
 
 export interface DrillQuestion {
@@ -87,8 +87,9 @@ function weightedIndex(weights: readonly number[], rng: () => number): number {
 
 /**
  * Weighted-random question. Verbs answered wrongly are WRONG_WEIGHT times likelier; never the same verb twice in a row.
- * `sentences` (pack practice): the fill-in-the-blank sentence joins as a third kind, for verbs whose example has a blank —
- * "present" mode then asks a form or a sentence, "mixed" a form, a Perfekt or a sentence, each equally likely.
+ * `sentences` (pack practice, review): the fill-in-the-blank sentences join, for verbs that have one — "present" mode
+ * then asks a form or the example with its verb left out, "perfekt" mode the auxiliary + participle or the Perfekt
+ * sentence with both left out, "mixed" any of the four; each equally likely.
  */
 export function pickQuestion(
   pool: readonly VerbEntry[],
@@ -103,9 +104,13 @@ export function pickQuestion(
   const weights = candidates.map((v) => (wrongVerbIds.includes(v.id) ? WRONG_WEIGHT : 1));
   const verb = candidates[weightedIndex(weights, rng)];
   const person = PERSONS[Math.min(PERSONS.length - 1, Math.floor(rng() * PERSONS.length))];
-  if (sentences && mode !== "perfekt" && sentenceBlank(verb)) {
-    const kinds: DrillKind[] = mode === "mixed" ? ["present", "perfekt", "sentence"] : ["present", "sentence"];
-    return { verb, person, kind: kinds[Math.min(kinds.length - 1, Math.floor(rng() * kinds.length))] };
+  if (sentences) {
+    const kinds: DrillKind[] = [];
+    if (mode !== "perfekt") kinds.push("present", ...(sentenceBlank(verb) ? (["sentence"] as const) : []));
+    if (mode !== "present") kinds.push("perfekt", ...(perfektBlanks(verb) ? (["perfektSentence"] as const) : []));
+    if (kinds.length > (mode === "mixed" ? 2 : 1)) {
+      return { verb, person, kind: kinds[Math.min(kinds.length - 1, Math.floor(rng() * kinds.length))] };
+    }
   }
   const kind: DrillKind = mode === "mixed" ? (rng() < 0.5 ? "present" : "perfekt") : mode;
   return { verb, person, kind };
@@ -160,6 +165,13 @@ export interface TableCell {
   expected: string;
 }
 
+/** "Fill the table" in the Perfekt: each cell is the auxiliary and the participle ("habe gemacht"), checked on its own. */
+export function checkPerfektTable(forms: Readonly<Conjugation>, inputs: Readonly<Record<Person, string>>): Record<Person, TableCell> {
+  return Object.fromEntries(
+    PERSONS.map((p) => [p, { result: checkAnswer(inputs[p] ?? "", forms[p]), expected: forms[p] }]),
+  ) as Record<Person, TableCell>;
+}
+
 /** "Fill the table": each of the six present-tense forms checked on its own, like a single drill answer. */
 export function checkPresentTable(verb: VerbEntry, inputs: Readonly<Record<Person, string>>): Record<Person, TableCell> {
   return Object.fromEntries(
@@ -207,4 +219,66 @@ export function checkSentenceBlank(verb: VerbEntry): string | null {
     return `the prefix "${verb.separable.prefix}" does not follow "${blank}"`;
   }
   return null;
+}
+
+/** The present-tense forms of the two auxiliaries, the words a Perfekt sentence's first gap can hold. */
+export const AUX_FORMS: Readonly<Record<"haben" | "sein", readonly string[]>> = {
+  haben: ["habe", "hast", "hat", "haben", "habt"],
+  sein: ["bin", "bist", "ist", "sind", "seid"],
+};
+
+export interface PerfektBlanks {
+  /** The sentence around the two gaps: before the auxiliary, between it and the participle, after the participle. */
+  before: string;
+  between: string;
+  after: string;
+  /** The left-out words, as written in the sentence. */
+  aux: string;
+  participle: string;
+}
+
+/**
+ * The verb's Perfekt sentence with the auxiliary and the participle left out ("Gestern ___ ich nach Berlin ___."), or
+ * null without one. The auxiliary is the sentence's only form of haben or sein (checkPerfektBlanks).
+ */
+export function perfektBlanks(verb: VerbEntry): PerfektBlanks | null {
+  const de = verb.perfektExample?.de;
+  if (!de) return null;
+  const aux = [...AUX_FORMS.haben, ...AUX_FORMS.sein].map((f) => wholeWord(f).exec(de)).find((m) => m !== null);
+  const part = wholeWord(verb.perfekt.partizip2).exec(de);
+  if (!aux || !part || aux.index > part.index) return null;
+  return {
+    before: de.slice(0, aux.index),
+    between: de.slice(aux.index + aux[0].length, part.index),
+    after: de.slice(part.index + part[0].length),
+    aux: aux[0],
+    participle: part[0],
+  };
+}
+
+/** Why the Perfekt sentence is not a fair question, or null if it is: one auxiliary (the verb's), then the participle once. */
+export function checkPerfektBlanks(verb: VerbEntry): string | null {
+  const de = verb.perfektExample?.de;
+  if (de === undefined) return null;
+  const count = (w: string) => de.match(wholeWord(w, "giu"))?.length ?? 0;
+  const own = AUX_FORMS[verb.perfekt.auxiliary].reduce((n, f) => n + count(f), 0);
+  const other = AUX_FORMS[verb.perfekt.auxiliary === "haben" ? "sein" : "haben"].reduce((n, f) => n + count(f), 0);
+  if (own !== 1 || other !== 0) return `needs exactly one form of "${verb.perfekt.auxiliary}" (and none of the other auxiliary)`;
+  if (count(verb.perfekt.partizip2) !== 1) return `"${verb.perfekt.partizip2}" must occur exactly once`;
+  if (!perfektBlanks(verb)) return `the auxiliary must come before "${verb.perfekt.partizip2}"`;
+  return null;
+}
+
+export interface PerfektSentenceCheck {
+  auxCorrect: boolean;
+  participle: CheckResult;
+  correct: boolean;
+}
+
+/** Both gaps typed in one field, auxiliary first: "habe gegessen". */
+export function checkPerfektSentence(input: string, blanks: PerfektBlanks): PerfektSentenceCheck {
+  const [aux = "", ...rest] = normalizeAnswer(input).split(" ");
+  const auxCorrect = aux === normalizeAnswer(blanks.aux);
+  const participle = checkAnswer(rest.join(" "), blanks.participle);
+  return { auxCorrect, participle, correct: auxCorrect && participle === "correct" };
 }

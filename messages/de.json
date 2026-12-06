@@ -205,6 +205,9 @@
     "typePartizip": "Schreib das Partizip II",
     "typeMissingWord": "Schreib das fehlende Wort",
     "sentenceEyebrow": "Ergänze den Satz",
+    "typeBothWords": "Hilfsverb + Partizip",
+    "perfektSentenceEyebrow": "Perfekt: Ergänze beide Lücken",
+    "auxFormHint": "In die erste Lücke gehört „{aux}“, eine Form von {verb}.",
     "chooseAux": "Wähl das Hilfsverb",
     "separableDrillHint": "Trennbares Verb: Denk auch an das Präfix „{prefix}“.",
     "specialChars": "Sonderzeichen",
@@ -270,7 +273,7 @@
     "practiceAgain": "Noch eine Runde",
     "packs": {
       "title": "Verbpakete",
-      "subtitle": "162 Verben in 26 kleinen Paketen. Jedes Paket lehrt ein Muster. Arbeite sie der Reihe nach durch.",
+      "subtitle": "162 Verben in 30 kleinen Paketen. Jedes Paket lehrt ein Muster. Arbeite sie der Reihe nach durch.",
       "sections": {
         "present": "Präsens: Muster",
         "perfekt": "Perfekt: Muster",
@@ -278,7 +281,7 @@
       },
       "sectionHints": {
         "present": "Endungen, Stammwechsel, trennbare und reflexive Verben.",
-        "perfekt": "Partizipien mit eigenem Muster.",
+        "perfekt": "ge-…-t, ge-…-en, haben oder sein, trennbare Verben, dann Partizipien mit eigenem Muster.",
         "vocab": "Die Muster kennst du: nur neue Verben."
       },
       "packNumber": "Paket {n}",
@@ -363,6 +366,22 @@
           "title": "Reflexive Verben",
           "focus": "Immer mit Reflexivpronomen: <de>ich freue mich, du freust dich, er freut sich, wir freuen uns, ihr freut euch, sie freuen sich</de>."
         },
+        "pf-regular": {
+          "title": "Perfekt: ge-…-t",
+          "focus": "Die meisten Verben: <de>haben</de> + <de>ge-</de> + Stamm + <de>-t</de>: <de>Ich habe gemacht, gekauft, gelernt.</de> Stamm auf -t oder -d: <de>-et</de>: <de>gearbeitet, gewartet</de>."
+        },
+        "pf-irregular": {
+          "title": "Perfekt: ge-…-en",
+          "focus": "Unregelmäßige Verben enden auf <de>-en</de>, oft mit anderem Vokal: <de>essen → gegessen, trinken → getrunken, schreiben → geschrieben</de>. Lern das Partizip mit dem Verb."
+        },
+        "pf-sein": {
+          "title": "Perfekt mit sein",
+          "focus": "Verben der Bewegung von A nach B und der Veränderung nehmen <de>sein</de>: <de>Ich bin gegangen. Wir sind gefahren.</de> Auch <de>bleiben</de>, <de>sein</de> und <de>werden</de>: <de>Ich bin geblieben, gewesen, geworden.</de>"
+        },
+        "pf-separable": {
+          "title": "Perfekt: trennbare Verben",
+          "focus": "<de>ge-</de> steht zwischen Präfix und Stamm: <de>eingekauft, angerufen, aufgestanden</de>. Das Partizip ist ein Wort, am Satzende."
+        },
         "position": {
           "title": "Sein oder legen",
           "focus": "<de>liegen, stehen, sitzen</de>: wo etwas ist, unregelmäßig (<de>gelegen</de>). <de>legen, stellen, setzen</de>: etwas hinbringen, regelmäßig (<de>gelegt</de>)."
@@ -412,7 +431,9 @@
         "step": "Schritt {n, number}",
         "title": "Tabelle ausfüllen",
         "stepHint": "Alle sechs Präsensformen jedes Verbs",
+        "stepHintPerfekt": "Alle sechs Perfektformen jedes Verbs (Hilfsverb + Partizip)",
         "intro": "Schreib das Präsens von <de>{verb}</de> für jede Person.",
+        "introPerfekt": "Schreib das Perfekt von <de>{verb}</de> für jede Person: Hilfsverb und Partizip.",
         "verbCounter": "Verb",
         "cellsMissing": "{count, plural, one {# Form fehlt noch} other {# Formen fehlen noch}}",
         "cellsRight": "{correct, number} von {total, number} Formen richtig",

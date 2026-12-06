@@ -1,17 +1,32 @@
 import { describe, expect, it } from "vitest";
-import { getPack, nextPack, packNumber, packVerbs, PACK_SECTIONS, VERB_PACKS } from "../lib/verbPacks";
+import { getPack, isPerfektPack, nextPack, packNumber, packVerbs, PACK_SECTIONS, VERB_PACKS } from "../lib/verbPacks";
 import { getVerb, verbs } from "../lib/verbs";
-import { checkPresentTable } from "../lib/verbDrill";
+import { checkPerfektTable, checkPresentTable } from "../lib/verbDrill";
+import { perfektForms } from "../lib/verbs";
 import type { Person } from "../types/verb";
 import en from "../messages/en.json";
 import fa from "../messages/fa.json";
 import de from "../messages/de.json";
 
 describe("verb packs", () => {
-  it("put every verb in exactly one pack", () => {
-    const ids = VERB_PACKS.flatMap((p) => p.verbs);
-    expect(new Set(ids).size).toBe(ids.length);
-    expect([...ids].sort()).toEqual(verbs.map((v) => v.id).sort());
+  it("put every verb in a pack: once outside the Perfekt section, once at most inside it", () => {
+    const outside = VERB_PACKS.filter((p) => !isPerfektPack(p)).flatMap((p) => p.verbs);
+    const inside = VERB_PACKS.filter(isPerfektPack).flatMap((p) => p.verbs);
+    expect(new Set(outside).size).toBe(outside.length);
+    expect(new Set(inside).size).toBe(inside.length);
+    expect([...new Set([...outside, ...inside])].sort()).toEqual(verbs.map((v) => v.id).sort());
+  });
+
+  it("Perfekt packs: every verb has a Perfekt sentence; the four basic ones come first and reuse known verbs", () => {
+    const perfektPacks = VERB_PACKS.filter(isPerfektPack);
+    for (const p of perfektPacks) for (const v of packVerbs(p)) expect(v.perfektExample, `${p.id}: ${v.id}`).toBeDefined();
+    expect(perfektPacks.slice(0, 4).map((p) => p.id)).toEqual(["pf-regular", "pf-irregular", "pf-sein", "pf-separable"]);
+    const outside = new Set(VERB_PACKS.filter((p) => !isPerfektPack(p)).flatMap((p) => p.verbs));
+    for (const p of perfektPacks.slice(0, 4)) for (const id of p.verbs) expect(outside.has(id), id).toBe(true);
+    expect(packVerbs(getPack("pf-sein")!).every((v) => v.perfekt.auxiliary === "sein")).toBe(true);
+    expect(packVerbs(getPack("pf-separable")!).every((v) => v.separable)).toBe(true);
+    expect(packVerbs(getPack("pf-regular")!).every((v) => v.perfekt.partizip2.endsWith("t"))).toBe(true);
+    expect(packVerbs(getPack("pf-irregular")!).every((v) => v.perfekt.partizip2.endsWith("en"))).toBe(true);
   });
 
   it("have unique ids, known verbs, small sizes and sections in order", () => {
@@ -43,6 +58,19 @@ describe("verb packs", () => {
     expect(packNumber(getPack("regular-1")!)).toBe(2);
     expect(getPack("nope")).toBeUndefined();
     expect(getPack(null)).toBeUndefined();
+  });
+});
+
+describe("fill the table in the Perfekt (checkPerfektTable)", () => {
+  it("each cell is helper + participle; a wrong helper or a missing umlaut is caught", () => {
+    const gehen = perfektForms(getVerb("gehen")!);
+    const r = checkPerfektTable(gehen, { ich: "bin gegangen", du: "hast gegangen", er_sie_es: "ist gegangen", wir: " Sind  gegangen ", ihr: "seid", sie_Sie: "" });
+    expect(r.ich.result).toBe("correct");
+    expect(r.du).toEqual({ result: "wrong", expected: "bist gegangen" });
+    expect(r.wir.result).toBe("correct");
+    expect(r.ihr.result).toBe("wrong");
+    const aufraeumen = perfektForms(getVerb("aufraeumen")!);
+    expect(checkPerfektTable(aufraeumen, { ich: "habe aufgeraumt", du: "", er_sie_es: "", wir: "", ihr: "", sie_Sie: "" }).ich.result).toBe("umlaut");
   });
 });
 

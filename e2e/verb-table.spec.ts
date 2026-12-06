@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
+import { VERBS_NAV } from "./helpers";
 
 const PERSONS = ["ich", "du", "er_sie_es", "wir", "ihr", "sie_Sie"] as const;
 type Person = (typeof PERSONS)[number];
@@ -20,7 +21,7 @@ for (const locale of ["en", "fa"] as const) {
     test("step 1 on the pack page opens the table in focus mode; each cell is checked on its own", async ({ page }) => {
       await page.goto(`/${locale}/verbs/packs/core`);
       await page.locator("[data-pack-table]").click();
-      await expect(page).toHaveURL(new RegExp(`/${locale}/verbs/packs/core/table$`));
+      await expect(page).toHaveURL(new RegExp(`/${locale}/verbs/packs/core/table$`), VERBS_NAV);
       await expect(page.locator("header.app-header")).toBeHidden();
       await expect(page.locator("nav.app-bottom-nav")).toBeHidden();
       await expect(page.locator("[data-table-counter]")).toHaveText("1 / 4");

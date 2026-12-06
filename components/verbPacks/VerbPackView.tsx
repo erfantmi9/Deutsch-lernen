@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { getPack, neighbours, packNumber, packVerbs, PACK_PASS } from "@/lib/verbPacks";
+import { getPack, isPerfektPack, neighbours, packNumber, packVerbs, PACK_PASS } from "@/lib/verbPacks";
 import { SESSION_LENGTH } from "@/lib/verbDrill";
 import { useVerbStore } from "@/stores/verbStore";
 import VerbCard from "../VerbCard";
@@ -60,14 +60,14 @@ export default function VerbPackView({ packId }: { packId: string }) {
             {t.rich(`packs.items.${pack.id}.focus`, { de })}
           </p>
         </section>
-        <PackSteps packId={pack.id} withHints />
+        <PackSteps packId={pack.id} perfekt={isPerfektPack(pack)} withHints />
       </header>
 
       <section aria-labelledby="pack-model" className="space-y-3">
         <h2 id="pack-model" className="text-xl font-extrabold">
           {t.rich("packs.model", { verb: model.infinitive, de })}
         </h2>
-        <VerbTable verb={model} heading="h3" />
+        <VerbTable verb={model} heading="h3" initialTab={isPerfektPack(pack) ? "perfekt" : "praesens"} />
       </section>
 
       <section aria-labelledby="pack-verbs" className="space-y-3">
@@ -115,7 +115,7 @@ export default function VerbPackView({ packId }: { packId: string }) {
  * The pack's two exercises, in order: 1. fill the table (all six forms of each verb), 2. the 15-question practice that
  * completes the pack. `withHints` (the header): a line under each, and the data-* hooks the e2e tests use.
  */
-function PackSteps({ packId, withHints = false }: { packId: string; withHints?: boolean }) {
+function PackSteps({ packId, perfekt = false, withHints = false }: { packId: string; perfekt?: boolean; withHints?: boolean }) {
   const t = useTranslations("Verbs");
   const arrow = (
     <span aria-hidden="true" className="rtl:-scale-x-100">
@@ -128,7 +128,9 @@ function PackSteps({ packId, withHints = false }: { packId: string; withHints?: 
         <Link href={`/verbs/packs/${packId}/table`} data-pack-table={withHints || undefined} className="btn btn-primary w-full">
           <span className="font-bold opacity-80">{t("packs.table.step", { n: 1 })} ·</span> {t("packs.table.title")} {arrow}
         </Link>
-        {withHints && <p className="px-2 text-sm text-text-muted">{t("packs.table.stepHint")}</p>}
+        {withHints && (
+          <p className="px-2 text-sm text-text-muted">{perfekt ? t("packs.table.stepHintPerfekt") : t("packs.table.stepHint")}</p>
+        )}
       </li>
       <li className="space-y-1">
         <Link

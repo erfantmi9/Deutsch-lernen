@@ -4,10 +4,13 @@ import type { VerbEntry } from "../types/verb";
 /**
  * Verb packs: the 162 A1 verbs in small groups, learned in order. Most needed first, and verbs that share a pattern
  * (endings, a stem change, a separable prefix, a Perfekt without ge-) in one pack, so the pattern is learned once.
- * Every verb is in exactly one pack (tests/verbPacks.test.ts). Titles and explanations: messages, Verbs.packs.items.
+ * Titles and explanations: messages, Verbs.packs.items.
  *
  * Sections: "present" teaches the present-tense patterns, "perfekt" the Perfekt patterns, "vocab" adds verbs whose
- * patterns are already known. Packs are never locked: the next one is only suggested.
+ * patterns are already known. Every verb is in exactly one "present" or "vocab" pack, or else in a "perfekt" one; the
+ * first four "perfekt" packs (ge-…-t, ge-…-en, sein, separable) reuse verbs already met, in their Perfekt
+ * (tests/verbPacks.test.ts). A "perfekt" pack is practised in the Perfekt only (isPerfektPack). Packs are never
+ * locked: the next one is only suggested.
  */
 export const PACK_SECTIONS = ["present", "perfekt", "vocab"] as const;
 export type PackSection = (typeof PACK_SECTIONS)[number];
@@ -40,6 +43,14 @@ export const VERB_PACKS: readonly VerbPack[] = [
   { id: "sep-people", section: "present", verbs: ["kennenlernen", "einladen", "mitbringen", "mitnehmen", "aussehen"] },
   { id: "reflexive", section: "present", verbs: ["freuen", "interessieren", "beeilen", "vorstellen", "entschuldigen"] },
 
+  { id: "pf-regular", section: "perfekt", verbs: ["machen", "kaufen", "spielen", "lernen", "sagen", "fragen", "kochen", "arbeiten", "warten"] },
+  { id: "pf-irregular", section: "perfekt", verbs: ["essen", "trinken", "schreiben", "lesen", "sehen", "nehmen", "sprechen", "finden", "schlafen"] },
+  { id: "pf-sein", section: "perfekt", verbs: ["gehen", "fahren", "kommen", "fliegen", "laufen", "bleiben", "sein", "werden"] },
+  {
+    id: "pf-separable",
+    section: "perfekt",
+    verbs: ["einkaufen", "anrufen", "aufmachen", "abholen", "fernsehen", "mitbringen", "aufstehen", "ankommen", "einschlafen"],
+  },
   { id: "position", section: "perfekt", verbs: ["liegen", "legen", "stehen", "stellen", "sitzen", "setzen"] },
   { id: "mixed", section: "perfekt", verbs: ["bringen", "kennen", "denken", "tun"] },
   {
@@ -61,6 +72,11 @@ export const VERB_PACKS: readonly VerbPack[] = [
   { id: "people", section: "vocab", verbs: ["feiern", "heiraten", "schenken", "danken", "zeigen", "malen", "singen", "leben"] },
   { id: "travel", section: "vocab", verbs: ["fliegen", "schwimmen", "wandern", "uebernachten"] },
 ];
+
+/** A pack of the Perfekt section: its table and practice ask the Perfekt, whatever mode the drill is set to. */
+export function isPerfektPack(pack: VerbPack): boolean {
+  return pack.section === "perfekt";
+}
 
 /** Correct answers out of a round (15) that complete a pack. */
 export const PACK_PASS = 12;

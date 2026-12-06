@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent, ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { getPack, packVerbs } from "@/lib/verbPacks";
-import { checkPresentTable, PRONOUN, SESSION_LENGTH } from "@/lib/verbDrill";
+import { getPack, isPerfektPack, packVerbs } from "@/lib/verbPacks";
+import { checkPerfektTable, checkPresentTable, PRONOUN, SESSION_LENGTH } from "@/lib/verbDrill";
+import { perfektForms } from "@/lib/verbs";
 import type { TableCell } from "@/lib/verbDrill";
 import { recordActivity } from "@/stores/activityStore";
 import { PERSONS } from "@/types/verb";
@@ -24,6 +25,7 @@ const EMPTY: Record<Person, string> = { ich: "", du: "", er_sie_es: "", wir: "",
  * prefix optional) and shows the right form under each wrong one. Focus mode like VerbDrill: close + progress, the
  * prompt, the six fields, then one in-flow row with ä ö ü ß and the button, the reserved feedback. Nothing is fixed to
  * the screen edge. The pack's verbs come in pack order, so the model verb (whose table the pack page shows) is first.
+ * A Perfekt pack asks the Perfekt instead: each cell is the auxiliary and the participle ("habe gemacht").
  */
 export default function VerbTableDrill({ packId }: { packId: string }) {
   const t = useTranslations("Verbs");
@@ -32,6 +34,7 @@ export default function VerbTableDrill({ packId }: { packId: string }) {
   const list = packVerbs(pack);
   const packTitle = t(`packs.items.${pack.id}.title`);
   const packHref = `/verbs/packs/${pack.id}`;
+  const perfekt = isPerfektPack(pack);
 
   const [index, setIndex] = useState(0);
   const [inputs, setInputs] = useState<Record<Person, string>>(EMPTY);
@@ -61,7 +64,7 @@ export default function VerbTableDrill({ packId }: { packId: string }) {
 
   const check = () => {
     if (cells || empty > 0) return;
-    const res = checkPresentTable(verb, inputs);
+    const res = perfekt ? checkPerfektTable(perfektForms(verb), inputs) : checkPresentTable(verb, inputs);
     const n = PERSONS.filter((p) => res[p].result === "correct").length;
     setCells(res);
     setRight((r) => r + n);
@@ -220,13 +223,13 @@ export default function VerbTableDrill({ packId }: { packId: string }) {
         <form onSubmit={onSubmit} className="space-y-3" noValidate>
           {/* Prompt */}
           <div className="card-hero px-4 py-3 text-center">
-            <p className="eyebrow mb-1">{t("tabs.praesens")}</p>
+            <p className="eyebrow mb-1">{perfekt ? t("tabs.perfekt") : t("tabs.praesens")}</p>
             <p dir="ltr" lang="de" data-table-verb className="text-3xl font-extrabold">
               {verb.infinitive}
             </p>
             <p className="mt-1 text-sm text-text-muted">{translation}</p>
-            <p className="mt-2 text-sm">{t.rich("packs.table.intro", { verb: verb.infinitive, de })}</p>
-            {verb.separable && (
+            <p className="mt-2 text-sm">{t.rich(perfekt ? "packs.table.introPerfekt" : "packs.table.intro", { verb: verb.infinitive, de })}</p>
+            {verb.separable && !perfekt && (
               <p className="mt-2 rounded-2xl bg-role-verb px-3 py-2 text-xs">{t("separableDrillHint", { prefix: verb.separable.prefix })}</p>
             )}
           </div>

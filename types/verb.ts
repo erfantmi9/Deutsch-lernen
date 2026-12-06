@@ -45,6 +45,8 @@ export interface VerbEntry {
    * sentence has no such word (e.g. it is in the Perfekt).
    */
   example: I18n3 & { blank?: string };
+  /** A Perfekt sentence (one form of haben/sein, then the participle), for the Perfekt fill-in-the-blank question. */
+  perfektExample?: I18n3;
   note?: I18n3;
   /** Where you need it in daily life (2-3). German inside the text is in `backticks`. */
   uses?: I18n3[];

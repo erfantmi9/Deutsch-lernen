@@ -36,6 +36,11 @@
       "en": "I am tired.",
       "fa": "من خسته‌ام."
     },
+    "perfektExample": {
+      "de": "Ich bin letztes Jahr in Wien gewesen.",
+      "en": "I was in Vienna last year.",
+      "fa": "پارسال در وین بودم."
+    },
     "note": {
       "en": "Completely irregular: learn every form by heart.",
       "fa": "کاملاً بی‌قاعده است: همه‌ی صورت‌ها را حفظ کنید.",
@@ -141,6 +146,11 @@
       "en": "I am hungry.",
       "fa": "من گرسنه‌ام."
     },
+    "perfektExample": {
+      "de": "Gestern habe ich keine Zeit gehabt.",
+      "en": "Yesterday I didn't have time.",
+      "fa": "دیروز وقت نداشتم."
+    },
     "note": {
       "en": "In du hast and er/sie/es hat the -b- drops out.",
       "fa": "در du hast و er/sie/es hat حرف -b- حذف می‌شود.",
@@ -238,6 +248,11 @@
       "en": "We are doing the homework.",
       "fa": "ما تکلیف را انجام می‌دهیم."
     },
+    "perfektExample": {
+      "de": "Was hast du am Wochenende gemacht?",
+      "en": "What did you do at the weekend?",
+      "fa": "آخر هفته چه کار کردی؟"
+    },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt: ge- + stem + -t.",
       "fa": "فعل باقاعده: ریشه + پایان. ماضی نقلی: ge- + ریشه + -t.",
@@ -327,6 +342,11 @@
       "blank": "wohnt",
       "en": "She lives in Hamburg.",
       "fa": "او در هامبورگ زندگی می‌کند."
+    },
+    "perfektExample": {
+      "de": "Wir haben zwei Jahre in Köln gewohnt.",
+      "en": "We lived in Cologne for two years.",
+      "fa": "ما دو سال در کلن زندگی کردیم."
     },
     "uses": [
       {
@@ -420,6 +440,11 @@
       "en": "My name is Anna.",
       "fa": "اسم من آنا است."
     },
+    "perfektExample": {
+      "de": "Meine Oma hat Maria geheißen.",
+      "en": "My grandma was called Maria.",
+      "fa": "اسم مادربزرگم ماریا بود."
+    },
     "note": {
       "en": "The stem ends in an s-sound, so du and er/sie/es look the same: du heißt, er heißt.",
       "fa": "ریشه به صدای «س» ختم می‌شود، پس du و er/sie/es یکسان‌اند: du heißt, er heißt.",
@@ -511,6 +536,11 @@
       "blank": "geht",
       "en": "He goes to school.",
       "fa": "او به مدرسه می‌رود."
+    },
+    "perfektExample": {
+      "de": "Gestern Abend bin ich früh ins Bett gegangen.",
+      "en": "Last night I went to bed early.",
+      "fa": "دیشب زود به رختخواب رفتم."
     },
     "note": {
       "en": "Verbs of movement form the Perfekt with sein: ist gegangen.",
@@ -610,6 +640,11 @@
       "en": "I travel by bus.",
       "fa": "من با اتوبوس می‌روم."
     },
+    "perfektExample": {
+      "de": "Am Samstag sind wir mit dem Zug nach Hamburg gefahren.",
+      "en": "On Saturday we went to Hamburg by train.",
+      "fa": "شنبه با قطار به هامبورگ رفتیم."
+    },
     "note": {
       "en": "The du and er/sie/es forms take an umlaut (a→ä). Perfekt with sein: ist gefahren.",
       "fa": "صورت‌های du و er/sie/es اوملاوت (¨) می‌گیرند (a→ä). ماضی نقلی با sein: ist gefahren.",
@@ -708,6 +743,11 @@
       "en": "You are eating an apple.",
       "fa": "تو یک سیب می‌خوری."
     },
+    "perfektExample": {
+      "de": "Ich habe heute noch nichts gegessen.",
+      "en": "I haven't eaten anything yet today.",
+      "fa": "امروز هنوز چیزی نخورده‌ام."
+    },
     "note": {
       "en": "The du and er/sie/es forms change e→i. In du isst the two s-sounds merge: iss + st.",
       "fa": "در صورت‌های du و er/sie/es حرف e به i تبدیل می‌شود. در du isst دو صدای s ادغام می‌شوند: iss + st.",
@@ -805,6 +845,11 @@
       "blank": "spricht",
       "en": "She speaks German well.",
       "fa": "او آلمانی را خوب صحبت می‌کند."
+    },
+    "perfektExample": {
+      "de": "Hast du schon mit dem Chef gesprochen?",
+      "en": "Have you talked to the boss yet?",
+      "fa": "با رئیس صحبت کرده‌ای؟"
     },
     "note": {
       "en": "The du and er/sie/es forms change e→i: sprichst, spricht.",
@@ -1113,6 +1158,11 @@
       "en": "I get up at seven o'clock.",
       "fa": "من ساعت هفت بلند می‌شوم."
     },
+    "perfektExample": {
+      "de": "Heute bin ich um sechs Uhr aufgestanden.",
+      "en": "Today I got up at six.",
+      "fa": "امروز ساعت شش از خواب پا شدم."
+    },
     "note": {
       "en": "Separable verb: the prefix auf goes to the end of the sentence (stehe ... auf). Perfekt with sein: ist aufgestanden.",
       "fa": "فعل جداشدنی: پیشوند auf به آخر جمله می‌رود (stehe ... auf). ماضی نقلی با sein: ist aufgestanden.",
@@ -1207,6 +1257,11 @@
       "blank": "komme",
       "en": "I come from Italy.",
       "fa": "من اهل ایتالیا هستم."
+    },
+    "perfektExample": {
+      "de": "Der Bus ist zu spät gekommen.",
+      "en": "The bus came late.",
+      "fa": "اتوبوس دیر آمد."
     },
     "note": {
       "en": "Regular endings in the present, but an irregular Partizip II. Perfekt with sein: ist gekommen.",
@@ -1305,6 +1360,11 @@
       "en": "I am learning German.",
       "fa": "من آلمانی یاد می‌گیرم."
     },
+    "perfektExample": {
+      "de": "Ich habe gestern zwei Stunden Deutsch gelernt.",
+      "en": "Yesterday I studied German for two hours.",
+      "fa": "دیروز دو ساعت آلمانی خواندم."
+    },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt: ge- + stem + -t.",
       "fa": "فعل باقاعده: ریشه + پایان. ماضی نقلی: ge- + ریشه + -t.",
@@ -1394,6 +1454,11 @@
       "blank": "arbeitet",
       "en": "He works in the office.",
       "fa": "او در دفتر کار می‌کند."
+    },
+    "perfektExample": {
+      "de": "Mein Mann hat heute lange gearbeitet.",
+      "en": "My husband worked late today.",
+      "fa": "شوهرم امروز تا دیروقت کار کرد."
     },
     "note": {
       "en": "Stems ending in -t add an extra -e- before -st and -t: du arbeitest, er/sie/es arbeitet, ihr arbeitet. Perfekt: hat gearbeitet.",
@@ -1492,6 +1557,11 @@
       "en": "The children play in the park.",
       "fa": "بچه‌ها در پارک بازی می‌کنند."
     },
+    "perfektExample": {
+      "de": "Die Kinder haben den ganzen Nachmittag im Garten gespielt.",
+      "en": "The children played in the garden all afternoon.",
+      "fa": "بچه‌ها تمام بعدازظهر در باغچه بازی کردند."
+    },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt: ge- + stem + -t.",
       "fa": "فعل باقاعده: ریشه + پایان. ماضی نقلی: ge- + ریشه + -t.",
@@ -1577,6 +1647,11 @@
       "en": "I buy a loaf of bread.",
       "fa": "من یک نان می‌خرم."
     },
+    "perfektExample": {
+      "de": "Ich habe im Angebot neue Schuhe gekauft.",
+      "en": "I bought new shoes on sale.",
+      "fa": "کفش نو حراجی خریدم."
+    },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt: ge- + stem + -t.",
       "fa": "فعل باقاعده: ریشه + پایان. ماضی نقلی: ge- + ریشه + -t.",
@@ -1654,6 +1729,11 @@
       "blank": "trinke",
       "en": "I drink tea.",
       "fa": "من چای می‌نوشم."
+    },
+    "perfektExample": {
+      "de": "Du hast zu wenig Wasser getrunken.",
+      "en": "You drank too little water.",
+      "fa": "خیلی کم آب خوردی."
     },
     "note": {
       "en": "Regular endings in the present, but an irregular Partizip II. Perfekt with haben: hat getrunken.",
@@ -1751,6 +1831,11 @@
       "en": "He reads a book.",
       "fa": "او یک کتاب می‌خواند."
     },
+    "perfektExample": {
+      "de": "Hast du die E-Mail vom Vermieter gelesen?",
+      "en": "Did you read the landlord's email?",
+      "fa": "ایمیل صاحبخانه را خواندی؟"
+    },
     "note": {
       "en": "The du and er/sie/es forms change the vowel (e→ie). Perfekt with haben: hat gelesen.",
       "fa": "صورت‌های du و er/sie/es حرف صدادار را تغییر می‌دهند (e→ie). ماضی نقلی با haben: hat gelesen.",
@@ -1835,6 +1920,11 @@
       "blank": "schreibe",
       "en": "I am writing an email.",
       "fa": "من یک ایمیل می‌نویسم."
+    },
+    "perfektExample": {
+      "de": "Ich habe dem Lehrer eine Nachricht geschrieben.",
+      "en": "I wrote the teacher a message.",
+      "fa": "به معلم پیام دادم."
     },
     "note": {
       "en": "Regular endings in the present, but an irregular Partizip II. Perfekt with haben: hat geschrieben.",
@@ -1927,6 +2017,11 @@
       "en": "I see the bus.",
       "fa": "من اتوبوس را می‌بینم."
     },
+    "perfektExample": {
+      "de": "Habt ihr den neuen Film schon gesehen?",
+      "en": "Have you seen the new film yet?",
+      "fa": "فیلم جدید را دیده‌اید؟"
+    },
     "note": {
       "en": "The du and er/sie/es forms change the vowel (e→ie). Perfekt with haben: hat gesehen.",
       "fa": "صورت‌های du و er/sie/es حرف صدادار را تغییر می‌دهند (e→ie). ماضی نقلی با haben: hat gesehen.",
@@ -2017,6 +2112,11 @@
       "blank": "nehme",
       "en": "I take the bus.",
       "fa": "من با اتوبوس می‌روم."
+    },
+    "perfektExample": {
+      "de": "Ich habe heute den Bus um acht genommen.",
+      "en": "Today I took the eight o'clock bus.",
+      "fa": "امروز اتوبوس ساعت هشت را گرفتم."
     },
     "note": {
       "en": "The du and er/sie/es forms change the vowel (e→i). Perfekt with haben: hat genommen.",
@@ -2116,6 +2216,11 @@
       "en": "He gives me the book.",
       "fa": "او کتاب را به من می‌دهد."
     },
+    "perfektExample": {
+      "de": "Die Ärztin hat mir ein Rezept gegeben.",
+      "en": "The doctor gave me a prescription.",
+      "fa": "دکتر به من نسخه داد."
+    },
     "note": {
       "en": "The du and er/sie/es forms change the vowel (e→i). Perfekt with haben: hat gegeben.",
       "fa": "صورت‌های du و er/sie/es حرف صدادار را تغییر می‌دهند (e→i). ماضی نقلی با haben: hat gegeben.",
@@ -2208,6 +2313,11 @@
       "blank": "weiß",
       "en": "I do not know that.",
       "fa": "من این را نمی‌دانم."
+    },
+    "perfektExample": {
+      "de": "Das habe ich nicht gewusst!",
+      "en": "I didn't know that!",
+      "fa": "این را نمی‌دانستم!"
     },
     "note": {
       "en": "Irregular in the singular: ich weiß, du weißt, er/sie/es weiß. Perfekt with haben: hat gewusst.",
@@ -2598,6 +2708,11 @@
       "en": "What are you saying?",
       "fa": "تو چه می‌گویی؟"
     },
+    "perfektExample": {
+      "de": "Was hat der Arzt gesagt?",
+      "en": "What did the doctor say?",
+      "fa": "دکتر چه گفت؟"
+    },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt: ge- + stem + -t.",
       "fa": "فعل باقاعده: ریشه + پایان. ماضی نقلی: ge- + ریشه + -t.",
@@ -2690,6 +2805,11 @@
       "en": "I ask the teacher.",
       "fa": "من از معلم می‌پرسم."
     },
+    "perfektExample": {
+      "de": "Ich habe die Nachbarin nach dem Weg gefragt.",
+      "en": "I asked the neighbour the way.",
+      "fa": "راه را از خانم همسایه پرسیدم."
+    },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt: ge- + stem + -t.",
       "fa": "فعل باقاعده: ریشه + پایان. ماضی نقلی: ge- + ریشه + -t.",
@@ -2780,6 +2900,11 @@
       "en": "She answers quickly.",
       "fa": "او سریع پاسخ می‌دهد."
     },
+    "perfektExample": {
+      "de": "Er hat noch nicht auf meine E-Mail geantwortet.",
+      "en": "He hasn't answered my email yet.",
+      "fa": "هنوز به ایمیلم جواب نداده."
+    },
     "note": {
       "en": "Stems ending in -t add an extra -e- before -st and -t: du antwortest, er/sie/es antwortet, ihr antwortet. Perfekt: hat geantwortet.",
       "fa": "ریشه‌هایی که به -t ختم می‌شوند قبل از -st و -t یک -e- اضافه می‌گیرند: du antwortest, er/sie/es antwortet, ihr antwortet. ماضی نقلی: hat geantwortet.",
@@ -2866,6 +2991,11 @@
       "blank": "höre",
       "en": "I am listening to music.",
       "fa": "من موسیقی گوش می‌دهم."
+    },
+    "perfektExample": {
+      "de": "Hast du die Durchsage gehört?",
+      "en": "Did you hear the announcement?",
+      "fa": "اعلان را شنیدی؟"
     },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt: ge- + stem + -t.",
@@ -2957,6 +3087,11 @@
       "en": "I need help.",
       "fa": "من به کمک نیاز دارم."
     },
+    "perfektExample": {
+      "de": "Für die Anmeldung habe ich meinen Pass gebraucht.",
+      "en": "I needed my passport for the registration.",
+      "fa": "برای ثبت‌نام پاسپورتم را لازم داشتم."
+    },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt: ge- + stem + -t.",
       "fa": "فعل باقاعده: ریشه + پایان. ماضی نقلی: ge- + ریشه + -t.",
@@ -3046,6 +3181,11 @@
       "blank": "kostet",
       "en": "The bread costs two euros.",
       "fa": "نان دو یورو قیمت دارد."
+    },
+    "perfektExample": {
+      "de": "Die Reparatur hat zweihundert Euro gekostet.",
+      "en": "The repair cost two hundred euros.",
+      "fa": "تعمیر دویست یورو خرج برداشت."
     },
     "note": {
       "en": "The stem ends in -st, so du takes -est: du kostest. Regular verb; Perfekt: hat gekostet.",
@@ -3138,6 +3278,11 @@
       "en": "The child is sleeping.",
       "fa": "بچه خواب است."
     },
+    "perfektExample": {
+      "de": "Ich habe letzte Nacht schlecht geschlafen.",
+      "en": "I slept badly last night.",
+      "fa": "دیشب بد خوابیدم."
+    },
     "note": {
       "en": "The du and er/sie/es forms change the vowel (a→ä). Perfekt with haben: hat geschlafen.",
       "fa": "صورت‌های du و er/sie/es حرف صدادار را تغییر می‌دهند (a→ä). ماضی نقلی با haben: hat geschlafen.",
@@ -3228,6 +3373,11 @@
       "blank": "läuft",
       "en": "He runs fast.",
       "fa": "او سریع می‌دود."
+    },
+    "perfektExample": {
+      "de": "Wir sind zum Bahnhof gelaufen, weil kein Bus kam.",
+      "en": "We walked to the station because no bus came.",
+      "fa": "تا ایستگاه پیاده رفتیم، چون اتوبوسی نیامد."
     },
     "note": {
       "en": "The du and er/sie/es forms change the vowel (au→äu). Perfekt with sein: ist gelaufen.",
@@ -3325,6 +3475,11 @@
       "en": "She helps me.",
       "fa": "او به من کمک می‌کند."
     },
+    "perfektExample": {
+      "de": "Mein Nachbar hat mir beim Umzug geholfen.",
+      "en": "My neighbour helped me with the move.",
+      "fa": "همسایه‌ام در اسباب‌کشی کمکم کرد."
+    },
     "note": {
       "en": "The du and er/sie/es forms change the vowel (e→i). helfen takes the dative: Sie hilft mir. Perfekt: hat geholfen.",
       "fa": "صورت‌های du و er/sie/es حرف صدادار را تغییر می‌دهند (e→i). helfen با حالت داتیو می‌آید: Sie hilft mir. ماضی نقلی: hat geholfen.",
@@ -3420,6 +3575,11 @@
       "en": "I am cooking soup.",
       "fa": "من سوپ می‌پزم."
     },
+    "perfektExample": {
+      "de": "Heute habe ich Reis mit Gemüse gekocht.",
+      "en": "Today I cooked rice with vegetables.",
+      "fa": "امروز برنج با سبزیجات پختم."
+    },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt: ge- + stem + -t.",
       "fa": "فعل باقاعده: ریشه + پایان. ماضی نقلی: ge- + ریشه + -t.",
@@ -3511,6 +3671,11 @@
       "blank": "rufe",
       "en": "I call my mother.",
       "fa": "من به مادرم زنگ می‌زنم."
+    },
+    "perfektExample": {
+      "de": "Hast du schon beim Arzt angerufen?",
+      "en": "Have you called the doctor's yet?",
+      "fa": "به مطب دکتر زنگ زده‌ای؟"
     },
     "note": {
       "en": "Separable verb: the prefix an goes to the end of the sentence (rufe ... an). Perfekt with haben: hat angerufen.",
@@ -3613,6 +3778,11 @@
       "en": "We shop at the supermarket.",
       "fa": "ما از سوپرمارکت خرید می‌کنیم."
     },
+    "perfektExample": {
+      "de": "Ich habe nach der Arbeit schnell eingekauft.",
+      "en": "I quickly did the shopping after work.",
+      "fa": "بعد از کار سریع خرید کردم."
+    },
     "note": {
       "en": "Separable verb: the prefix ein goes to the end of the sentence (kaufe ... ein). Perfekt with haben: hat eingekauft.",
       "fa": "فعل جداشدنی: پیشوند ein به آخر جمله می‌رود (kaufe ... ein). ماضی نقلی با haben: hat eingekauft.",
@@ -3708,6 +3878,11 @@
       "blank": "kommt",
       "en": "The train arrives at eight o'clock.",
       "fa": "قطار ساعت هشت می‌رسد."
+    },
+    "perfektExample": {
+      "de": "Seid ihr gut in Berlin angekommen?",
+      "en": "Did you arrive in Berlin safely?",
+      "fa": "به سلامت به برلین رسیدید؟"
     },
     "note": {
       "en": "Separable verb: the prefix an goes to the end of the sentence (komme ... an). Perfekt with sein: ist angekommen.",
@@ -3809,6 +3984,11 @@
       "en": "I invite my friends for a meal.",
       "fa": "من دوستانم را به غذا دعوت می‌کنم."
     },
+    "perfektExample": {
+      "de": "Meine Kollegin hat mich zum Geburtstag eingeladen.",
+      "en": "My colleague invited me to her birthday.",
+      "fa": "همکارم مرا به تولدش دعوت کرد."
+    },
     "note": {
       "en": "The du and er/sie/es forms take an umlaut (a→ä): du lädst ... ein, er lädt ... ein. Separable verb: the prefix ein goes to the end of the sentence (lade ... ein). Perfekt with haben: hat eingeladen.",
       "fa": "صورت‌های du و er/sie/es اوملاوت (¨) می‌گیرند (a→ä): du lädst ... ein, er lädt ... ein. فعل جداشدنی: پیشوند ein به آخر جمله می‌رود (lade ... ein). ماضی نقلی با haben: hat eingeladen.",
@@ -3909,6 +4089,11 @@
       "blank": "Kommst",
       "en": "Are you coming along to the cinema?",
       "fa": "با ما به سینما می‌آیی؟"
+    },
+    "perfektExample": {
+      "de": "Leider ist mein Freund nicht mitgekommen.",
+      "en": "Unfortunately my friend didn't come along.",
+      "fa": "متأسفانه دوستم همراهم نیامد."
     },
     "note": {
       "en": "Separable verb: the prefix mit goes to the end of the sentence (komme ... mit). Perfekt with sein: ist mitgekommen.",
@@ -4012,6 +4197,11 @@
       "en": "The German course starts at nine o'clock.",
       "fa": "کلاس آلمانی ساعت نه شروع می‌شود."
     },
+    "perfektExample": {
+      "de": "Der Kurs hat schon angefangen.",
+      "en": "The course has already started.",
+      "fa": "کلاس شروع شده."
+    },
     "note": {
       "en": "The du and er/sie/es forms take an umlaut (a→ä): du fängst ... an, er fängt ... an. Separable verb: the prefix an goes to the end of the sentence (fange ... an). Perfekt with haben: hat angefangen.",
       "fa": "صورت‌های du و er/sie/es اوملاوت (¨) می‌گیرند (a→ä): du fängst ... an, er fängt ... an. فعل جداشدنی: پیشوند an به آخر جمله می‌رود (fange ... an). ماضی نقلی با haben: hat angefangen.",
@@ -4113,6 +4303,11 @@
       "en": "I open the window.",
       "fa": "من پنجره را باز می‌کنم."
     },
+    "perfektExample": {
+      "de": "Wer hat das Fenster aufgemacht?",
+      "en": "Who opened the window?",
+      "fa": "کی پنجره را باز کرد؟"
+    },
     "note": {
       "en": "Separable verb: the prefix auf goes to the end of the sentence (mache ... auf). Perfekt with haben: hat aufgemacht.",
       "fa": "فعل جداشدنی: پیشوند auf به آخر جمله می‌رود (mache ... auf). ماضی نقلی با haben: hat aufgemacht.",
@@ -4207,6 +4402,11 @@
       "en": "Will you close the door, please?",
       "fa": "لطفاً در را می‌بندی؟"
     },
+    "perfektExample": {
+      "de": "Hast du die Haustür zugemacht?",
+      "en": "Did you close the front door?",
+      "fa": "در خانه را بستی؟"
+    },
     "note": {
       "en": "Separable verb: the prefix zu goes to the end of the sentence (mache ... zu). Perfekt with haben: hat zugemacht.",
       "fa": "فعل جداشدنی: پیشوند zu به آخر جمله می‌رود (mache ... zu). ماضی نقلی با haben: hat zugemacht.",
@@ -4299,6 +4499,11 @@
       "blank": "sieht",
       "en": "In the evenings my father watches TV.",
       "fa": "پدرم شب‌ها تلویزیون تماشا می‌کند."
+    },
+    "perfektExample": {
+      "de": "Gestern Abend haben wir lange ferngesehen.",
+      "en": "Last night we watched TV for a long time.",
+      "fa": "دیشب مدت زیادی تلویزیون دیدیم."
     },
     "note": {
       "en": "The du and er/sie/es forms change the vowel (e→ie): du siehst ... fern, er sieht ... fern. Separable verb: the prefix fern goes to the end of the sentence (sehe ... fern). Perfekt with haben: hat ferngesehen.",
@@ -4393,6 +4598,11 @@
       "blank": "hole",
       "en": "I'll pick you up at the station.",
       "fa": "من در ایستگاه قطار دنبالت می‌آیم."
+    },
+    "perfektExample": {
+      "de": "Ich habe das Paket bei der Post abgeholt.",
+      "en": "I picked up the parcel at the post office.",
+      "fa": "بسته را از اداره‌ی پست تحویل گرفتم."
     },
     "note": {
       "en": "Separable verb: the prefix ab goes to the end of the sentence (hole ... ab). Perfekt with haben: hat abgeholt.",
@@ -4493,6 +4703,11 @@
       "en": "We get off at the next stop.",
       "fa": "ما در ایستگاه بعدی پیاده می‌شویم."
     },
+    "perfektExample": {
+      "de": "Wir sind an der falschen Haltestelle ausgestiegen.",
+      "en": "We got off at the wrong stop.",
+      "fa": "در ایستگاه اشتباه پیاده شدیم."
+    },
     "note": {
       "en": "Separable verb: the prefix aus goes to the end of the sentence (steige ... aus). Perfekt with sein: ist ausgestiegen.",
       "fa": "فعل جداشدنی: پیشوند aus به آخر جمله می‌رود (steige ... aus). ماضی نقلی با sein: ist ausgestiegen.",
@@ -4589,6 +4804,11 @@
       "en": "He gets on the bus.",
       "fa": "او سوار اتوبوس می‌شود."
     },
+    "perfektExample": {
+      "de": "Bist du in den richtigen Zug eingestiegen?",
+      "en": "Did you get on the right train?",
+      "fa": "سوار قطار درست شدی؟"
+    },
     "note": {
       "en": "Separable verb: the prefix ein goes to the end of the sentence (steige ... ein). Perfekt with sein: ist eingestiegen.",
       "fa": "فعل جداشدنی: پیشوند ein به آخر جمله می‌رود (steige ... ein). ماضی نقلی با sein: ist eingestiegen.",
@@ -4677,6 +4897,11 @@
       "blank": "steigen",
       "en": "We change trains in Frankfurt.",
       "fa": "ما در فرانکفورت قطار عوض می‌کنیم."
+    },
+    "perfektExample": {
+      "de": "In Frankfurt sind wir in den ICE umgestiegen.",
+      "en": "In Frankfurt we changed to the ICE.",
+      "fa": "در فرانکفورت قطارمان را عوض کردیم و سوار ICE شدیم."
     },
     "note": {
       "en": "Separable verb: the prefix um goes to the end of the sentence (steige ... um). Perfekt with sein: ist umgestiegen.",
@@ -4774,6 +4999,11 @@
       "en": "I'm bringing a cake.",
       "fa": "من یک کیک با خودم می‌آورم."
     },
+    "perfektExample": {
+      "de": "Ich habe Kuchen für alle mitgebracht.",
+      "en": "I brought cake for everyone.",
+      "fa": "برای همه کیک آوردم."
+    },
     "note": {
       "en": "Separable verb: the prefix mit goes to the end of the sentence (bringe ... mit). Perfekt with haben: hat mitgebracht.",
       "fa": "فعل جداشدنی: پیشوند mit به آخر جمله می‌رود (bringe ... mit). ماضی نقلی با haben: hat mitgebracht.",
@@ -4856,6 +5086,11 @@
       "blank": "freue",
       "en": "I'm looking forward to the weekend.",
       "fa": "من بی‌صبرانه منتظر آخر هفته هستم."
+    },
+    "perfektExample": {
+      "de": "Ich habe mich sehr über deine Karte gefreut.",
+      "en": "I was very happy about your card.",
+      "fa": "از کارتت خیلی خوشحال شدم."
     },
     "note": {
       "en": "Reflexive verb: it needs a reflexive pronoun (mich, dich, sich, uns, euch, sich). sich freuen auf = look forward to (something to come); sich freuen über = be happy about (something that happened). Perfekt with haben: hat sich gefreut.",
@@ -4954,6 +5189,11 @@
       "en": "She is interested in music.",
       "fa": "او به موسیقی علاقه دارد."
     },
+    "perfektExample": {
+      "de": "Mein Sohn hat sich schon immer für Autos interessiert.",
+      "en": "My son has always been interested in cars.",
+      "fa": "پسرم همیشه به ماشین علاقه داشته."
+    },
     "note": {
       "en": "Reflexive verb: it needs a reflexive pronoun (mich, dich, sich, uns, euch, sich), usually with für: sich interessieren für. Verbs ending in -ieren take no ge- in the Partizip II: hat sich interessiert.",
       "fa": "فعل انعکاسی: به ضمیر انعکاسی نیاز دارد (mich, dich, sich, uns, euch, sich) و معمولاً با für می‌آید: sich interessieren für. فعل‌هایی که به ‎-ieren ختم می‌شوند در اسم مفعول (Partizip II) پیشوند ge- نمی‌گیرند: hat sich interessiert.",
@@ -5040,6 +5280,11 @@
       "blank": "setze",
       "en": "I sit down on the sofa.",
       "fa": "من روی مبل می‌نشینم."
+    },
+    "perfektExample": {
+      "de": "Er hat sich neben mich gesetzt.",
+      "en": "He sat down next to me.",
+      "fa": "کنار من نشست."
     },
     "note": {
       "en": "Reflexive verb: it needs a reflexive pronoun (mich, dich, sich, uns, euch, sich). It describes the movement of sitting down, often with auf or an: sich auf das Sofa setzen. The stem ends in -tz, so du setzt (not setzst). Perfekt with haben: hat sich gesetzt.",
@@ -5133,6 +5378,11 @@
       "en": "We hurry, because the bus is coming soon.",
       "fa": "ما عجله می‌کنیم، چون اتوبوس الان می‌آید."
     },
+    "perfektExample": {
+      "de": "Wir haben uns beeilt, aber der Zug war weg.",
+      "en": "We hurried, but the train had gone.",
+      "fa": "عجله کردیم، ولی قطار رفته بود."
+    },
     "note": {
       "en": "Reflexive verb: it needs a reflexive pronoun (mich, dich, sich, uns, euch, sich). Beeil dich! = Hurry up! Verbs with the prefix be- take no ge- in the Partizip II: hat sich beeilt.",
       "fa": "فعل انعکاسی: به ضمیر انعکاسی نیاز دارد (mich, dich, sich, uns, euch, sich). Beeil dich! = عجله کن! فعل‌هایی با پیشوند be- در اسم مفعول (Partizip II) پیشوند ge- نمی‌گیرند: hat sich beeilt.",
@@ -5225,6 +5475,11 @@
       "en": "Today I'm staying at home.",
       "fa": "امروز در خانه می‌مانم."
     },
+    "perfektExample": {
+      "de": "Wegen der Erkältung bin ich zu Hause geblieben.",
+      "en": "I stayed at home because of the cold.",
+      "fa": "به‌خاطر سرماخوردگی در خانه ماندم."
+    },
     "note": {
       "en": "Regular endings in the present, but an irregular Partizip II. Perfekt with sein: ist geblieben.",
       "fa": "در زمان حال پایان‌های باقاعده دارد اما اسم مفعول (Partizip II) بی‌قاعده است. ماضی نقلی با sein: ist geblieben.",
@@ -5314,6 +5569,11 @@
       "blank": "finde",
       "en": "I can't find my key.",
       "fa": "کلیدم را پیدا نمی‌کنم."
+    },
+    "perfektExample": {
+      "de": "Ich habe meinen Schlüssel endlich gefunden.",
+      "en": "I finally found my key.",
+      "fa": "بالاخره کلیدم را پیدا کردم."
     },
     "note": {
       "en": "Stems ending in -d add an extra -e- before -st and -t: du findest, er/sie/es findet, ihr findet. Irregular Partizip II. Perfekt with haben: hat gefunden.",
@@ -5407,6 +5667,11 @@
       "en": "On Sunday we visit my grandma.",
       "fa": "یکشنبه به دیدن مادربزرگم می‌رویم."
     },
+    "perfektExample": {
+      "de": "Am Sonntag haben wir meine Eltern besucht.",
+      "en": "On Sunday we visited my parents.",
+      "fa": "یکشنبه به دیدن پدر و مادرم رفتیم."
+    },
     "note": {
       "en": "Regular verb. Verbs with the prefix be- take no ge- in the Partizip II: hat besucht.",
       "fa": "فعل باقاعده. فعل‌هایی با پیشوند be- در اسم مفعول (Partizip II) پیشوند ge- نمی‌گیرند: hat besucht.",
@@ -5486,6 +5751,11 @@
       "blank": "bezahle",
       "en": "I pay by card.",
       "fa": "من با کارت پرداخت می‌کنم."
+    },
+    "perfektExample": {
+      "de": "Hast du die Stromrechnung schon bezahlt?",
+      "en": "Have you paid the electricity bill yet?",
+      "fa": "قبض برق را پرداخت کرده‌ای؟"
     },
     "note": {
       "en": "Regular verb. Verbs with the prefix be- take no ge- in the Partizip II: hat bezahlt.",
@@ -5577,6 +5847,11 @@
       "en": "Do you understand the question?",
       "fa": "سؤال را می‌فهمی؟"
     },
+    "perfektExample": {
+      "de": "Entschuldigung, ich habe das nicht verstanden.",
+      "en": "Sorry, I didn't understand that.",
+      "fa": "ببخشید، متوجه نشدم."
+    },
     "note": {
       "en": "Regular endings in the present, but an irregular Partizip II. Verbs with the prefix ver- take no ge-: hat verstanden.",
       "fa": "در زمان حال پایان‌های باقاعده دارد اما اسم مفعول (Partizip II) بی‌قاعده است. فعل‌هایی با پیشوند ver- پیشوند ge- نمی‌گیرند: hat verstanden.",
@@ -5661,6 +5936,11 @@
       "blank": "warte",
       "en": "I'm waiting for the bus.",
       "fa": "من منتظر اتوبوس هستم."
+    },
+    "perfektExample": {
+      "de": "Ich habe eine Stunde beim Arzt gewartet.",
+      "en": "I waited an hour at the doctor's.",
+      "fa": "یک ساعت در مطب دکتر منتظر ماندم."
     },
     "note": {
       "en": "Stems ending in -t add an extra -e- before -st and -t: du wartest, er/sie/es wartet, ihr wartet. Usually with auf: warten auf. Perfekt: hat gewartet.",
@@ -5752,6 +6032,11 @@
       "blank": "trifft",
       "en": "He meets his friends at the café.",
       "fa": "او دوستانش را در کافه می‌بیند."
+    },
+    "perfektExample": {
+      "de": "Ich habe heute zufällig meine alte Lehrerin getroffen.",
+      "en": "Today I bumped into my old teacher.",
+      "fa": "امروز اتفاقی معلم قدیمی‌ام را دیدم."
     },
     "note": {
       "en": "The du and er/sie/es forms change the vowel (e→i): du triffst, er trifft. Perfekt with haben: hat getroffen.",
@@ -5845,6 +6130,11 @@
       "blank": "vergisst",
       "en": "She often forgets her phone.",
       "fa": "او اغلب گوشی‌اش را جا می‌گذارد."
+    },
+    "perfektExample": {
+      "de": "Oh nein, ich habe mein Handy im Büro vergessen!",
+      "en": "Oh no, I forgot my phone at the office!",
+      "fa": "وای نه، گوشی‌ام را در دفتر جا گذاشتم!"
     },
     "note": {
       "en": "The du and er/sie/es forms change the vowel (e→i): du vergisst, er vergisst. Verbs with the prefix ver- take no ge-, so the Partizip II looks like the infinitive: hat vergessen.",
@@ -5941,6 +6231,11 @@
       "en": "The train leaves at eight o'clock.",
       "fa": "قطار ساعت هشت حرکت می‌کند."
     },
+    "perfektExample": {
+      "de": "Der Zug ist pünktlich abgefahren.",
+      "en": "The train left on time.",
+      "fa": "قطار سر وقت حرکت کرد."
+    },
     "note": {
       "en": "The du and er/sie/es forms take an umlaut (a→ä): du fährst ... ab, er fährt ... ab. Separable verb: the prefix ab goes to the end of the sentence (fahre ... ab). Perfekt with sein: ist abgefahren.",
       "fa": "صورت‌های du و er/sie/es اوملاوت (¨) می‌گیرند (a→ä): du fährst ... ab, er fährt ... ab. فعل جداشدنی: پیشوند ab به آخر جمله می‌رود (fahre ... ab). ماضی نقلی با sein: ist abgefahren.",
@@ -6035,6 +6330,11 @@
       "en": "I turn on the light.",
       "fa": "من چراغ را روشن می‌کنم."
     },
+    "perfektExample": {
+      "de": "Wer hat das Licht im Flur angemacht?",
+      "en": "Who switched on the light in the hall?",
+      "fa": "کی چراغ راهرو را روشن کرد؟"
+    },
     "note": {
       "en": "Separable verb: the prefix an goes to the end of the sentence (mache ... an). Perfekt with haben: hat angemacht.",
       "fa": "فعل جداشدنی: پیشوند an به آخر جمله می‌رود (mache ... an). ماضی نقلی با haben: hat angemacht.",
@@ -6121,6 +6421,11 @@
       "blank": "macht",
       "en": "He turns off the TV.",
       "fa": "او تلویزیون را خاموش می‌کند."
+    },
+    "perfektExample": {
+      "de": "Hast du den Herd ausgemacht?",
+      "en": "Did you turn off the stove?",
+      "fa": "اجاق را خاموش کردی؟"
     },
     "note": {
       "en": "Separable verb: the prefix aus goes to the end of the sentence (mache ... aus). Perfekt with haben: hat ausgemacht.",
@@ -6213,6 +6518,11 @@
       "blank": "meldet",
       "en": "She registers her son at the school.",
       "fa": "او پسرش را در مدرسه ثبت‌نام می‌کند."
+    },
+    "perfektExample": {
+      "de": "Ich habe mich beim Bürgeramt angemeldet.",
+      "en": "I registered at the citizens' office.",
+      "fa": "در Bürgeramt ثبت‌نام کردم."
     },
     "note": {
       "en": "Separable verb: the prefix an goes to the end of the sentence (melde ... an). Stems ending in -t or -d add an extra -e- before -st and -t: du meldest, er/sie/es meldet, ihr meldet. Perfekt with haben: hat angemeldet.",
@@ -6316,6 +6626,11 @@
       "en": "We watch the film together.",
       "fa": "ما فیلم را با هم تماشا می‌کنیم."
     },
+    "perfektExample": {
+      "de": "Wir haben uns gestern drei Wohnungen angesehen.",
+      "en": "Yesterday we looked at three flats.",
+      "fa": "دیروز سه آپارتمان را دیدیم."
+    },
     "note": {
       "en": "The du and er/sie/es forms change the vowel (e→ie): du siehst ... an, er sieht ... an. Separable verb: the prefix an goes to the end of the sentence (sehe ... an). Perfekt with haben: hat angesehen.",
       "fa": "صورت‌های du و er/sie/es حرف صدادار را تغییر می‌دهند (e→ie): du siehst ... an, er sieht ... an. فعل جداشدنی: پیشوند an به آخر جمله می‌رود (sehe ... an). ماضی نقلی با haben: hat angesehen.",
@@ -6410,6 +6725,11 @@
       "en": "I put on a warm jacket.",
       "fa": "من یک کاپشن گرم می‌پوشم."
     },
+    "perfektExample": {
+      "de": "Die Kinder haben ihre Jacken angezogen.",
+      "en": "The children put on their jackets.",
+      "fa": "بچه‌ها کاپشن‌هایشان را پوشیدند."
+    },
     "note": {
       "en": "Separable verb: the prefix an goes to the end of the sentence (ziehe ... an). With a reflexive pronoun it means to get dressed: Ich ziehe mich an. Perfekt with haben: hat angezogen.",
       "fa": "فعل جداشدنی: پیشوند an به آخر جمله می‌رود (ziehe ... an). با ضمیر انعکاسی یعنی لباس پوشیدن: Ich ziehe mich an. ماضی نقلی با haben: hat angezogen.",
@@ -6498,6 +6818,11 @@
       "blank": "zieht",
       "en": "He takes off his shoes.",
       "fa": "او کفش‌هایش را درمی‌آورد."
+    },
+    "perfektExample": {
+      "de": "Ich habe die nassen Schuhe ausgezogen.",
+      "en": "I took off the wet shoes.",
+      "fa": "کفش‌های خیس را درآوردم."
     },
     "note": {
       "en": "Separable verb: the prefix aus goes to the end of the sentence (ziehe ... aus). Perfekt with haben: hat ausgezogen. In the meaning to move out (of a flat) it takes sein: ist ausgezogen.",
@@ -6593,6 +6918,11 @@
       "en": "I fill in the form.",
       "fa": "من فرم را پر می‌کنم."
     },
+    "perfektExample": {
+      "de": "Haben Sie das Formular schon ausgefüllt?",
+      "en": "Have you filled in the form yet?",
+      "fa": "فرم را پر کرده‌اید؟"
+    },
     "note": {
       "en": "Separable verb: the prefix aus goes to the end of the sentence (fülle ... aus). Perfekt with haben: hat ausgefüllt.",
       "fa": "فعل جداشدنی: پیشوند aus به آخر جمله می‌رود (fülle ... aus). ماضی نقلی با haben: hat ausgefüllt.",
@@ -6682,6 +7012,11 @@
       "blank": "siehst",
       "en": "You look tired today.",
       "fa": "امروز خسته به نظر می‌رسی."
+    },
+    "perfektExample": {
+      "de": "Du hast gestern sehr müde ausgesehen.",
+      "en": "You looked very tired yesterday.",
+      "fa": "دیروز خیلی خسته به نظر می‌رسیدی."
     },
     "note": {
       "en": "The du and er/sie/es forms change the vowel (e→ie): du siehst ... aus, er sieht ... aus. Separable verb: the prefix aus goes to the end of the sentence (sehe ... aus). Perfekt with haben: hat ausgesehen.",
@@ -6784,6 +7119,11 @@
       "en": "On Saturday we go out.",
       "fa": "شنبه بیرون می‌رویم."
     },
+    "perfektExample": {
+      "de": "Am Freitag sind wir mit Freunden ausgegangen.",
+      "en": "On Friday we went out with friends.",
+      "fa": "جمعه با دوستان بیرون رفتیم."
+    },
     "note": {
       "en": "Separable verb: the prefix aus goes to the end of the sentence (gehe ... aus). Perfekt with sein: ist ausgegangen.",
       "fa": "فعل جداشدنی: پیشوند aus به آخر جمله می‌رود (gehe ... aus). ماضی نقلی با sein: ist ausgegangen.",
@@ -6872,6 +7212,11 @@
       "blank": "räume",
       "en": "I tidy up my room.",
       "fa": "من اتاقم را مرتب می‌کنم."
+    },
+    "perfektExample": {
+      "de": "Hast du dein Zimmer aufgeräumt?",
+      "en": "Have you tidied your room?",
+      "fa": "اتاقت را مرتب کردی؟"
     },
     "note": {
       "en": "Separable verb: the prefix auf goes to the end of the sentence (räume ... auf). Perfekt with haben: hat aufgeräumt.",
@@ -6962,6 +7307,11 @@
       "en": "I wake up at six o'clock.",
       "fa": "من ساعت شش بیدار می‌شوم."
     },
+    "perfektExample": {
+      "de": "Ich bin heute Nacht dreimal aufgewacht.",
+      "en": "I woke up three times last night.",
+      "fa": "دیشب سه بار از خواب بیدار شدم."
+    },
     "note": {
       "en": "Separable verb: the prefix auf goes to the end of the sentence (wache ... auf). Perfekt with sein: ist aufgewacht.",
       "fa": "فعل جداشدنی: پیشوند auf به آخر جمله می‌رود (wache ... auf). ماضی نقلی با sein: ist aufgewacht.",
@@ -7051,6 +7401,11 @@
       "blank": "schläft",
       "en": "The baby falls asleep quickly.",
       "fa": "بچه زود خوابش می‌برد."
+    },
+    "perfektExample": {
+      "de": "Das Baby ist endlich eingeschlafen.",
+      "en": "The baby has finally fallen asleep.",
+      "fa": "بچه بالاخره خوابش برد."
     },
     "note": {
       "en": "The du and er/sie/es forms take an umlaut (a→ä): du schläfst ... ein, er schläft ... ein. Separable verb: the prefix ein goes to the end of the sentence (schlafe ... ein). Perfekt with sein: ist eingeschlafen.",
@@ -7145,6 +7500,11 @@
       "blank": "lerne",
       "en": "In the course I meet new people.",
       "fa": "در کلاس با آدم‌های تازه آشنا می‌شوم."
+    },
+    "perfektExample": {
+      "de": "Wir haben uns im Deutschkurs kennengelernt.",
+      "en": "We met in the German course.",
+      "fa": "ما در کلاس آلمانی با هم آشنا شدیم."
     },
     "note": {
       "en": "Separable verb: the prefix kennen goes to the end of the sentence (lerne ... kennen). Perfekt with haben: hat kennengelernt.",
@@ -7243,6 +7603,11 @@
       "en": "I take an umbrella with me.",
       "fa": "من یک چتر با خودم می‌برم."
     },
+    "perfektExample": {
+      "de": "Ich habe zum Glück einen Regenschirm mitgenommen.",
+      "en": "Luckily I took an umbrella with me.",
+      "fa": "خوشبختانه چتر با خودم برده بودم."
+    },
     "note": {
       "en": "The du and er/sie/es forms change the vowel (e→i): du nimmst ... mit, er nimmt ... mit. Separable verb: the prefix mit goes to the end of the sentence (nehme ... mit). Perfekt with haben: hat mitgenommen.",
       "fa": "صورت‌های du و er/sie/es حرف صدادار را تغییر می‌دهند (e→i): du nimmst ... mit, er nimmt ... mit. فعل جداشدنی: پیشوند mit به آخر جمله می‌رود (nehme ... mit). ماضی نقلی با haben: hat mitgenommen.",
@@ -7336,6 +7701,11 @@
       "blank": "hören",
       "en": "The children listen to the teacher.",
       "fa": "بچه‌ها به حرف معلم گوش می‌دهند."
+    },
+    "perfektExample": {
+      "de": "Du hast mir nicht zugehört!",
+      "en": "You didn't listen to me!",
+      "fa": "به حرفم گوش ندادی!"
     },
     "note": {
       "en": "Separable verb: the prefix zu goes to the end of the sentence (höre ... zu). The person you listen to is in the dative: Ich höre dir zu. Perfekt with haben: hat zugehört.",
@@ -7432,6 +7802,11 @@
       "blank": "kommst",
       "en": "When are you coming back home?",
       "fa": "کی به خانه برمی‌گردی؟"
+    },
+    "perfektExample": {
+      "de": "Wann bist du aus dem Urlaub zurückgekommen?",
+      "en": "When did you come back from holiday?",
+      "fa": "کی از تعطیلات برگشتی؟"
     },
     "note": {
       "en": "Separable verb: the prefix zurück goes to the end of the sentence (komme ... zurück). Perfekt with sein: ist zurückgekommen.",
@@ -7534,6 +7909,11 @@
       "en": "We are moving to Cologne next month.",
       "fa": "ما ماه بعد به کلن اسباب‌کشی می‌کنیم."
     },
+    "perfektExample": {
+      "de": "Wir sind im Mai nach Leipzig umgezogen.",
+      "en": "We moved to Leipzig in May.",
+      "fa": "اردیبهشت به لایپزیگ اسباب‌کشی کردیم."
+    },
     "note": {
       "en": "Separable verb: the prefix um goes to the end of the sentence (ziehe ... um). Perfekt with sein: ist umgezogen. With a reflexive pronoun it means to change clothes, with haben: Ich ziehe mich um.",
       "fa": "فعل جداشدنی: پیشوند um به آخر جمله می‌رود (ziehe ... um). ماضی نقلی با sein: ist umgezogen. با ضمیر انعکاسی یعنی لباس عوض کردن و با haben می‌آید: Ich ziehe mich um.",
@@ -7627,6 +8007,11 @@
       "de": "Sie hat sich im Kurs vorgestellt.",
       "en": "She introduced herself in the course.",
       "fa": "او خودش را در کلاس معرفی کرد."
+    },
+    "perfektExample": {
+      "de": "Ich habe mich beim neuen Team vorgestellt.",
+      "en": "I introduced myself to the new team.",
+      "fa": "خودم را به تیم جدید معرفی کردم."
     },
     "note": {
       "en": "Reflexive verb: it needs a reflexive pronoun (mich, dich, sich, uns, euch, sich). It is also separable: the pronoun comes right after the verb and vor goes to the end (stelle mich ... vor). Perfekt with haben: hat sich vorgestellt.",
@@ -7724,6 +8109,11 @@
       "blank": "entschuldige",
       "en": "I apologize for being late.",
       "fa": "بابت تأخیر عذرخواهی می‌کنم."
+    },
+    "perfektExample": {
+      "de": "Er hat sich für den Fehler entschuldigt.",
+      "en": "He apologised for the mistake.",
+      "fa": "به‌خاطر اشتباه عذرخواهی کرد."
     },
     "note": {
       "en": "Reflexive verb: it needs a reflexive pronoun (mich, dich, sich, uns, euch, sich). sich entschuldigen für = apologize for something. Verbs with the prefix ent- take no ge-: hat sich entschuldigt.",
@@ -7826,6 +8216,11 @@
       "en": "I tick the right answer.",
       "fa": "من جواب درست را علامت می‌زنم."
     },
+    "perfektExample": {
+      "de": "Ich habe die falsche Antwort angekreuzt.",
+      "en": "I ticked the wrong answer.",
+      "fa": "جواب اشتباه را علامت زدم."
+    },
     "note": {
       "en": "Separable verb: the prefix an goes to the end of the sentence (kreuze ... an). The stem ends in -z, so du kreuzt (not kreuzst). Perfekt with haben: hat angekreuzt.",
       "fa": "فعل جداشدنی: پیشوند an به آخر جمله می‌رود (kreuze ... an). ریشه به ‎-z ختم می‌شود، پس du kreuzt (نه kreuzst). ماضی نقلی با haben: hat angekreuzt.",
@@ -7916,6 +8311,11 @@
       "en": "The child takes a bath every evening.",
       "fa": "بچه هر شب حمام می‌کند."
     },
+    "perfektExample": {
+      "de": "Ich habe die Kinder schon gebadet.",
+      "en": "I've already bathed the children.",
+      "fa": "بچه‌ها را حمام کرده‌ام."
+    },
     "note": {
       "en": "Stems ending in -t or -d add an extra -e- before -st and -t: du badest, er/sie/es badet, ihr badet. Perfekt with haben: hat gebadet.",
       "fa": "ریشه‌هایی که به -t یا -d ختم می‌شوند قبل از -st و -t یک -e- اضافه می‌گیرند: du badest, er/sie/es badet, ihr badet. ماضی نقلی با haben: hat gebadet.",
@@ -7996,6 +8396,11 @@
       "en": "I take a shower every morning.",
       "fa": "من هر صبح دوش می‌گیرم."
     },
+    "perfektExample": {
+      "de": "Nach dem Sport habe ich kalt geduscht.",
+      "en": "After sport I had a cold shower.",
+      "fa": "بعد از ورزش دوش آب سرد گرفتم."
+    },
     "note": {
       "en": "Regular verb: stem + ending. It is often used with sich too: Ich dusche mich. Perfekt with haben: hat geduscht.",
       "fa": "فعل باقاعده: ریشه + پایان. اغلب با sich هم به کار می‌رود: Ich dusche mich. ماضی نقلی با haben: hat geduscht.",
@@ -8074,6 +8479,11 @@
       "blank": "wäscht",
       "en": "He washes the car on Sunday.",
       "fa": "او یکشنبه ماشین را می‌شوید."
+    },
+    "perfektExample": {
+      "de": "Hast du meine weiße Bluse gewaschen?",
+      "en": "Did you wash my white blouse?",
+      "fa": "بلوز سفیدم را شستی؟"
     },
     "note": {
       "en": "The du and er/sie/es forms take an umlaut (a→ä): du wäschst, er wäscht. With a reflexive pronoun: Ich wasche mich (I wash myself). Perfekt with haben: hat gewaschen.",
@@ -8165,6 +8575,11 @@
       "en": "We are cleaning the kitchen today.",
       "fa": "ما امروز آشپزخانه را تمیز می‌کنیم."
     },
+    "perfektExample": {
+      "de": "Am Samstag haben wir die ganze Wohnung geputzt.",
+      "en": "On Saturday we cleaned the whole flat.",
+      "fa": "شنبه کل خانه را تمیز کردیم."
+    },
     "note": {
       "en": "The stem ends in -tz, so du putzt (not putzst). Also: sich die Zähne putzen = to brush your teeth. Perfekt with haben: hat geputzt.",
       "fa": "ریشه به ‎-tz ختم می‌شود، پس du putzt (نه putzst). همچنین: sich die Zähne putzen = مسواک زدن. ماضی نقلی با haben: hat geputzt.",
@@ -8255,6 +8670,11 @@
       "en": "We have breakfast at seven o'clock.",
       "fa": "ما ساعت هفت صبحانه می‌خوریم."
     },
+    "perfektExample": {
+      "de": "Ich habe heute nicht gefrühstückt.",
+      "en": "I didn't have breakfast today.",
+      "fa": "امروز صبحانه نخوردم."
+    },
     "note": {
       "en": "Not separable: früh stays with the verb (Ich frühstücke um sieben). ge- goes in front: hat gefrühstückt.",
       "fa": "جداشدنی نیست: früh همراه فعل می‌ماند (Ich frühstücke um sieben). ge- به اول فعل اضافه می‌شود: hat gefrühstückt.",
@@ -8337,6 +8757,11 @@
       "blank": "bekomme",
       "en": "I'm getting a parcel today.",
       "fa": "امروز یک بسته به دستم می‌رسد."
+    },
+    "perfektExample": {
+      "de": "Ich habe endlich einen Termin beim Zahnarzt bekommen.",
+      "en": "I finally got an appointment at the dentist.",
+      "fa": "بالاخره از دندان‌پزشک وقت گرفتم."
     },
     "note": {
       "en": "Careful: bekommen means to get, not to become (werden). Verbs with the prefix be- take no ge-, and unlike kommen it takes haben: hat bekommen.",
@@ -8435,6 +8860,11 @@
       "en": "I often use the computer.",
       "fa": "من زیاد از کامپیوتر استفاده می‌کنم."
     },
+    "perfektExample": {
+      "de": "Wer hat mein Handtuch benutzt?",
+      "en": "Who used my towel?",
+      "fa": "کی از حوله‌ی من استفاده کرد؟"
+    },
     "note": {
       "en": "The stem ends in -tz, so du benutzt (not benutzst). Verbs with the prefix be- take no ge-: hat benutzt.",
       "fa": "ریشه به ‎-tz ختم می‌شود، پس du benutzt (نه benutzst). فعل‌هایی با پیشوند be- پیشوند ge- نمی‌گیرند: hat benutzt.",
@@ -8514,6 +8944,11 @@
       "blank": "beginnt",
       "en": "The course starts at nine o'clock.",
       "fa": "کلاس ساعت نه شروع می‌شود."
+    },
+    "perfektExample": {
+      "de": "Die Sommerferien haben gestern begonnen.",
+      "en": "The summer holidays started yesterday.",
+      "fa": "تعطیلات تابستانی دیروز شروع شد."
     },
     "note": {
       "en": "Regular endings in the present, but an irregular Partizip II. Verbs with the prefix be- take no ge-: hat begonnen.",
@@ -8600,6 +9035,11 @@
       "en": "I order a pizza.",
       "fa": "من یک پیتزا سفارش می‌دهم."
     },
+    "perfektExample": {
+      "de": "Wir haben zwei Pizzen und einen Salat bestellt.",
+      "en": "We ordered two pizzas and a salad.",
+      "fa": "دو تا پیتزا و یک سالاد سفارش دادیم."
+    },
     "note": {
       "en": "Regular verb: stem + ending. Verbs with the prefix be- take no ge-: hat bestellt.",
       "fa": "فعل باقاعده: ریشه + پایان. فعل‌هایی با پیشوند be- پیشوند ge- نمی‌گیرند: hat bestellt.",
@@ -8682,6 +9122,11 @@
       "blank": "bitte",
       "en": "I'm asking you for help.",
       "fa": "از تو کمک می‌خواهم."
+    },
+    "perfektExample": {
+      "de": "Ich habe den Kollegen um Hilfe gebeten.",
+      "en": "I asked my colleague for help.",
+      "fa": "از همکارم کمک خواستم."
     },
     "note": {
       "en": "bitten um = to ask for something. Stems ending in -t add an extra -e-: du bittest, er/sie/es bittet. Irregular Partizip II: hat gebeten.",
@@ -8768,6 +9213,11 @@
       "en": "The waiter brings the coffee.",
       "fa": "گارسون قهوه را می‌آورد."
     },
+    "perfektExample": {
+      "de": "Der Postbote hat ein Paket gebracht.",
+      "en": "The postman brought a parcel.",
+      "fa": "پستچی یک بسته آورد."
+    },
     "note": {
       "en": "Regular endings in the present, but the Partizip II changes its stem: hat gebracht.",
       "fa": "در زمان حال پایان‌های باقاعده دارد اما ریشه‌ی اسم مفعول (Partizip II) عوض می‌شود: hat gebracht.",
@@ -8853,6 +9303,11 @@
       "en": "I spell my name.",
       "fa": "من اسمم را هجی می‌کنم."
     },
+    "perfektExample": {
+      "de": "Am Telefon habe ich meinen Namen buchstabiert.",
+      "en": "On the phone I spelled my name.",
+      "fa": "پشت تلفن اسمم را هجی کردم."
+    },
     "note": {
       "en": "Regular verb. Verbs ending in -ieren take no ge-: hat buchstabiert.",
       "fa": "فعل باقاعده. فعل‌هایی که به ‎-ieren ختم می‌شوند ge- نمی‌گیرند: hat buchstabiert.",
@@ -8930,6 +9385,11 @@
       "blank": "danke",
       "en": "Thank you for the present.",
       "fa": "بابت هدیه از تو ممنونم."
+    },
+    "perfektExample": {
+      "de": "Sie hat mir für die Blumen gedankt.",
+      "en": "She thanked me for the flowers.",
+      "fa": "به‌خاطر گل‌ها از من تشکر کرد."
     },
     "note": {
       "en": "The person you thank is in the dative (dir, Ihnen); the reason comes with für. Perfekt with haben: hat gedankt.",
@@ -9016,6 +9476,11 @@
       "en": "I often think of my family.",
       "fa": "من اغلب به خانواده‌ام فکر می‌کنم."
     },
+    "perfektExample": {
+      "de": "Ich habe den ganzen Tag an dich gedacht.",
+      "en": "I thought about you all day.",
+      "fa": "تمام روز به تو فکر کردم."
+    },
     "note": {
       "en": "denken an = to think of someone or something. Regular endings in the present, but the Partizip II changes its stem: hat gedacht.",
       "fa": "denken an = به کسی یا چیزی فکر کردن. در زمان حال پایان‌های باقاعده دارد اما ریشه‌ی اسم مفعول (Partizip II) عوض می‌شود: hat gedacht.",
@@ -9096,6 +9561,11 @@
       "en": "The teacher explains the grammar.",
       "fa": "معلم دستور زبان را توضیح می‌دهد."
     },
+    "perfektExample": {
+      "de": "Die Lehrerin hat die Aufgabe noch einmal erklärt.",
+      "en": "The teacher explained the task once more.",
+      "fa": "معلم تمرین را یک بار دیگر توضیح داد."
+    },
     "note": {
       "en": "Regular verb: stem + ending. Verbs with the prefix er- take no ge-: hat erklärt.",
       "fa": "فعل باقاعده: ریشه + پایان. فعل‌هایی با پیشوند er- پیشوند ge- نمی‌گیرند: hat erklärt.",
@@ -9175,6 +9645,11 @@
       "blank": "erzählt",
       "en": "Grandpa tells a funny story.",
       "fa": "پدربزرگ یک داستان بامزه تعریف می‌کند."
+    },
+    "perfektExample": {
+      "de": "Was hat Lisa von ihrer Reise erzählt?",
+      "en": "What did Lisa tell you about her trip?",
+      "fa": "لیزا از سفرش چه تعریف کرد؟"
     },
     "note": {
       "en": "Regular verb: stem + ending. Verbs with the prefix er- take no ge-: hat erzählt.",
@@ -9266,6 +9741,11 @@
       "en": "One student is absent today.",
       "fa": "امروز یک دانش‌آموز غایب است."
     },
+    "perfektExample": {
+      "de": "Du hast gestern im Kurs gefehlt.",
+      "en": "You were absent from the course yesterday.",
+      "fa": "دیروز سر کلاس نبودی."
+    },
     "note": {
       "en": "With the dative it means to be missed: Du fehlst mir = I miss you. Perfekt with haben: hat gefehlt.",
       "fa": "با داتیو (Dativ) یعنی «دلتنگ کسی بودن»: Du fehlst mir = دلم برایت تنگ شده. ماضی نقلی با haben: hat gefehlt.",
@@ -9354,6 +9834,11 @@
       "en": "We are celebrating a birthday today.",
       "fa": "ما امروز تولد می‌گیریم."
     },
+    "perfektExample": {
+      "de": "Wir haben bis Mitternacht gefeiert.",
+      "en": "We celebrated until midnight.",
+      "fa": "تا نیمه‌شب جشن گرفتیم."
+    },
     "note": {
       "en": "The infinitive ends in -ern, so wir and sie/Sie only add -n: wir feiern. ich feiere keeps the -e-. Perfekt with haben: hat gefeiert.",
       "fa": "مصدر به ‎-ern ختم می‌شود، پس wir و sie/Sie فقط ‎-n می‌گیرند: wir feiern. در ich feiere ‎-e- می‌ماند. ماضی نقلی با haben: hat gefeiert.",
@@ -9439,6 +9924,11 @@
       "en": "In summer we fly to Spain.",
       "fa": "تابستان با هواپیما به اسپانیا می‌رویم."
     },
+    "perfektExample": {
+      "de": "Letzten Sommer sind wir nach Teheran geflogen.",
+      "en": "Last summer we flew to Tehran.",
+      "fa": "تابستان گذشته با هواپیما به تهران رفتیم."
+    },
     "note": {
       "en": "Regular endings in the present, but an irregular Partizip II. Perfekt with sein: ist geflogen.",
       "fa": "در زمان حال پایان‌های باقاعده دارد اما اسم مفعول (Partizip II) بی‌قاعده است. ماضی نقلی با sein: ist geflogen.",
@@ -9519,6 +10009,11 @@
       "blank": "gefällt",
       "en": "I really like the dress.",
       "fa": "از این پیراهن خیلی خوشم می‌آید."
+    },
+    "perfektExample": {
+      "de": "Wie hat dir der Film gefallen?",
+      "en": "How did you like the film?",
+      "fa": "فیلم را چطور دیدی؟ خوشت آمد؟"
     },
     "note": {
       "en": "The du and er/sie/es forms take an umlaut (a→ä): du gefällst, er gefällt. The thing you like is the subject, the person is in the dative: Das gefällt mir. The Partizip II looks like the infinitive: hat gefallen.",
@@ -9615,6 +10110,11 @@
       "en": "The book belongs to me.",
       "fa": "این کتاب مال من است."
     },
+    "perfektExample": {
+      "de": "Dieses Fahrrad hat früher meinem Bruder gehört.",
+      "en": "This bike used to belong to my brother.",
+      "fa": "این دوچرخه قبلاً مال برادرم بود."
+    },
     "note": {
       "en": "The owner is in the dative: Das gehört mir. ge- is part of the verb, so no extra ge-: hat gehört.",
       "fa": "صاحب چیز در حالت داتیو (Dativ) می‌آید: Das gehört mir. ge- جزء خود فعل است، پس ge- دیگری نمی‌گیرد: hat gehört.",
@@ -9704,6 +10204,11 @@
       "blank": "glaube",
       "en": "I think he's coming today.",
       "fa": "فکر کنم امروز می‌آید."
+    },
+    "perfektExample": {
+      "de": "Am Anfang habe ich ihm nicht geglaubt.",
+      "en": "At first I didn't believe him.",
+      "fa": "اولش حرفش را باور نکردم."
     },
     "note": {
       "en": "Regular verb: stem + ending. Ich glaube, ... is a common way to give your opinion. Perfekt with haben: hat geglaubt.",
@@ -9795,6 +10300,11 @@
       "blank": "hält",
       "en": "The bus stops in front of the station.",
       "fa": "اتوبوس جلوی ایستگاه قطار نگه می‌دارد."
+    },
+    "perfektExample": {
+      "de": "Der Zug hat zehn Minuten in Fulda gehalten.",
+      "en": "The train stopped in Fulda for ten minutes.",
+      "fa": "قطار ده دقیقه در فولدا توقف کرد."
     },
     "note": {
       "en": "The du and er/sie/es forms take an umlaut (a→ä): du hältst, er hält (no extra -t). ihr haltet gets an extra -e-. Perfekt with haben: hat gehalten.",
@@ -9893,6 +10403,11 @@
       "en": "My sister is getting married in May.",
       "fa": "خواهرم ماه مه ازدواج می‌کند."
     },
+    "perfektExample": {
+      "de": "Meine Eltern haben 1995 geheiratet.",
+      "en": "My parents got married in 1995.",
+      "fa": "پدر و مادرم سال ۱۹۹۵ ازدواج کردند."
+    },
     "note": {
       "en": "Stems ending in -t or -d add an extra -e- before -st and -t: du heiratest, er/sie/es heiratet, ihr heiratet. The partner is in the accusative, without a preposition: Er heiratet Anna. Perfekt with haben: hat geheiratet.",
       "fa": "ریشه‌هایی که به -t یا -d ختم می‌شوند قبل از -st و -t یک -e- اضافه می‌گیرند: du heiratest, er/sie/es heiratet, ihr heiratet. همسر در حالت آکوزاتیو (Akkusativ) و بدون حرف اضافه می‌آید: Er heiratet Anna. ماضی نقلی با haben: hat geheiratet.",
@@ -9973,6 +10488,11 @@
       "en": "I'll get you a glass of water.",
       "fa": "برایت یک لیوان آب می‌آورم."
     },
+    "perfektExample": {
+      "de": "Ich habe Brötchen vom Bäcker geholt.",
+      "en": "I got bread rolls from the bakery.",
+      "fa": "از نانوایی نان آوردم."
+    },
     "note": {
       "en": "Regular verb: stem + ending. holen = go somewhere and bring something back. Perfekt with haben: hat geholt.",
       "fa": "فعل باقاعده: ریشه + پایان. holen یعنی جایی رفتن و چیزی را آوردن. ماضی نقلی با haben: hat geholt.",
@@ -10052,6 +10572,11 @@
       "blank": "Kennst",
       "en": "Do you know my brother?",
       "fa": "برادرم را می‌شناسی؟"
+    },
+    "perfektExample": {
+      "de": "Ich habe ihn schon als Kind gekannt.",
+      "en": "I already knew him as a child.",
+      "fa": "از بچگی او را می‌شناختم."
     },
     "note": {
       "en": "kennen is for people, places and things; wissen is for facts. Regular endings in the present, but the Partizip II changes its stem: hat gekannt.",
@@ -10140,6 +10665,11 @@
       "en": "The children laugh loudly.",
       "fa": "بچه‌ها بلند می‌خندند."
     },
+    "perfektExample": {
+      "de": "Wir haben den ganzen Abend gelacht.",
+      "en": "We laughed all evening.",
+      "fa": "تمام شب خندیدیم."
+    },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt: ge- + stem + -t.",
       "fa": "فعل باقاعده: ریشه + پایان. ماضی نقلی: ge- + ریشه + -t.",
@@ -10217,6 +10747,11 @@
       "blank": "leben",
       "en": "My parents live in Tehran.",
       "fa": "پدر و مادرم در تهران زندگی می‌کنند."
+    },
+    "perfektExample": {
+      "de": "Mein Opa hat lange in Isfahan gelebt.",
+      "en": "My grandpa lived in Isfahan for a long time.",
+      "fa": "پدربزرگم مدت زیادی در اصفهان زندگی کرد."
     },
     "note": {
       "en": "leben is about life in general (in a country or city); wohnen is about your home and address. Perfekt with haben: hat gelebt.",
@@ -10302,6 +10837,11 @@
       "en": "The rain will stop soon.",
       "fa": "باران به‌زودی بند می‌آید."
     },
+    "perfektExample": {
+      "de": "Der Regen hat endlich aufgehört.",
+      "en": "The rain has finally stopped.",
+      "fa": "باران بالاخره بند آمد."
+    },
     "note": {
       "en": "Separable verb: the prefix auf goes to the end of the sentence (höre ... auf). aufhören mit = to stop doing something: Ich höre mit dem Rauchen auf. Perfekt with haben: hat aufgehört.",
       "fa": "فعل جداشدنی: پیشوند auf به آخر جمله می‌رود (höre ... auf). aufhören mit = دست کشیدن از کاری: Ich höre mit dem Rauchen auf. ماضی نقلی با haben: hat aufgehört.",
@@ -10386,6 +10926,11 @@
       "blank": "liegt",
       "en": "The book is lying on the table.",
       "fa": "کتاب روی میز است."
+    },
+    "perfektExample": {
+      "de": "Das Handy hat die ganze Zeit auf dem Tisch gelegen.",
+      "en": "The phone was lying on the table the whole time.",
+      "fa": "گوشی تمام مدت روی میز بود."
     },
     "note": {
       "en": "Regular endings in the present, but an irregular Partizip II. Perfekt with haben: hat gelegen (in southern Germany and Austria also: ist gelegen).",
@@ -10484,6 +11029,11 @@
       "en": "I love my family.",
       "fa": "من خانواده‌ام را دوست دارم."
     },
+    "perfektExample": {
+      "de": "Sie hat ihre Katze sehr geliebt.",
+      "en": "She loved her cat very much.",
+      "fa": "گربه‌اش را خیلی دوست داشت."
+    },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt with haben: hat geliebt.",
       "fa": "فعل باقاعده: ریشه + پایان. ماضی نقلی با haben: hat geliebt.",
@@ -10559,6 +11109,11 @@
       "blank": "mieten",
       "en": "We are renting a small flat.",
       "fa": "ما یک آپارتمان کوچک اجاره می‌کنیم."
+    },
+    "perfektExample": {
+      "de": "Für den Urlaub haben wir ein Auto gemietet.",
+      "en": "We rented a car for the holiday.",
+      "fa": "برای تعطیلات ماشین اجاره کردیم."
     },
     "note": {
       "en": "Stems ending in -t add an extra -e- before -st and -t: du mietest, er/sie/es mietet, ihr mietet. Perfekt: hat gemietet.",
@@ -10640,6 +11195,11 @@
       "en": "Mr Braun rents out a room.",
       "fa": "آقای براون یک اتاق اجاره می‌دهد."
     },
+    "perfektExample": {
+      "de": "Herr Braun hat die Wohnung an Studenten vermietet.",
+      "en": "Mr Braun rented the flat to students.",
+      "fa": "آقای براون آپارتمان را به دانشجوها اجاره داد."
+    },
     "note": {
       "en": "mieten = to rent (as a tenant), vermieten = to rent out (as the owner). Extra -e- after the -t stem: du vermietest. Verbs with ver- take no ge-: hat vermietet.",
       "fa": "mieten یعنی اجاره کردن (مستأجر)، vermieten یعنی اجاره دادن (صاحب‌خانه). بعد از ریشه‌ی -t یک -e- اضافه می‌شود: du vermietest. فعل‌هایی با پیشوند ver- پیشوند ge- نمی‌گیرند: hat vermietet.",
@@ -10719,6 +11279,11 @@
       "blank": "öffne",
       "en": "I open the window.",
       "fa": "من پنجره را باز می‌کنم."
+    },
+    "perfektExample": {
+      "de": "Der Supermarkt hat heute später geöffnet.",
+      "en": "The supermarket opened later today.",
+      "fa": "سوپرمارکت امروز دیرتر باز کرد."
     },
     "note": {
       "en": "The stem öffn- ends in consonant + n, so it adds an extra -e- before -st and -t: du öffnest, er/sie/es öffnet. Perfekt: hat geöffnet.",
@@ -10804,6 +11369,11 @@
       "blank": "schließt",
       "en": "He closes the door.",
       "fa": "او در را می‌بندد."
+    },
+    "perfektExample": {
+      "de": "Hast du alle Fenster geschlossen?",
+      "en": "Did you close all the windows?",
+      "fa": "همه‌ی پنجره‌ها را بستی؟"
     },
     "note": {
       "en": "The stem ends in -ß, so the du form only adds -t: du schließt. Irregular Partizip II: hat geschlossen.",
@@ -10900,6 +11470,11 @@
       "en": "I park in front of the house.",
       "fa": "من جلوی خانه پارک می‌کنم."
     },
+    "perfektExample": {
+      "de": "Ich habe direkt vor der Apotheke geparkt.",
+      "en": "I parked right in front of the pharmacy.",
+      "fa": "درست جلوی داروخانه پارک کردم."
+    },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt with haben: hat geparkt.",
       "fa": "فعل باقاعده: ریشه + پایان. ماضی نقلی با haben: hat geparkt.",
@@ -10979,6 +11554,11 @@
       "blank": "passt",
       "en": "The trousers fit me well.",
       "fa": "شلوار خوب اندازه‌ام است."
+    },
+    "perfektExample": {
+      "de": "Die Hose hat leider nicht gepasst.",
+      "en": "Unfortunately the trousers didn't fit.",
+      "fa": "متأسفانه شلوار اندازه نبود."
     },
     "note": {
       "en": "The stem ends in -ss, so the du form only adds -t: du passt. passen takes the dative: Das passt mir. Perfekt: hat gepasst.",
@@ -11070,6 +11650,11 @@
       "en": "My father doesn't smoke.",
       "fa": "پدرم سیگار نمی‌کشد."
     },
+    "perfektExample": {
+      "de": "Mein Vater hat früher viel geraucht.",
+      "en": "My father used to smoke a lot.",
+      "fa": "پدرم قبلاً زیاد سیگار می‌کشید."
+    },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt with haben: hat geraucht.",
       "fa": "فعل باقاعده: ریشه + پایان. ماضی نقلی با haben: hat geraucht.",
@@ -11152,6 +11737,11 @@
       "blank": "reisen",
       "en": "We like travelling to Italy.",
       "fa": "ما دوست داریم به ایتالیا سفر کنیم."
+    },
+    "perfektExample": {
+      "de": "Nach dem Abitur bin ich durch Europa gereist.",
+      "en": "After school I travelled around Europe.",
+      "fa": "بعد از دیپلم در اروپا سفر کردم."
     },
     "note": {
       "en": "The stem ends in -s, so the du form only adds -t: du reist. Movement from place to place, so Perfekt with sein: ist gereist.",
@@ -11240,6 +11830,11 @@
       "en": "He is repairing the bike.",
       "fa": "او دوچرخه را تعمیر می‌کند."
     },
+    "perfektExample": {
+      "de": "Der Hausmeister hat die Heizung repariert.",
+      "en": "The caretaker repaired the heating.",
+      "fa": "سرایدار شوفاژ را تعمیر کرد."
+    },
     "note": {
       "en": "Verbs ending in -ieren are regular and take no ge- in the Partizip II: hat repariert.",
       "fa": "فعل‌هایی که به -ieren ختم می‌شوند باقاعده‌اند و در اسم مفعول (Partizip II) پیشوند ge- نمی‌گیرند: hat repariert.",
@@ -11319,6 +11914,11 @@
       "blank": "schicke",
       "en": "I'll send you an email.",
       "fa": "برایت یک ایمیل می‌فرستم."
+    },
+    "perfektExample": {
+      "de": "Ich habe dir die Adresse per WhatsApp geschickt.",
+      "en": "I sent you the address on WhatsApp.",
+      "fa": "آدرس را در واتس‌اپ برایت فرستادم."
     },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt with haben: hat geschickt.",
@@ -11402,6 +12002,11 @@
       "blank": "schmeckt",
       "en": "The soup tastes very good.",
       "fa": "سوپ خیلی خوشمزه است."
+    },
+    "perfektExample": {
+      "de": "Das Essen hat super geschmeckt!",
+      "en": "The food tasted great!",
+      "fa": "غذا عالی بود!"
     },
     "note": {
       "en": "Regular verb, mostly used in the er/sie/es form: Das schmeckt gut. With a person in the dative: Es schmeckt mir. Perfekt: hat geschmeckt.",
@@ -11487,6 +12092,11 @@
       "blank": "schwimme",
       "en": "In summer I swim in the lake.",
       "fa": "تابستان‌ها در دریاچه شنا می‌کنم."
+    },
+    "perfektExample": {
+      "de": "Im Urlaub sind wir jeden Tag im Meer geschwommen.",
+      "en": "On holiday we swam in the sea every day.",
+      "fa": "در تعطیلات هر روز در دریا شنا کردیم."
     },
     "note": {
       "en": "Regular endings in the present, but an irregular Partizip II. Perfekt with sein: ist geschwommen.",
@@ -11575,6 +12185,11 @@
       "en": "The child is singing a song.",
       "fa": "بچه یک آهنگ می‌خواند."
     },
+    "perfektExample": {
+      "de": "Auf der Party haben alle zusammen gesungen.",
+      "en": "At the party everyone sang together.",
+      "fa": "در مهمانی همه با هم آواز خواندند."
+    },
     "note": {
       "en": "Regular endings in the present, but an irregular Partizip II. Perfekt with haben: hat gesungen.",
       "fa": "در زمان حال پایان‌های باقاعده دارد اما اسم مفعول (Partizip II) بی‌قاعده است. ماضی نقلی با haben: hat gesungen.",
@@ -11654,6 +12269,11 @@
       "blank": "sitzen",
       "en": "We are sitting in the café.",
       "fa": "ما در کافه نشسته‌ایم."
+    },
+    "perfektExample": {
+      "de": "Ich habe zwei Stunden im Wartezimmer gesessen.",
+      "en": "I sat in the waiting room for two hours.",
+      "fa": "دو ساعت در اتاق انتظار نشستم."
     },
     "note": {
       "en": "The stem ends in -tz, so the du form only adds -t: du sitzt. Irregular Partizip II: hat gesessen (in southern Germany and Austria also: ist gesessen).",
@@ -11848,6 +12468,11 @@
       "en": "The bus is standing at the stop.",
       "fa": "اتوبوس در ایستگاه ایستاده است."
     },
+    "perfektExample": {
+      "de": "Wir haben eine halbe Stunde an der Kasse gestanden.",
+      "en": "We stood at the checkout for half an hour.",
+      "fa": "نیم ساعت در صف صندوق ایستادیم."
+    },
     "note": {
       "en": "Regular endings in the present, but an irregular Partizip II. Perfekt with haben: hat gestanden (in southern Germany and Austria also: ist gestanden).",
       "fa": "در زمان حال پایان‌های باقاعده دارد اما اسم مفعول (Partizip II) بی‌قاعده است. ماضی نقلی با haben: hat gestanden (در جنوب آلمان و اتریش: ist gestanden).",
@@ -11939,6 +12564,11 @@
       "blank": "stelle",
       "en": "I put the bottle on the table.",
       "fa": "بطری را روی میز می‌گذارم."
+    },
+    "perfektExample": {
+      "de": "Ich habe die Milch in den Kühlschrank gestellt.",
+      "en": "I put the milk in the fridge.",
+      "fa": "شیر را در یخچال گذاشتم."
     },
     "note": {
       "en": "Regular verb. stellen = put something upright (the result: it steht); legen = put something down flat (the result: it liegt). Perfekt: hat gestellt.",
@@ -12032,6 +12662,11 @@
       "en": "I put the phone on the bed.",
       "fa": "گوشی را روی تخت می‌گذارم."
     },
+    "perfektExample": {
+      "de": "Wohin hast du meine Brille gelegt?",
+      "en": "Where did you put my glasses?",
+      "fa": "عینکم را کجا گذاشتی؟"
+    },
     "note": {
       "en": "Regular verb, unlike liegen (hat gelegen). legen = put something down flat; afterwards it liegt. Perfekt: hat gelegt.",
       "fa": "فعل باقاعده است، برخلاف liegen (hat gelegen). legen یعنی چیزی را خوابیده گذاشتن؛ بعد از آن liegt. ماضی نقلی: hat gelegt.",
@@ -12124,6 +12759,11 @@
       "en": "My sister studies medicine.",
       "fa": "خواهرم پزشکی می‌خواند."
     },
+    "perfektExample": {
+      "de": "Meine Schwester hat in München Medizin studiert.",
+      "en": "My sister studied medicine in Munich.",
+      "fa": "خواهرم در مونیخ پزشکی خواند."
+    },
     "note": {
       "en": "Verbs ending in -ieren are regular and take no ge- in the Partizip II: hat studiert. studieren is for university; for school or homework use lernen.",
       "fa": "فعل‌هایی که به -ieren ختم می‌شوند باقاعده‌اند و در اسم مفعول (Partizip II) پیشوند ge- نمی‌گیرند: hat studiert. studieren برای دانشگاه است؛ برای مدرسه یا درس خواندن در خانه lernen می‌گوییم.",
@@ -12203,6 +12843,11 @@
       "blank": "suche",
       "en": "I'm looking for my key.",
       "fa": "دنبال کلیدم می‌گردم."
+    },
+    "perfektExample": {
+      "de": "Ich habe überall meine Brille gesucht.",
+      "en": "I looked for my glasses everywhere.",
+      "fa": "همه‌جا دنبال عینکم گشتم."
     },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt with haben: hat gesucht.",
@@ -12289,6 +12934,11 @@
       "en": "Anna loves dancing.",
       "fa": "آنا رقصیدن را خیلی دوست دارد."
     },
+    "perfektExample": {
+      "de": "Auf der Hochzeit haben wir die ganze Nacht getanzt.",
+      "en": "At the wedding we danced all night.",
+      "fa": "در عروسی تمام شب رقصیدیم."
+    },
     "note": {
       "en": "The stem ends in -z, so the du form only adds -t: du tanzt. Perfekt with haben: hat getanzt.",
       "fa": "ریشه به -z ختم می‌شود، پس صورت du فقط -t می‌گیرد: du tanzt. ماضی نقلی با haben: hat getanzt.",
@@ -12368,6 +13018,11 @@
       "blank": "telefoniert",
       "en": "She is on the phone with her mother.",
       "fa": "او با مادرش تلفنی حرف می‌زند."
+    },
+    "perfektExample": {
+      "de": "Ich habe eine Stunde mit meiner Mutter telefoniert.",
+      "en": "I was on the phone with my mother for an hour.",
+      "fa": "یک ساعت با مادرم تلفنی حرف زدم."
     },
     "note": {
       "en": "Verbs ending in -ieren are regular and take no ge- in the Partizip II: hat telefoniert. The person comes with mit: mit dir telefonieren.",
@@ -12449,6 +13104,11 @@
       "blank": "trägt",
       "en": "He is wearing a blue jacket.",
       "fa": "او یک کت آبی پوشیده است."
+    },
+    "perfektExample": {
+      "de": "Ich habe die schweren Taschen allein getragen.",
+      "en": "I carried the heavy bags on my own.",
+      "fa": "کیسه‌های سنگین را تنهایی بردم."
     },
     "note": {
       "en": "The du and er/sie/es forms take an umlaut (a→ä): du trägst, er trägt. Perfekt with haben: hat getragen.",
@@ -12534,6 +13194,11 @@
       "blank": "tust",
       "en": "What are you doing at the weekend?",
       "fa": "آخر هفته چه کار می‌کنی؟"
+    },
+    "perfektExample": {
+      "de": "Was hast du heute für deine Gesundheit getan?",
+      "en": "What have you done for your health today?",
+      "fa": "امروز برای سلامتی‌ات چه کار کرده‌ای؟"
     },
     "note": {
       "en": "Short verb: the infinitive ends in -n, not -en, so wir and sie/Sie say tun. Irregular Partizip II: hat getan. In everyday speech machen is more common.",
@@ -12632,6 +13297,11 @@
       "en": "I practise German every day.",
       "fa": "هر روز آلمانی تمرین می‌کنم."
     },
+    "perfektExample": {
+      "de": "Vor der Prüfung habe ich jeden Tag geübt.",
+      "en": "Before the exam I practised every day.",
+      "fa": "قبل از امتحان هر روز تمرین کردم."
+    },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt with haben: hat geübt.",
       "fa": "فعل باقاعده: ریشه + پایان. ماضی نقلی با haben: hat geübt.",
@@ -12712,6 +13382,11 @@
       "en": "We are staying the night at a hotel.",
       "fa": "ما شب را در هتل می‌مانیم."
     },
+    "perfektExample": {
+      "de": "Wir haben bei Freunden in Bremen übernachtet.",
+      "en": "We stayed overnight with friends in Bremen.",
+      "fa": "شب را پیش دوستانمان در برمن ماندیم."
+    },
     "note": {
       "en": "The prefix über- does not separate here and the Partizip II takes no ge-: hat übernachtet. Extra -e- after the -t stem: du übernachtest.",
       "fa": "پیشوند über- در این فعل جدا نمی‌شود و اسم مفعول (Partizip II) پیشوند ge- نمی‌گیرد: hat übernachtet. بعد از ریشه‌ی -t یک -e- اضافه می‌شود: du übernachtest.",
@@ -12791,6 +13466,11 @@
       "blank": "verdient",
       "en": "She earns well.",
       "fa": "او درآمد خوبی دارد."
+    },
+    "perfektExample": {
+      "de": "In den Ferien hat er gut verdient.",
+      "en": "He earned well in the holidays.",
+      "fa": "در تعطیلات درآمد خوبی داشت."
     },
     "note": {
       "en": "Regular verb. Verbs with the prefix ver- take no ge- in the Partizip II: hat verdient.",
@@ -12877,6 +13557,11 @@
       "en": "He is selling his old car.",
       "fa": "او ماشین قدیمی‌اش را می‌فروشد."
     },
+    "perfektExample": {
+      "de": "Ich habe mein altes Fahrrad im Internet verkauft.",
+      "en": "I sold my old bike online.",
+      "fa": "دوچرخه‌ی قدیمی‌ام را اینترنتی فروختم."
+    },
     "note": {
       "en": "kaufen = to buy, verkaufen = to sell. Verbs with the prefix ver- take no ge- in the Partizip II: hat verkauft.",
       "fa": "kaufen یعنی خریدن، verkaufen یعنی فروختن. فعل‌هایی با پیشوند ver- در اسم مفعول (Partizip II) پیشوند ge- نمی‌گیرند: hat verkauft.",
@@ -12954,6 +13639,11 @@
       "blank": "wandern",
       "en": "On Sunday we go hiking in the mountains.",
       "fa": "یکشنبه در کوهستان پیاده‌روی می‌کنیم."
+    },
+    "perfektExample": {
+      "de": "Am Wochenende sind wir im Schwarzwald gewandert.",
+      "en": "At the weekend we went hiking in the Black Forest.",
+      "fa": "آخر هفته در جنگل سیاه کوه‌پیمایی کردیم."
     },
     "note": {
       "en": "Verbs ending in -ern take only -n for wir and sie/Sie: wir wandern. Movement, so Perfekt with sein: ist gewandert.",
@@ -13034,6 +13724,11 @@
       "blank": "wechsle",
       "en": "I change money at the airport.",
       "fa": "در فرودگاه پول تبدیل می‌کنم."
+    },
+    "perfektExample": {
+      "de": "Ich habe am Flughafen Geld gewechselt.",
+      "en": "I changed money at the airport.",
+      "fa": "در فرودگاه پول عوض کردم."
     },
     "note": {
       "en": "Verbs ending in -eln usually drop the e in the ich form (ich wechsle) and take only -n for wir and sie/Sie (wir wechseln). Perfekt: hat gewechselt.",
@@ -13123,6 +13818,11 @@
       "blank": "wird",
       "en": "My brother is becoming a doctor.",
       "fa": "برادرم پزشک می‌شود."
+    },
+    "perfektExample": {
+      "de": "Meine Tochter ist gestern zehn geworden.",
+      "en": "My daughter turned ten yesterday.",
+      "fa": "دخترم دیروز ده‌ساله شد."
     },
     "note": {
       "en": "Very irregular: du wirst, er/sie/es wird (no extra -t). Perfekt with sein: ist geworden. werden + infinitive also forms the future: Ich werde kommen.",
@@ -13217,6 +13917,11 @@
       "en": "The teacher repeats the question.",
       "fa": "معلم سؤال را تکرار می‌کند."
     },
+    "perfektExample": {
+      "de": "Der Lehrer hat die Frage zweimal wiederholt.",
+      "en": "The teacher repeated the question twice.",
+      "fa": "معلم سؤال را دو بار تکرار کرد."
+    },
     "note": {
       "en": "Not separable: the prefix wieder- stays on the verb (er wiederholt die Frage) and the Partizip II takes no ge-: hat wiederholt.",
       "fa": "جداشدنی نیست: پیشوند wieder- به فعل می‌چسبد (er wiederholt die Frage) و اسم مفعول (Partizip II) پیشوند ge- نمی‌گیرد: hat wiederholt.",
@@ -13296,6 +14001,11 @@
       "blank": "zahle",
       "en": "I'm paying by card.",
       "fa": "با کارت پرداخت می‌کنم."
+    },
+    "perfektExample": {
+      "de": "Wir haben getrennt gezahlt.",
+      "en": "We paid separately.",
+      "fa": "جدا جدا حساب کردیم."
     },
     "note": {
       "en": "Regular verb: stem + ending. zahlen and bezahlen mean almost the same; in a restaurant you say: Zahlen, bitte! Perfekt: hat gezahlt.",
@@ -13385,6 +14095,11 @@
       "en": "I'll show you the city.",
       "fa": "شهر را نشانت می‌دهم."
     },
+    "perfektExample": {
+      "de": "Die Nachbarin hat mir den Keller gezeigt.",
+      "en": "The neighbour showed me the cellar.",
+      "fa": "خانم همسایه زیرزمین را به من نشان داد."
+    },
     "note": {
       "en": "Regular verb. The person gets the dative, the thing the accusative: Ich zeige dir die Stadt. Perfekt: hat gezeigt.",
       "fa": "فعل باقاعده. شخص با داتیو و چیز با آکوزاتیو می‌آید: Ich zeige dir die Stadt. ماضی نقلی: hat gezeigt.",
@@ -13468,6 +14183,11 @@
       "en": "The child is painting a house.",
       "fa": "بچه یک خانه نقاشی می‌کند."
     },
+    "perfektExample": {
+      "de": "Mein Sohn hat ein Bild für dich gemalt.",
+      "en": "My son painted a picture for you.",
+      "fa": "پسرم برایت یک نقاشی کشید."
+    },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt with haben: hat gemalt.",
       "fa": "فعل باقاعده: ریشه + پایان. ماضی نقلی با haben: hat gemalt.",
@@ -13545,6 +14265,11 @@
       "blank": "fotografiert",
       "en": "He likes photographing animals.",
       "fa": "او دوست دارد از حیوانات عکس بگیرد."
+    },
+    "perfektExample": {
+      "de": "Im Urlaub habe ich viel fotografiert.",
+      "en": "On holiday I took a lot of photos.",
+      "fa": "در تعطیلات خیلی عکس گرفتم."
     },
     "note": {
       "en": "Verbs ending in -ieren are regular and take no ge- in the Partizip II: hat fotografiert.",
@@ -13626,6 +14351,11 @@
       "en": "Who is winning the game?",
       "fa": "چه کسی بازی را می‌برد؟"
     },
+    "perfektExample": {
+      "de": "Unsere Mannschaft hat das Spiel gewonnen!",
+      "en": "Our team won the match!",
+      "fa": "تیم ما بازی را برد!"
+    },
     "note": {
       "en": "Regular endings in the present, but an irregular Partizip II. ge- is part of the stem here, so no extra ge- is added: hat gewonnen.",
       "fa": "در زمان حال پایان‌های باقاعده دارد اما اسم مفعول (Partizip II) بی‌قاعده است. ge- اینجا جزو ریشه است و ge- دیگری اضافه نمی‌شود: hat gewonnen.",
@@ -13705,6 +14435,11 @@
       "blank": "verliere",
       "en": "I often lose my key.",
       "fa": "من اغلب کلیدم را گم می‌کنم."
+    },
+    "perfektExample": {
+      "de": "Ich habe meine Geldbörse im Bus verloren.",
+      "en": "I lost my purse on the bus.",
+      "fa": "کیف پولم را در اتوبوس گم کردم."
     },
     "note": {
       "en": "Regular endings in the present, but an irregular Partizip II. Verbs with the prefix ver- take no ge-: hat verloren.",
@@ -13791,6 +14526,11 @@
       "en": "I sign the contract.",
       "fa": "قرارداد را امضا می‌کنم."
     },
+    "perfektExample": {
+      "de": "Ich habe den Mietvertrag gestern unterschrieben.",
+      "en": "I signed the tenancy agreement yesterday.",
+      "fa": "قرارداد اجاره را دیروز امضا کردم."
+    },
     "note": {
       "en": "Not separable: the prefix unter- stays on the verb (ich unterschreibe). Like schreiben, the Partizip II is irregular, but without ge-: hat unterschrieben.",
       "fa": "جداشدنی نیست: پیشوند unter- به فعل می‌چسبد (ich unterschreibe). مثل schreiben اسم مفعول (Partizip II) بی‌قاعده است، ولی بدون ge-: hat unterschrieben.",
@@ -13871,6 +14611,11 @@
       "en": "I hope you come soon.",
       "fa": "امیدوارم زود بیایی."
     },
+    "perfektExample": {
+      "de": "Wir haben auf gutes Wetter gehofft.",
+      "en": "We hoped for good weather.",
+      "fa": "امیدوار بودیم هوا خوب باشد."
+    },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt with haben: hat gehofft.",
       "fa": "فعل باقاعده: ریشه + پایان. ماضی نقلی با haben: hat gehofft.",
@@ -13950,6 +14695,11 @@
       "blank": "meinst",
       "en": "What do you think about it?",
       "fa": "نظرت درباره‌اش چیست؟"
+    },
+    "perfektExample": {
+      "de": "Was hast du damit gemeint?",
+      "en": "What did you mean by that?",
+      "fa": "منظورت از این حرف چه بود؟"
     },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt with haben: hat gemeint.",
@@ -14035,6 +14785,11 @@
       "blank": "wünsche",
       "en": "I wish you good luck.",
       "fa": "برایت آرزوی موفقیت می‌کنم."
+    },
+    "perfektExample": {
+      "de": "Ich habe mir zum Geburtstag ein Fahrrad gewünscht.",
+      "en": "I wished for a bike for my birthday.",
+      "fa": "برای تولدم دوچرخه خواستم."
     },
     "note": {
       "en": "Regular verb. The person gets the dative: Ich wünsche dir alles Gute. Perfekt: hat gewünscht.",
@@ -14126,6 +14881,11 @@
       "en": "I'm giving my mother flowers.",
       "fa": "به مادرم گل هدیه می‌دهم."
     },
+    "perfektExample": {
+      "de": "Was hast du deiner Mutter zum Muttertag geschenkt?",
+      "en": "What did you give your mother for Mother's Day?",
+      "fa": "روز مادر به مادرت چه هدیه دادی؟"
+    },
     "note": {
       "en": "Regular verb. The person gets the dative, the present the accusative: Ich schenke meiner Mutter Blumen. Perfekt: hat geschenkt.",
       "fa": "فعل باقاعده. شخص با داتیو و هدیه با آکوزاتیو می‌آید: Ich schenke meiner Mutter Blumen. ماضی نقلی: hat geschenkt.",
@@ -14205,6 +14965,11 @@
       "blank": "wählt",
       "en": "She chooses a red dress.",
       "fa": "او یک لباس قرمز انتخاب می‌کند."
+    },
+    "perfektExample": {
+      "de": "Haben Sie schon gewählt?",
+      "en": "Have you chosen yet?",
+      "fa": "انتخاب کرده‌اید؟"
     },
     "note": {
       "en": "Regular verb: stem + ending. Perfekt with haben: hat gewählt.",
@@ -14288,6 +15053,11 @@
       "blank": "gratuliere",
       "en": "Happy birthday to you!",
       "fa": "تولدت را تبریک می‌گویم."
+    },
+    "perfektExample": {
+      "de": "Alle Kollegen haben mir zur Hochzeit gratuliert.",
+      "en": "All my colleagues congratulated me on my wedding.",
+      "fa": "همه‌ی همکارها ازدواجم را تبریک گفتند."
     },
     "note": {
       "en": "Verbs ending in -ieren are regular and take no ge-: hat gratuliert. The person gets the dative and the occasion comes with zu: Ich gratuliere dir zum Geburtstag.",
@@ -14376,6 +15146,11 @@
       "en": "We complete the sentences.",
       "fa": "ما جمله‌ها را کامل می‌کنیم."
     },
+    "perfektExample": {
+      "de": "Habt ihr die Tabelle ergänzt?",
+      "en": "Have you completed the table?",
+      "fa": "جدول را کامل کردید؟"
+    },
     "note": {
       "en": "The stem ends in -z, so the du form only adds -t: du ergänzt. Verbs with the prefix er- take no ge-: hat ergänzt.",
       "fa": "ریشه به -z ختم می‌شود، پس صورت du فقط -t می‌گیرد: du ergänzt. فعل‌هایی با پیشوند er- پیشوند ge- نمی‌گیرند: hat ergänzt.",
@@ -14455,6 +15230,11 @@
       "blank": "korrigiert",
       "en": "The teacher marks the test.",
       "fa": "معلم امتحان را تصحیح می‌کند."
+    },
+    "perfektExample": {
+      "de": "Die Lehrerin hat meinen Brief korrigiert.",
+      "en": "The teacher corrected my letter.",
+      "fa": "معلم نامه‌ام را تصحیح کرد."
     },
     "note": {
       "en": "Verbs ending in -ieren are regular and take no ge- in the Partizip II: hat korrigiert.",

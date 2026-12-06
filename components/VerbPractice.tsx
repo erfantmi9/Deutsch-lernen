@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { getVerb, filterVerbs, parseVerbCategory, parseVerbType, parseVerbUsage, sortByUsage } from "@/lib/verbs";
-import { getPack, neighbours, packVerbs, PACK_PASS } from "@/lib/verbPacks";
+import { getPack, isPerfektPack, neighbours, packVerbs, PACK_PASS } from "@/lib/verbPacks";
 import type { VerbPack } from "@/lib/verbPacks";
 import { REVIEW_CLEAR, reviewRoundLength } from "@/lib/verbDrill";
 import type { VerbEntry } from "@/types/verb";
@@ -40,6 +40,7 @@ function PackPractice({ pack }: { pack: VerbPack }) {
       exitHref={`/verbs/packs/${pack.id}`}
       exitLabel={t("packs.backToPack")}
       sentences
+      fixedMode={isPerfektPack(pack) ? "perfekt" : undefined}
       onRoundEnd={(correct) => {
         if (correct >= PACK_PASS) completePack(pack.id);
       }}
