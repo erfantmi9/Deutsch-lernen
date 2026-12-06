@@ -9,7 +9,8 @@ import { expectBelowHeader, shot } from "./helpers";
 const M = { en: JSON.parse(readFileSync("messages/en.json", "utf8")), fa: JSON.parse(readFileSync("messages/fa.json", "utf8")) };
 const READING = (JSON.parse(readFileSync("data/reading/a1.json", "utf8")) as { id: string }[])[0].id;
 const DIALOGUE = (JSON.parse(readFileSync("data/dialogues/a1.json", "utf8")) as { id: string }[])[0].id;
-const FIRST_LINE = (JSON.parse(readFileSync("data/dialogues/a1.json", "utf8")) as { lines: { de: string }[] }[])[0].lines[0].de;
+// A text read by the browser voice (no recording), so its speak button waits for speech detection.
+const READING_TEXT = (JSON.parse(readFileSync("data/reading/a1.json", "utf8")) as { id: string; text: string }[])[0];
 const VERB = "sein";
 const LESSON = "dative";
 
@@ -208,10 +209,13 @@ for (const locale of ["en", "fa"] as const) {
         };
         requestAnimationFrame(tick);
       });
-      // The dialogue page (not the verb page, whose body renders on the client only) server-renders the speak buttons.
-      await page.goto(`/${locale}/dialogues/${DIALOGUE}`);
+      // The reading page server-renders its speak button, and it has no recording: a dialogue line's button plays its
+      // recording and is ready from the first paint, and the verb page's body renders on the client only.
+      await page.goto(`/${locale}/reading/${READING_TEXT.id}`);
       await page.evaluate(() => document.fonts.ready);
-      await delayHydration(page);
+      // Hydration well after the first paint (which can take a second on a busy machine), so the pre-detection
+      // footprint is on screen for a while.
+      await delayHydration(page, 1500);
       await page.reload(); // fonts cached: a font swap is not what this measures
       const btn = page.locator("[data-speak-button]").first();
       await expect(btn).toHaveAttribute("data-speech-ready", "");
@@ -223,7 +227,7 @@ for (const locale of ["en", "fa"] as const) {
       // Its position follows the buttons before it, whose text width changes when a web font swaps in: compare it once fonts are in.
       expect([...new Set(s.filter((x) => x.fonts).map((x) => x.pos))]).toHaveLength(1);
 
-      await expect(btn).toHaveAttribute("aria-label", m.Speech.listen.replace("{text}", FIRST_LINE));
+      await expect(btn).toHaveAttribute("aria-label", m.Speech.listen.replace("{text}", READING_TEXT.text));
       await btn.click();
       await expect(btn).toHaveAttribute("data-speaking", "");
       await expect(btn).toHaveAttribute("aria-label", m.Speech.stop);

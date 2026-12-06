@@ -1,0 +1,1841 @@
+[
+  {
+    "id": "in-der-apotheke",
+    "scene": "shop",
+    "topic": "health",
+    "title": {
+      "en": "At the pharmacy",
+      "fa": "در داروخانه",
+      "de": "In der Apotheke"
+    },
+    "setting": {
+      "en": "Karim has a cold and asks the pharmacist for help.",
+      "fa": "کریم سرما خورده و از خانم داروساز کمک می‌خواهد.",
+      "de": "Karim ist erkältet und fragt die Apothekerin um Rat."
+    },
+    "lines": [
+      {
+        "speaker": "Apothekerin",
+        "de": "Guten Tag! Was kann ich für Sie tun?",
+        "en": "Hello! What can I do for you?",
+        "fa": "روز بخیر! چه کمکی از دستم برمی‌آید؟"
+      },
+      {
+        "speaker": "Karim",
+        "de": "Hallo. Ich glaube, ich habe eine Erkältung. Mein Hals tut weh, und ich huste viel.",
+        "en": "Hi. I think I have a cold. My throat hurts and I'm coughing a lot.",
+        "fa": "سلام. فکر کنم سرما خورده‌ام. گلویم درد می‌کند و خیلی سرفه می‌کنم."
+      },
+      {
+        "speaker": "Apothekerin",
+        "de": "Oh, das klingt nicht gut. Seit wann haben Sie das?",
+        "en": "Oh, that doesn't sound good. How long have you had it?",
+        "fa": "اوه، خوب به نظر نمی‌رسد. از کی این‌طور هستید؟"
+      },
+      {
+        "speaker": "Karim",
+        "de": "Seit zwei Tagen. Heute Nacht konnte ich kaum schlafen.",
+        "en": "For two days. Last night I could hardly sleep.",
+        "fa": "از دو روز پیش. دیشب تقریباً نتوانستم بخوابم."
+      },
+      {
+        "speaker": "Apothekerin",
+        "de": "Haben Sie auch Fieber?",
+        "en": "Do you have a fever too?",
+        "fa": "تب هم دارید؟"
+      },
+      {
+        "speaker": "Karim",
+        "de": "Nein, ich glaube nicht. Aber meine Nase läuft.",
+        "en": "No, I don't think so. But my nose is running.",
+        "fa": "نه، فکر نمی‌کنم. ولی آب‌ریزش بینی دارم."
+      },
+      {
+        "speaker": "Apothekerin",
+        "de": "Haben Sie Allergien? Oder nehmen Sie andere Medikamente?",
+        "en": "Do you have any allergies? Or are you taking any other medicines?",
+        "fa": "به چیزی حساسیت دارید؟ یا داروی دیگری مصرف می‌کنید؟"
+      },
+      {
+        "speaker": "Karim",
+        "de": "Nein, keine Allergien. Und ich nehme nichts.",
+        "en": "No, no allergies. And I'm not taking anything.",
+        "fa": "نه، حساسیت ندارم. دارویی هم مصرف نمی‌کنم."
+      },
+      {
+        "speaker": "Apothekerin",
+        "de": "Gut. Dann empfehle ich diese Tabletten für den Hals. Lutschen Sie alle drei Stunden eine, aber nicht mehr als sechs am Tag.",
+        "en": "Good. Then I recommend these lozenges for your throat. Suck one every three hours, but no more than six a day.",
+        "fa": "خوب است. پس این قرص‌های گلو را پیشنهاد می‌کنم. هر سه ساعت یکی بمکید، ولی روزی بیشتر از شش‌تا نه."
+      },
+      {
+        "speaker": "Karim",
+        "de": "Okay. Mein Kollege sagt, ein Antibiotikum hilft schneller. Kann ich das auch bekommen?",
+        "en": "Okay. My colleague says an antibiotic works faster. Can I get one too?",
+        "fa": "باشه. همکارم می‌گوید آنتی‌بیوتیک زودتر اثر می‌کند. می‌توانم آن را هم بگیرم؟"
+      },
+      {
+        "speaker": "Apothekerin",
+        "de": "Nein, das gibt es nur mit Rezept vom Arzt. Und bei einer Erkältung hilft es meistens gar nicht.",
+        "en": "No, you can only get that with a doctor's prescription. And with a cold it usually doesn't help at all.",
+        "fa": "نه، آن را فقط با نسخه‌ی پزشک می‌دهند. تازه برای سرماخوردگی معمولاً اصلاً فایده‌ای ندارد."
+      },
+      {
+        "speaker": "Karim",
+        "de": "Ach so. Haben Sie denn etwas für die Nase?",
+        "en": "I see. Do you have something for my nose, then?",
+        "fa": "آهان. پس چیزی برای بینی دارید؟"
+      },
+      {
+        "speaker": "Apothekerin",
+        "de": "Ja, hier, ein Nasenspray. Aber bitte nur eine Woche lang benutzen. Und trinken Sie viel Tee!",
+        "en": "Yes, here, a nasal spray. But please only use it for one week. And drink lots of tea!",
+        "fa": "بله، بفرمایید، یک اسپری بینی. ولی لطفاً فقط یک هفته از آن استفاده کنید. چای هم زیاد بنوشید!"
+      },
+      {
+        "speaker": "Karim",
+        "de": "Alles klar. Was kostet das zusammen?",
+        "en": "All right. How much is that altogether?",
+        "fa": "چشم. روی هم چقدر می‌شود؟"
+      },
+      {
+        "speaker": "Apothekerin",
+        "de": "Zwölf Euro achtzig. Gute Besserung!",
+        "en": "Twelve euros eighty. Get well soon!",
+        "fa": "دوازده یورو و هشتاد سنت. امیدوارم زود خوب شوید!"
+      },
+      {
+        "speaker": "Karim",
+        "de": "Danke schön! Auf Wiedersehen.",
+        "en": "Thank you! Goodbye.",
+        "fa": "خیلی ممنون! خداحافظ."
+      }
+    ],
+    "vocabIds": [
+      "noun:apotheke",
+      "noun:erkaeltung",
+      "noun:hals",
+      "noun:fieber",
+      "noun:allergie",
+      "noun:medikament",
+      "noun:tablette",
+      "noun:rezept",
+      "verb:nehmen",
+      "verb:benutzen",
+      "verb:trinken"
+    ],
+    "grammarLessonIds": [
+      "imperative",
+      "modal",
+      "time-prepositions"
+    ],
+    "quiz": [
+      {
+        "question": {
+          "en": "How long has Karim been ill?",
+          "fa": "کریم از کی مریض است؟",
+          "de": "Seit wann ist Karim krank?"
+        },
+        "options": [
+          "Seit zwei Tagen",
+          "Seit einer Woche",
+          "Seit gestern Abend",
+          "Seit drei Stunden"
+        ],
+        "answer": "Seit zwei Tagen"
+      },
+      {
+        "question": {
+          "en": "How often should he take a throat lozenge?",
+          "fa": "هر چند وقت یک بار باید قرص گلو بخورد؟",
+          "de": "Wie oft soll er eine Tablette für den Hals nehmen?"
+        },
+        "options": [
+          "Alle drei Stunden",
+          "Sechsmal pro Stunde",
+          "Nur am Abend",
+          "Einmal am Tag"
+        ],
+        "answer": "Alle drei Stunden"
+      },
+      {
+        "question": {
+          "en": "Why doesn't he get an antibiotic?",
+          "fa": "چرا آنتی‌بیوتیک نمی‌گیرد؟",
+          "de": "Warum bekommt er kein Antibiotikum?"
+        },
+        "options": [
+          "Man braucht ein Rezept vom Arzt.",
+          "Er hat eine Allergie.",
+          "Es ist zu teuer.",
+          "Die Apotheke hat keins mehr."
+        ],
+        "answer": "Man braucht ein Rezept vom Arzt."
+      },
+      {
+        "question": {
+          "en": "How long may he use the nasal spray?",
+          "fa": "تا چه مدت می‌تواند از اسپری بینی استفاده کند؟",
+          "de": "Wie lange darf er das Nasenspray benutzen?"
+        },
+        "options": [
+          "Eine Woche",
+          "Zwei Tage",
+          "Einen Monat"
+        ],
+        "answer": "Eine Woche"
+      }
+    ]
+  },
+  {
+    "id": "krank-melden",
+    "scene": "phone",
+    "phoneSpeaker": "Frau Weber",
+    "topic": "work",
+    "title": {
+      "en": "Calling in sick",
+      "fa": "خبر دادن بیماری به محل کار",
+      "de": "Sich krank melden"
+    },
+    "setting": {
+      "en": "Early in the morning Omid calls his boss, Frau Weber, because he is ill.",
+      "fa": "امید صبح زود به رئیسش، خانم وبر، زنگ می‌زند، چون مریض است.",
+      "de": "Omid ruft früh am Morgen seine Chefin, Frau Weber, an, weil er krank ist."
+    },
+    "lines": [
+      {
+        "speaker": "Frau Weber",
+        "de": "Weber, guten Morgen.",
+        "en": "Weber speaking, good morning.",
+        "fa": "وبر هستم، صبح بخیر."
+      },
+      {
+        "speaker": "Omid",
+        "de": "Guten Morgen, Frau Weber. Hier ist Omid Rahimi.",
+        "en": "Good morning, Ms Weber. This is Omid Rahimi.",
+        "fa": "صبح بخیر، خانم وبر. امید رحیمی هستم."
+      },
+      {
+        "speaker": "Frau Weber",
+        "de": "Hallo, Herr Rahimi. Sie sind aber früh dran! Was gibt's?",
+        "en": "Hello, Mr Rahimi. You're up early! What's up?",
+        "fa": "سلام، آقای رحیمی. چه زود! چه خبر؟"
+      },
+      {
+        "speaker": "Omid",
+        "de": "Es tut mir leid, aber ich kann heute nicht kommen. Ich bin krank.",
+        "en": "I'm sorry, but I can't come in today. I'm ill.",
+        "fa": "متأسفم، ولی امروز نمی‌توانم بیایم. مریض شده‌ام."
+      },
+      {
+        "speaker": "Frau Weber",
+        "de": "Oh nein! Was haben Sie denn?",
+        "en": "Oh no! What's wrong?",
+        "fa": "ای وای! چه‌تان شده؟"
+      },
+      {
+        "speaker": "Omid",
+        "de": "Ich habe Fieber und starke Kopfschmerzen. Ich habe die ganze Nacht schlecht geschlafen.",
+        "en": "I have a fever and a bad headache. I slept badly all night.",
+        "fa": "تب دارم و سرم خیلی درد می‌کند. تمام شب بد خوابیدم."
+      },
+      {
+        "speaker": "Frau Weber",
+        "de": "Das tut mir leid. Gehen Sie zum Arzt?",
+        "en": "I'm sorry to hear that. Are you going to the doctor?",
+        "fa": "متأسفم. پیش دکتر می‌روید؟"
+      },
+      {
+        "speaker": "Omid",
+        "de": "Ja, ich habe um halb zehn einen Termin bei meiner Hausärztin.",
+        "en": "Yes, I have an appointment with my GP at half past nine.",
+        "fa": "بله، ساعت نه و نیم پیش پزشک خانواده‌ام وقت دارم."
+      },
+      {
+        "speaker": "Frau Weber",
+        "de": "Gut. Rufen Sie mich nach dem Termin kurz an? Dann weiß ich, wie lange die Krankmeldung gilt.",
+        "en": "Good. Will you give me a quick call after the appointment? Then I'll know how long the sick note is for.",
+        "fa": "خوب است. بعد از وقت دکتر یک زنگ کوتاه به من می‌زنید؟ تا بدانم گواهی استعلاجی تا کی است."
+      },
+      {
+        "speaker": "Omid",
+        "de": "Natürlich. Ach, und heute um zwei kommt doch der Kunde aus München.",
+        "en": "Of course. Oh, and the client from Munich is coming at two today.",
+        "fa": "حتماً. راستی، امروز ساعت دو آن مشتری از مونیخ می‌آید."
+      },
+      {
+        "speaker": "Frau Weber",
+        "de": "Stimmt. Kann Herr Yilmaz das Gespräch übernehmen?",
+        "en": "That's right. Can Mr Yilmaz take over the meeting?",
+        "fa": "درست است. آقای یلماز می‌تواند جلسه را به عهده بگیرد؟"
+      },
+      {
+        "speaker": "Omid",
+        "de": "Ja, er kennt das Projekt gut. Die Unterlagen liegen auf meinem Schreibtisch, in der blauen Mappe.",
+        "en": "Yes, he knows the project well. The documents are on my desk, in the blue folder.",
+        "fa": "بله، پروژه را خوب می‌شناسد. مدارک روی میزم است، توی پوشه‌ی آبی."
+      },
+      {
+        "speaker": "Frau Weber",
+        "de": "Perfekt, ich sage es ihm. Und jetzt ruhen Sie sich aus!",
+        "en": "Perfect, I'll tell him. And now get some rest!",
+        "fa": "عالی، به او می‌گویم. حالا هم استراحت کنید!"
+      },
+      {
+        "speaker": "Omid",
+        "de": "Danke, Frau Weber. Ich melde mich später.",
+        "en": "Thank you, Ms Weber. I'll be in touch later.",
+        "fa": "ممنون، خانم وبر. بعداً خبرتان می‌کنم."
+      },
+      {
+        "speaker": "Frau Weber",
+        "de": "Gute Besserung, Herr Rahimi. Tschüss!",
+        "en": "Get well soon, Mr Rahimi. Bye!",
+        "fa": "امیدوارم زود خوب شوید، آقای رحیمی. خداحافظ!"
+      }
+    ],
+    "vocabIds": [
+      "noun:chefin",
+      "noun:fieber",
+      "noun:termin",
+      "noun:schreibtisch",
+      "verb:anrufen",
+      "verb:schlafen",
+      "verb:kennen",
+      "verb:liegen"
+    ],
+    "grammarLessonIds": [
+      "modal",
+      "perfekt",
+      "time-prepositions"
+    ],
+    "quiz": [
+      {
+        "question": {
+          "en": "What is wrong with Omid?",
+          "fa": "امید چه مشکلی دارد؟",
+          "de": "Was hat Omid?"
+        },
+        "options": [
+          "Fieber und Kopfschmerzen",
+          "Husten und Schnupfen",
+          "Rückenschmerzen",
+          "Bauchschmerzen"
+        ],
+        "answer": "Fieber und Kopfschmerzen"
+      },
+      {
+        "question": {
+          "en": "When is his doctor's appointment?",
+          "fa": "وقت دکترش چه ساعتی است؟",
+          "de": "Wann hat er den Termin bei der Ärztin?"
+        },
+        "options": [
+          "Um halb zehn",
+          "Um zwei Uhr",
+          "Um zehn nach neun",
+          "Am Nachmittag"
+        ],
+        "answer": "Um halb zehn"
+      },
+      {
+        "question": {
+          "en": "Who takes over the meeting with the client?",
+          "fa": "چه کسی جلسه با مشتری را به عهده می‌گیرد؟",
+          "de": "Wer übernimmt das Gespräch mit dem Kunden?"
+        },
+        "options": [
+          "Herr Yilmaz",
+          "Frau Weber",
+          "Omid",
+          "Der Kunde aus München"
+        ],
+        "answer": "Herr Yilmaz"
+      },
+      {
+        "question": {
+          "en": "Where are the documents?",
+          "fa": "مدارک کجاست؟",
+          "de": "Wo sind die Unterlagen?"
+        },
+        "options": [
+          "In der blauen Mappe auf dem Schreibtisch",
+          "Bei Frau Weber",
+          "Zu Hause bei Omid",
+          "Im Computer"
+        ],
+        "answer": "In der blauen Mappe auf dem Schreibtisch"
+      }
+    ]
+  },
+  {
+    "id": "zug-verspaetung",
+    "scene": "station",
+    "topic": "transport",
+    "title": {
+      "en": "The train is late",
+      "fa": "قطار تأخیر دارد",
+      "de": "Der Zug hat Verspätung"
+    },
+    "setting": {
+      "en": "Sara is at the station and asks a railway employee about her train to Hamburg.",
+      "fa": "سارا در ایستگاه قطار است و درباره‌ی قطارش به هامبورگ از یک کارمند راه‌آهن سؤال می‌کند.",
+      "de": "Sara ist am Bahnhof und fragt einen Bahnmitarbeiter nach ihrem Zug nach Hamburg."
+    },
+    "lines": [
+      {
+        "speaker": "Sara",
+        "de": "Entschuldigung, können Sie mir helfen? Mein Zug nach Hamburg steht nicht mehr auf der Anzeige.",
+        "en": "Excuse me, can you help me? My train to Hamburg isn't on the board anymore.",
+        "fa": "ببخشید، می‌توانید کمکم کنید؟ قطارم به هامبورگ دیگر روی تابلو نیست."
+      },
+      {
+        "speaker": "Bahnmitarbeiter",
+        "de": "Welcher Zug ist das denn?",
+        "en": "Which train is it?",
+        "fa": "کدام قطار؟"
+      },
+      {
+        "speaker": "Sara",
+        "de": "Der ICE um Viertel nach zehn. Er fährt normalerweise von Gleis sieben.",
+        "en": "The ICE at quarter past ten. It normally leaves from platform seven.",
+        "fa": "قطار آی‌سی‌ای ساعت ده و ربع. معمولاً از سکوی هفت حرکت می‌کند."
+      },
+      {
+        "speaker": "Bahnmitarbeiter",
+        "de": "Ah, der ICE hat leider vierzig Minuten Verspätung. Und heute fährt er von Gleis zwölf.",
+        "en": "Ah, unfortunately the ICE is forty minutes late. And today it leaves from platform twelve.",
+        "fa": "آهان، متأسفانه آن قطار چهل دقیقه تأخیر دارد. امروز هم از سکوی دوازده حرکت می‌کند."
+      },
+      {
+        "speaker": "Sara",
+        "de": "Oh nein! Vierzig Minuten? Dann verpasse ich in Hamburg meinen Anschluss nach Kiel.",
+        "en": "Oh no! Forty minutes? Then I'll miss my connection to Kiel in Hamburg.",
+        "fa": "ای وای! چهل دقیقه؟ پس در هامبورگ قطار بعدی‌ام به کیل را از دست می‌دهم."
+      },
+      {
+        "speaker": "Bahnmitarbeiter",
+        "de": "Wann fährt denn Ihr Anschlusszug?",
+        "en": "When does your connecting train leave?",
+        "fa": "قطار بعدی‌تان کی حرکت می‌کند؟"
+      },
+      {
+        "speaker": "Sara",
+        "de": "Um zwölf Uhr fünf. Ich habe nur zehn Minuten zum Umsteigen.",
+        "en": "At five past twelve. I only have ten minutes to change trains.",
+        "fa": "ساعت دوازده و پنج دقیقه. برای عوض کردن قطار فقط ده دقیقه وقت دارم."
+      },
+      {
+        "speaker": "Bahnmitarbeiter",
+        "de": "Das schaffen Sie leider nicht. Aber keine Sorge, nach Kiel fährt jede Stunde ein Regionalzug.",
+        "en": "I'm afraid you won't make that. But don't worry, there's a regional train to Kiel every hour.",
+        "fa": "متأسفانه به آن نمی‌رسید. ولی نگران نباشید، هر ساعت یک قطار منطقه‌ای به کیل می‌رود."
+      },
+      {
+        "speaker": "Sara",
+        "de": "Und gilt mein Ticket dann noch? Ich habe ein Sparpreis-Ticket nur für diesen Zug.",
+        "en": "And is my ticket still valid then? I have a saver ticket just for this train.",
+        "fa": "آن‌وقت بلیتم هنوز اعتبار دارد؟ من بلیت ارزان دارم که فقط برای همین قطار است."
+      },
+      {
+        "speaker": "Bahnmitarbeiter",
+        "de": "Ja, das gilt. Ihr Zug hat Verspätung, deshalb dürfen Sie auch einen späteren Zug nehmen.",
+        "en": "Yes, it's valid. Your train is late, so you're allowed to take a later train too.",
+        "fa": "بله، معتبر است. قطارتان تأخیر دارد، برای همین می‌توانید با قطار بعدی هم بروید."
+      },
+      {
+        "speaker": "Sara",
+        "de": "Ah, gut zu wissen! Bekomme ich dann auch Geld zurück?",
+        "en": "Ah, good to know! Do I get any money back, then?",
+        "fa": "آهان، خوب شد فهمیدم! پولی هم پس می‌گیرم؟"
+      },
+      {
+        "speaker": "Bahnmitarbeiter",
+        "de": "Vielleicht einen Teil. Das können Sie später online beantragen.",
+        "en": "Maybe part of it. You can apply for that online later.",
+        "fa": "شاید بخشی از آن را. بعداً می‌توانید اینترنتی درخواستش را بدهید."
+      },
+      {
+        "speaker": "Sara",
+        "de": "Super. Dann trinke ich jetzt erst mal einen Kaffee. Gibt es hier ein Café?",
+        "en": "Great. Then I'll have a coffee first. Is there a café here?",
+        "fa": "عالی. پس فعلاً یک قهوه می‌خورم. این‌جا کافه هست؟"
+      },
+      {
+        "speaker": "Bahnmitarbeiter",
+        "de": "Ja, da vorne links, direkt neben der Treppe zu Gleis zwölf.",
+        "en": "Yes, up there on the left, right next to the stairs to platform twelve.",
+        "fa": "بله، کمی جلوتر سمت چپ، درست کنار پله‌های سکوی دوازده."
+      },
+      {
+        "speaker": "Sara",
+        "de": "Vielen Dank, Sie haben mir sehr geholfen!",
+        "en": "Thank you very much, you've been a great help!",
+        "fa": "خیلی ممنون، خیلی کمکم کردید!"
+      },
+      {
+        "speaker": "Bahnmitarbeiter",
+        "de": "Gern geschehen. Gute Reise!",
+        "en": "You're welcome. Have a good trip!",
+        "fa": "خواهش می‌کنم. سفر خوش!"
+      }
+    ],
+    "vocabIds": [
+      "noun:bahnhof",
+      "noun:zug",
+      "noun:verspaetung",
+      "noun:gleis",
+      "noun:anschluss",
+      "noun:ticket",
+      "verb:umsteigen",
+      "verb:helfen",
+      "verb:nehmen",
+      "verb:bekommen"
+    ],
+    "grammarLessonIds": [
+      "time-prepositions",
+      "modal",
+      "questions"
+    ],
+    "quiz": [
+      {
+        "question": {
+          "en": "How late is the ICE?",
+          "fa": "قطار آی‌سی‌ای چقدر تأخیر دارد؟",
+          "de": "Wie viel Verspätung hat der ICE?"
+        },
+        "options": [
+          "Vierzig Minuten",
+          "Zehn Minuten",
+          "Eine Stunde",
+          "Fünfzehn Minuten"
+        ],
+        "answer": "Vierzig Minuten"
+      },
+      {
+        "question": {
+          "en": "Which platform does the train leave from today?",
+          "fa": "قطار امروز از کدام سکو حرکت می‌کند؟",
+          "de": "Von welchem Gleis fährt der Zug heute?"
+        },
+        "options": [
+          "Von Gleis zwölf",
+          "Von Gleis sieben",
+          "Von Gleis zehn"
+        ],
+        "answer": "Von Gleis zwölf"
+      },
+      {
+        "question": {
+          "en": "Where does Sara want to go in the end?",
+          "fa": "مقصد نهایی سارا کجاست؟",
+          "de": "Wohin will Sara am Ende fahren?"
+        },
+        "options": [
+          "Nach Kiel",
+          "Nach Hamburg",
+          "Nach München",
+          "Nach Berlin"
+        ],
+        "answer": "Nach Kiel"
+      },
+      {
+        "question": {
+          "en": "Why is her saver ticket still valid on a later train?",
+          "fa": "چرا بلیت ارزانش برای قطار بعدی هم معتبر است؟",
+          "de": "Warum darf Sara mit ihrem Sparpreis-Ticket einen späteren Zug nehmen?"
+        },
+        "options": [
+          "Weil ihr Zug Verspätung hat",
+          "Weil sie mehr bezahlt",
+          "Weil heute Sonntag ist",
+          "Weil der Mitarbeiter es unterschreibt"
+        ],
+        "answer": "Weil ihr Zug Verspätung hat"
+      }
+    ]
+  },
+  {
+    "id": "anmeldung-buergeramt",
+    "scene": "office",
+    "topic": "authorities",
+    "title": {
+      "en": "Registering at the citizens' office",
+      "fa": "ثبت آدرس در اداره",
+      "de": "Anmeldung beim Bürgeramt"
+    },
+    "setting": {
+      "en": "Mr Yilmaz has moved to a new flat and registers his address at the Bürgeramt.",
+      "fa": "آقای یلماز به خانه‌ی جدیدی رفته و آدرسش را در اداره‌ی ثبت محل سکونت (بورگرآمت) ثبت می‌کند.",
+      "de": "Herr Yilmaz ist umgezogen und meldet seine neue Adresse beim Bürgeramt an."
+    },
+    "lines": [
+      {
+        "speaker": "Mitarbeiterin",
+        "de": "Guten Tag. Sie haben den Termin um neun Uhr?",
+        "en": "Hello. You have the nine o'clock appointment?",
+        "fa": "روز بخیر. شما وقت ساعت نه را دارید؟"
+      },
+      {
+        "speaker": "Herr Yilmaz",
+        "de": "Ja, guten Tag. Ich möchte mich anmelden. Ich bin letzte Woche umgezogen.",
+        "en": "Yes, hello. I'd like to register. I moved last week.",
+        "fa": "بله، روز بخیر. می‌خواهم آدرسم را ثبت کنم. هفته‌ی پیش اسباب‌کشی کردم."
+      },
+      {
+        "speaker": "Mitarbeiterin",
+        "de": "Gut. Haben Sie Ihren Pass und die Wohnungsgeberbestätigung dabei?",
+        "en": "Good. Do you have your passport and the landlord's confirmation with you?",
+        "fa": "خوب. پاسپورت و تأییدیه‌ی صاحب‌خانه را همراهتان دارید؟"
+      },
+      {
+        "speaker": "Herr Yilmaz",
+        "de": "Ja. Hier ist mein Pass, und das ist die Bestätigung von meinem Vermieter.",
+        "en": "Yes. Here's my passport, and this is the confirmation from my landlord.",
+        "fa": "بله. این پاسپورتم است، این هم تأییدیه‌ی صاحب‌خانه‌ام."
+      },
+      {
+        "speaker": "Mitarbeiterin",
+        "de": "Danke. Und das Anmeldeformular? Haben Sie das schon ausgefüllt?",
+        "en": "Thank you. And the registration form? Have you already filled it in?",
+        "fa": "ممنون. فرم ثبت چطور؟ آن را پر کرده‌اید؟"
+      },
+      {
+        "speaker": "Herr Yilmaz",
+        "de": "Ja, aber bei einer Frage war ich nicht sicher.",
+        "en": "Yes, but I wasn't sure about one question.",
+        "fa": "بله، ولی یکی از سؤال‌ها را مطمئن نبودم."
+      },
+      {
+        "speaker": "Mitarbeiterin",
+        "de": "Zeigen Sie mal. Ah, hier fehlt Ihre alte Adresse. Wo haben Sie vorher gewohnt?",
+        "en": "Let me see. Ah, your old address is missing here. Where did you live before?",
+        "fa": "ببینم. آهان، این‌جا آدرس قبلی‌تان را ننوشته‌اید. قبلاً کجا زندگی می‌کردید؟"
+      },
+      {
+        "speaker": "Herr Yilmaz",
+        "de": "In Köln, in der Bergstraße vierzehn.",
+        "en": "In Cologne, at Bergstraße fourteen.",
+        "fa": "در کلن، خیابان برگ، پلاک چهارده."
+      },
+      {
+        "speaker": "Mitarbeiterin",
+        "de": "Okay, das trage ich ein. Und wie schreibt man Ihren Nachnamen genau?",
+        "en": "Okay, I'll fill that in. And how exactly do you spell your surname?",
+        "fa": "باشه، خودم واردش می‌کنم. نام خانوادگی‌تان را دقیقاً چطور می‌نویسند؟"
+      },
+      {
+        "speaker": "Herr Yilmaz",
+        "de": "Ypsilon, I, L, M, A, Zett. Yilmaz. Und der Vorname ist Can: C, A, N.",
+        "en": "Y, I, L, M, A, Z. Yilmaz. And my first name is Can: C, A, N.",
+        "fa": "ایپسیلون، ای، اِل، اِم، آ، تْسِت. یلماز. اسم کوچکم هم جان است: تْسه، آ، اِن."
+      },
+      {
+        "speaker": "Mitarbeiterin",
+        "de": "Danke. Wohnen noch andere Personen mit Ihnen in der Wohnung?",
+        "en": "Thank you. Do any other people live in the flat with you?",
+        "fa": "ممنون. کس دیگری هم با شما در آن خانه زندگی می‌کند؟"
+      },
+      {
+        "speaker": "Herr Yilmaz",
+        "de": "Jetzt noch nicht. Aber meine Frau kommt nächsten Monat aus der Türkei.",
+        "en": "Not yet. But my wife is coming from Turkey next month.",
+        "fa": "فعلاً نه. ولی همسرم ماه آینده از ترکیه می‌آید."
+      },
+      {
+        "speaker": "Mitarbeiterin",
+        "de": "Dann muss sie sich selbst anmelden, wenn sie hier ist. Sie braucht auch ihren Pass und eine Bestätigung vom Vermieter.",
+        "en": "Then she has to register herself once she's here. She'll also need her passport and a confirmation from the landlord.",
+        "fa": "پس وقتی آمد، باید خودش ثبت‌نام کند. او هم پاسپورتش و یک تأییدیه از صاحب‌خانه لازم دارد."
+      },
+      {
+        "speaker": "Herr Yilmaz",
+        "de": "Alles klar, das sage ich ihr.",
+        "en": "All right, I'll tell her.",
+        "fa": "متوجه شدم، به او می‌گویم."
+      },
+      {
+        "speaker": "Mitarbeiterin",
+        "de": "So, fertig. Hier ist Ihre Meldebescheinigung. Bitte gut aufheben!",
+        "en": "There, done. Here is your registration certificate. Please keep it safe!",
+        "fa": "خب، تمام شد. این هم گواهی ثبت آدرستان. لطفاً خوب نگهش دارید!"
+      },
+      {
+        "speaker": "Herr Yilmaz",
+        "de": "Super, das ging ja schnell! Vielen Dank und auf Wiedersehen.",
+        "en": "Great, that was quick! Thank you very much, and goodbye.",
+        "fa": "عالی، چه زود تمام شد! خیلی ممنون، خداحافظ."
+      }
+    ],
+    "vocabIds": [
+      "noun:anmeldung",
+      "noun:pass",
+      "noun:vermieter",
+      "noun:formular",
+      "noun:adresse",
+      "noun:nachname",
+      "noun:vorname",
+      "verb:anmelden",
+      "verb:umziehen",
+      "verb:ausfuellen",
+      "verb:fehlen",
+      "verb:buchstabieren"
+    ],
+    "grammarLessonIds": [
+      "perfekt",
+      "separable",
+      "possessives"
+    ],
+    "quiz": [
+      {
+        "question": {
+          "en": "Which document comes from the landlord?",
+          "fa": "کدام مدرک را صاحب‌خانه می‌دهد؟",
+          "de": "Welches Dokument kommt vom Vermieter?"
+        },
+        "options": [
+          "Die Wohnungsgeberbestätigung",
+          "Der Pass",
+          "Die Meldebescheinigung",
+          "Das Anmeldeformular"
+        ],
+        "answer": "Die Wohnungsgeberbestätigung"
+      },
+      {
+        "question": {
+          "en": "What is missing on the form?",
+          "fa": "چه چیزی در فرم جا افتاده؟",
+          "de": "Was fehlt im Formular?"
+        },
+        "options": [
+          "Die alte Adresse",
+          "Der Vorname",
+          "Die Unterschrift",
+          "Das Geburtsdatum"
+        ],
+        "answer": "Die alte Adresse"
+      },
+      {
+        "question": {
+          "en": "Where did Mr Yilmaz live before?",
+          "fa": "آقای یلماز قبلاً کجا زندگی می‌کرد؟",
+          "de": "Wo hat Herr Yilmaz vorher gewohnt?"
+        },
+        "options": [
+          "In Köln",
+          "In der Türkei",
+          "In München"
+        ],
+        "answer": "In Köln"
+      },
+      {
+        "question": {
+          "en": "Who is coming next month and has to register too?",
+          "fa": "چه کسی ماه آینده می‌آید و باید ثبت‌نام کند؟",
+          "de": "Wer kommt nächsten Monat und muss sich auch anmelden?"
+        },
+        "options": [
+          "Seine Frau",
+          "Sein Bruder",
+          "Sein Vermieter",
+          "Seine Mutter"
+        ],
+        "answer": "Seine Frau"
+      }
+    ]
+  },
+  {
+    "id": "an-der-kasse",
+    "scene": "shop",
+    "topic": "shopping",
+    "title": {
+      "en": "At the checkout",
+      "fa": "سر صندوق",
+      "de": "An der Kasse"
+    },
+    "setting": {
+      "en": "Mia pays at the supermarket checkout.",
+      "fa": "میا سر صندوق سوپرمارکت حساب می‌کند.",
+      "de": "Mia bezahlt an der Kasse im Supermarkt."
+    },
+    "lines": [
+      {
+        "speaker": "Kassierer",
+        "de": "Hallo! Brauchen Sie eine Tüte?",
+        "en": "Hello! Do you need a bag?",
+        "fa": "سلام! کیسه لازم دارید؟"
+      },
+      {
+        "speaker": "Mia",
+        "de": "Nein, danke, ich habe eine Tasche dabei. Ach, und hier ist noch ein Pfandbon.",
+        "en": "No, thanks, I've brought a bag. Oh, and here's a bottle deposit receipt.",
+        "fa": "نه، ممنون، کیسه همراهم است. راستی، این هم یک رسید پول بطری."
+      },
+      {
+        "speaker": "Kassierer",
+        "de": "Danke. Das sind drei Euro fünfundzwanzig. Die ziehe ich am Ende ab.",
+        "en": "Thanks. That's three euros twenty-five. I'll take that off at the end.",
+        "fa": "ممنون. سه یورو و بیست‌وپنج سنت است. آخر سر از مبلغ کم می‌کنم."
+      },
+      {
+        "speaker": "Mia",
+        "de": "Super. Oh, Moment mal! Die Schokolade ist doch im Angebot, für einen Euro neunundvierzig.",
+        "en": "Great. Oh, hang on! The chocolate is on offer, for one euro forty-nine.",
+        "fa": "عالی. اِ، یک لحظه! شکلات که حراج است، یک یورو و چهل‌ونه سنت."
+      },
+      {
+        "speaker": "Kassierer",
+        "de": "Wirklich? Bei mir steht ein Euro neunundneunzig.",
+        "en": "Really? It says one euro ninety-nine here.",
+        "fa": "واقعاً؟ این‌جا نوشته یک یورو و نود‌ونه سنت."
+      },
+      {
+        "speaker": "Mia",
+        "de": "Am Regal hängt aber ein großes gelbes Schild mit dem Angebot.",
+        "en": "But there's a big yellow sign with the offer on the shelf.",
+        "fa": "ولی روی قفسه یک تابلوی بزرگ زرد با قیمت حراج زده‌اند."
+      },
+      {
+        "speaker": "Kassierer",
+        "de": "Ah, stimmt, das Angebot gilt ab heute. Kein Problem, ich korrigiere das.",
+        "en": "Ah, right, the offer starts today. No problem, I'll correct it.",
+        "fa": "آهان، درست است، حراج از امروز شروع شده. مشکلی نیست، درستش می‌کنم."
+      },
+      {
+        "speaker": "Mia",
+        "de": "Danke, das ist nett.",
+        "en": "Thanks, that's kind.",
+        "fa": "ممنون، لطف می‌کنید."
+      },
+      {
+        "speaker": "Kassierer",
+        "de": "So, das macht dann siebzehn Euro achtzig. Bar oder mit Karte?",
+        "en": "So, that comes to seventeen euros eighty. Cash or card?",
+        "fa": "خب، می‌شود هفده یورو و هشتاد سنت. نقد یا با کارت؟"
+      },
+      {
+        "speaker": "Mia",
+        "de": "Mit Karte, bitte. Hm, das Gerät piept. Geht es nicht?",
+        "en": "By card, please. Hmm, the machine is beeping. Isn't it working?",
+        "fa": "با کارت، لطفاً. اِ، دستگاه بوق می‌زند. کار نمی‌کند؟"
+      },
+      {
+        "speaker": "Kassierer",
+        "de": "Ich glaube, das ist Ihre Bibliothekskarte.",
+        "en": "I think that's your library card.",
+        "fa": "فکر کنم این کارت کتابخانه‌تان است."
+      },
+      {
+        "speaker": "Mia",
+        "de": "Oh nein, wie peinlich! Moment, hier ist die richtige Karte.",
+        "en": "Oh no, how embarrassing! Just a moment, here's the right card.",
+        "fa": "ای وای، چه خجالت‌آور! یک لحظه، این کارت درست است."
+      },
+      {
+        "speaker": "Kassierer",
+        "de": "Kein Problem, das passiert jeden Tag. So, hat geklappt. Möchten Sie den Kassenbon?",
+        "en": "No problem, it happens every day. There, it worked. Would you like the receipt?",
+        "fa": "اشکالی ندارد، هر روز پیش می‌آید. خب، انجام شد. رسید خرید را می‌خواهید؟"
+      },
+      {
+        "speaker": "Mia",
+        "de": "Ja, bitte. Dann kann ich zu Hause den Preis von der Schokolade prüfen.",
+        "en": "Yes, please. Then I can check the price of the chocolate at home.",
+        "fa": "بله، لطفاً. تا در خانه قیمت شکلات را چک کنم."
+      },
+      {
+        "speaker": "Kassierer",
+        "de": "Bitte schön. Schönen Tag noch!",
+        "en": "Here you are. Have a nice day!",
+        "fa": "بفرمایید. روز خوبی داشته باشید!"
+      },
+      {
+        "speaker": "Mia",
+        "de": "Danke, gleichfalls! Tschüss!",
+        "en": "Thanks, you too! Bye!",
+        "fa": "ممنون، همچنین! خداحافظ!"
+      }
+    ],
+    "vocabIds": [
+      "noun:kasse",
+      "noun:tuete",
+      "noun:tasche",
+      "noun:angebot",
+      "noun:preis",
+      "noun:schild",
+      "verb:brauchen",
+      "verb:zahlen",
+      "verb:korrigieren",
+      "verb:bezahlen"
+    ],
+    "grammarLessonIds": [
+      "nom-akk",
+      "negation",
+      "possessives"
+    ],
+    "quiz": [
+      {
+        "question": {
+          "en": "Why doesn't Mia need a bag?",
+          "fa": "چرا میا کیسه لازم ندارد؟",
+          "de": "Warum braucht Mia keine Tüte?"
+        },
+        "options": [
+          "Sie hat eine Tasche dabei.",
+          "Sie kauft nur Schokolade.",
+          "Die Tüten sind zu teuer.",
+          "Es gibt keine Tüten mehr."
+        ],
+        "answer": "Sie hat eine Tasche dabei."
+      },
+      {
+        "question": {
+          "en": "How much is the chocolate on offer?",
+          "fa": "شکلات در حراج چند است؟",
+          "de": "Was kostet die Schokolade im Angebot?"
+        },
+        "options": [
+          "1,49 Euro",
+          "1,99 Euro",
+          "3,25 Euro",
+          "17,80 Euro"
+        ],
+        "answer": "1,49 Euro"
+      },
+      {
+        "question": {
+          "en": "How much is the deposit receipt worth?",
+          "fa": "رسید پول بطری چقدر ارزش دارد؟",
+          "de": "Wie viel Geld bekommt Mia für den Pfandbon?"
+        },
+        "options": [
+          "3,25 Euro",
+          "1,49 Euro",
+          "2,50 Euro"
+        ],
+        "answer": "3,25 Euro"
+      },
+      {
+        "question": {
+          "en": "Why doesn't the payment work at first?",
+          "fa": "چرا اول پرداخت انجام نمی‌شود؟",
+          "de": "Warum klappt das Bezahlen zuerst nicht?"
+        },
+        "options": [
+          "Mia hat die Bibliothekskarte genommen.",
+          "Das Gerät ist kaputt.",
+          "Mia hat kein Geld auf dem Konto.",
+          "Der Kassierer hat einen Fehler gemacht."
+        ],
+        "answer": "Mia hat die Bibliothekskarte genommen."
+      }
+    ]
+  },
+  {
+    "id": "paket-beim-nachbarn",
+    "scene": "home",
+    "topic": "housing",
+    "title": {
+      "en": "A parcel at the neighbour's",
+      "fa": "بسته پیش همسایه",
+      "de": "Ein Paket beim Nachbarn"
+    },
+    "setting": {
+      "en": "Nina rings at her neighbour Mr Braun's door. He has taken in a parcel for her.",
+      "fa": "نینا زنگ در همسایه‌اش، آقای براون، را می‌زند. او یک بسته را برایش تحویل گرفته است.",
+      "de": "Nina klingelt bei ihrem Nachbarn Herrn Braun. Er hat ein Paket für sie angenommen."
+    },
+    "lines": [
+      {
+        "speaker": "Herr Braun",
+        "de": "Ja, bitte?",
+        "en": "Yes?",
+        "fa": "بله، بفرمایید؟"
+      },
+      {
+        "speaker": "Nina",
+        "de": "Hallo, Herr Braun! Ich bin Nina Hosseini aus dem dritten Stock. In meinem Briefkasten war eine Karte vom Paketdienst. Sie haben ein Paket für mich?",
+        "en": "Hello, Mr Braun! I'm Nina Hosseini from the third floor. There was a card from the delivery service in my letterbox. You have a parcel for me?",
+        "fa": "سلام، آقای براون! من نینا حسینی هستم از طبقه‌ی سوم. توی صندوق پستی‌ام یک کارت از شرکت پست بود. بسته‌ای برای من پیش شماست؟"
+      },
+      {
+        "speaker": "Herr Braun",
+        "de": "Ach ja, Frau Hosseini! Moment, ich hole es. Oh, das ist aber schwer! Was ist denn da drin?",
+        "en": "Oh yes, Ms Hosseini! Just a moment, I'll get it. Oh, it's heavy! What's in it?",
+        "fa": "آهان بله، خانم حسینی! یک لحظه، الان می‌آورمش. اوه، چقدر سنگین است! چه چیزی تویش است؟"
+      },
+      {
+        "speaker": "Nina",
+        "de": "Ein Geschenk von meiner Schwester aus Hamburg, glaube ich. Ich habe nämlich nächste Woche Geburtstag.",
+        "en": "A present from my sister in Hamburg, I think. It's my birthday next week, you see.",
+        "fa": "فکر کنم هدیه‌ای از طرف خواهرم از هامبورگ باشد. آخر هفته‌ی بعد تولدم است."
+      },
+      {
+        "speaker": "Herr Braun",
+        "de": "Oh, dann schon mal alles Gute! Feiern Sie auch?",
+        "en": "Oh, happy birthday in advance, then! Are you having a party?",
+        "fa": "اوه، پس پیشاپیش تولدتان مبارک! جشن هم می‌گیرید؟"
+      },
+      {
+        "speaker": "Nina",
+        "de": "Ja, am Samstag mache ich eine kleine Party. Vielleicht wird es ein bisschen laut. Tut mir jetzt schon leid!",
+        "en": "Yes, I'm having a small party on Saturday. It might get a bit loud. Sorry in advance!",
+        "fa": "بله، شنبه یک مهمانی کوچک می‌گیرم. شاید کمی سروصدا شود. از الان عذر می‌خواهم!"
+      },
+      {
+        "speaker": "Herr Braun",
+        "de": "Ach, das ist kein Problem. Wir waren auch mal jung.",
+        "en": "Oh, that's no problem. We were young once too.",
+        "fa": "ای بابا، اشکالی ندارد. ما هم یک زمانی جوان بودیم."
+      },
+      {
+        "speaker": "Nina",
+        "de": "Möchten Sie und Ihre Frau nicht auch kommen? Es gibt persisches Essen.",
+        "en": "Wouldn't you and your wife like to come too? There'll be Persian food.",
+        "fa": "شما و همسرتان هم تشریف نمی‌آورید؟ غذای ایرانی داریم."
+      },
+      {
+        "speaker": "Herr Braun",
+        "de": "Das ist aber nett! Meine Frau liebt Reis mit Safran. Um wie viel Uhr?",
+        "en": "That's very kind! My wife loves rice with saffron. What time?",
+        "fa": "چه لطفی! همسرم عاشق برنج زعفرانی است. ساعت چند؟"
+      },
+      {
+        "speaker": "Nina",
+        "de": "Ab sieben Uhr. Und vielen Dank fürs Paket!",
+        "en": "From seven o'clock. And thank you so much for taking the parcel!",
+        "fa": "از ساعت هفت به بعد. بابت بسته هم خیلی ممنون!"
+      },
+      {
+        "speaker": "Herr Braun",
+        "de": "Gern geschehen. Ich bin fast immer zu Hause. Wenn wieder etwas kommt, nehme ich es gern an.",
+        "en": "You're welcome. I'm almost always at home. If something comes again, I'm happy to take it.",
+        "fa": "خواهش می‌کنم. من تقریباً همیشه خانه‌ام. اگر باز چیزی آمد، با کمال میل تحویل می‌گیرم."
+      },
+      {
+        "speaker": "Nina",
+        "de": "Super, danke! Dann bis Samstag!",
+        "en": "Great, thanks! See you on Saturday, then!",
+        "fa": "عالی، ممنون! پس تا شنبه!"
+      },
+      {
+        "speaker": "Herr Braun",
+        "de": "Bis Samstag, Frau Hosseini. Und viel Spaß mit dem Geschenk!",
+        "en": "See you on Saturday, Ms Hosseini. And enjoy your present!",
+        "fa": "تا شنبه، خانم حسینی. از هدیه‌تان هم لذت ببرید!"
+      }
+    ],
+    "vocabIds": [
+      "noun:nachbar",
+      "noun:paket",
+      "noun:briefkasten",
+      "noun:geschenk",
+      "noun:schwester",
+      "noun:geburtstag",
+      "noun:party",
+      "verb:holen",
+      "verb:feiern",
+      "verb:einladen"
+    ],
+    "grammarLessonIds": [
+      "dative",
+      "possessives",
+      "es-gibt"
+    ],
+    "quiz": [
+      {
+        "question": {
+          "en": "Who is the parcel from?",
+          "fa": "بسته از طرف کیست؟",
+          "de": "Von wem ist das Paket?"
+        },
+        "options": [
+          "Von ihrer Schwester",
+          "Von ihrer Mutter",
+          "Von Herrn Braun",
+          "Von einer Kollegin"
+        ],
+        "answer": "Von ihrer Schwester"
+      },
+      {
+        "question": {
+          "en": "When is the party?",
+          "fa": "مهمانی کی است؟",
+          "de": "Wann ist die Party?"
+        },
+        "options": [
+          "Am Samstag",
+          "Am Sonntag",
+          "Nächsten Freitag"
+        ],
+        "answer": "Am Samstag"
+      },
+      {
+        "question": {
+          "en": "From what time can the guests come?",
+          "fa": "مهمان‌ها از ساعت چند می‌توانند بیایند؟",
+          "de": "Ab wie viel Uhr können die Gäste kommen?"
+        },
+        "options": [
+          "Ab sieben Uhr",
+          "Ab acht Uhr",
+          "Ab drei Uhr",
+          "Ab sechs Uhr"
+        ],
+        "answer": "Ab sieben Uhr"
+      },
+      {
+        "question": {
+          "en": "What does Mr Braun's wife love?",
+          "fa": "همسر آقای براون عاشق چیست؟",
+          "de": "Was liebt die Frau von Herrn Braun?"
+        },
+        "options": [
+          "Reis mit Safran",
+          "Laute Musik",
+          "Kuchen mit Sahne",
+          "Persischen Tee"
+        ],
+        "answer": "Reis mit Safran"
+      }
+    ]
+  },
+  {
+    "id": "heizung-kaputt",
+    "scene": "phone",
+    "phoneSpeaker": "Herr Fischer",
+    "topic": "housing",
+    "title": {
+      "en": "The heating is broken",
+      "fa": "شوفاژ خراب است",
+      "de": "Die Heizung ist kaputt"
+    },
+    "setting": {
+      "en": "Laura calls Mr Fischer from the property management because her heating doesn't work.",
+      "fa": "لورا به آقای فیشر از شرکت مدیریت ساختمان زنگ می‌زند، چون شوفاژ خانه‌اش کار نمی‌کند.",
+      "de": "Laura ruft Herrn Fischer von der Hausverwaltung an, weil ihre Heizung nicht funktioniert."
+    },
+    "lines": [
+      {
+        "speaker": "Herr Fischer",
+        "de": "Hausverwaltung Fischer, guten Tag.",
+        "en": "Fischer Property Management, good afternoon.",
+        "fa": "مدیریت ساختمان فیشر، روز بخیر."
+      },
+      {
+        "speaker": "Laura",
+        "de": "Guten Tag, Herr Fischer. Hier ist Laura Schmidt aus der Gartenstraße acht, zweiter Stock. Bei uns funktioniert die Heizung nicht.",
+        "en": "Hello, Mr Fischer. This is Laura Schmidt from Gartenstraße eight, second floor. Our heating isn't working.",
+        "fa": "روز بخیر، آقای فیشر. لورا اشمیت هستم از خیابان گارتن، پلاک هشت، طبقه‌ی دوم. شوفاژ خانه‌ی ما کار نمی‌کند."
+      },
+      {
+        "speaker": "Herr Fischer",
+        "de": "Oh, das ist unangenehm. Seit wann ist das so?",
+        "en": "Oh, that's unpleasant. Since when?",
+        "fa": "اوه، چه بد. از کی این‌طور است؟"
+      },
+      {
+        "speaker": "Laura",
+        "de": "Seit gestern Abend. Die Heizkörper bleiben ganz kalt, und in der Wohnung sind es nur noch sechzehn Grad.",
+        "en": "Since yesterday evening. The radiators stay completely cold, and it's only sixteen degrees in the flat.",
+        "fa": "از دیشب. رادیاتورها کاملاً سرد مانده‌اند و دمای خانه فقط شانزده درجه است."
+      },
+      {
+        "speaker": "Herr Fischer",
+        "de": "Und das warme Wasser? Funktioniert das?",
+        "en": "And the hot water? Is that working?",
+        "fa": "آب گرم چطور؟ آن کار می‌کند؟"
+      },
+      {
+        "speaker": "Laura",
+        "de": "Ja, das Wasser ist warm. Nur die Heizung geht nicht.",
+        "en": "Yes, the water is hot. It's just the heating that doesn't work.",
+        "fa": "بله، آب گرم است. فقط شوفاژ کار نمی‌کند."
+      },
+      {
+        "speaker": "Herr Fischer",
+        "de": "Gut, dann schicke ich einen Handwerker. Er kann morgen zwischen acht und zwölf Uhr kommen.",
+        "en": "All right, then I'll send a technician. He can come tomorrow between eight and twelve.",
+        "fa": "باشه، پس یک تعمیرکار می‌فرستم. فردا بین ساعت هشت تا دوازده می‌تواند بیاید."
+      },
+      {
+        "speaker": "Laura",
+        "de": "Morgen Vormittag? Da muss ich leider arbeiten. Geht es auch am Nachmittag?",
+        "en": "Tomorrow morning? Unfortunately I have to work then. Is the afternoon possible too?",
+        "fa": "فردا صبح؟ متأسفانه آن موقع باید سر کار باشم. بعدازظهر نمی‌شود؟"
+      },
+      {
+        "speaker": "Herr Fischer",
+        "de": "Moment, ich schaue mal. Ja, um sechzehn Uhr geht es auch. Sind Sie dann zu Hause?",
+        "en": "One moment, let me check. Yes, four o'clock works too. Will you be at home then?",
+        "fa": "یک لحظه، نگاه می‌کنم. بله، ساعت چهار بعدازظهر هم می‌شود. آن موقع خانه هستید؟"
+      },
+      {
+        "speaker": "Laura",
+        "de": "Ja, das passt gut. Übrigens haben meine Nachbarn das gleiche Problem.",
+        "en": "Yes, that suits me. By the way, my neighbours have the same problem.",
+        "fa": "بله، خوب است. راستی، همسایه‌هایم هم همین مشکل را دارند."
+      },
+      {
+        "speaker": "Herr Fischer",
+        "de": "Ah, dann liegt es vielleicht an der Anlage im Keller. Danke, das ist wichtig. Der Handwerker sieht sich das auch an.",
+        "en": "Ah, then maybe it's the system in the basement. Thanks, that's important. The technician will look at that too.",
+        "fa": "آهان، پس شاید ایراد از موتورخانه‌ی زیرزمین باشد. ممنون، نکته‌ی مهمی بود. تعمیرکار آن را هم بررسی می‌کند."
+      },
+      {
+        "speaker": "Laura",
+        "de": "Gut. Aber was mache ich heute Nacht? Es ist wirklich kalt.",
+        "en": "Good. But what do I do tonight? It's really cold.",
+        "fa": "خوب است. ولی امشب چه کار کنم؟ واقعاً سرد است."
+      },
+      {
+        "speaker": "Herr Fischer",
+        "de": "Ich kann Ihnen heute noch einen Heizlüfter bringen. In einer Stunde bin ich da.",
+        "en": "I can bring you a fan heater today. I'll be there in an hour.",
+        "fa": "می‌توانم همین امروز یک بخاری برقی برایتان بیاورم. یک ساعت دیگر آن‌جا هستم."
+      },
+      {
+        "speaker": "Laura",
+        "de": "Oh, das wäre toll! Vielen Dank, Herr Fischer.",
+        "en": "Oh, that would be great! Thank you very much, Mr Fischer.",
+        "fa": "وای، عالی می‌شود! خیلی ممنون، آقای فیشر."
+      },
+      {
+        "speaker": "Herr Fischer",
+        "de": "Gern. Bis gleich, Frau Schmidt!",
+        "en": "You're welcome. See you soon, Ms Schmidt!",
+        "fa": "خواهش می‌کنم. تا یک ساعت دیگر، خانم اشمیت!"
+      }
+    ],
+    "vocabIds": [
+      "noun:heizung",
+      "noun:wohnung",
+      "noun:grad",
+      "noun:keller",
+      "noun:nachbar",
+      "noun:vormittag",
+      "noun:nachmittag",
+      "verb:schicken",
+      "verb:passen",
+      "verb:bringen",
+      "verb:arbeiten"
+    ],
+    "grammarLessonIds": [
+      "time-prepositions",
+      "modal",
+      "word-order"
+    ],
+    "quiz": [
+      {
+        "question": {
+          "en": "Since when has the heating not been working?",
+          "fa": "شوفاژ از کی کار نمی‌کند؟",
+          "de": "Seit wann funktioniert die Heizung nicht?"
+        },
+        "options": [
+          "Seit gestern Abend",
+          "Seit heute Morgen",
+          "Seit einer Woche",
+          "Seit Montag"
+        ],
+        "answer": "Seit gestern Abend"
+      },
+      {
+        "question": {
+          "en": "Why can't the technician come in the morning?",
+          "fa": "چرا تعمیرکار صبح نمی‌تواند بیاید؟",
+          "de": "Warum kann der Handwerker nicht am Vormittag kommen?"
+        },
+        "options": [
+          "Laura muss arbeiten.",
+          "Der Handwerker hat keine Zeit.",
+          "Herr Fischer ist im Urlaub.",
+          "Die Nachbarn sind nicht da."
+        ],
+        "answer": "Laura muss arbeiten."
+      },
+      {
+        "question": {
+          "en": "When does the technician come?",
+          "fa": "تعمیرکار کی می‌آید؟",
+          "de": "Wann kommt der Handwerker?"
+        },
+        "options": [
+          "Morgen um sechzehn Uhr",
+          "Morgen um acht Uhr",
+          "Heute in einer Stunde",
+          "Morgen um zwölf Uhr"
+        ],
+        "answer": "Morgen um sechzehn Uhr"
+      },
+      {
+        "question": {
+          "en": "What does Mr Fischer bring today?",
+          "fa": "آقای فیشر امروز چه می‌آورد؟",
+          "de": "Was bringt Herr Fischer heute noch?"
+        },
+        "options": [
+          "Einen Heizlüfter",
+          "Warme Decken",
+          "Einen neuen Heizkörper"
+        ],
+        "answer": "Einen Heizlüfter"
+      }
+    ]
+  },
+  {
+    "id": "im-restaurant-bezahlen",
+    "scene": "cafe",
+    "topic": "order-food",
+    "title": {
+      "en": "Paying in a restaurant",
+      "fa": "حساب کردن در رستوران",
+      "de": "Im Restaurant bezahlen"
+    },
+    "setting": {
+      "en": "Eva and a friend have had dinner. Now Eva wants to pay.",
+      "fa": "اوا و دوستش شام خورده‌اند. حالا اوا می‌خواهد حساب کند.",
+      "de": "Eva und ihre Freundin haben zu Abend gegessen. Jetzt möchte Eva bezahlen."
+    },
+    "lines": [
+      {
+        "speaker": "Eva",
+        "de": "Entschuldigung! Wir möchten bitte bezahlen.",
+        "en": "Excuse me! We'd like to pay, please.",
+        "fa": "ببخشید! لطفاً صورت‌حساب را بیاورید."
+      },
+      {
+        "speaker": "Kellner",
+        "de": "Gern, ich komme sofort. Zusammen oder getrennt?",
+        "en": "Of course, I'll be right there. Together or separately?",
+        "fa": "چشم، الان می‌آیم. با هم حساب می‌کنید یا جدا؟"
+      },
+      {
+        "speaker": "Eva",
+        "de": "Zusammen, bitte. Heute lade ich meine Freundin ein, sie hat Geburtstag.",
+        "en": "Together, please. Today it's my treat, it's my friend's birthday.",
+        "fa": "با هم، لطفاً. امروز دوستم مهمان من است، تولدش است."
+      },
+      {
+        "speaker": "Kellner",
+        "de": "Oh, herzlichen Glückwunsch! So, zwei Pizzen, zwei Apfelschorlen und zwei Tiramisu. Das macht siebenundvierzig Euro.",
+        "en": "Oh, happy birthday! So, two pizzas, two apple spritzers and two tiramisus. That comes to forty-seven euros.",
+        "fa": "اوه، تولدتان مبارک! خب، دو پیتزا، دو آب‌سیب گازدار و دو تیرامیسو. می‌شود چهل‌وهفت یورو."
+      },
+      {
+        "speaker": "Eva",
+        "de": "Moment mal, Tiramisu? Das haben wir gar nicht bestellt.",
+        "en": "Hang on, tiramisu? We didn't order that.",
+        "fa": "یک لحظه، تیرامیسو؟ ما اصلاً تیرامیسو سفارش ندادیم."
+      },
+      {
+        "speaker": "Kellner",
+        "de": "Oh, Entschuldigung! Das ist von Tisch sechs. Dann sind es nur fünfunddreißig Euro.",
+        "en": "Oh, I'm sorry! That's from table six. Then it's only thirty-five euros.",
+        "fa": "اوه، ببخشید! آن مال میز شش است. پس فقط سی‌وپنج یورو می‌شود."
+      },
+      {
+        "speaker": "Eva",
+        "de": "Kein Problem, das passiert. Kann ich mit Karte zahlen?",
+        "en": "No problem, it happens. Can I pay by card?",
+        "fa": "اشکالی ندارد، پیش می‌آید. می‌توانم با کارت پرداخت کنم؟"
+      },
+      {
+        "speaker": "Kellner",
+        "de": "Ja, natürlich. Hier ist das Gerät.",
+        "en": "Yes, of course. Here's the card machine.",
+        "fa": "بله، حتماً. این هم دستگاه کارت‌خوان."
+      },
+      {
+        "speaker": "Eva",
+        "de": "Machen Sie achtunddreißig, bitte.",
+        "en": "Make it thirty-eight, please.",
+        "fa": "لطفاً سی‌وهشت یورو حساب کنید."
+      },
+      {
+        "speaker": "Kellner",
+        "de": "Vielen Dank! Dann bitte jetzt die Karte und die PIN.",
+        "en": "Thank you very much! Now your card and PIN, please.",
+        "fa": "خیلی ممنون! حالا لطفاً کارت و رمزتان را بزنید."
+      },
+      {
+        "speaker": "Eva",
+        "de": "So. Hat es geklappt?",
+        "en": "There. Did it work?",
+        "fa": "خب. انجام شد؟"
+      },
+      {
+        "speaker": "Kellner",
+        "de": "Ja, alles gut. Und weil Ihre Freundin Geburtstag hat: Möchten Sie noch zwei Espresso? Die gehen aufs Haus.",
+        "en": "Yes, all good. And since it's your friend's birthday: would you like two espressos? They're on the house.",
+        "fa": "بله، همه چیز درست است. حالا که تولد دوستتان است، دو تا اسپرسو هم میل دارید؟ مهمان ما هستید."
+      },
+      {
+        "speaker": "Eva",
+        "de": "Wirklich? Das ist aber nett! Ja, gern.",
+        "en": "Really? That's so nice! Yes, please.",
+        "fa": "واقعاً؟ چه لطفی! بله، با کمال میل."
+      },
+      {
+        "speaker": "Kellner",
+        "de": "Kommt sofort. Noch einen schönen Abend!",
+        "en": "Coming right up. Have a lovely evening!",
+        "fa": "الان می‌آورم. شب خوبی داشته باشید!"
+      },
+      {
+        "speaker": "Eva",
+        "de": "Danke, Ihnen auch!",
+        "en": "Thanks, you too!",
+        "fa": "ممنون، شما هم همین‌طور!"
+      }
+    ],
+    "vocabIds": [
+      "noun:restaurant",
+      "noun:kellner",
+      "noun:rechnung",
+      "noun:pizza",
+      "noun:geburtstag",
+      "verb:bezahlen",
+      "verb:zahlen",
+      "verb:einladen",
+      "verb:bestellen"
+    ],
+    "grammarLessonIds": [
+      "nom-akk",
+      "perfekt",
+      "modal"
+    ],
+    "quiz": [
+      {
+        "question": {
+          "en": "Why does Eva pay for both?",
+          "fa": "چرا اوا پول هر دو نفر را می‌دهد؟",
+          "de": "Warum bezahlt Eva für beide?"
+        },
+        "options": [
+          "Ihre Freundin hat Geburtstag.",
+          "Ihre Freundin hat kein Geld dabei.",
+          "Der Kellner möchte das so.",
+          "Eva hat gewonnen."
+        ],
+        "answer": "Ihre Freundin hat Geburtstag."
+      },
+      {
+        "question": {
+          "en": "What is wrong on the bill?",
+          "fa": "چه چیزی در صورت‌حساب اشتباه است؟",
+          "de": "Was ist auf der Rechnung falsch?"
+        },
+        "options": [
+          "Das Tiramisu",
+          "Die Pizzen",
+          "Die Apfelschorlen",
+          "Der Espresso"
+        ],
+        "answer": "Das Tiramisu"
+      },
+      {
+        "question": {
+          "en": "How much does Eva pay including the tip?",
+          "fa": "اوا با انعام چقدر می‌پردازد؟",
+          "de": "Wie viel bezahlt Eva mit Trinkgeld?"
+        },
+        "options": [
+          "38 Euro",
+          "35 Euro",
+          "47 Euro",
+          "40 Euro"
+        ],
+        "answer": "38 Euro"
+      },
+      {
+        "question": {
+          "en": "What do they get for free?",
+          "fa": "چه چیزی مجانی می‌گیرند؟",
+          "de": "Was bekommen sie gratis?"
+        },
+        "options": [
+          "Zwei Espresso",
+          "Zwei Tiramisu",
+          "Eine Apfelschorle"
+        ],
+        "answer": "Zwei Espresso"
+      }
+    ]
+  },
+  {
+    "id": "beim-arzt",
+    "scene": "office",
+    "topic": "health",
+    "title": {
+      "en": "At the doctor's",
+      "fa": "پیش دکتر",
+      "de": "Beim Arzt"
+    },
+    "setting": {
+      "en": "Paul has back pain and goes to his family doctor.",
+      "fa": "پاول کمردرد دارد و پیش پزشک خانواده‌اش می‌رود.",
+      "de": "Paul hat Rückenschmerzen und geht zu seiner Hausärztin."
+    },
+    "lines": [
+      {
+        "speaker": "Ärztin",
+        "de": "Guten Morgen, Herr Wagner. Setzen Sie sich bitte. Was fehlt Ihnen?",
+        "en": "Good morning, Mr Wagner. Please sit down. What's the matter?",
+        "fa": "صبح بخیر، آقای واگنر. بفرمایید بنشینید. چه مشکلی دارید؟"
+      },
+      {
+        "speaker": "Paul",
+        "de": "Guten Morgen. Ich habe seit drei Tagen starke Rückenschmerzen.",
+        "en": "Good morning. I've had bad back pain for three days.",
+        "fa": "صبح بخیر. سه روز است که کمرم خیلی درد می‌کند."
+      },
+      {
+        "speaker": "Ärztin",
+        "de": "Wo genau tut es weh?",
+        "en": "Where exactly does it hurt?",
+        "fa": "دقیقاً کجایش درد می‌کند؟"
+      },
+      {
+        "speaker": "Paul",
+        "de": "Hier unten, rechts. Besonders morgens, wenn ich aufstehe.",
+        "en": "Down here, on the right. Especially in the morning when I get up.",
+        "fa": "این پایین، سمت راست. مخصوصاً صبح‌ها که از خواب بلند می‌شوم."
+      },
+      {
+        "speaker": "Ärztin",
+        "de": "Ist etwas passiert? Haben Sie etwas Schweres getragen?",
+        "en": "Did something happen? Did you carry something heavy?",
+        "fa": "اتفاقی افتاده؟ چیز سنگینی بلند کرده‌اید؟"
+      },
+      {
+        "speaker": "Paul",
+        "de": "Ja, am Samstag bin ich umgezogen. Ich habe viele Kisten getragen.",
+        "en": "Yes, I moved house on Saturday. I carried lots of boxes.",
+        "fa": "بله، شنبه اسباب‌کشی کردم. کلی کارتن جابه‌جا کردم."
+      },
+      {
+        "speaker": "Ärztin",
+        "de": "Ah, das erklärt viel. Tut auch das Bein weh?",
+        "en": "Ah, that explains a lot. Does your leg hurt too?",
+        "fa": "آهان، پس معلوم شد. پایتان هم درد می‌کند؟"
+      },
+      {
+        "speaker": "Paul",
+        "de": "Nein, nur der Rücken. Aber ich kann nicht lange sitzen, und ich arbeite im Büro.",
+        "en": "No, just my back. But I can't sit for long, and I work in an office.",
+        "fa": "نه، فقط کمرم. ولی نمی‌توانم زیاد بنشینم و کارم هم پشت میز است."
+      },
+      {
+        "speaker": "Ärztin",
+        "de": "Ich untersuche Sie mal kurz. Hm, zum Glück ist es nichts Schlimmes. Die Muskeln sind nur sehr hart.",
+        "en": "Let me examine you briefly. Hmm, luckily it's nothing serious. Your muscles are just very tense.",
+        "fa": "یک معاینه‌ی کوتاه می‌کنم. خب، خوشبختانه چیز مهمی نیست. فقط عضلاتتان خیلی گرفته است."
+      },
+      {
+        "speaker": "Paul",
+        "de": "Gott sei Dank! Und was soll ich jetzt machen?",
+        "en": "Thank God! So what should I do now?",
+        "fa": "خدا را شکر! حالا باید چه کار کنم؟"
+      },
+      {
+        "speaker": "Ärztin",
+        "de": "Wärme hilft, zum Beispiel ein warmes Bad. Und bewegen Sie sich ein bisschen, gehen Sie spazieren. Ich schreibe Ihnen auch Tabletten gegen die Schmerzen auf.",
+        "en": "Warmth helps, for example a warm bath. And move around a bit, go for walks. I'll also prescribe you some painkillers.",
+        "fa": "گرما کمک می‌کند، مثلاً یک حمام آب گرم. کمی هم تحرک داشته باشید، پیاده‌روی کنید. برای درد هم برایتان قرص می‌نویسم."
+      },
+      {
+        "speaker": "Paul",
+        "de": "Kann ich morgen wieder arbeiten?",
+        "en": "Can I go back to work tomorrow?",
+        "fa": "فردا می‌توانم سر کار بروم؟"
+      },
+      {
+        "speaker": "Ärztin",
+        "de": "Besser nicht. Ich schreibe Sie bis Freitag krank. Hier ist Ihre Krankmeldung.",
+        "en": "Better not. I'll sign you off sick until Friday. Here's your sick note.",
+        "fa": "بهتر است نروید. تا جمعه برایتان استعلاجی می‌نویسم. این هم گواهی استعلاجی‌تان."
+      },
+      {
+        "speaker": "Paul",
+        "de": "Danke. Und wenn es nicht besser wird?",
+        "en": "Thank you. And if it doesn't get better?",
+        "fa": "ممنون. اگر بهتر نشد چه؟"
+      },
+      {
+        "speaker": "Ärztin",
+        "de": "Dann kommen Sie nächste Woche wieder. Und wenn auch das Bein wehtut, kommen Sie bitte sofort.",
+        "en": "Then come back next week. And if your leg starts hurting too, please come straight away.",
+        "fa": "آن‌وقت هفته‌ی بعد دوباره بیایید. اگر پایتان هم درد گرفت، لطفاً فوراً بیایید."
+      },
+      {
+        "speaker": "Paul",
+        "de": "Alles klar. Vielen Dank, Frau Doktor!",
+        "en": "All right. Thank you very much, doctor!",
+        "fa": "چشم. خیلی ممنون، خانم دکتر!"
+      }
+    ],
+    "vocabIds": [
+      "noun:aerztin",
+      "noun:ruecken",
+      "noun:schmerz",
+      "noun:bein",
+      "noun:tablette",
+      "verb:setzen",
+      "verb:aufstehen",
+      "verb:umziehen",
+      "verb:tragen",
+      "verb:sitzen"
+    ],
+    "grammarLessonIds": [
+      "perfekt",
+      "imperative",
+      "conjunctions"
+    ],
+    "quiz": [
+      {
+        "question": {
+          "en": "How long has Paul had back pain?",
+          "fa": "پاول از کی کمردرد دارد؟",
+          "de": "Seit wann hat Paul Rückenschmerzen?"
+        },
+        "options": [
+          "Seit drei Tagen",
+          "Seit Freitag",
+          "Seit einer Woche",
+          "Seit gestern"
+        ],
+        "answer": "Seit drei Tagen"
+      },
+      {
+        "question": {
+          "en": "Why does his back hurt?",
+          "fa": "چرا کمرش درد می‌کند؟",
+          "de": "Warum tut sein Rücken weh?"
+        },
+        "options": [
+          "Er hat beim Umzug viele Kisten getragen.",
+          "Er hatte einen Unfall mit dem Fahrrad.",
+          "Er sitzt zu lange im Büro.",
+          "Er hat zu viel Sport gemacht."
+        ],
+        "answer": "Er hat beim Umzug viele Kisten getragen."
+      },
+      {
+        "question": {
+          "en": "What does the doctor recommend?",
+          "fa": "دکتر چه چیزی توصیه می‌کند؟",
+          "de": "Was empfiehlt die Ärztin?"
+        },
+        "options": [
+          "Wärme und ein bisschen Bewegung",
+          "Viel liegen und nicht laufen",
+          "Kaltes Wasser und Eis"
+        ],
+        "answer": "Wärme und ein bisschen Bewegung"
+      },
+      {
+        "question": {
+          "en": "Until when is Paul signed off sick?",
+          "fa": "استعلاجی پاول تا کی است؟",
+          "de": "Bis wann ist Paul krankgeschrieben?"
+        },
+        "options": [
+          "Bis Freitag",
+          "Bis morgen",
+          "Bis nächste Woche",
+          "Bis Samstag"
+        ],
+        "answer": "Bis Freitag"
+      }
+    ]
+  },
+  {
+    "id": "mittagspause",
+    "scene": "office",
+    "topic": "work",
+    "title": {
+      "en": "Lunch break",
+      "fa": "وقت ناهار",
+      "de": "Mittagspause"
+    },
+    "setting": {
+      "en": "On Monday at noon, Hanna and her colleague Ben go to the canteen together.",
+      "fa": "دوشنبه ظهر، هانا و همکارش بن با هم به سلف‌سرویس شرکت می‌روند.",
+      "de": "Am Montagmittag gehen Hanna und ihr Kollege Ben zusammen in die Kantine."
+    },
+    "lines": [
+      {
+        "speaker": "Hanna",
+        "de": "Na, Ben? Kommst du mit in die Kantine?",
+        "en": "Hey, Ben? Are you coming to the canteen?",
+        "fa": "چطوری، بن؟ با من می‌آیی سلف؟"
+      },
+      {
+        "speaker": "Ben",
+        "de": "Gern! Was gibt es denn heute?",
+        "en": "Sure! What's on today?",
+        "fa": "حتماً! امروز غذا چی هست؟"
+      },
+      {
+        "speaker": "Hanna",
+        "de": "Spaghetti mit Tomatensoße oder ein Gemüsecurry.",
+        "en": "Spaghetti with tomato sauce or a vegetable curry.",
+        "fa": "اسپاگتی با سس گوجه یا کاری سبزیجات."
+      },
+      {
+        "speaker": "Ben",
+        "de": "Dann nehme ich das Curry. Und, wie war dein Wochenende?",
+        "en": "Then I'll have the curry. So, how was your weekend?",
+        "fa": "پس من کاری می‌خورم. خب، آخر هفته‌ات چطور بود؟"
+      },
+      {
+        "speaker": "Hanna",
+        "de": "Schön! Wir waren am Samstag im Harz wandern. Abends war ich total müde. Und du?",
+        "en": "Nice! We went hiking in the Harz mountains on Saturday. In the evening I was completely exhausted. And you?",
+        "fa": "خوب بود! شنبه رفتیم کوه‌های هارتس پیاده‌روی. شب حسابی خسته بودم. تو چی؟"
+      },
+      {
+        "speaker": "Ben",
+        "de": "Ich war zu Hause. Mein Bruder hat mich besucht, und wir haben zusammen gekocht.",
+        "en": "I stayed at home. My brother visited me, and we cooked together.",
+        "fa": "من خانه بودم. برادرم به دیدنم آمد و با هم آشپزی کردیم."
+      },
+      {
+        "speaker": "Hanna",
+        "de": "Oh, was habt ihr gekocht?",
+        "en": "Oh, what did you cook?",
+        "fa": "اِ، چی پختید؟"
+      },
+      {
+        "speaker": "Ben",
+        "de": "Kartoffelsuppe, nach einem Rezept von meiner Oma. Ganz einfach, aber so lecker!",
+        "en": "Potato soup, from my grandma's recipe. Really simple, but so tasty!",
+        "fa": "سوپ سیب‌زمینی، با دستور پخت مادربزرگم. خیلی ساده، ولی خیلی خوشمزه!"
+      },
+      {
+        "speaker": "Hanna",
+        "de": "Mmh! Du, apropos Essen: Hast du schon die Mail vom Chef gelesen?",
+        "en": "Mmm! Hey, speaking of food: have you read the boss's email yet?",
+        "fa": "به‌به! راستی، حالا که حرف غذا شد: ایمیل رئیس را خواندی؟"
+      },
+      {
+        "speaker": "Ben",
+        "de": "Nein, noch nicht. Was steht denn drin?",
+        "en": "No, not yet. What does it say?",
+        "fa": "نه، هنوز نه. چی نوشته؟"
+      },
+      {
+        "speaker": "Hanna",
+        "de": "Wir haben bald Weihnachtsfeier! Wir gehen alle zusammen in ein griechisches Restaurant.",
+        "en": "We're having our Christmas party soon! We're all going to a Greek restaurant together.",
+        "fa": "به‌زودی جشن کریسمس شرکت را داریم! همه با هم می‌رویم یک رستوران یونانی."
+      },
+      {
+        "speaker": "Ben",
+        "de": "Cool! Aber vorher muss ich noch mein Projekt fertig machen. Die Deadline ist nächste Woche.",
+        "en": "Cool! But before that I still have to finish my project. The deadline is next week.",
+        "fa": "چه خوب! ولی قبلش باید پروژه‌ام را تمام کنم. مهلتش هفته‌ی بعد است."
+      },
+      {
+        "speaker": "Hanna",
+        "de": "Oje, viel Stress? Kann ich dir helfen?",
+        "en": "Oh dear, a lot of stress? Can I help you?",
+        "fa": "ای بابا، خیلی سرت شلوغ است؟ کمکی از دستم برمی‌آید؟"
+      },
+      {
+        "speaker": "Ben",
+        "de": "Vielleicht bei der Präsentation? So etwas kannst du viel besser als ich.",
+        "en": "Maybe with the presentation? You're much better at that kind of thing than me.",
+        "fa": "شاید در ارائه؟ تو این‌جور کارها را خیلی بهتر از من بلدی."
+      },
+      {
+        "speaker": "Hanna",
+        "de": "Klar, morgen nach der Mittagspause. Aber jetzt erst mal essen, ich habe Hunger!",
+        "en": "Sure, tomorrow after lunch. But first let's eat, I'm hungry!",
+        "fa": "حتماً، فردا بعد از ناهار. ولی فعلاً برویم غذا بخوریم، گرسنه‌ام!"
+      },
+      {
+        "speaker": "Ben",
+        "de": "Ich auch. Los geht's!",
+        "en": "Me too. Let's go!",
+        "fa": "من هم. برویم!"
+      }
+    ],
+    "vocabIds": [
+      "noun:pause",
+      "noun:wochenende",
+      "noun:bruder",
+      "noun:suppe",
+      "noun:chef",
+      "noun:hunger",
+      "verb:wandern",
+      "verb:besuchen",
+      "verb:kochen",
+      "verb:helfen",
+      "verb:lesen"
+    ],
+    "grammarLessonIds": [
+      "perfekt",
+      "questions",
+      "modal"
+    ],
+    "quiz": [
+      {
+        "question": {
+          "en": "What does Ben eat?",
+          "fa": "بن چه غذایی می‌خورد؟",
+          "de": "Was isst Ben?"
+        },
+        "options": [
+          "Das Gemüsecurry",
+          "Spaghetti mit Tomatensoße",
+          "Kartoffelsuppe",
+          "Griechisches Essen"
+        ],
+        "answer": "Das Gemüsecurry"
+      },
+      {
+        "question": {
+          "en": "What did Hanna do at the weekend?",
+          "fa": "هانا آخر هفته چه کار کرد؟",
+          "de": "Was hat Hanna am Wochenende gemacht?"
+        },
+        "options": [
+          "Sie war wandern.",
+          "Sie hat gekocht.",
+          "Sie war zu Hause.",
+          "Sie war im Restaurant."
+        ],
+        "answer": "Sie war wandern."
+      },
+      {
+        "question": {
+          "en": "Who visited Ben?",
+          "fa": "چه کسی به دیدن بن آمد؟",
+          "de": "Wer hat Ben besucht?"
+        },
+        "options": [
+          "Sein Bruder",
+          "Seine Oma",
+          "Sein Chef"
+        ],
+        "answer": "Sein Bruder"
+      },
+      {
+        "question": {
+          "en": "What will Hanna help Ben with?",
+          "fa": "هانا در چه کاری به بن کمک می‌کند؟",
+          "de": "Wobei hilft Hanna Ben?"
+        },
+        "options": [
+          "Bei der Präsentation",
+          "Bei der Weihnachtsfeier",
+          "Beim Kochen",
+          "Bei der Mail"
+        ],
+        "answer": "Bei der Präsentation"
+      }
+    ]
+  }
+]

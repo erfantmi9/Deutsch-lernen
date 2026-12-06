@@ -3,7 +3,17 @@ import { annotateLines, dialogueDistractors, dialogues, getDialogue, getDialogue
 import { allQuestionsAnswered, scoreQuiz } from "../lib/dialogueLogic";
 import { DialogueSchema } from "../lib/schemas/dialogue";
 import { checkDialogues } from "../lib/validation/contentRules";
-import { buildChoices, buildRolePlayChoices, distractorPool, isQuestionLine, MIN_DISTRACTOR_WORDS, speakersOf } from "../lib/rolePlay";
+import {
+  buildChoices,
+  buildRolePlayChoices,
+  distractorPool,
+  isQuestionLine,
+  MIN_DISTRACTOR_WORDS,
+  sameSentence,
+  shuffleTiles,
+  speakersOf,
+  tileWords,
+} from "../lib/rolePlay";
 import { annotate, buildWordIndex, lookupWord, tokenize } from "../lib/wordLookup";
 import { hashString, mulberry32, seededShuffle } from "../lib/shuffle";
 import { addUnique, applyScore, bestScore, isPassed, PASS_MARK, passedFraction } from "../lib/scoreStats";
@@ -32,9 +42,9 @@ describe("dialogue schema", () => {
   it("accepts a valid dialogue", () => {
     expect(DialogueSchema.safeParse(valid).success).toBe(true);
   });
-  it("needs 6-10 lines, exactly two speakers and four quiz questions", () => {
+  it("needs 6-16 lines, exactly two speakers and four quiz questions", () => {
     expect(DialogueSchema.safeParse({ ...valid, lines: valid.lines.slice(0, 5) }).success).toBe(false);
-    expect(DialogueSchema.safeParse({ ...valid, lines: [...valid.lines, ...valid.lines] }).success).toBe(false);
+    expect(DialogueSchema.safeParse({ ...valid, lines: [...valid.lines, ...valid.lines, ...valid.lines] }).success).toBe(false);
     expect(DialogueSchema.safeParse({ ...valid, lines: valid.lines.map((l, i) => ({ ...l, speaker: i === 0 ? "C" : l.speaker })) }).success).toBe(false);
     expect(DialogueSchema.safeParse({ ...valid, quiz: [quizQ] }).success).toBe(false);
   });
@@ -71,15 +81,15 @@ describe("checkDialogues", () => {
 });
 
 describe("shipped dialogues", () => {
-  it("has 12 dialogues that cover all ten topics", () => {
-    expect(dialogues).toHaveLength(12);
+  it("has 22 dialogues that cover every topic", () => {
+    expect(dialogues).toHaveLength(22);
     const topics = new Set(dialogues.map((d) => d.topic));
     for (const t of DIALOGUE_TOPICS) expect(topics.has(t), t).toBe(true);
   });
-  it("has 6-10 lines, two speakers and four questions each, and no validation problems", () => {
+  it("has 10-16 lines, two speakers and four questions each, and no validation problems", () => {
     for (const d of dialogues) {
-      expect(d.lines.length).toBeGreaterThanOrEqual(6);
-      expect(d.lines.length).toBeLessThanOrEqual(10);
+      expect(d.lines.length).toBeGreaterThanOrEqual(10);
+      expect(d.lines.length).toBeLessThanOrEqual(16);
       expect(speakersOf(d.lines)).toHaveLength(2);
       expect(d.quiz).toHaveLength(4);
     }
@@ -89,7 +99,7 @@ describe("shipped dialogues", () => {
     expect(getDialogue("im-cafe")?.topic).toBe("order-food");
     expect(getDialogue("nope")).toBeUndefined();
     expect(getDialogueNeighbours(dialogues[0].id).prev).toBeNull();
-    expect(getDialogueNeighbours(dialogues[11].id).next).toBeNull();
+    expect(getDialogueNeighbours(dialogues[dialogues.length - 1].id).next).toBeNull();
     expect(getDialogueNeighbours(dialogues[3].id).prev?.id).toBe(dialogues[2].id);
     expect(getDialogueNeighbours("nope")).toEqual({ prev: null, next: null });
   });
@@ -217,6 +227,28 @@ describe("role-play", () => {
     const own = d.lines.flatMap((l, i) => (l.speaker === "Mia" ? [i] : []));
     expect(Object.keys(choices).map(Number)).toEqual(own);
     for (const i of own) expect(choices[i]).toContain(d.lines[i].de);
+  });
+  it("one wrong reply is the same character's line from elsewhere in the scene", () => {
+    const d = getDialogue("im-cafe")!;
+    const own = d.lines.filter((l) => l.speaker === "Mia").map((l) => l.de);
+    const choices = buildRolePlayChoices(d.lines, "Mia", pool, seeded(3));
+    for (const [i, c] of Object.entries(choices)) {
+      const others = own.filter((o) => o !== d.lines[Number(i)].de && o.split(" ").length >= MIN_DISTRACTOR_WORDS);
+      if (others.length > 0) expect(c.filter((x) => others.includes(x))).toHaveLength(1);
+      expect(new Set(c).size).toBe(c.length);
+    }
+  });
+  it("word tiles: punctuation stays on its word; the shuffle is never the answer; order is checked", () => {
+    expect(tileWords(" Haben Sie  Hafermilch? ")).toEqual(["Haben", "Sie", "Hafermilch?"]);
+    for (let i = 0; i < 100; i++) {
+      const tiles = tileWords("Ich hätte gern einen Kaffee.");
+      const order = shuffleTiles(tiles, seeded(i));
+      expect([...order].sort()).toEqual([0, 1, 2, 3, 4]);
+      expect(order.map((k) => tiles[k]).join(" ")).not.toBe(tiles.join(" "));
+    }
+    expect(shuffleTiles(["Ja!"], seeded(1))).toEqual([0]);
+    expect(sameSentence("Ich hätte gern einen Kaffee.", " Ich hätte gern  einen Kaffee.")).toBe(true);
+    expect(sameSentence("Gern ich hätte einen Kaffee.", "Ich hätte gern einen Kaffee.")).toBe(false);
   });
   it("builds pools without the current dialogue or topic", () => {
     const p = distractorPool(

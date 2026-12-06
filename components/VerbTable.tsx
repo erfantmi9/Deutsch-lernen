@@ -21,15 +21,28 @@ function SplitForm({ stem, prefix }: { stem: string; prefix: string }) {
   );
 }
 
-export default function VerbTable({ verb }: { verb: VerbEntry }) {
+/**
+ * `heading`: the verb's name is the page's h1 on its own page; inside another page (a pack) a lower level.
+ * `initialTab`: the tense shown first (a Perfekt pack opens on the Perfekt).
+ */
+export default function VerbTable({
+  verb,
+  heading: Heading = "h1",
+  initialTab = "praesens",
+}: {
+  verb: VerbEntry;
+  heading?: "h1" | "h2" | "h3";
+  initialTab?: TabKey;
+}) {
   const t = useTranslations("Verbs");
   const locale = useLocale() as "en" | "fa" | "de";
   const baseId = useId();
 
   const tabs: TabKey[] = verb.praeteritum ? ["praesens", "perfekt", "praeteritum"] : ["praesens", "perfekt"];
-  const [tab, setTab] = useState<TabKey>("praesens");
+  const [tab, setTab] = useState<TabKey>(initialTab);
   const active: TabKey = tabs.includes(tab) ? tab : "praesens";
 
+  const example = active === "perfekt" && verb.perfektExample ? verb.perfektExample : verb.example;
   const changed = new Set<Person>(getChangedPersons(verb));
   const forms: Conjugation =
     active === "perfekt" ? perfektForms(verb) : active === "praeteritum" && verb.praeteritum ? verb.praeteritum : verb.present;
@@ -53,11 +66,11 @@ export default function VerbTable({ verb }: { verb: VerbEntry }) {
   return (
     <article className="card-hero space-y-4 p-5">
       <header className="flex flex-wrap items-center gap-3">
-        <h1 className="text-3xl font-extrabold">
+        <Heading className="text-3xl font-extrabold">
           <bdi dir="ltr" lang="de">
             {verb.infinitive}
           </bdi>
-        </h1>
+        </Heading>
         <span className="text-text-muted">{translation}</span>
         <span className="rounded-full bg-primary-soft px-3 py-0.5 text-xs font-extrabold uppercase text-primary">
           {t(`types.${verb.type}`)}
@@ -177,14 +190,15 @@ export default function VerbTable({ verb }: { verb: VerbEntry }) {
         </div>
       )}
 
-      <div className="text-sm">
+      {/* The example follows the tense: on the Perfekt tab, the Perfekt sentence. */}
+      <div className="text-sm" data-verb-example={example === verb.example ? "present" : "perfekt"}>
         <p className="eyebrow mb-1 text-primary">{t("example")}</p>
         <p className="font-semibold italic">
           <bdi dir="ltr" lang="de">
-            {verb.example.de}
+            {example.de}
           </bdi>
         </p>
-        <p className="text-text-muted">{verb.example[locale === "de" ? "en" : locale]}</p>
+        <p className="text-text-muted">{example[locale === "de" ? "en" : locale]}</p>
       </div>
     </article>
   );

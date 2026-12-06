@@ -39,6 +39,30 @@ export interface VerbEntry {
   present: Conjugation;
   perfekt: { auxiliary: "haben" | "sein"; partizip2: string };
   praeteritum?: Conjugation;
-  example: I18n3;
+  /**
+   * `blank`: the finite present-tense word of `de` that the fill-in-the-blank question leaves out (for separable verbs
+   * only the stem part, the prefix stays in the sentence; for reflexive verbs the pronoun stays). Absent when the
+   * sentence has no such word (e.g. it is in the Perfekt).
+   */
+  example: I18n3 & { blank?: string };
+  /** A Perfekt sentence (one form of haben/sein, then the participle), for the Perfekt fill-in-the-blank question. */
+  perfektExample?: I18n3;
   note?: I18n3;
+  /** Where you need it in daily life (2-3). German inside the text is in `backticks`. */
+  uses?: I18n3[];
+  /** Exceptions and common mistakes (1-3), each optionally with a wrong and a right German sentence. */
+  pitfalls?: VerbPitfall[];
+  /** Ready-made everyday phrases with the verb (3-4). */
+  phrases?: VerbPhrase[];
+}
+
+export interface VerbPitfall extends I18n3 {
+  wrong?: string;
+  right?: string;
+}
+
+export interface VerbPhrase {
+  de: string;
+  en: string;
+  fa: string;
 }

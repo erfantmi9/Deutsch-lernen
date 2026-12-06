@@ -3,44 +3,52 @@
     "id": "kennenlernen",
     "scene": "classroom",
     "topic": "introduce",
-    "title": { "en": "Getting to know each other", "fa": "آشنا شدن", "de": "Sich kennenlernen" },
+    "title": { "en": "The first day of the course", "fa": "روز اول کلاس", "de": "Der erste Kurstag" },
     "setting": {
-      "en": "Two learners meet in a German course.",
-      "fa": "دو زبان‌آموز در یک کلاس آلمانی با هم آشنا می‌شوند.",
-      "de": "Zwei Lernende lernen sich im Deutschkurs kennen."
+      "en": "Before the first lesson of a German course in Berlin, Lena sits down next to Omid.",
+      "fa": "پیش از اولین جلسه‌ی یک کلاس آلمانی در برلین، لنا کنار امید می‌نشیند.",
+      "de": "Vor der ersten Stunde im Deutschkurs in Berlin setzt sich Lena neben Omid."
     },
     "lines": [
-      { "speaker": "Lena", "de": "Hallo! Ich heiße Lena. Wie heißt du?", "en": "Hello! My name is Lena. What is your name?", "fa": "سلام! اسم من لنا است. اسم تو چیست؟" },
-      { "speaker": "Omid", "de": "Hallo, Lena! Ich heiße Omid.", "en": "Hi, Lena! My name is Omid.", "fa": "سلام لنا! اسم من امید است." },
-      { "speaker": "Lena", "de": "Woher kommst du, Omid?", "en": "Where do you come from, Omid?", "fa": "اهل کجا هستی، امید؟" },
-      { "speaker": "Omid", "de": "Ich komme aus dem Iran. Und du?", "en": "I come from Iran. And you?", "fa": "من اهل ایران هستم. و تو؟" },
-      { "speaker": "Lena", "de": "Ich komme aus Österreich, aber ich wohne in Berlin.", "en": "I come from Austria, but I live in Berlin.", "fa": "من اهل اتریش هستم، اما در برلین زندگی می‌کنم." },
-      { "speaker": "Omid", "de": "Ich wohne auch in Berlin. Ich lerne Deutsch.", "en": "I also live in Berlin. I am learning German.", "fa": "من هم در برلین زندگی می‌کنم. من آلمانی یاد می‌گیرم." },
-      { "speaker": "Lena", "de": "Sehr gut! Dein Deutsch ist prima.", "en": "Very good! Your German is great.", "fa": "عالی! آلمانی تو خیلی خوب است." },
-      { "speaker": "Omid", "de": "Danke! Bis morgen, Lena!", "en": "Thanks! See you tomorrow, Lena!", "fa": "ممنون! تا فردا، لنا!" }
+      { "speaker": "Lena", "de": "Hallo! Ist der Platz hier noch frei?", "en": "Hi! Is this seat free?", "fa": "سلام! این صندلی خالی است؟" },
+      { "speaker": "Omid", "de": "Ja, klar. Setz dich! Ich bin Omid.", "en": "Yes, sure. Sit down! I'm Omid.", "fa": "آره، حتماً. بنشین! من امید هستم." },
+      { "speaker": "Lena", "de": "Ich bin Lena. Bist du auch neu im Kurs?", "en": "I'm Lena. Are you new in the course too?", "fa": "من هم لنا هستم. تو هم تازه به این کلاس آمده‌ای؟" },
+      { "speaker": "Omid", "de": "Ja, heute ist mein erster Tag. Ich bin ein bisschen nervös.", "en": "Yes, today is my first day. I'm a bit nervous.", "fa": "آره، امروز روز اولم است. یک کم استرس دارم." },
+      { "speaker": "Lena", "de": "Ich auch! Woher kommst du?", "en": "Me too! Where are you from?", "fa": "من هم همین‌طور! اهل کجایی؟" },
+      { "speaker": "Omid", "de": "Aus dem Iran, aus Schiras. Ich bin seit drei Monaten in Berlin. Und du?", "en": "From Iran, from Shiraz. I've been in Berlin for three months. And you?", "fa": "اهل ایرانم، اهل شیراز. سه ماه است که در برلینم. تو چطور؟" },
+      { "speaker": "Lena", "de": "Ich komme aus der Ukraine. Ich wohne jetzt in Neukölln.", "en": "I'm from Ukraine. I live in Neukölln now.", "fa": "من اهل اوکراینم. الان در نویکلن زندگی می‌کنم." },
+      { "speaker": "Omid", "de": "Echt? Ich wohne auch in Neukölln, in der Sonnenallee!", "en": "Really? I live in Neukölln too, on Sonnenallee!", "fa": "جدی؟ من هم در نویکلن زندگی می‌کنم، توی خیابان زونن‌آله!" },
+      { "speaker": "Lena", "de": "Cool! Sag mal, hast du das Kursbuch schon?", "en": "Cool! Tell me, have you got the course book yet?", "fa": "چه خوب! راستی، کتاب کلاس را گرفته‌ای؟" },
+      { "speaker": "Omid", "de": "Nein, leider nicht. Was kostet das?", "en": "No, unfortunately not. How much is it?", "fa": "نه، متأسفانه. چند است؟" },
+      { "speaker": "Lena", "de": "Fünfundzwanzig Euro. Heute kannst du in mein Buch schauen.", "en": "Twenty-five euros. Today you can look at my book.", "fa": "بیست‌وپنج یورو. امروز می‌توانی توی کتاب من نگاه کنی." },
+      { "speaker": "Omid", "de": "Danke, das ist sehr nett. Ich kaufe es morgen.", "en": "Thanks, that's very kind. I'll buy it tomorrow.", "fa": "ممنون، خیلی لطف داری. فردا می‌خرمش." },
+      { "speaker": "Lena", "de": "Gib mir doch deine Nummer. Wir haben eine Chatgruppe für den Kurs.", "en": "Give me your number. We have a group chat for the course.", "fa": "شماره‌ات را بده. ما برای کلاس یک گروه چت داریم." },
+      { "speaker": "Omid", "de": "Gern! Warte, ich schreibe sie dir auf.", "en": "Sure! Wait, I'll write it down for you.", "fa": "حتماً! صبر کن، برایت می‌نویسمش." },
+      { "speaker": "Lena", "de": "Oh, da kommt die Lehrerin. Es geht los!", "en": "Oh, here comes the teacher. Here we go!", "fa": "اِ، معلم آمد. شروع شد!" },
+      { "speaker": "Omid", "de": "Okay. Nach dem Kurs können wir zusammen nach Hause fahren.", "en": "Okay. After class we can go home together.", "fa": "باشه. بعد از کلاس می‌توانیم با هم برگردیم خانه." }
     ],
-    "vocabIds": ["verb:heissen", "verb:wohnen"],
-    "grammarLessonIds": ["pronouns", "questions"],
+    "vocabIds": ["verb:kommen", "verb:wohnen", "verb:kaufen", "verb:schreiben", "noun:kurs", "noun:buch", "noun:lehrerin", "noun:nummer"],
+    "grammarLessonIds": ["questions", "pronouns", "modal"],
     "quiz": [
       {
-        "question": { "en": "Where does Omid come from?", "fa": "امید اهل کجاست؟", "de": "Woher kommt Omid?" },
-        "options": ["Aus dem Iran", "Aus Österreich", "Aus Berlin"],
-        "answer": "Aus dem Iran"
+        "question": { "en": "Which city does Omid come from?", "fa": "امید اهل کدام شهر است؟", "de": "Aus welcher Stadt kommt Omid?" },
+        "options": ["Aus Schiras", "Aus Teheran", "Aus Kiew"],
+        "answer": "Aus Schiras"
       },
       {
-        "question": { "en": "Where does Lena live?", "fa": "لنا کجا زندگی می‌کند؟", "de": "Wo wohnt Lena?" },
-        "options": ["In Berlin", "In Wien", "In Bonn"],
-        "answer": "In Berlin"
+        "question": { "en": "How long has Omid been in Berlin?", "fa": "امید چند وقت است که در برلین است؟", "de": "Wie lange ist Omid schon in Berlin?" },
+        "options": ["Seit drei Monaten", "Seit drei Jahren", "Seit drei Wochen"],
+        "answer": "Seit drei Monaten"
       },
       {
-        "question": { "en": "What is Omid learning?", "fa": "امید چه چیزی یاد می‌گیرد؟", "de": "Was lernt Omid?" },
-        "options": ["Deutsch", "Englisch", "Französisch"],
-        "answer": "Deutsch"
+        "question": { "en": "What doesn't Omid have yet?", "fa": "امید هنوز چه چیزی ندارد؟", "de": "Was hat Omid noch nicht?" },
+        "options": ["Das Kursbuch", "Ein Handy", "Eine Wohnung"],
+        "answer": "Das Kursbuch"
       },
       {
-        "question": { "en": "When will they see each other again?", "fa": "کی دوباره همدیگر را می‌بینند؟", "de": "Wann sehen sie sich wieder?" },
-        "options": ["Morgen", "Heute", "Am Montag"],
-        "answer": "Morgen"
+        "question": { "en": "Why can they go home together?", "fa": "چرا می‌توانند با هم به خانه برگردند؟", "de": "Warum können sie zusammen nach Hause fahren?" },
+        "options": ["Beide wohnen in Neukölln.", "Lena hat ein Auto.", "Sie arbeiten zusammen."],
+        "answer": "Beide wohnen in Neukölln."
       }
     ]
   },
@@ -48,44 +56,52 @@
     "id": "neuer-kollege",
     "scene": "office",
     "topic": "introduce",
-    "title": { "en": "Meeting a colleague", "fa": "آشنایی با یک همکار", "de": "Ein neuer Kollege" },
+    "title": { "en": "First day at work", "fa": "روز اول کار", "de": "Der erste Arbeitstag" },
     "setting": {
-      "en": "Frau Weber meets a new colleague in the office.",
-      "fa": "خانم وبر در دفتر با یک همکار جدید آشنا می‌شود.",
-      "de": "Frau Weber lernt im Büro einen neuen Kollegen kennen."
+      "en": "Can Yilmaz arrives a little late on his first day at work. His colleague Anna Weber shows him around.",
+      "fa": "جان یلماز روز اول کارش کمی دیر می‌رسد. همکارش، آنا وبر، همه‌جا را نشانش می‌دهد.",
+      "de": "Can Yilmaz kommt an seinem ersten Arbeitstag etwas zu spät. Seine Kollegin Anna Weber zeigt ihm alles."
     },
     "lines": [
-      { "speaker": "Frau Weber", "de": "Guten Morgen! Ich bin Anna Weber. Wie heißen Sie?", "en": "Good morning! I am Anna Weber. What is your name?", "fa": "صبح بخیر! من آنا وبر هستم. اسم شما چیست؟" },
-      { "speaker": "Herr Yilmaz", "de": "Guten Morgen, Frau Weber. Mein Name ist Can Yilmaz.", "en": "Good morning, Ms Weber. My name is Can Yilmaz.", "fa": "صبح بخیر، خانم وبر. اسم من جان یلماز است." },
-      { "speaker": "Frau Weber", "de": "Freut mich, Herr Yilmaz. Sind Sie neu hier?", "en": "Nice to meet you, Mr Yilmaz. Are you new here?", "fa": "از آشنایی با شما خوشوقتم، آقای یلماز. شما اینجا تازه‌وارد هستید؟" },
-      { "speaker": "Herr Yilmaz", "de": "Ja, ich bin seit Montag hier.", "en": "Yes, I have been here since Monday.", "fa": "بله، از دوشنبه اینجا هستم." },
-      { "speaker": "Frau Weber", "de": "Woher kommen Sie?", "en": "Where do you come from?", "fa": "اهل کجا هستید؟" },
-      { "speaker": "Herr Yilmaz", "de": "Ich komme aus der Türkei, aber ich wohne in Köln.", "en": "I come from Turkey, but I live in Cologne.", "fa": "من اهل ترکیه هستم، اما در کلن زندگی می‌کنم." },
-      { "speaker": "Frau Weber", "de": "Möchten Sie einen Kaffee?", "en": "Would you like a coffee?", "fa": "قهوه می‌خواهید؟" },
-      { "speaker": "Herr Yilmaz", "de": "Ja, gern. Danke schön!", "en": "Yes, gladly. Thank you very much!", "fa": "بله، با کمال میل. خیلی ممنون!" }
+      { "speaker": "Frau Weber", "de": "Guten Morgen! Sind Sie Herr Yilmaz?", "en": "Good morning! Are you Mr Yilmaz?", "fa": "صبح بخیر! شما آقای یلماز هستید؟" },
+      { "speaker": "Herr Yilmaz", "de": "Ja, genau. Guten Morgen! Heute ist mein erster Tag.", "en": "Yes, that's right. Good morning! Today is my first day.", "fa": "بله، درست است. صبح بخیر! امروز روز اول کارم است." },
+      { "speaker": "Frau Weber", "de": "Herzlich willkommen! Ich bin Anna Weber. Wir arbeiten zusammen in der Buchhaltung.", "en": "Welcome! I'm Anna Weber. We'll be working together in accounting.", "fa": "خوش آمدید! من آنا وبر هستم. ما با هم در بخش حسابداری کار می‌کنیم." },
+      { "speaker": "Herr Yilmaz", "de": "Freut mich, Frau Weber. Entschuldigung, ich bin zu spät. Die S-Bahn hatte Verspätung.", "en": "Nice to meet you, Ms Weber. Sorry I'm late. The S-Bahn was delayed.", "fa": "از آشنایی‌تان خوشوقتم، خانم وبر. ببخشید که دیر کردم. قطار شهری تأخیر داشت." },
+      { "speaker": "Frau Weber", "de": "Kein Problem, das kennen wir alle. Kommen Sie, ich zeige Ihnen Ihren Platz.", "en": "No problem, that happens to all of us. Come, I'll show you your desk.", "fa": "اشکالی ندارد، برای همه‌ی ما پیش می‌آید. بیایید، میزتان را نشانتان بدهم." },
+      { "speaker": "Herr Yilmaz", "de": "Oh, direkt am Fenster! Sehr schön.", "en": "Oh, right by the window! Very nice.", "fa": "اِ، درست کنار پنجره! چه خوب." },
+      { "speaker": "Frau Weber", "de": "Ja, aber im Sommer ist es hier sehr warm. Haben Sie schon Ihre Karte für die Tür?", "en": "Yes, but in summer it gets very warm here. Have you got your door pass yet?", "fa": "بله، ولی تابستان این‌جا خیلی گرم می‌شود. کارت ورودتان را گرفته‌اید؟" },
+      { "speaker": "Herr Yilmaz", "de": "Nein, noch nicht. Wo bekomme ich die?", "en": "No, not yet. Where do I get it?", "fa": "نه، هنوز نه. از کجا باید بگیرمش؟" },
+      { "speaker": "Frau Weber", "de": "Am Empfang im Erdgeschoss. Nehmen Sie bitte Ihren Ausweis und ein Foto mit.", "en": "At reception on the ground floor. Please take your ID and a photo with you.", "fa": "از پذیرش، طبقه‌ی همکف. لطفاً کارت شناسایی و یک عکس همراهتان ببرید." },
+      { "speaker": "Herr Yilmaz", "de": "Alles klar. Und gibt es hier auch Kaffee?", "en": "All right. And is there coffee here too?", "fa": "باشه. این‌جا قهوه هم پیدا می‌شود؟" },
+      { "speaker": "Frau Weber", "de": "Die Kaffeemaschine ist leider schon wieder kaputt. Aber unten ist ein Bäcker mit gutem Kaffee.", "en": "The coffee machine is broken again, unfortunately. But downstairs there's a bakery with good coffee.", "fa": "دستگاه قهوه متأسفانه باز هم خراب است. ولی پایین یک نانوایی هست که قهوه‌ی خوبی دارد." },
+      { "speaker": "Herr Yilmaz", "de": "Oh nein! Aber gut zu wissen.", "en": "Oh no! But good to know.", "fa": "ای وای! ولی خوب شد گفتید." },
+      { "speaker": "Frau Weber", "de": "Wir essen übrigens immer um halb eins zusammen in der Kantine. Kommen Sie mit?", "en": "By the way, we always have lunch together in the canteen at half past twelve. Will you join us?", "fa": "راستی، ما همیشه ساعت دوازده و نیم با هم در سلف غذا می‌خوریم. شما هم می‌آیید؟" },
+      { "speaker": "Herr Yilmaz", "de": "Sehr gern, danke!", "en": "I'd love to, thanks!", "fa": "با کمال میل، ممنون!" },
+      { "speaker": "Frau Weber", "de": "Super. Und wenn Sie Fragen haben: Mein Büro ist gleich nebenan.", "en": "Great. And if you have any questions, my office is right next door.", "fa": "عالی. اگر هم سؤالی داشتید، دفتر من همین بغل است." },
+      { "speaker": "Herr Yilmaz", "de": "Danke, Frau Weber. Dann gehe ich jetzt schnell zum Empfang.", "en": "Thank you, Ms Weber. Then I'll quickly go to reception now.", "fa": "ممنون، خانم وبر. پس الان سریع می‌روم پذیرش." }
     ],
-    "vocabIds": ["verb:sein", "verb:wohnen"],
-    "grammarLessonIds": ["pronouns", "questions"],
+    "vocabIds": ["verb:arbeiten", "verb:zeigen", "verb:bekommen", "verb:mitnehmen", "verb:mitkommen", "noun:verspaetung", "noun:fenster", "noun:ausweis", "noun:kaffee", "noun:buero"],
+    "grammarLessonIds": ["imperative", "separable", "time-prepositions"],
     "quiz": [
       {
-        "question": { "en": "What is the new colleague's last name?", "fa": "نام خانوادگی همکار جدید چیست؟", "de": "Wie heißt der neue Kollege mit Nachnamen?" },
-        "options": ["Yilmaz", "Weber", "Müller"],
-        "answer": "Yilmaz"
+        "question": { "en": "Why is Mr Yilmaz late?", "fa": "چرا آقای یلماز دیر کرده است؟", "de": "Warum kommt Herr Yilmaz zu spät?" },
+        "options": ["Die S-Bahn hatte Verspätung.", "Er hat verschlafen.", "Er hat den Weg nicht gefunden."],
+        "answer": "Die S-Bahn hatte Verspätung."
       },
       {
-        "question": { "en": "Since when has he been there?", "fa": "او از کی آنجا است؟", "de": "Seit wann ist er hier?" },
-        "options": ["Seit Montag", "Seit gestern", "Seit einem Jahr"],
-        "answer": "Seit Montag"
+        "question": { "en": "What does he need for his door pass?", "fa": "او برای کارت ورود چه چیزهایی لازم دارد؟", "de": "Was braucht er für seine Karte?" },
+        "options": ["Seinen Ausweis und ein Foto", "Seinen Pass und seine Adresse", "Ein Formular und zehn Euro"],
+        "answer": "Seinen Ausweis und ein Foto"
       },
       {
-        "question": { "en": "Where does he live?", "fa": "او کجا زندگی می‌کند؟", "de": "Wo wohnt er?" },
-        "options": ["In Köln", "In Berlin", "In Hamburg"],
-        "answer": "In Köln"
+        "question": { "en": "Where can he get a coffee?", "fa": "او کجا می‌تواند قهوه بگیرد؟", "de": "Wo bekommt er einen Kaffee?" },
+        "options": ["Beim Bäcker unten", "An der Kaffeemaschine", "Am Empfang"],
+        "answer": "Beim Bäcker unten"
       },
       {
-        "question": { "en": "What does Frau Weber offer?", "fa": "خانم وبر چه پیشنهاد می‌دهد؟", "de": "Was bietet Frau Weber an?" },
-        "options": ["Einen Kaffee", "Einen Tee", "Ein Brötchen"],
-        "answer": "Einen Kaffee"
+        "question": { "en": "When do the colleagues have lunch together?", "fa": "همکارها کی با هم ناهار می‌خورند؟", "de": "Wann essen die Kollegen zusammen?" },
+        "options": ["Um halb eins", "Um zwölf Uhr", "Um halb zwei"],
+        "answer": "Um halb eins"
       }
     ]
   },
@@ -93,45 +109,51 @@
     "id": "im-cafe",
     "scene": "cafe",
     "topic": "order-food",
-    "title": { "en": "In the café", "fa": "در کافه", "de": "Im Café" },
+    "title": { "en": "Lunch break at the café", "fa": "وقت ناهار در کافه", "de": "Mittagspause im Café" },
     "setting": {
-      "en": "Mia orders a drink and something to eat.",
-      "fa": "میا یک نوشیدنی و یک خوراکی سفارش می‌دهد.",
-      "de": "Mia bestellt ein Getränk und etwas zu essen."
+      "en": "Mia only has a short lunch break and goes to a café near her office.",
+      "fa": "میا فقط وقت ناهار کوتاهی دارد و به کافه‌ای نزدیک محل کارش می‌رود.",
+      "de": "Mia hat nur eine kurze Mittagspause und geht in ein Café in der Nähe von ihrem Büro."
     },
     "lines": [
-      { "speaker": "Kellner", "de": "Guten Tag! Was möchten Sie trinken?", "en": "Good day! What would you like to drink?", "fa": "روز بخیر! چه نوشیدنی‌ای میل دارید؟" },
-      { "speaker": "Mia", "de": "Ich möchte einen Tee, bitte.", "en": "I would like a tea, please.", "fa": "یک چای می‌خواهم، لطفاً." },
-      { "speaker": "Kellner", "de": "Gern. Möchten Sie auch etwas essen?", "en": "Gladly. Would you also like something to eat?", "fa": "حتماً. چیزی هم برای خوردن می‌خواهید؟" },
-      { "speaker": "Mia", "de": "Ja, ein Käsebrötchen, bitte. Was kostet das?", "en": "Yes, a cheese roll, please. How much is it?", "fa": "بله، یک نان پنیری، لطفاً. این چند است؟" },
-      { "speaker": "Kellner", "de": "Das Käsebrötchen kostet zwei Euro fünfzig.", "en": "The cheese roll costs two euros fifty.", "fa": "نان پنیری دو یورو و پنجاه سنت است." },
-      { "speaker": "Mia", "de": "Gut. Dann nehme ich das.", "en": "Good. Then I will take that.", "fa": "خوب. پس همین را می‌گیرم." },
-      { "speaker": "Kellner", "de": "Sonst noch etwas?", "en": "Anything else?", "fa": "چیز دیگری هم هست؟" },
-      { "speaker": "Mia", "de": "Nein, danke. Zahlen, bitte!", "en": "No, thank you. The bill, please!", "fa": "نه، ممنون. صورت‌حساب لطفاً!" },
-      { "speaker": "Kellner", "de": "Das macht vier Euro zwanzig.", "en": "That makes four euros twenty.", "fa": "می‌شود چهار یورو و بیست سنت." }
+      { "speaker": "Kellner", "de": "Hallo! Was darf ich Ihnen bringen?", "en": "Hello! What can I get you?", "fa": "سلام! چه میل دارید؟" },
+      { "speaker": "Mia", "de": "Einen Cappuccino mit Hafermilch, bitte.", "en": "A cappuccino with oat milk, please.", "fa": "یک کاپوچینو با شیر جو دوسر، لطفاً." },
+      { "speaker": "Kellner", "de": "Oh, tut mir leid, die Hafermilch ist heute aus. Wir haben aber Sojamilch.", "en": "Oh, sorry, we're out of oat milk today. But we have soy milk.", "fa": "اوه، ببخشید، شیر جو دوسر امروز تمام شده. ولی شیر سویا داریم." },
+      { "speaker": "Mia", "de": "Na gut, dann mit Sojamilch. Kostet das extra?", "en": "Oh well, soy milk then. Does that cost extra?", "fa": "باشه، پس با شیر سویا. پول جدا حساب می‌شود؟" },
+      { "speaker": "Kellner", "de": "Ja, vierzig Cent. Möchten Sie auch etwas essen?", "en": "Yes, forty cents. Would you like something to eat as well?", "fa": "بله، چهل سنت. چیزی هم برای خوردن میل دارید؟" },
+      { "speaker": "Mia", "de": "Was können Sie empfehlen? Ich habe nur zwanzig Minuten Pause.", "en": "What do you recommend? I've only got a twenty-minute break.", "fa": "چه چیزی پیشنهاد می‌کنید؟ فقط بیست دقیقه وقت استراحت دارم." },
+      { "speaker": "Kellner", "de": "Dann nehmen Sie die Tomatensuppe. Die geht schnell und kostet heute nur drei Euro neunzig.", "en": "Then have the tomato soup. It's quick and only costs three ninety today.", "fa": "پس سوپ گوجه را بگیرید. زود آماده می‌شود و امروز فقط سه یورو و نود سنت است." },
+      { "speaker": "Mia", "de": "Ist die Suppe vegetarisch?", "en": "Is the soup vegetarian?", "fa": "سوپ گیاهی است؟" },
+      { "speaker": "Kellner", "de": "Ja, ganz ohne Fleisch. Und es gibt Brot dazu.", "en": "Yes, no meat at all. And it comes with bread.", "fa": "بله، اصلاً گوشت ندارد. با نان هم سرو می‌شود." },
+      { "speaker": "Mia", "de": "Perfekt, dann nehme ich die Suppe.", "en": "Perfect, I'll have the soup then.", "fa": "عالی، پس سوپ را می‌خورم." },
+      { "speaker": "Kellner", "de": "So, bitte schön: Cappuccino und Tomatensuppe. Guten Appetit!", "en": "Here you are: cappuccino and tomato soup. Enjoy your meal!", "fa": "بفرمایید: کاپوچینو و سوپ گوجه. نوش جان!" },
+      { "speaker": "Mia", "de": "Danke! Ich möchte gleich zahlen. Kann ich mit Karte bezahlen?", "en": "Thanks! I'd like to pay right away. Can I pay by card?", "fa": "ممنون! می‌خواهم همین الان حساب کنم. می‌شود با کارت پرداخت کرد؟" },
+      { "speaker": "Kellner", "de": "Leider erst ab zehn Euro. Das macht sieben Euro siebzig.", "en": "Unfortunately only from ten euros. That's seven seventy.", "fa": "متأسفانه فقط برای خریدهای بالای ده یورو. می‌شود هفت یورو و هفتاد سنت." },
+      { "speaker": "Mia", "de": "Kein Problem, ich habe Bargeld. Hier sind acht Euro. Stimmt so.", "en": "No problem, I have cash. Here's eight euros. Keep the change.", "fa": "مشکلی نیست، پول نقد دارم. بفرمایید هشت یورو. بقیه‌اش مال خودتان." },
+      { "speaker": "Kellner", "de": "Vielen Dank! Noch eine schöne Pause!", "en": "Thanks a lot! Enjoy the rest of your break!", "fa": "خیلی ممنون! بقیه‌ی وقت استراحتتان خوش!" }
     ],
-    "vocabIds": ["verb:essen", "noun:broetchen", "noun:getraenk"],
+    "vocabIds": ["verb:nehmen", "verb:essen", "verb:bezahlen", "verb:zahlen", "noun:milch", "noun:suppe", "noun:fleisch", "noun:brot", "noun:pause", "noun:euro", "noun:cent"],
     "grammarLessonIds": ["nom-akk", "modal"],
     "quiz": [
       {
-        "question": { "en": "What does Mia want to drink?", "fa": "میا می‌خواهد چه بنوشد؟", "de": "Was möchte Mia trinken?" },
-        "options": ["Einen Tee", "Einen Kaffee", "Ein Wasser"],
-        "answer": "Einen Tee"
+        "question": { "en": "Why doesn't Mia get oat milk?", "fa": "چرا میا شیر جو دوسر نمی‌گیرد؟", "de": "Warum bekommt Mia keine Hafermilch?" },
+        "options": ["Die Hafermilch ist aus.", "Hafermilch ist zu teuer.", "Das Café hat keine Milch."],
+        "answer": "Die Hafermilch ist aus."
       },
       {
-        "question": { "en": "What does she order to eat?", "fa": "او چه خوراکی سفارش می‌دهد؟", "de": "Was bestellt sie zu essen?" },
-        "options": ["Ein Käsebrötchen", "Einen Apfel", "Eine Suppe"],
-        "answer": "Ein Käsebrötchen"
+        "question": { "en": "How much extra does the soy milk cost?", "fa": "شیر سویا چقدر اضافه هزینه دارد؟", "de": "Wie viel kostet die Sojamilch extra?" },
+        "options": ["Vierzig Cent", "Neunzig Cent", "Nichts"],
+        "answer": "Vierzig Cent"
       },
       {
-        "question": { "en": "How much is the cheese roll?", "fa": "نان پنیری چند است؟", "de": "Wie viel kostet das Käsebrötchen?" },
-        "options": ["Zwei Euro fünfzig", "Drei Euro", "Vier Euro zwanzig"],
-        "answer": "Zwei Euro fünfzig"
+        "question": { "en": "Why does Mia take the soup?", "fa": "چرا میا سوپ را انتخاب می‌کند؟", "de": "Warum nimmt Mia die Suppe?" },
+        "options": ["Sie hat nicht viel Zeit.", "Sie hat großen Hunger.", "Die Suppe ist kostenlos."],
+        "answer": "Sie hat nicht viel Zeit."
       },
       {
-        "question": { "en": "How much does Mia pay in total?", "fa": "میا در مجموع چقدر می‌پردازد؟", "de": "Wie viel zahlt Mia insgesamt?" },
-        "options": ["Vier Euro zwanzig", "Zwei Euro fünfzig", "Fünf Euro"],
-        "answer": "Vier Euro zwanzig"
+        "question": { "en": "How does Mia pay, and why?", "fa": "میا چطور پرداخت می‌کند و چرا؟", "de": "Wie bezahlt Mia und warum?" },
+        "options": ["Bar, denn Karte geht erst ab zehn Euro.", "Mit Karte, denn sie hat kein Bargeld.", "Bar, denn die Kasse ist kaputt."],
+        "answer": "Bar, denn Karte geht erst ab zehn Euro."
       }
     ]
   },
@@ -141,43 +163,49 @@
     "topic": "shopping",
     "title": { "en": "At the bakery", "fa": "در نانوایی", "de": "Beim Bäcker" },
     "setting": {
-      "en": "Mr Braun buys bread and cake.",
-      "fa": "آقای براون نان و کیک می‌خرد.",
-      "de": "Herr Braun kauft Brot und Kuchen."
+      "en": "On Saturday morning Mr Braun buys breakfast for his grandchildren at his usual bakery.",
+      "fa": "آقای براون شنبه صبح از نانوایی همیشگی‌اش برای نوه‌هایش صبحانه می‌خرد.",
+      "de": "Am Samstagmorgen kauft Herr Braun in seiner Bäckerei Frühstück für seine Enkel."
     },
     "lines": [
-      { "speaker": "Verkäuferin", "de": "Guten Morgen! Was darf es sein?", "en": "Good morning! What can I get you?", "fa": "صبح بخیر! چه می‌خواهید؟" },
-      { "speaker": "Herr Braun", "de": "Guten Morgen! Ich möchte vier Brötchen, bitte.", "en": "Good morning! I would like four rolls, please.", "fa": "صبح بخیر! چهار نان کوچک می‌خواهم، لطفاً." },
-      { "speaker": "Verkäuferin", "de": "Gern. Sonst noch etwas?", "en": "Gladly. Anything else?", "fa": "حتماً. چیز دیگری هم هست؟" },
-      { "speaker": "Herr Braun", "de": "Ja, ein Brot. Haben Sie auch Kuchen?", "en": "Yes, a loaf of bread. Do you also have cake?", "fa": "بله، یک نان. کیک هم دارید؟" },
-      { "speaker": "Verkäuferin", "de": "Ja, der Apfelkuchen ist heute sehr gut.", "en": "Yes, the apple cake is very good today.", "fa": "بله، کیک سیب امروز خیلی خوب است." },
-      { "speaker": "Herr Braun", "de": "Dann nehme ich zwei Stück Apfelkuchen.", "en": "Then I will take two pieces of apple cake.", "fa": "پس دو تکه کیک سیب می‌گیرم." },
-      { "speaker": "Verkäuferin", "de": "Das macht elf Euro achtzig.", "en": "That makes eleven euros eighty.", "fa": "می‌شود یازده یورو و هشتاد سنت." },
-      { "speaker": "Herr Braun", "de": "Hier sind zwölf Euro. Stimmt so!", "en": "Here are twelve euros. Keep the change!", "fa": "بفرمایید دوازده یورو. باقی‌اش مال شما!" },
-      { "speaker": "Verkäuferin", "de": "Vielen Dank! Einen schönen Tag noch!", "en": "Thank you very much! Have a nice day!", "fa": "خیلی ممنون! روز خوبی داشته باشید!" }
+      { "speaker": "Verkäuferin", "de": "Guten Morgen, Herr Braun! Wie immer?", "en": "Good morning, Mr Braun! The usual?", "fa": "صبح بخیر، آقای براون! مثل همیشه؟" },
+      { "speaker": "Herr Braun", "de": "Guten Morgen! Heute nicht. Meine Enkel sind zu Besuch, ich brauche acht Brötchen.", "en": "Good morning! Not today. My grandchildren are visiting, I need eight rolls.", "fa": "صبح بخیر! امروز نه. نوه‌هایم پیشم هستند، هشت تا نان کوچک لازم دارم." },
+      { "speaker": "Verkäuferin", "de": "Oh, wie schön! Normale Brötchen oder Körnerbrötchen?", "en": "Oh, how lovely! Plain rolls or seeded rolls?", "fa": "وای، چه خوب! نان ساده یا نان غلات‌دار؟" },
+      { "speaker": "Herr Braun", "de": "Vier normale und vier Körnerbrötchen, bitte.", "en": "Four plain and four seeded, please.", "fa": "چهار تا ساده و چهار تا غلات‌دار، لطفاً." },
+      { "speaker": "Verkäuferin", "de": "Oje, Körnerbrötchen habe ich nur noch zwei. Ich kann Ihnen Sesambrötchen geben.", "en": "Oh dear, I've only got two seeded rolls left. I can give you sesame rolls.", "fa": "ای وای، فقط دو تا نان غلات‌دار مانده. می‌توانم به‌جایش نان کنجدی بدهم." },
+      { "speaker": "Herr Braun", "de": "Gut, dann zwei Körnerbrötchen und zwei Sesambrötchen. Haben Sie noch Croissants?", "en": "Fine, then two seeded rolls and two sesame rolls. Do you still have croissants?", "fa": "باشد، پس دو تا غلات‌دار و دو تا کنجدی. کروسان هم هنوز دارید؟" },
+      { "speaker": "Verkäuferin", "de": "Ja, ganz frisch. Wie viele möchten Sie?", "en": "Yes, nice and fresh. How many would you like?", "fa": "بله، تازه‌ی تازه. چند تا می‌خواهید؟" },
+      { "speaker": "Herr Braun", "de": "Drei Stück, bitte. Und ein Roggenbrot. Können Sie es schneiden?", "en": "Three, please. And a rye bread. Can you slice it?", "fa": "سه تا، لطفاً. یک نان چاودار هم بدهید. می‌شود برش بزنید؟" },
+      { "speaker": "Verkäuferin", "de": "Natürlich. Einen Moment, bitte. Sonst noch etwas?", "en": "Of course. One moment, please. Anything else?", "fa": "البته. یک لحظه، لطفاً. چیز دیگری هم می‌خواهید؟" },
+      { "speaker": "Herr Braun", "de": "Nein, danke. Ach, haben Sie morgen auch geöffnet?", "en": "No, thanks. Oh, are you open tomorrow too?", "fa": "نه، ممنون. راستی، فردا هم باز هستید؟" },
+      { "speaker": "Verkäuferin", "de": "Ja, am Sonntag von sieben bis elf Uhr. So, das macht elf Euro sechzig.", "en": "Yes, on Sunday from seven to eleven. Right, that comes to eleven sixty.", "fa": "بله، یکشنبه از ساعت هفت تا یازده. خب، می‌شود یازده یورو و شصت سنت." },
+      { "speaker": "Herr Braun", "de": "Hier sind zwanzig Euro.", "en": "Here's twenty euros.", "fa": "بفرمایید، بیست یورو." },
+      { "speaker": "Verkäuferin", "de": "Und acht Euro vierzig zurück. Brauchen Sie eine Tüte?", "en": "And eight forty change. Do you need a bag?", "fa": "این هم هشت یورو و چهل سنت بقیه‌ی پولتان. کیسه لازم دارید؟" },
+      { "speaker": "Herr Braun", "de": "Nein, ich habe meine Tasche dabei. Schönes Wochenende!", "en": "No, I've got my bag with me. Have a nice weekend!", "fa": "نه، کیفم همراهم است. آخر هفته‌ی خوبی داشته باشید!" },
+      { "speaker": "Verkäuferin", "de": "Danke, Ihnen auch! Und viel Spaß mit den Enkeln!", "en": "Thanks, you too! And have fun with your grandchildren!", "fa": "ممنون، همچنین! با نوه‌هایتان خوش بگذرد!" }
     ],
-    "vocabIds": ["noun:broetchen", "noun:brot"],
-    "grammarLessonIds": ["nom-akk", "modal"],
+    "vocabIds": ["verb:brauchen", "verb:geben", "noun:broetchen", "noun:brot", "noun:enkel", "noun:stueck", "noun:sonntag", "noun:tuete", "noun:tasche", "noun:wochenende"],
+    "grammarLessonIds": ["nom-akk", "plural", "modal"],
     "quiz": [
       {
-        "question": { "en": "How many rolls does Mr Braun buy?", "fa": "آقای براون چند نان کوچک می‌خرد؟", "de": "Wie viele Brötchen kauft Herr Braun?" },
-        "options": ["Vier", "Zwei", "Sechs"],
-        "answer": "Vier"
+        "question": { "en": "Why does Mr Braun buy more rolls today?", "fa": "چرا آقای براون امروز نان بیشتری می‌خرد؟", "de": "Warum kauft Herr Braun heute mehr Brötchen?" },
+        "options": ["Seine Enkel sind zu Besuch.", "Er hat Geburtstag.", "Morgen ist die Bäckerei zu."],
+        "answer": "Seine Enkel sind zu Besuch."
       },
       {
-        "question": { "en": "Which cake is good today?", "fa": "امروز کدام کیک خوب است؟", "de": "Welcher Kuchen ist heute gut?" },
-        "options": ["Der Apfelkuchen", "Der Käsekuchen", "Der Schokoladenkuchen"],
-        "answer": "Der Apfelkuchen"
+        "question": { "en": "Why does he get sesame rolls?", "fa": "چرا نان کنجدی می‌گیرد؟", "de": "Warum bekommt er Sesambrötchen?" },
+        "options": ["Es gibt nur noch zwei Körnerbrötchen.", "Er mag keine Körnerbrötchen.", "Sesambrötchen sind billiger."],
+        "answer": "Es gibt nur noch zwei Körnerbrötchen."
       },
       {
-        "question": { "en": "How much does everything cost together?", "fa": "جمع کل چقدر است؟", "de": "Wie viel kostet alles zusammen?" },
-        "options": ["Elf Euro achtzig", "Zwölf Euro", "Zehn Euro achtzig"],
-        "answer": "Elf Euro achtzig"
+        "question": { "en": "When is the bakery open on Sunday?", "fa": "نانوایی یکشنبه کی باز است؟", "de": "Wann hat die Bäckerei am Sonntag geöffnet?" },
+        "options": ["Von 7 bis 11 Uhr", "Von 8 bis 12 Uhr", "Am Sonntag ist sie zu."],
+        "answer": "Von 7 bis 11 Uhr"
       },
       {
-        "question": { "en": "How much money does he hand over?", "fa": "او چقدر پول می‌دهد؟", "de": "Wie viel Geld gibt er?" },
-        "options": ["Zwölf Euro", "Elf Euro", "Fünfzehn Euro"],
-        "answer": "Zwölf Euro"
+        "question": { "en": "How much change does he get?", "fa": "چقدر پول به او برمی‌گردانند؟", "de": "Wie viel Geld bekommt er zurück?" },
+        "options": ["Acht Euro vierzig", "Elf Euro sechzig", "Neun Euro vierzig"],
+        "answer": "Acht Euro vierzig"
       }
     ]
   },
@@ -185,43 +213,50 @@
     "id": "jacke-kaufen",
     "scene": "shop",
     "topic": "shopping",
-    "title": { "en": "Buying a jacket", "fa": "خرید یک ژاکت", "de": "Eine Jacke kaufen" },
+    "title": { "en": "Buying a winter jacket", "fa": "خرید کاپشن زمستانی", "de": "Eine Winterjacke kaufen" },
     "setting": {
-      "en": "Sara looks for a jacket in a clothes shop.",
-      "fa": "سارا در یک مغازه‌ی لباس دنبال یک ژاکت می‌گردد.",
-      "de": "Sara sucht in einem Kleidergeschäft eine Jacke."
+      "en": "Winter is coming, and Sara needs a warm jacket.",
+      "fa": "زمستان نزدیک است و سارا یک کاپشن گرم لازم دارد.",
+      "de": "Bald kommt der Winter, und Sara braucht eine warme Jacke."
     },
     "lines": [
-      { "speaker": "Sara", "de": "Entschuldigung, ich suche eine Jacke.", "en": "Excuse me, I am looking for a jacket.", "fa": "ببخشید، دنبال یک ژاکت می‌گردم." },
-      { "speaker": "Verkäufer", "de": "Gern. Welche Farbe möchten Sie?", "en": "Gladly. Which colour would you like?", "fa": "حتماً. چه رنگی می‌خواهید؟" },
-      { "speaker": "Sara", "de": "Blau, bitte. Größe achtunddreißig.", "en": "Blue, please. Size thirty-eight.", "fa": "آبی، لطفاً. سایز سی‌وهشت." },
-      { "speaker": "Verkäufer", "de": "Diese Jacke ist blau. Sie kostet neunundvierzig Euro.", "en": "This jacket is blue. It costs forty-nine euros.", "fa": "این ژاکت آبی است. چهل‌ونه یورو قیمت دارد." },
-      { "speaker": "Sara", "de": "Hmm, die ist ein bisschen teuer. Gibt es auch eine Jacke in Grün?", "en": "Hmm, that one is a bit expensive. Is there also a jacket in green?", "fa": "هوم، این کمی گران است. ژاکت سبز هم هست؟" },
-      { "speaker": "Verkäufer", "de": "Ja, die grüne Jacke kostet nur dreißig Euro.", "en": "Yes, the green jacket costs only thirty euros.", "fa": "بله، ژاکت سبز فقط سی یورو است." },
-      { "speaker": "Sara", "de": "Die ist schön! Kann ich sie anprobieren?", "en": "That one is nice! Can I try it on?", "fa": "این قشنگ است! می‌توانم امتحانش کنم؟" },
-      { "speaker": "Verkäufer", "de": "Natürlich! Die Kabine ist dort.", "en": "Of course! The fitting room is over there.", "fa": "البته! اتاقک پرو آن‌جاست." }
+      { "speaker": "Sara", "de": "Entschuldigung, ich suche eine warme Jacke. Das ist mein erster Winter in Deutschland!", "en": "Excuse me, I'm looking for a warm jacket. It's my first winter in Germany!", "fa": "ببخشید، دنبال یک کاپشن گرم می‌گردم. این اولین زمستانم در آلمان است!" },
+      { "speaker": "Verkäufer", "de": "Dann sind Sie hier richtig. Diese Jacke ist sehr warm und auch wasserdicht.", "en": "Then you've come to the right place. This jacket is very warm and waterproof too.", "fa": "پس درست آمده‌اید. این کاپشن خیلی گرم است و آب هم از آن رد نمی‌شود." },
+      { "speaker": "Sara", "de": "Die ist schön! Haben Sie die in Blau, Größe achtunddreißig?", "en": "That's nice! Do you have it in blue, size thirty-eight?", "fa": "قشنگ است! آبی‌اش را در سایز سی‌وهشت دارید؟" },
+      { "speaker": "Verkäufer", "de": "Ja, hier, bitte. Die Kabine ist dort hinten links.", "en": "Yes, here you are. The fitting room is at the back on the left.", "fa": "بله، بفرمایید. اتاق پرو آن عقب، سمت چپ است." },
+      { "speaker": "Sara", "de": "Die Farbe gefällt mir, aber die Jacke ist zu groß. Die Ärmel sind viel zu lang.", "en": "I like the colour, but the jacket is too big. The sleeves are far too long.", "fa": "رنگش را دوست دارم، ولی کاپشن بزرگ است. آستین‌هایش خیلی بلند است." },
+      { "speaker": "Verkäufer", "de": "Moment, ich schaue mal. Größe sechsunddreißig gibt es leider nur noch in Schwarz.", "en": "One moment, let me check. Size thirty-six is only left in black, I'm afraid.", "fa": "یک لحظه، نگاه می‌کنم. سایز سی‌وشش متأسفانه فقط مشکی‌اش مانده." },
+      { "speaker": "Sara", "de": "Schade. Kann ich die schwarze mal anprobieren?", "en": "Pity. Can I try on the black one?", "fa": "حیف شد. می‌شود مشکی را امتحان کنم؟" },
+      { "speaker": "Verkäufer", "de": "Klar, hier ist sie. Und? Passt sie?", "en": "Sure, here it is. Well? Does it fit?", "fa": "حتماً، بفرمایید. خب؟ اندازه است؟" },
+      { "speaker": "Sara", "de": "Ja, die passt perfekt! Was kostet sie?", "en": "Yes, it fits perfectly! How much is it?", "fa": "بله، کاملاً اندازه است! قیمتش چند است؟" },
+      { "speaker": "Verkäufer", "de": "Normalerweise neunundachtzig Euro, aber heute ist alles zwanzig Prozent billiger.", "en": "Normally eighty-nine euros, but today everything is twenty percent off.", "fa": "معمولاً هشتادونه یورو، ولی امروز همه‌چیز بیست درصد تخفیف دارد." },
+      { "speaker": "Sara", "de": "Super! Und wenn ich sie zu Hause doch nicht mag? Kann ich sie umtauschen?", "en": "Great! And if I don't like it at home after all? Can I exchange it?", "fa": "عالی! اگر در خانه دیدم خوشم نمی‌آید چه؟ می‌توانم عوضش کنم؟" },
+      { "speaker": "Verkäufer", "de": "Ja, innerhalb von vierzehn Tagen, aber nur mit Kassenbon.", "en": "Yes, within fourteen days, but only with the receipt.", "fa": "بله، تا چهارده روز، ولی فقط با رسید خرید." },
+      { "speaker": "Sara", "de": "Alles klar. Dann nehme ich sie.", "en": "All right. Then I'll take it.", "fa": "باشد. پس همین را برمی‌دارم." },
+      { "speaker": "Verkäufer", "de": "Sehr gern. Kommen Sie bitte mit zur Kasse.", "en": "Certainly. Please come with me to the till.", "fa": "با کمال میل. لطفاً با من بیایید سمت صندوق." }
     ],
-    "grammarLessonIds": ["nom-akk", "questions"],
+    "vocabIds": ["verb:suchen", "verb:gefallen", "verb:passen", "verb:mitkommen", "noun:jacke", "noun:winter", "noun:groesse", "noun:farbe", "noun:kasse"],
+    "grammarLessonIds": ["nom-akk", "modal", "questions"],
     "quiz": [
       {
-        "question": { "en": "What is Sara looking for?", "fa": "سارا دنبال چه چیزی می‌گردد؟", "de": "Was sucht Sara?" },
-        "options": ["Eine Jacke", "Eine Hose", "Ein Hemd"],
-        "answer": "Eine Jacke"
+        "question": { "en": "Why is Sara looking for a warm jacket?", "fa": "چرا سارا دنبال یک کاپشن گرم است؟", "de": "Warum sucht Sara eine warme Jacke?" },
+        "options": ["Es ist ihr erster Winter in Deutschland.", "Ihre alte Jacke ist kaputt.", "Sie fährt in die Berge."],
+        "answer": "Es ist ihr erster Winter in Deutschland."
       },
       {
-        "question": { "en": "Which size does she need?", "fa": "او چه سایزی لازم دارد؟", "de": "Welche Größe braucht sie?" },
-        "options": ["Achtunddreißig", "Vierzig", "Zweiundvierzig"],
-        "answer": "Achtunddreißig"
+        "question": { "en": "What is wrong with the blue jacket?", "fa": "کاپشن آبی چه مشکلی دارد؟", "de": "Was ist das Problem mit der blauen Jacke?" },
+        "options": ["Sie ist zu groß.", "Sie ist zu teuer.", "Sie ist nicht warm."],
+        "answer": "Sie ist zu groß."
       },
       {
-        "question": { "en": "Why does she ask for another jacket?", "fa": "چرا ژاکت دیگری می‌خواهد؟", "de": "Warum fragt sie nach einer anderen Jacke?" },
-        "options": ["Die blaue Jacke ist teuer.", "Die blaue Jacke ist zu klein.", "Die blaue Jacke ist schmutzig."],
-        "answer": "Die blaue Jacke ist teuer."
+        "question": { "en": "Which jacket does Sara buy?", "fa": "سارا کدام کاپشن را می‌خرد؟", "de": "Welche Jacke kauft Sara?" },
+        "options": ["Die schwarze in Größe 36", "Die blaue in Größe 38", "Die schwarze in Größe 38"],
+        "answer": "Die schwarze in Größe 36"
       },
       {
-        "question": { "en": "How much is the green jacket?", "fa": "ژاکت سبز چقدر است؟", "de": "Wie viel kostet die grüne Jacke?" },
-        "options": ["Dreißig Euro", "Neunundvierzig Euro", "Neunzig Euro"],
-        "answer": "Dreißig Euro"
+        "question": { "en": "What does she need if she wants to exchange it?", "fa": "اگر بخواهد کاپشن را عوض کند، چه چیزی لازم دارد؟", "de": "Was braucht sie zum Umtauschen?" },
+        "options": ["Den Kassenbon", "Ihren Ausweis", "Ihre Kreditkarte"],
+        "answer": "Den Kassenbon"
       }
     ]
   },
@@ -231,42 +266,48 @@
     "topic": "directions",
     "title": { "en": "Asking the way", "fa": "پرسیدن آدرس", "de": "Nach dem Weg fragen" },
     "setting": {
-      "en": "Jonas asks a passer-by how to get to the station.",
-      "fa": "یوناس از یک رهگذر راه ایستگاه را می‌پرسد.",
-      "de": "Jonas fragt eine Passantin nach dem Weg zum Bahnhof."
+      "en": "Jonas has a train to Hamburg to catch and asks a woman in the street the way to the station.",
+      "fa": "یوناس باید به قطار هامبورگ برسد و از خانمی در خیابان راه ایستگاه را می‌پرسد.",
+      "de": "Jonas muss seinen Zug nach Hamburg bekommen und fragt eine Frau auf der Straße nach dem Weg zum Bahnhof."
     },
     "lines": [
-      { "speaker": "Jonas", "de": "Entschuldigung, wo ist der Bahnhof?", "en": "Excuse me, where is the station?", "fa": "ببخشید، ایستگاه قطار کجاست؟" },
-      { "speaker": "Passantin", "de": "Der Bahnhof? Gehen Sie hier geradeaus.", "en": "The station? Go straight ahead here.", "fa": "ایستگاه؟ از اینجا مستقیم بروید." },
-      { "speaker": "Jonas", "de": "Geradeaus, und dann?", "en": "Straight ahead, and then?", "fa": "مستقیم، و بعد؟" },
-      { "speaker": "Passantin", "de": "Dann nehmen Sie die zweite Straße links.", "en": "Then take the second street on the left.", "fa": "بعد خیابان دوم را به سمت چپ بروید." },
-      { "speaker": "Jonas", "de": "Die zweite Straße links. Ist es weit?", "en": "The second street on the left. Is it far?", "fa": "خیابان دوم به چپ. دور است؟" },
-      { "speaker": "Passantin", "de": "Nein, nur zehn Minuten zu Fuß. Der Bahnhof ist neben der Post.", "en": "No, only ten minutes on foot. The station is next to the post office.", "fa": "نه، فقط ده دقیقه پیاده. ایستگاه کنار اداره‌ی پست است." },
-      { "speaker": "Jonas", "de": "Vielen Dank!", "en": "Thank you very much!", "fa": "خیلی ممنون!" },
-      { "speaker": "Passantin", "de": "Gern geschehen. Tschüss!", "en": "You are welcome. Bye!", "fa": "خواهش می‌کنم. خداحافظ!" }
+      { "speaker": "Jonas", "de": "Entschuldigung, können Sie mir helfen? Wo ist hier der Bahnhof?", "en": "Excuse me, can you help me? Where's the station around here?", "fa": "ببخشید، می‌توانید کمکم کنید؟ ایستگاه قطار این‌جا کجاست؟" },
+      { "speaker": "Passantin", "de": "Der Bahnhof? Gehen Sie hier geradeaus und dann die zweite Straße links.", "en": "The station? Go straight ahead here and then take the second street on the left.", "fa": "ایستگاه؟ از این‌جا مستقیم بروید، بعد خیابان دوم سمت چپ." },
+      { "speaker": "Jonas", "de": "Super, danke. Von dort fährt doch mein Zug nach Hamburg, oder?", "en": "Great, thanks. My train to Hamburg leaves from there, right?", "fa": "عالی، ممنون. قطارم به هامبورگ از همان‌جا حرکت می‌کند دیگر، نه؟" },
+      { "speaker": "Passantin", "de": "Nach Hamburg? Oh nein, das ist nur eine kleine S-Bahn-Station. Sie müssen zum Hauptbahnhof!", "en": "To Hamburg? Oh no, that's only a small S-Bahn station. You need to go to the main station!", "fa": "هامبورگ؟ ای وای، آن‌جا فقط یک ایستگاه کوچک قطار شهری است. شما باید بروید ایستگاه مرکزی!" },
+      { "speaker": "Jonas", "de": "Oh! Das wusste ich nicht. Ist der Hauptbahnhof weit?", "en": "Oh! I didn't know that. Is the main station far?", "fa": "اِ! این را نمی‌دانستم. ایستگاه مرکزی دور است؟" },
+      { "speaker": "Passantin", "de": "Zu Fuß etwa fünfundzwanzig Minuten. Wann fährt denn Ihr Zug?", "en": "About twenty-five minutes on foot. When does your train leave?", "fa": "پیاده حدود بیست‌وپنج دقیقه. قطارتان کی حرکت می‌کند؟" },
+      { "speaker": "Jonas", "de": "Um vierzehn Uhr zehn.", "en": "At ten past two.", "fa": "ساعت چهارده و ده دقیقه." },
+      { "speaker": "Passantin", "de": "Und jetzt ist es schon zwanzig vor zwei. Nehmen Sie lieber die S-Bahn. Die fährt alle zehn Minuten.", "en": "And it's already twenty to two. You'd better take the S-Bahn. It runs every ten minutes.", "fa": "الان هم ساعت بیست دقیقه به دو است. بهتر است با قطار شهری بروید. هر ده دقیقه یکی می‌آید." },
+      { "speaker": "Jonas", "de": "Und wie viele Stationen sind das?", "en": "And how many stops is that?", "fa": "چند ایستگاه راه است؟" },
+      { "speaker": "Passantin", "de": "Nur drei. Die Fahrt dauert sieben Minuten.", "en": "Only three. The ride takes seven minutes.", "fa": "فقط سه تا. هفت دقیقه بیشتر طول نمی‌کشد." },
+      { "speaker": "Jonas", "de": "Und wo kaufe ich die Fahrkarte?", "en": "And where do I buy the ticket?", "fa": "بلیت را از کجا بخرم؟" },
+      { "speaker": "Passantin", "de": "Am Automaten auf dem Bahnsteig. Oder mit der App, das geht schneller.", "en": "From the machine on the platform. Or with the app, that's quicker.", "fa": "از دستگاه روی سکو. یا با اپلیکیشن، که سریع‌تر است." },
+      { "speaker": "Jonas", "de": "Die App habe ich. Vielen Dank, Sie haben mich gerettet!", "en": "I've got the app. Thank you so much, you've saved me!", "fa": "اپلیکیشن را دارم. خیلی ممنون، نجاتم دادید!" },
+      { "speaker": "Passantin", "de": "Gern geschehen. Beeilen Sie sich, und gute Reise!", "en": "You're welcome. Hurry up, and have a good trip!", "fa": "خواهش می‌کنم. عجله کنید، سفر به خیر!" }
     ],
-    "vocabIds": ["noun:bahnhof", "verb:gehen"],
-    "grammarLessonIds": ["dative", "imperative"],
+    "vocabIds": ["verb:helfen", "verb:gehen", "verb:fahren", "verb:beeilen", "noun:bahnhof", "noun:zug", "noun:sbahn", "noun:fahrkarte", "noun:bahnsteig"],
+    "grammarLessonIds": ["imperative", "dative", "modal"],
     "quiz": [
       {
-        "question": { "en": "What is Jonas looking for?", "fa": "یوناس دنبال چه چیزی است؟", "de": "Was sucht Jonas?" },
-        "options": ["Den Bahnhof", "Die Post", "Den Flughafen"],
-        "answer": "Den Bahnhof"
+        "question": { "en": "Where does Jonas want to travel to?", "fa": "یوناس می‌خواهد به کجا سفر کند؟", "de": "Wohin möchte Jonas fahren?" },
+        "options": ["Nach Hamburg", "Nach Berlin", "Nach Bremen"],
+        "answer": "Nach Hamburg"
       },
       {
-        "question": { "en": "Which street must he take?", "fa": "او باید کدام خیابان را برود؟", "de": "Welche Straße muss er nehmen?" },
-        "options": ["Die zweite Straße links", "Die erste Straße rechts", "Die dritte Straße links"],
-        "answer": "Die zweite Straße links"
+        "question": { "en": "Why is the small station wrong for him?", "fa": "چرا آن ایستگاه کوچک به درد او نمی‌خورد؟", "de": "Warum ist der kleine Bahnhof falsch für ihn?" },
+        "options": ["Dort fahren nur S-Bahnen.", "Der Bahnhof ist heute zu.", "Der Bahnhof ist zu weit."],
+        "answer": "Dort fahren nur S-Bahnen."
       },
       {
-        "question": { "en": "How long does it take on foot?", "fa": "پیاده چقدر طول می‌کشد؟", "de": "Wie lange dauert es zu Fuß?" },
-        "options": ["Zehn Minuten", "Zwanzig Minuten", "Fünf Minuten"],
-        "answer": "Zehn Minuten"
+        "question": { "en": "When does his train leave?", "fa": "قطارش کی حرکت می‌کند؟", "de": "Wann fährt sein Zug?" },
+        "options": ["Um 14:10 Uhr", "Um 13:40 Uhr", "Um 14:20 Uhr"],
+        "answer": "Um 14:10 Uhr"
       },
       {
-        "question": { "en": "What is next to the station?", "fa": "کنار ایستگاه چه چیزی است؟", "de": "Was ist neben dem Bahnhof?" },
-        "options": ["Die Post", "Die Schule", "Das Kino"],
-        "answer": "Die Post"
+        "question": { "en": "Why should he take the S-Bahn?", "fa": "چرا بهتر است با قطار شهری برود؟", "de": "Warum soll er die S-Bahn nehmen?" },
+        "options": ["Zu Fuß ist es zu weit, er hat nicht viel Zeit.", "Die S-Bahn ist kostenlos.", "Es regnet."],
+        "answer": "Zu Fuß ist es zu weit, er hat nicht viel Zeit."
       }
     ]
   }

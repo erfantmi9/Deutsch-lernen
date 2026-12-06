@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { installFakeKeyboard } from "./helpers";
+import { gotoVerbs, installFakeKeyboard, VERBS_NAV } from "./helpers";
 import type { Page } from "@playwright/test";
 
 /** Visible = fully inside the viewport (the practice page has no fixed bar that could cover it). */
@@ -48,9 +48,9 @@ for (const locale of ["en", "fa"] as const) {
     });
 
     test("practice is its own focus-mode page; close keeps the list's filters; old ?practice=1 links still work", async ({ page }) => {
-      await page.goto(`/${locale}/verbs?type=irregular`);
+      await gotoVerbs(page, `/${locale}/verbs?type=irregular`);
       await page.locator("main a[data-practice-link]").click();
-      await expect(page).toHaveURL(new RegExp(`/${locale}/verbs/practice\\?type=irregular$`));
+      await expect(page).toHaveURL(new RegExp(`/${locale}/verbs/practice\\?type=irregular$`), VERBS_NAV);
       await expect(page.locator("#verb-answer")).toBeVisible();
       await expect(page.locator("header.app-header")).toBeHidden();
       await expect(page.locator("nav.app-bottom-nav")).toBeHidden();
@@ -63,6 +63,30 @@ for (const locale of ["en", "fa"] as const) {
       await page.goto(`/${locale}/verbs?type=irregular&practice=1`);
       await expect(page).toHaveURL(new RegExp(`/${locale}/verbs/practice\\?type=irregular$`));
       await expect(page.locator("#verb-answer")).toBeVisible();
+    });
+
+    test("a round has 15 questions, then a summary with the missed verbs", async ({ page }) => {
+      await page.goto(`/${locale}/verbs/practice`);
+      const action = page.locator("[data-action-button]");
+      const counter = page.locator("[data-round-counter]");
+      for (let i = 1; i <= 15; i++) {
+        await expect(counter).toHaveText(`${i} / 15`);
+        await page.locator("#verb-answer").fill("x"); // always wrong
+        const aux = page.locator("[data-aux-choice] [role=radio]");
+        if ((await aux.count()) > 0) await aux.first().click();
+        await action.click(); // Check
+        await action.click(); // Next / See results
+      }
+      const summary = page.locator("[data-round-summary]");
+      await expect(summary).toBeVisible();
+      await expect(summary.locator("h2")).toBeFocused();
+      await expect(summary).toContainText(locale === "fa" ? "۰" : "0");
+      await expect(summary.locator("ul a").first()).toHaveAttribute("href", new RegExp(`/${locale}/verbs/`));
+      await expect(page.locator("#verb-answer")).toBeHidden();
+
+      await summary.locator("[data-practice-missed]").click(); // new round over the missed verbs only
+      await expect(counter).toHaveText("1 / 15");
+      await expect(page.locator("#verb-answer")).toBeFocused();
     });
   });
 }

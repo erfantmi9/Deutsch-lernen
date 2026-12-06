@@ -203,6 +203,11 @@
     "best": "بهترین پیاپی",
     "typeForm": "صورت فعل را بنویس",
     "typePartizip": "اسم مفعول (Partizip II) را بنویس",
+    "typeMissingWord": "کلمه‌ی جاافتاده را بنویس",
+    "sentenceEyebrow": "جای خالی جمله را پر کن",
+    "typeBothWords": "فعل کمکی + اسم مفعول",
+    "perfektSentenceEyebrow": "ماضی نقلی: هر دو جای خالی را پر کن",
+    "auxFormHint": "جای خالی اول «{aux}» است، یکی از صورت‌های {verb}.",
     "chooseAux": "فعل کمکی را انتخاب کن",
     "separableDrillHint": "فعل جداشدنی است: پیشوند «{prefix}» را یادت نرود!",
     "specialChars": "نویسه‌های ویژه",
@@ -257,6 +262,210 @@
       "reflexive": "همیشه با <de>mich, dich, sich …</de>",
       "irregular": "اسم مفعول بی‌قاعده: <de>{partizip}</de>",
       "regular": "طبق الگوی باقاعده صرف می‌شود"
+    },
+    "question": "سؤال",
+    "finish": "دیدن نتیجه",
+    "summaryTitle": "این دور تمام شد!",
+    "summaryScore": "{correct, number} از {total, number} درست",
+    "missedTitle": "فعل‌هایی که باید دوباره ببینی",
+    "noMisses": "این دور هیچ اشتباهی نداشتی. عالی بود!",
+    "practiceMissed": "تمرین دوباره‌ی همین‌ها",
+    "practiceAgain": "یک دور دیگر",
+    "packs": {
+      "title": "بسته‌های فعل",
+      "subtitle": "۱۶۲ فعل در ۳۰ بسته‌ی کوچک. هر بسته یک الگو را یاد می‌دهد. به ترتیب جلو برو.",
+      "sections": {
+        "present": "زمان حال: الگوها",
+        "perfekt": "ماضی نقلی: الگوها",
+        "vocab": "فعل‌های بیشتر"
+      },
+      "sectionHints": {
+        "present": "پایانه‌ها، تغییر ریشه، فعل‌های جداشدنی و انعکاسی.",
+        "perfekt": "ge-…-t، ge-…-en، haben یا sein، فعل‌های جداشدنی، و بعد اسم مفعول‌هایی که الگوی خاص دارند.",
+        "vocab": "الگو را بلدی، فقط فعل‌های تازه."
+      },
+      "packNumber": "بسته‌ی {n, number}",
+      "verbCount": "{count, plural, other {# فعل}}",
+      "done": "تمام شده",
+      "next": "بعدی",
+      "nextTitle": "قدم بعدی",
+      "allDone": "همه‌ی بسته‌ها را تمام کرده‌ای! حالا با تمرین آزاد مرورشان کن.",
+      "start": "شروع",
+      "allPacks": "همه‌ی بسته‌ها",
+      "openPacks": "یادگیری قدم‌به‌قدم با بسته‌ها",
+      "progress": "{done, number} از {total, number} بسته",
+      "pattern": "الگوی این بسته",
+      "model": "جدول نمونه: <de>{verb}</de>",
+      "verbsInPack": "فعل‌های این بسته",
+      "practicePack": "تمرین این بسته",
+      "passHint": "برای تمام کردن بسته، {pass, number} از {total, number} سؤال را درست جواب بده.",
+      "passed": "بسته‌ی «{title}» تمام شد!",
+      "notPassed": "برای تمام کردن بسته {pass, number} جواب درست لازم است. یک دور دیگر بزن!",
+      "nextPack": "بسته‌ی بعدی",
+      "previousPack": "بسته‌ی قبلی",
+      "backToPack": "برگرد به بسته",
+      "packNav": "بسته‌های دیگر",
+      "items": {
+        "core": {
+          "title": "چهار فعل کلیدی",
+          "focus": "این چهار فعل کاملاً بی‌قاعده‌اند و تقریباً در هر جمله لازمشان داری. جدولشان را حفظ کن: <de>ich bin, du bist, er ist</de>."
+        },
+        "regular-1": {
+          "title": "الگوی پایه ۱",
+          "focus": "بیشتر فعل‌ها در زمان حال همین پایانه‌ها را می‌گیرند: <de>-e, -st, -t, -en, -t, -en</de>. یک بار یادش بگیر، برای صدها فعل کار می‌کند. <de>gehen</de> و <de>kommen</de> ماضی نقلی‌شان را با <de>sein</de> می‌سازند."
+        },
+        "regular-2": {
+          "title": "الگوی پایه ۲",
+          "focus": "همان پایانه‌ها با فعل‌های بیشتر. حالا به اسم مفعول دقت کن: باقاعده‌ها <de>ge-…-t</de> می‌گیرند (<de>gesagt</de>)، بی‌قاعده‌ها <de>-en</de> (<de>getrunken</de>)."
+        },
+        "stem-t": {
+          "title": "ریشه با ‎-t و ‎-d",
+          "focus": "اگر ریشه به <de>-t</de> یا <de>-d</de> ختم شود، برای راحتی تلفظ یک <de>e</de> اضافه می‌شود: <de>du arbeitest, er arbeitet, ihr arbeitet</de>."
+        },
+        "stem-s": {
+          "title": "ریشه با ‎-s، ‎-ß و ‎-z",
+          "focus": "اگر ریشه به <de>s, ß, z</de> ختم شود، <de>du</de> فقط <de>-t</de> می‌گیرد: <de>du heißt</de> (نه <de>heißst</de>)، <de>du tanzt</de>."
+        },
+        "e-i": {
+          "title": "تغییر e به i",
+          "focus": "در <de>du</de> و <de>er/sie/es</de> واکه‌ی <de>e</de> به <de>i</de> تبدیل می‌شود: <de>ich spreche, du sprichst, er spricht</de>. بقیه‌ی شخص‌ها عادی‌اند."
+        },
+        "e-ie": {
+          "title": "تغییر e به ie (و تکرار e به i)",
+          "focus": "همان جاها، این بار <de>e</de> به <de>ie</de> تبدیل می‌شود: <de>du liest, er sieht</de>. <de>treffen</de> و <de>vergessen</de> هم e→i را تکرار می‌کنند."
+        },
+        "a-ae": {
+          "title": "تغییر a به ä",
+          "focus": "در <de>du</de> و <de>er/sie/es</de> واکه‌ی <de>a</de> به <de>ä</de> (و <de>au</de> به <de>äu</de>) تبدیل می‌شود: <de>du fährst, er läuft</de>."
+        },
+        "modal": {
+          "title": "فعل‌های وجهی",
+          "focus": "مفرد صرف خاصی دارد و <de>ich</de> و <de>er</de> هیچ پایانه‌ای نمی‌گیرند: <de>ich kann, er kann</de>. فعل دوم به‌صورت مصدر به آخر جمله می‌رود: <de>Ich kann gut schwimmen.</de>"
+        },
+        "sep-daily": {
+          "title": "جداشدنی: کارهای روزانه",
+          "focus": "در جمله پیشوند جدا می‌شود و به آخر جمله می‌رود: <de>Ich stehe um 7 Uhr auf.</de> در اسم مفعول، <de>ge</de> وسط می‌آید: <de>aufgestanden</de>."
+        },
+        "sep-travel": {
+          "title": "جداشدنی: رفت‌وآمد",
+          "focus": "فعل‌های قطار و اتوبوس. بیشترشان حرکت‌اند و ماضی نقلی‌شان با <de>sein</de> است: <de>Ich bin umgestiegen.</de>"
+        },
+        "sep-home": {
+          "title": "جداشدنی: خانه",
+          "focus": "جفت‌های متضاد را با هم یاد بگیر: <de>auf/zu</de> (باز/بسته)، <de>an/aus</de> (روشن/خاموش، پوشیدن/درآوردن)."
+        },
+        "sep-forms": {
+          "title": "جداشدنی: کلاس و فرم",
+          "focus": "فعل‌هایی که در کلاس، امتحان و اداره می‌شنوی: <de>Füllen Sie das Formular aus.</de> <de>Kreuzen Sie an.</de>"
+        },
+        "sep-people": {
+          "title": "جداشدنی: آدم‌ها",
+          "focus": "دعوت کردن، آشنا شدن، با خود آوردن. یادت باشد <de>einladen</de> و <de>mitnehmen</de> تغییر ریشه هم دارند: <de>er lädt ein, er nimmt mit</de>."
+        },
+        "reflexive": {
+          "title": "فعل‌های انعکاسی",
+          "focus": "همیشه با ضمیر انعکاسی می‌آیند: <de>ich freue mich, du freust dich, er freut sich, wir freuen uns, ihr freut euch, sie freuen sich</de>."
+        },
+        "pf-regular": {
+          "title": "ماضی نقلی: ge-…-t",
+          "focus": "بیشتر فعل‌ها: <de>haben</de> + <de>ge-</de> + ریشه + <de>-t</de>: <de>Ich habe gemacht, gekauft, gelernt.</de> اگر ریشه به -t یا -d ختم شود: <de>-et</de>: <de>gearbeitet, gewartet</de>."
+        },
+        "pf-irregular": {
+          "title": "ماضی نقلی: ge-…-en",
+          "focus": "فعل‌های بی‌قاعده به <de>-en</de> ختم می‌شوند و اغلب حرف صدادارشان عوض می‌شود: <de>essen → gegessen، trinken → getrunken، schreiben → geschrieben</de>. اسم مفعول را همراه خود فعل حفظ کن."
+        },
+        "pf-sein": {
+          "title": "ماضی نقلی با sein",
+          "focus": "فعل‌های رفتن از جایی به جای دیگر و فعل‌های تغییر حالت با <de>sein</de> می‌آیند: <de>Ich bin gegangen. Wir sind gefahren.</de> همین‌طور <de>bleiben</de>، <de>sein</de> و <de>werden</de>: <de>Ich bin geblieben, gewesen, geworden.</de>"
+        },
+        "pf-separable": {
+          "title": "ماضی نقلی: فعل‌های جداشدنی",
+          "focus": "<de>ge-</de> بین پیشوند و ریشه می‌آید: <de>eingekauft، angerufen، aufgestanden</de>. اسم مفعول یک کلمه است و آخر جمله می‌آید."
+        },
+        "position": {
+          "title": "قرار داشتن در برابر گذاشتن",
+          "focus": "<de>liegen, stehen, sitzen</de> یعنی جایی بودن و بی‌قاعده‌اند (<de>gelegen</de>). <de>legen, stellen, setzen</de> یعنی چیزی را جایی گذاشتن و باقاعده‌اند (<de>gelegt</de>)."
+        },
+        "mixed": {
+          "title": "فعل‌های مخلوط",
+          "focus": "پایانه‌ی باقاعده‌ی <de>-t</de> می‌گیرند اما ریشه‌شان عوض می‌شود: <de>bringen → gebracht, denken → gedacht, kennen → gekannt</de>. <de>tun → getan</de>."
+        },
+        "ieren": {
+          "title": "‎-ieren: بدون ge-",
+          "focus": "فعل‌هایی که به <de>-ieren</de> ختم می‌شوند <de>ge-</de> نمی‌گیرند: <de>Ich habe studiert.</de> <de>Er hat telefoniert.</de>"
+        },
+        "be": {
+          "title": "be-: بدون ge-",
+          "focus": "پیشوند <de>be-</de> جدا نمی‌شود و <de>ge-</de> هم نمی‌گیرد: <de>besucht, bezahlt</de>. بی‌قاعده‌ها: <de>bekommen, begonnen</de>."
+        },
+        "er": {
+          "title": "er- و پیشوندهای دیگر: بدون ge-",
+          "focus": "<de>er-</de>، <de>wieder-</de> و <de>unter-</de> در این فعل‌ها جدا نمی‌شوند و <de>ge-</de> نمی‌گیرند: <de>erklärt, wiederholt, unterschrieben</de>."
+        },
+        "ver": {
+          "title": "ver- و ge-: بدون ge-",
+          "focus": "<de>ver-</de> و <de>ge-</de> هم جدا نمی‌شوند: <de>verkauft, verdient</de>. بی‌قاعده‌ها: <de>verloren, gewonnen</de>."
+        },
+        "day": {
+          "title": "از صبح تا شب",
+          "focus": "فعل‌های باقاعده‌ی روزمره. الگو را بلدی، فقط معنی و جمله‌ها را تمرین کن: <de>Ich habe schon gefrühstückt.</de>"
+        },
+        "money": {
+          "title": "پول و خانه",
+          "focus": "پرداختن، اجاره کردن، فرستادن. همه باقاعده‌اند: <de>Ich habe bar gezahlt.</de>"
+        },
+        "opinion": {
+          "title": "نظر و احساس",
+          "focus": "برای گفتن نظر و احساس: <de>Ich glaube, …</de>، <de>Ich hoffe, …</de>. یادت باشد <de>schmecken</de> و <de>gehören</de> را با شخص در حالت داتیو می‌گویند: <de>Das schmeckt mir.</de>"
+        },
+        "people": {
+          "title": "جشن و آدم‌ها",
+          "focus": "جشن، هدیه، تشکر. همه باقاعده‌اند به جز <de>singen → gesungen</de>."
+        },
+        "travel": {
+          "title": "سفر",
+          "focus": "<de>fliegen</de>، <de>schwimmen</de> و <de>wandern</de> حرکت‌اند و ماضی نقلی‌شان با <de>sein</de> است: <de>Wir sind nach Wien geflogen.</de>"
+        }
+      },
+      "table": {
+        "step": "مرحله‌ی {n, number}",
+        "title": "پر کردن جدول",
+        "stepHint": "هر شش صورت زمان حال هر فعل",
+        "stepHintPerfekt": "هر شش صورت ماضی نقلی هر فعل (فعل کمکی + اسم مفعول)",
+        "intro": "صورت زمان حال <de>{verb}</de> را برای همه‌ی شخص‌ها بنویس.",
+        "introPerfekt": "ماضی نقلی <de>{verb}</de> را برای همه‌ی شخص‌ها بنویس: فعل کمکی و اسم مفعول.",
+        "verbCounter": "فعل",
+        "cellsMissing": "{count, plural, other {# خانه هنوز خالی است}}",
+        "cellsRight": "{correct, number} از {total, number} صورت درست",
+        "nextVerb": "فعل بعدی",
+        "summaryTitle": "جدول‌ها تمام شد!",
+        "summaryScore": "{correct, number} از {total, number} صورت درست",
+        "toPractice": "حالا تمرین: {total, number} سؤال",
+        "again": "دوباره پر کن",
+        "close": "بستن، برگشت به بسته",
+        "practiceStep": "تمرین: {total, number} سؤال"
+      }
+    },
+    "guide": {
+      "uses": "در زندگی روزمره",
+      "pitfalls": "حواست باشد",
+      "phrases": "عبارت‌های پرکاربرد",
+      "wrong": "غلط",
+      "right": "درست"
+    },
+    "review": {
+      "title": "مرور اشتباه‌هایم",
+      "cardTitle": "مرور اشتباه‌هایم",
+      "cardHint": "{n, number} فعل برای مرور. هر فعل با {clear, number} جواب درستِ پشت سر هم از لیست بیرون می‌رود.",
+      "start": "مرور",
+      "emptyTitle": "چیزی برای مرور نیست",
+      "emptyBody": "فعل‌هایی که در تمرین اشتباه جواب بدهی این‌جا می‌آیند، تا وقتی {clear, number} بار پشت سر هم درست جوابشان بدهی.",
+      "toPacks": "رفتن به بسته‌های فعل",
+      "hits": "{n, number} از {clear, number} درستِ پشت سر هم",
+      "cleared": "از لیست مرور بیرون رفت!",
+      "result": "{cleared} فعل از لیست بیرون رفت · {left} فعل هنوز مانده",
+      "rest": "مرور بقیه ({n, number})",
+      "allClear": "لیست مرور خالی شد."
     }
   },
   "Dialogues": {
@@ -279,7 +488,12 @@
       "phone": "تلفن",
       "family": "خانواده",
       "daily-routine": "برنامه‌ی روزانه",
-      "weather": "هوا"
+      "weather": "هوا",
+      "health": "سلامت",
+      "transport": "رفت‌وآمد",
+      "housing": "خانه و همسایه",
+      "work": "کار",
+      "authorities": "اداره و کاغذبازی"
     },
     "back": "همه‌ی گفتگوها",
     "setting": "موقعیت",
@@ -297,6 +511,7 @@
     "tapHint": "روی کلمه‌های خط‌دار بزن تا معنی‌شان را ببینی.",
     "inflected": "«{form}» شکلی از «{base}» است.",
     "closeWord": "بستن",
+    "openVerb": "رفتن به صفحه‌ی فعل",
     "words": "کلمه‌های این گفتگو",
     "related": "درس‌های گرامر مرتبط",
     "prev": "گفتگوی قبلی",
@@ -304,7 +519,7 @@
     "reset": "پاک کردن پیشرفت گفتگوها",
     "roleplay": {
       "title": "ایفای نقش",
-      "intro": "یک نقش انتخاب کن و جای او حرف بزن: هر بار نوبتت شد، جواب درست را انتخاب کن.",
+      "intro": "یک سطح و یک نقش انتخاب کن و وارد صحنه شو. هر وقت نوبت تو شد، می‌بینی شخصیتت چه می‌خواهد بگوید: آن را به آلمانی بگو.",
       "chooseRole": "نقشت را انتخاب کن",
       "playAs": "بازی در نقش {name}",
       "yourTurn": "نوبت توست! جواب درست کدام است؟",
@@ -313,9 +528,35 @@
       "wrong": "نزدیک بود! جواب درست این بود:",
       "next": "ادامه",
       "done": "ایفای نقش تمام شد!",
-      "summary": "{correct} تا از {total} جوابت درست بود.",
+      "summary": "{correct, number} تا از {total, number} جوابت درست بود.",
       "again": "یک بار دیگر",
-      "otherRole": "حالا نقش دیگر"
+      "otherRole": "حالا نقش دیگر",
+      "level": "سطح",
+      "levels": {
+        "choose": "انتخاب جواب",
+        "build": "ساختن جمله",
+        "speak": "بلند بگو"
+      },
+      "levelHints": {
+        "choose": "جمله‌ی درست را از بین سه تا انتخاب کن",
+        "build": "کلمه‌ها را به ترتیب درست بچین",
+        "speak": "جمله‌ات را بلند بگو (میکروفون)"
+      },
+      "say": "می‌خواهی بگویی",
+      "buildTurn": "نوبت توست! کلمه‌ها را به ترتیب بزن.",
+      "yourSentence": "جمله‌ی تو",
+      "tiles": "کلمه‌ها",
+      "check": "بررسی",
+      "sound": "صدا",
+      "tryBuild": "سخت‌تر: ساختن جمله‌ها",
+      "speakTurn": "نوبت توست! میکروفون را بزن و آن را به آلمانی بگو.",
+      "listening": "در حال گوش دادن… برای توقف بزن.",
+      "notYet": "هنوز درست شنیده نشد. دوباره بگو، یا از این جمله بگذر.",
+      "showLine": "نشان دادن جمله‌ی آلمانی",
+      "skip": "از این جمله بگذر",
+      "speak": "بگو",
+      "speakAgain": "دوباره بگو",
+      "stopListening": "توقف"
     },
     "quiz": {
       "title": "آزمون درک مطلب",

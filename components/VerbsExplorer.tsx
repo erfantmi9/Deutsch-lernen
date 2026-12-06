@@ -13,6 +13,8 @@ import PageHeader from "./PageHeader";
 import VerbsHeader from "./illustrations/headers/VerbsHeader";
 import FilterBar from "./ui/FilterBar";
 import FilterMenu from "./ui/FilterMenu";
+import VerbPackNextCard from "./verbPacks/VerbPackNextCard";
+import VerbReviewCard from "./verbPacks/VerbReviewCard";
 
 const USAGE_LEVEL: Record<VerbUsage, number> = { essential: 3, common: 2, useful: 1 };
 
@@ -32,6 +34,7 @@ export default function VerbsExplorer() {
       topic={parseVerbCategory(params.get("topic"))}
       usage={parseVerbUsage(params.get("usage"))}
       practicing={params.get("practice") === "1"}
+      urlReady
     />
   );
 }
@@ -41,11 +44,14 @@ export function VerbsExplorerView({
   topic = null,
   usage = null,
   practicing,
+  urlReady = false,
 }: {
   type: VerbType | null;
   topic?: VerbCategory | null;
   usage?: VerbUsage | null;
   practicing: boolean;
+  /** Rendered by the wrapper that read the URL, not as the static fallback: marks the swap as done (e2e waits on it). */
+  urlReady?: boolean;
 }) {
   const t = useTranslations("Verbs");
   const locale = useLocale() as "en" | "fa" | "de";
@@ -82,12 +88,17 @@ export function VerbsExplorerView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [practicing]);
 
-  const setFilters = (ty: VerbType | null, to: VerbCategory | null, us: VerbUsage | null) =>
-    router.replace({ pathname: "/verbs", query: query(ty, false, to, us) }, { scroll: false });
+  // The filters only change what this static page shows, so they go straight into the address bar (replace, so Back
+  // leaves the list) and useSearchParams follows: no server round trip, nothing a slow router navigation can drop.
+  // The state must be null: Next.js ignores replaceState calls that carry its own history state (__NA).
+  const setFilters = (ty: VerbType | null, to: VerbCategory | null, us: VerbUsage | null) => {
+    const q = new URLSearchParams(query(ty, false, to, us)).toString();
+    window.history.replaceState(null, "", window.location.pathname + (q ? `?${q}` : ""));
+  };
   const anyFilter = type !== null || topic !== null || usage !== null;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" data-url-ready={urlReady || undefined}>
       <PageHeader
         title={t("title")}
         subtitle={t("subtitle")}
@@ -104,6 +115,9 @@ export function VerbsExplorerView({
           )
         }
       />
+
+      <VerbPackNextCard />
+      <VerbReviewCard />
 
       <FilterBar count={visible.length}>
         <div className="relative flex items-center gap-2">
@@ -162,7 +176,7 @@ export function VerbsExplorerView({
           <p className="text-text-muted">{t("empty")}</p>
           <button
             type="button"
-            onClick={() => router.replace({ pathname: "/verbs", query: {} }, { scroll: false })}
+            onClick={() => setFilters(null, null, null)}
             className="btn btn-secondary"
           >
             {t("filterAll")}

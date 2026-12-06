@@ -13,6 +13,7 @@ import {
   resolveVocabIds,
 } from "@/lib/dialogues";
 import { getLesson } from "@/lib/grammar";
+import { dialogueAudio } from "@/lib/audio/listeningAudio";
 
 export const dynamicParams = false;
 
@@ -48,6 +49,7 @@ export default async function DialoguePage({ params }: Props) {
     <DialogueView
       dialogue={dialogue}
       annotated={annotateLines(dialogue)}
+      audio={dialogueAudio(dialogue)}
       pool={dialogueDistractors(dialogue)}
       words={resolveVocabIds(dialogue.vocabIds)}
       lessons={lessons}

@@ -8,6 +8,8 @@ import { dictationPool } from "../lib/listening";
 // asynchronously (voiceschanged), and every speak()/cancel() is recorded in window.__speech.
 
 const M = { en: JSON.parse(readFileSync("messages/en.json", "utf8")), fa: JSON.parse(readFileSync("messages/fa.json", "utf8")) };
+// The dialogue "dialogue by ear" plays, read from the data so a rewrite of its text does not break the test.
+const KENNENLERNEN: { lines: { de: string }[] } = JSON.parse(readFileSync("data/dialogues/a1.json", "utf8")).find((d: { id: string }) => d.id === "kennenlernen");
 const action = (page: Page) => page.locator("[data-action-button]");
 const bar = (page: Page) => action(page).locator("xpath=ancestor::*[@data-bottom-chrome]");
 const feedback = (page: Page) => page.locator("main [role=status].min-h-feedback-sm");
@@ -396,12 +398,12 @@ for (const locale of ["en", "fa"] as const) {
     test("dialogue by ear: the text is hidden, Play plays every line, the transcript opens on demand", async ({ page }, testInfo) => {
       await logAudio(page);
       await page.goto(`/${locale}/listen/dialogues/kennenlernen`);
-      const firstLine = "Hallo! Ich heiße Lena. Wie heißt du?";
+      const firstLine = KENNENLERNEN.lines[0].de;
       await expect(page.getByText(firstLine)).toHaveCount(0);
       const playBtn = page.locator("main [data-sequence-button=normal]");
       await playBtn.click();
       await expect(playBtn).toHaveAttribute("data-speaking", "");
-      await expect.poll(async () => new Set((await requested(page)).filter((k) => k.startsWith("dialogue:kennenlernen:"))).size).toBe(8);
+      await expect.poll(async () => new Set((await requested(page)).filter((k) => k.startsWith("dialogue:kennenlernen:"))).size).toBe(KENNENLERNEN.lines.length);
       await page.getByRole("button", { name: m.Listen.dialogues.showText }).click();
       await expect(page.getByText(firstLine)).toBeVisible();
       await playBtn.click(); // Stop

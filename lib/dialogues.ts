@@ -1,5 +1,6 @@
 import a1 from "../data/dialogues/a1.json";
 import a1b from "../data/dialogues/a1-b.json";
+import a1c from "../data/dialogues/a1-c.json";
 import { DialogueListSchema } from "./schemas/dialogue";
 import { getVerb, verbs } from "./verbs";
 import { vocab, vocabById } from "./vocab";
@@ -11,7 +12,7 @@ import type { Dialogue, DialogueLine } from "../types/dialogue";
 /** Server-side loader. Client components receive plain props from the pages, so none of this data reaches the browser twice. */
 
 // Validated once at module load; throws a ZodError on malformed data.
-export const dialogues: readonly Dialogue[] = DialogueListSchema.parse([...a1, ...a1b]);
+export const dialogues: readonly Dialogue[] = DialogueListSchema.parse([...a1, ...a1b, ...a1c]);
 
 const byId: ReadonlyMap<string, Dialogue> = new Map(dialogues.map((d) => [d.id, d]));
 

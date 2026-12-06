@@ -3,7 +3,15 @@ import {
   applyResult,
   checkAnswer,
   checkPerfekt,
+  checkSentenceBlank,
+  checkPerfektBlanks,
+  checkPerfektSentence,
+  perfektBlanks,
+  REVIEW_CLEAR,
+  reviewRoundLength,
+  SESSION_LENGTH,
   pickQuestion,
+  sentenceBlank,
   presentAnswers,
   stripUmlauts,
 } from "../lib/verbDrill";
@@ -74,13 +82,13 @@ describe("pickQuestion", () => {
 });
 
 describe("applyResult", () => {
-  const base = { score: 0, streak: 0, bestStreak: 0, wrongVerbIds: [] as string[] };
+  const base = { score: 0, streak: 0, bestStreak: 0, wrongVerbIds: [] as string[], reviewHits: {} as Record<string, number> };
   it("tracks score, streak, best streak and wrong ids", () => {
     const a = applyResult(base, "gehen", true);
     expect(a).toMatchObject({ score: 1, streak: 1, bestStreak: 1 });
     const b = applyResult(a, "sein", false);
     expect(b).toMatchObject({ score: 1, streak: 0, bestStreak: 1, wrongVerbIds: ["sein"] });
-    expect(applyResult(b, "sein", true).wrongVerbIds).toEqual([]);
+    expect(applyResult(b, "sein", true).wrongVerbIds).toEqual(["sein"]); // stays until REVIEW_CLEAR right in a row
   });
 });
 
@@ -118,5 +126,100 @@ describe("verb helpers", () => {
     expect(parseVerbUsage("common")).toBe("common");
     expect(parseVerbUsage("nope")).toBeNull();
     expect(parseVerbUsage(null)).toBeNull();
+  });
+});
+
+describe("fill-in-the-blank sentence", () => {
+  it("every example blank is fair: once in the sentence, a present-tense finite form, the prefix after it", () => {
+    const problems = verbs.map((v) => [v.id, checkSentenceBlank(v)]).filter(([, p]) => p !== null);
+    expect(problems).toEqual([]);
+    expect(verbs.filter((v) => v.example.blank).length).toBeGreaterThan(150);
+  });
+  it("leaves out only the stem of a separable verb; the prefix stays in the sentence", () => {
+    expect(sentenceBlank(aufstehen)).toEqual({ before: "Ich ", after: " um sieben Uhr auf.", answer: "stehe" });
+  });
+  it("keeps the reflexive pronoun and matches a capitalised first word", () => {
+    expect(sentenceBlank(getVerb("freuen")!)?.after).toMatch(/^ mich /u);
+    expect(sentenceBlank(getVerb("mitkommen")!)).toMatchObject({ before: "", answer: "Kommst" });
+    expect(checkAnswer("kommst", sentenceBlank(getVerb("mitkommen")!)!.answer)).toBe("correct");
+  });
+  it("flags unfair blanks", () => {
+    const withBlank = (blank: string) => ({ ...aufstehen, example: { ...aufstehen.example, blank } });
+    expect(checkSentenceBlank(withBlank("steh"))).toMatch(/0 times/u);
+    expect(checkSentenceBlank(withBlank("Uhr"))).toMatch(/not a present-tense form/u);
+    expect(checkSentenceBlank({ ...fahren, example: { ...fahren.example, blank: "Bus" } })).not.toBeNull();
+  });
+  it("asks sentences only when asked to, matching the mode, and only for verbs that have one", () => {
+    const vorstellen = getVerb("vorstellen")!;
+    const kinds = (mode: "present" | "perfekt" | "mixed", pool = verbs) =>
+      new Set(Array.from({ length: 300 }, () => pickQuestion(pool, mode, [], null, Math.random, { sentences: true }).kind));
+    expect(kinds("present")).toEqual(new Set(["present", "sentence"]));
+    expect(kinds("mixed")).toEqual(new Set(["present", "perfekt", "sentence", "perfektSentence"]));
+    expect(kinds("perfekt")).toEqual(new Set(["perfekt", "perfektSentence"]));
+    expect(kinds("present", [vorstellen])).toEqual(new Set(["present"]));
+    expect(kinds("perfekt", [getVerb("koennen")!])).toEqual(new Set(["perfekt"])); // modals: no Perfekt sentence
+    for (let i = 0; i < 100; i++) expect(pickQuestion(verbs, "mixed", [], null).kind).not.toBe("sentence");
+  });
+});
+
+describe("review list", () => {
+  const base = { score: 0, streak: 0, bestStreak: 0, wrongVerbIds: [] as string[], reviewHits: {} as Record<string, number> };
+  const run = (answers: [string, boolean][]) => answers.reduce((s, [id, ok]) => applyResult(s, id, ok), base);
+  it(`takes a verb off after ${REVIEW_CLEAR} right answers in a row`, () => {
+    const s = run([["sein", false], ["sein", true], ["sein", true]]);
+    expect(s.wrongVerbIds).toEqual(["sein"]);
+    expect(s.reviewHits).toEqual({ sein: 2 });
+    const cleared = applyResult(s, "sein", true);
+    expect(cleared.wrongVerbIds).toEqual([]);
+    expect(cleared.reviewHits).toEqual({});
+  });
+  it("a wrong answer starts the count again", () => {
+    const s = run([["sein", false], ["sein", true], ["sein", true], ["sein", false], ["sein", true]]);
+    expect(s.wrongVerbIds).toEqual(["sein"]);
+    expect(s.reviewHits).toEqual({ sein: 1 });
+  });
+  it("right answers for verbs not on the list change nothing; other verbs keep their count", () => {
+    const s = run([["sein", false], ["haben", false], ["haben", true], ["gehen", true]]);
+    expect(s.wrongVerbIds).toEqual(["sein", "haben"]);
+    expect(s.reviewHits).toEqual({ sein: 0, haben: 1 });
+  });
+  it("a review round asks three questions per verb, between 5 and SESSION_LENGTH", () => {
+    expect(reviewRoundLength(1)).toBe(5);
+    expect(reviewRoundLength(3)).toBe(9);
+    expect(reviewRoundLength(40)).toBe(SESSION_LENGTH);
+  });
+});
+
+describe("Perfekt sentence", () => {
+  it("every Perfekt sentence is fair; all verbs but the modals have one", () => {
+    expect(verbs.map((v) => [v.id, checkPerfektBlanks(v)]).filter(([, p]) => p !== null)).toEqual([]);
+    expect(verbs.filter((v) => !v.perfektExample).map((v) => v.id).sort()).toEqual(
+      ["duerfen", "koennen", "moegen", "muessen", "sollen", "wollen"],
+    );
+  });
+  it("leaves out the helper and the participle (a separable participle is one word)", () => {
+    expect(perfektBlanks(aufstehen)).toEqual({
+      before: "Heute ",
+      between: " ich um sechs Uhr ",
+      after: ".",
+      aux: "bin",
+      participle: "aufgestanden",
+    });
+    expect(perfektBlanks(getVerb("machen")!)).toMatchObject({ before: "Was ", aux: "hast", participle: "gemacht" });
+  });
+  it("checks both words typed in one field, the helper first", () => {
+    const b = perfektBlanks(aufstehen)!;
+    expect(checkPerfektSentence(" Bin  aufgestanden ", b)).toEqual({ auxCorrect: true, participle: "correct", correct: true });
+    expect(checkPerfektSentence("habe aufgestanden", b)).toMatchObject({ auxCorrect: false, correct: false });
+    expect(checkPerfektSentence("bin aufgestanen", b)).toMatchObject({ auxCorrect: true, participle: "wrong" });
+    expect(checkPerfektSentence("aufgestanden", b).correct).toBe(false);
+    const r = perfektBlanks(getVerb("aufraeumen")!)!;
+    expect(checkPerfektSentence(`${r.aux} aufgeraumt`, r).participle).toBe("umlaut");
+  });
+  it("flags unfair sentences", () => {
+    const withDe = (de: string) => ({ ...fahren, perfektExample: { de, en: "", fa: "" } });
+    expect(checkPerfektBlanks(withDe("Ich habe gefahren."))).toMatch(/sein/u);
+    expect(checkPerfektBlanks(withDe("Ich bin gefahren und bin müde."))).toMatch(/exactly one/u);
+    expect(checkPerfektBlanks(withDe("Gefahren bin ich."))).toMatch(/before/u);
   });
 });

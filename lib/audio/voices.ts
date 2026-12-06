@@ -77,6 +77,10 @@ export const CHARACTER_VOICES: Readonly<Record<string, VoiceSpec>> = {
   Verkäufer: M("C"),
   Jonas: M("D"),
   Passantin: F("E"),
+  Apothekerin: F("B"),
+  Bahnmitarbeiter: M("C", -6),
+  Kassierer: M("D"),
+  Ärztin: F("E", -6),
 };
 
 /** Speaker 0 and (in conversations) speaker 1 of each listening message, matching who speaks in the text. */

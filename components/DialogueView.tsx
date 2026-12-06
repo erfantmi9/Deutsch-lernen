@@ -27,6 +27,7 @@ export interface DialogueLink {
 export default function DialogueView({
   dialogue,
   annotated,
+  audio,
   pool,
   words,
   lessons,
@@ -35,6 +36,8 @@ export default function DialogueView({
 }: {
   dialogue: Dialogue;
   annotated: AnnotatedLine[];
+  /** Recorded clip of each line (null: the browser voice). */
+  audio: (string | null)[];
   pool: string[];
   words: ResolvedWord[];
   lessons: DialogueLink[];
@@ -78,8 +81,17 @@ export default function DialogueView({
         </Link>
       </p>
 
-      {mode === "read" && <DialoguePlayer lines={annotated} speakers={speakers} />}
-      {mode === "roleplay" && <RolePlay dialogueId={dialogue.id} lines={dialogue.lines} speakers={speakers} pool={pool} />}
+      {mode === "read" && <DialoguePlayer lines={annotated} speakers={speakers} audio={audio} phoneSpeaker={dialogue.phoneSpeaker} />}
+      {mode === "roleplay" && (
+        <RolePlay
+          dialogueId={dialogue.id}
+          lines={dialogue.lines}
+          speakers={speakers}
+          pool={pool}
+          audio={audio}
+          phoneSpeaker={dialogue.phoneSpeaker}
+        />
+      )}
       {mode === "quiz" && <DialogueQuiz dialogueId={dialogue.id} quiz={dialogue.quiz} />}
 
       {words.length > 0 && (

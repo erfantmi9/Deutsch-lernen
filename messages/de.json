@@ -203,6 +203,11 @@
     "best": "Beste Serie",
     "typeForm": "Schreib die Verbform",
     "typePartizip": "Schreib das Partizip II",
+    "typeMissingWord": "Schreib das fehlende Wort",
+    "sentenceEyebrow": "Ergänze den Satz",
+    "typeBothWords": "Hilfsverb + Partizip",
+    "perfektSentenceEyebrow": "Perfekt: Ergänze beide Lücken",
+    "auxFormHint": "In die erste Lücke gehört „{aux}“, eine Form von {verb}.",
     "chooseAux": "Wähl das Hilfsverb",
     "separableDrillHint": "Trennbares Verb: Denk auch an das Präfix „{prefix}“.",
     "specialChars": "Sonderzeichen",
@@ -257,6 +262,210 @@
       "reflexive": "Immer mit <de>mich, dich, sich …</de>",
       "irregular": "Unregelmäßiges Partizip: <de>{partizip}</de>",
       "regular": "Folgt dem regelmäßigen Muster"
+    },
+    "question": "Frage",
+    "finish": "Ergebnis ansehen",
+    "summaryTitle": "Runde geschafft!",
+    "summaryScore": "{correct} von {total} richtig",
+    "missedTitle": "Diese Verben noch einmal ansehen",
+    "noMisses": "Keine Fehler in dieser Runde. Super!",
+    "practiceMissed": "Diese noch einmal üben",
+    "practiceAgain": "Noch eine Runde",
+    "packs": {
+      "title": "Verbpakete",
+      "subtitle": "162 Verben in 30 kleinen Paketen. Jedes Paket lehrt ein Muster. Arbeite sie der Reihe nach durch.",
+      "sections": {
+        "present": "Präsens: Muster",
+        "perfekt": "Perfekt: Muster",
+        "vocab": "Mehr Verben"
+      },
+      "sectionHints": {
+        "present": "Endungen, Stammwechsel, trennbare und reflexive Verben.",
+        "perfekt": "ge-…-t, ge-…-en, haben oder sein, trennbare Verben, dann Partizipien mit eigenem Muster.",
+        "vocab": "Die Muster kennst du: nur neue Verben."
+      },
+      "packNumber": "Paket {n}",
+      "verbCount": "{count, plural, one {# Verb} other {# Verben}}",
+      "done": "Fertig",
+      "next": "Als Nächstes",
+      "nextTitle": "Nächster Schritt",
+      "allDone": "Du hast alle Pakete geschafft! Wiederhole sie im freien Üben.",
+      "start": "Los",
+      "allPacks": "Alle Pakete",
+      "openPacks": "Schritt für Schritt mit Paketen lernen",
+      "progress": "{done} von {total} Paketen",
+      "pattern": "Das Muster",
+      "model": "Mustertabelle: <de>{verb}</de>",
+      "verbsInPack": "Verben in diesem Paket",
+      "practicePack": "Dieses Paket üben",
+      "passHint": "{pass} von {total} richtig, dann ist das Paket geschafft.",
+      "passed": "Paket „{title}“ geschafft!",
+      "notPassed": "Du brauchst {pass} richtige Antworten für das Paket. Noch eine Runde!",
+      "nextPack": "Nächstes Paket",
+      "previousPack": "Voriges Paket",
+      "backToPack": "Zurück zum Paket",
+      "packNav": "Weitere Pakete",
+      "items": {
+        "core": {
+          "title": "Vier Schlüsselverben",
+          "focus": "Völlig unregelmäßig und in fast jedem Satz nötig. Lerne die Tabellen auswendig: <de>ich bin, du bist, er ist</de>."
+        },
+        "regular-1": {
+          "title": "Grundmuster 1",
+          "focus": "Die meisten Verben haben im Präsens diese Endungen: <de>-e, -st, -t, -en, -t, -en</de>. Einmal gelernt, gilt es für Hunderte Verben. <de>gehen</de> und <de>kommen</de> bilden das Perfekt mit <de>sein</de>."
+        },
+        "regular-2": {
+          "title": "Grundmuster 2",
+          "focus": "Dieselben Endungen mit mehr Verben. Achte jetzt auf das Partizip: regelmäßig <de>ge-…-t</de> (<de>gesagt</de>), unregelmäßig <de>-en</de> (<de>getrunken</de>)."
+        },
+        "stem-t": {
+          "title": "Stamm auf -t / -d",
+          "focus": "Endet der Stamm auf <de>-t</de> oder <de>-d</de>, kommt ein <de>e</de> dazu: <de>du arbeitest, er arbeitet, ihr arbeitet</de>."
+        },
+        "stem-s": {
+          "title": "Stamm auf -s / -ß / -z",
+          "focus": "Endet der Stamm auf <de>s, ß, z</de>, bekommt <de>du</de> nur <de>-t</de>: <de>du heißt</de> (nicht <de>heißst</de>), <de>du tanzt</de>."
+        },
+        "e-i": {
+          "title": "e → i",
+          "focus": "Bei <de>du</de> und <de>er/sie/es</de> wird <de>e</de> zu <de>i</de>: <de>ich spreche, du sprichst, er spricht</de>. Die anderen Personen bleiben regelmäßig."
+        },
+        "e-ie": {
+          "title": "e → ie (und mehr e → i)",
+          "focus": "An denselben Stellen wird <de>e</de> zu <de>ie</de>: <de>du liest, er sieht</de>. <de>treffen</de> und <de>vergessen</de> wiederholen e → i."
+        },
+        "a-ae": {
+          "title": "a → ä",
+          "focus": "Bei <de>du</de> und <de>er/sie/es</de> wird <de>a</de> zu <de>ä</de> (und <de>au</de> zu <de>äu</de>): <de>du fährst, er läuft</de>."
+        },
+        "modal": {
+          "title": "Modalverben",
+          "focus": "Der Singular ist besonders, <de>ich</de> und <de>er</de> haben keine Endung: <de>ich kann, er kann</de>. Das zweite Verb steht im Infinitiv am Ende: <de>Ich kann gut schwimmen.</de>"
+        },
+        "sep-daily": {
+          "title": "Trennbar: Alltag",
+          "focus": "Im Satz geht die Vorsilbe ans Ende: <de>Ich stehe um 7 Uhr auf.</de> Im Partizip steht <de>ge</de> in der Mitte: <de>aufgestanden</de>."
+        },
+        "sep-travel": {
+          "title": "Trennbar: unterwegs",
+          "focus": "Verben für Zug und Bus. Die meisten sind Bewegung, also Perfekt mit <de>sein</de>: <de>Ich bin umgestiegen.</de>"
+        },
+        "sep-home": {
+          "title": "Trennbar: zu Hause",
+          "focus": "Lerne die Gegensätze zusammen: <de>auf/zu</de>, <de>an/aus</de>."
+        },
+        "sep-forms": {
+          "title": "Trennbar: Kurs und Formulare",
+          "focus": "Verben aus Kurs, Prüfung und Amt: <de>Füllen Sie das Formular aus.</de> <de>Kreuzen Sie an.</de>"
+        },
+        "sep-people": {
+          "title": "Trennbar: Menschen",
+          "focus": "Einladen, kennenlernen, mitbringen. <de>einladen</de> und <de>mitnehmen</de> ändern auch den Stamm: <de>er lädt ein, er nimmt mit</de>."
+        },
+        "reflexive": {
+          "title": "Reflexive Verben",
+          "focus": "Immer mit Reflexivpronomen: <de>ich freue mich, du freust dich, er freut sich, wir freuen uns, ihr freut euch, sie freuen sich</de>."
+        },
+        "pf-regular": {
+          "title": "Perfekt: ge-…-t",
+          "focus": "Die meisten Verben: <de>haben</de> + <de>ge-</de> + Stamm + <de>-t</de>: <de>Ich habe gemacht, gekauft, gelernt.</de> Stamm auf -t oder -d: <de>-et</de>: <de>gearbeitet, gewartet</de>."
+        },
+        "pf-irregular": {
+          "title": "Perfekt: ge-…-en",
+          "focus": "Unregelmäßige Verben enden auf <de>-en</de>, oft mit anderem Vokal: <de>essen → gegessen, trinken → getrunken, schreiben → geschrieben</de>. Lern das Partizip mit dem Verb."
+        },
+        "pf-sein": {
+          "title": "Perfekt mit sein",
+          "focus": "Verben der Bewegung von A nach B und der Veränderung nehmen <de>sein</de>: <de>Ich bin gegangen. Wir sind gefahren.</de> Auch <de>bleiben</de>, <de>sein</de> und <de>werden</de>: <de>Ich bin geblieben, gewesen, geworden.</de>"
+        },
+        "pf-separable": {
+          "title": "Perfekt: trennbare Verben",
+          "focus": "<de>ge-</de> steht zwischen Präfix und Stamm: <de>eingekauft, angerufen, aufgestanden</de>. Das Partizip ist ein Wort, am Satzende."
+        },
+        "position": {
+          "title": "Sein oder legen",
+          "focus": "<de>liegen, stehen, sitzen</de>: wo etwas ist, unregelmäßig (<de>gelegen</de>). <de>legen, stellen, setzen</de>: etwas hinbringen, regelmäßig (<de>gelegt</de>)."
+        },
+        "mixed": {
+          "title": "Gemischte Verben",
+          "focus": "Regelmäßiges <de>-t</de>, aber neuer Stamm: <de>bringen → gebracht, denken → gedacht, kennen → gekannt</de>. <de>tun → getan</de>."
+        },
+        "ieren": {
+          "title": "-ieren: ohne ge-",
+          "focus": "Verben auf <de>-ieren</de> haben kein <de>ge-</de>: <de>Ich habe studiert.</de> <de>Er hat telefoniert.</de>"
+        },
+        "be": {
+          "title": "be-: ohne ge-",
+          "focus": "Die Vorsilbe <de>be-</de> ist untrennbar, also kein <de>ge-</de>: <de>besucht, bezahlt</de>. Unregelmäßig: <de>bekommen, begonnen</de>."
+        },
+        "er": {
+          "title": "er- und andere: ohne ge-",
+          "focus": "Hier sind <de>er-</de>, <de>wieder-</de> und <de>unter-</de> untrennbar, also ohne <de>ge-</de>: <de>erklärt, wiederholt, unterschrieben</de>."
+        },
+        "ver": {
+          "title": "ver- und ge-: ohne ge-",
+          "focus": "Auch <de>ver-</de> und <de>ge-</de> sind untrennbar: <de>verkauft, verdient</de>. Unregelmäßig: <de>verloren, gewonnen</de>."
+        },
+        "day": {
+          "title": "Von morgens bis abends",
+          "focus": "Regelmäßige Alltagsverben. Das Muster kennst du schon: <de>Ich habe schon gefrühstückt.</de>"
+        },
+        "money": {
+          "title": "Geld und Wohnen",
+          "focus": "Zahlen, mieten, schicken. Alle regelmäßig: <de>Ich habe bar gezahlt.</de>"
+        },
+        "opinion": {
+          "title": "Meinung und Gefühle",
+          "focus": "Zum Sagen, was man denkt und fühlt: <de>Ich glaube, …</de>, <de>Ich hoffe, …</de>. <de>schmecken</de> und <de>gehören</de> mit Dativ: <de>Das schmeckt mir.</de>"
+        },
+        "people": {
+          "title": "Feste und Menschen",
+          "focus": "Feiern, schenken, danken. Alle regelmäßig außer <de>singen → gesungen</de>."
+        },
+        "travel": {
+          "title": "Reisen",
+          "focus": "<de>fliegen</de>, <de>schwimmen</de> und <de>wandern</de> sind Bewegung, also Perfekt mit <de>sein</de>: <de>Wir sind nach Wien geflogen.</de>"
+        }
+      },
+      "table": {
+        "step": "Schritt {n, number}",
+        "title": "Tabelle ausfüllen",
+        "stepHint": "Alle sechs Präsensformen jedes Verbs",
+        "stepHintPerfekt": "Alle sechs Perfektformen jedes Verbs (Hilfsverb + Partizip)",
+        "intro": "Schreib das Präsens von <de>{verb}</de> für jede Person.",
+        "introPerfekt": "Schreib das Perfekt von <de>{verb}</de> für jede Person: Hilfsverb und Partizip.",
+        "verbCounter": "Verb",
+        "cellsMissing": "{count, plural, one {# Form fehlt noch} other {# Formen fehlen noch}}",
+        "cellsRight": "{correct, number} von {total, number} Formen richtig",
+        "nextVerb": "Nächstes Verb",
+        "summaryTitle": "Tabellen geschafft!",
+        "summaryScore": "{correct, number} von {total, number} Formen richtig",
+        "toPractice": "Jetzt üben: {total, number} Fragen",
+        "again": "Noch einmal ausfüllen",
+        "close": "Schließen, zurück zum Paket",
+        "practiceStep": "Üben: {total, number} Fragen"
+      }
+    },
+    "guide": {
+      "uses": "Im Alltag",
+      "pitfalls": "Pass auf",
+      "phrases": "Nützliche Wendungen",
+      "wrong": "Falsch",
+      "right": "Richtig"
+    },
+    "review": {
+      "title": "Fehler wiederholen",
+      "cardTitle": "Fehler wiederholen",
+      "cardHint": "{n, plural, one {# Verb} other {# Verben}} zum Wiederholen. {clear}-mal hintereinander richtig, und das Verb ist von der Liste.",
+      "start": "Wiederholen",
+      "emptyTitle": "Nichts zu wiederholen",
+      "emptyBody": "Verben, die du beim Üben falsch machst, landen hier, bis du sie {clear}-mal hintereinander richtig hast.",
+      "toPacks": "Zu den Verbpaketen",
+      "hits": "{n} von {clear} hintereinander richtig",
+      "cleared": "Von der Liste!",
+      "result": "{cleared} von der Liste · {left} noch zu wiederholen",
+      "rest": "Den Rest wiederholen ({n})",
+      "allClear": "Die Liste ist leer."
     }
   },
   "Dialogues": {
@@ -279,7 +488,12 @@
       "phone": "Telefonieren",
       "family": "Familie",
       "daily-routine": "Tagesablauf",
-      "weather": "Wetter"
+      "weather": "Wetter",
+      "health": "Gesundheit",
+      "transport": "Unterwegs",
+      "housing": "Wohnen & Nachbarn",
+      "work": "Arbeit",
+      "authorities": "Ämter & Formulare"
     },
     "back": "Alle Dialoge",
     "setting": "Situation",
@@ -297,6 +511,7 @@
     "tapHint": "Tipp auf ein unterstrichenes Wort, dann siehst du, was es bedeutet.",
     "inflected": "„{form}“ ist eine Form von „{base}“.",
     "closeWord": "Schließen",
+    "openVerb": "Zum Verb",
     "words": "Wörter aus diesem Dialog",
     "related": "Passende Grammatiklektionen",
     "prev": "Vorheriger Dialog",
@@ -304,7 +519,7 @@
     "reset": "Dialogfortschritt zurücksetzen",
     "roleplay": {
       "title": "Rollenspiel",
-      "intro": "Wähl eine Rolle – du sprichst für diese Person. Immer wenn du dran bist, wählst du die passende Antwort.",
+      "intro": "Wähl ein Niveau und eine Rolle und spiel die Szene. Wenn du dran bist, siehst du, was deine Figur sagen will: Sag es auf Deutsch.",
       "chooseRole": "Wähl deine Rolle",
       "playAs": "Als {name} spielen",
       "yourTurn": "Du bist dran! Was sagst du?",
@@ -315,7 +530,33 @@
       "done": "Vorhang zu – Rollenspiel geschafft!",
       "summary": "{correct} von {total} Antworten waren richtig.",
       "again": "Gleich noch mal",
-      "otherRole": "Jetzt die andere Rolle"
+      "otherRole": "Jetzt die andere Rolle",
+      "level": "Niveau",
+      "levels": {
+        "choose": "Antwort wählen",
+        "build": "Satz bauen",
+        "speak": "Sprechen"
+      },
+      "levelHints": {
+        "choose": "Wähl den richtigen Satz aus drei",
+        "build": "Bring die Wörter in die richtige Reihenfolge",
+        "speak": "Sag deinen Satz laut (Mikrofon)"
+      },
+      "say": "Du willst sagen",
+      "buildTurn": "Du bist dran! Tipp die Wörter der Reihe nach an.",
+      "yourSentence": "Dein Satz",
+      "tiles": "Wörter",
+      "check": "Prüfen",
+      "sound": "Ton",
+      "tryBuild": "Schwerer: Sätze bauen",
+      "speakTurn": "Du bist dran! Tipp aufs Mikrofon und sag es auf Deutsch.",
+      "listening": "Ich höre zu … Tippen zum Beenden.",
+      "notYet": "Noch nicht verstanden. Versuch es noch einmal oder überspring den Satz.",
+      "showLine": "Deutschen Satz zeigen",
+      "skip": "Satz überspringen",
+      "speak": "Sprechen",
+      "speakAgain": "Noch einmal",
+      "stopListening": "Stopp"
     },
     "quiz": {
       "title": "Hast du alles verstanden?",

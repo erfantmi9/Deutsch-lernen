@@ -53,6 +53,10 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   Verkäufer: { skin: SKIN.dark, hair: HAIR.black, style: "short", shirt: SHIRT.purple, extras: ["tie"] },
   Jonas: { skin: SKIN.light, hair: HAIR.blond, style: "short", shirt: SHIRT.red },
   Passantin: { skin: SKIN.fair, hair: HAIR.red, style: "long", shirt: SHIRT.green, extras: ["glasses"] },
+  Apothekerin: { skin: SKIN.fair, hair: HAIR.chestnut, style: "bob", shirt: SHIRT.white, extras: ["glasses"] },
+  Bahnmitarbeiter: { skin: SKIN.light, hair: HAIR.grey, style: "short", shirt: SHIRT.red, extras: ["moustache", "tie"] },
+  Kassierer: { skin: SKIN.tan, hair: HAIR.black, style: "curly", shirt: SHIRT.orange, extras: ["apron"] },
+  Ärztin: { skin: SKIN.brown, hair: HAIR.black, style: "bun", shirt: SHIRT.white, extras: ["glasses", "earrings"] },
 };
 
 /** For texts without names (the listening conversations): speaker 0 and speaker 1. */

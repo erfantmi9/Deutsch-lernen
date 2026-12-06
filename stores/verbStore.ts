@@ -9,7 +9,11 @@ interface VerbState {
   streak: number;
   bestStreak: number;
   wrongVerbIds: string[];
+  reviewHits: Record<string, number>;
   mode: DrillMode;
+  /** Verb packs (lib/verbPacks.ts) completed with a good round; kept by "reset", which only clears the drill score. */
+  completedPacks: string[];
+  completePack: (packId: string) => void;
   setMode: (mode: DrillMode) => void;
   recordResult: (verbId: string, correct: boolean) => void;
   reset: () => void;
@@ -22,17 +26,24 @@ export const useVerbStore = create<VerbState>()(
       streak: 0,
       bestStreak: 0,
       wrongVerbIds: [],
+      reviewHits: {},
       mode: "present",
+      completedPacks: [],
+
+      completePack: (packId) => {
+        const { completedPacks } = get();
+        if (!completedPacks.includes(packId)) set({ completedPacks: [...completedPacks, packId] });
+      },
 
       setMode: (mode) => set({ mode }),
 
       recordResult: (verbId, correct) => {
-        const { score, streak, bestStreak, wrongVerbIds } = get();
-        set(applyResult({ score, streak, bestStreak, wrongVerbIds }, verbId, correct));
+        const { score, streak, bestStreak, wrongVerbIds, reviewHits } = get();
+        set(applyResult({ score, streak, bestStreak, wrongVerbIds, reviewHits }, verbId, correct));
         recordActivity();
       },
 
-      reset: () => set({ score: 0, streak: 0, bestStreak: 0, wrongVerbIds: [] }),
+      reset: () => set({ score: 0, streak: 0, bestStreak: 0, wrongVerbIds: [], reviewHits: {} }),
     }),
     {
       name: "deutsch-learner:verbs",
@@ -43,7 +54,9 @@ export const useVerbStore = create<VerbState>()(
         streak: s.streak,
         bestStreak: s.bestStreak,
         wrongVerbIds: s.wrongVerbIds,
+        reviewHits: s.reviewHits,
         mode: s.mode,
+        completedPacks: s.completedPacks,
       }),
     },
   ),

@@ -1,6 +1,7 @@
 import type { AdjectiveEntry, AdverbEntry, PhraseEntry, PrepositionEntry } from "../../types/vocab-extended";
 import type { VerbEntry } from "../../types/verb";
 import type { VocabEntry } from "../../types/vocab";
+import { checkPerfektBlanks, checkSentenceBlank } from "../verbDrill";
 import type { Problem } from "./rules";
 
 /** Content checks for the extended word classes. Pure; they only report, the validator decides. */
@@ -56,5 +57,10 @@ export function checkPhrase(entry: PhraseEntry): Problem[] {
 /** A verb example should contain the infinitive, a present form or the Partizip II. */
 export function checkVerbExample(entry: VerbEntry): Problem[] {
   const forms = [entry.infinitive, entry.perfekt.partizip2, ...Object.values(entry.present)];
-  return exampleUsesWord(entry.example.de, forms) ? [] : [warn(`example does not contain a form of "${entry.infinitive}"`)];
+  const problems = exampleUsesWord(entry.example.de, forms) ? [] : [warn(`example does not contain a form of "${entry.infinitive}"`)];
+  const blankProblem = checkSentenceBlank(entry);
+  if (blankProblem) problems.push(err(`example.blank: ${blankProblem}`));
+  const perfektProblem = checkPerfektBlanks(entry);
+  if (perfektProblem) problems.push(err(`perfektExample: ${perfektProblem}`));
+  return problems;
 }

@@ -27,8 +27,20 @@ export const VerbEntrySchema = z.object({
     partizip2: TextSchema,
   }),
   praeteritum: ConjugationSchema.optional(),
-  example: I18n3Schema,
+  example: I18n3Schema.extend({ blank: TextSchema.optional() }),
+  perfektExample: I18n3Schema.optional(),
   note: I18n3Schema.optional(),
+  uses: z.array(I18n3Schema).min(2).max(3).optional(),
+  pitfalls: z
+    .array(
+      I18n3Schema.extend({ wrong: TextSchema.optional(), right: TextSchema.optional() }).refine((p) => !p.wrong === !p.right, {
+        message: "wrong and right come as a pair",
+      }),
+    )
+    .min(1)
+    .max(3)
+    .optional(),
+  phrases: z.array(z.object({ de: TextSchema, en: TextSchema, fa: TextSchema })).min(3).max(4).optional(),
 }) satisfies z.ZodType<VerbEntry>;
 
 export const VerbListSchema = z.array(VerbEntrySchema).min(1);

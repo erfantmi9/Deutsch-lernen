@@ -94,3 +94,18 @@ export async function bottomChromeTop(page: Page): Promise<number> {
     return Math.min(window.innerHeight, ...tops);
   });
 }
+
+/**
+ * Opens the verb list and waits until it is interactive. Its static HTML is a Suspense fallback (the page reads the URL),
+ * which React replaces with the client tree after hydration; a click or an open menu during that swap is lost.
+ */
+export async function gotoVerbs(page: Page, url: string) {
+  await page.goto(url);
+  await page.locator("[data-url-ready]").waitFor();
+}
+
+/**
+ * Timeout for a client navigation started on /verbs. The page prefetches dozens of verb links; under all e2e workers the
+ * server answers a prefetch in seconds, and the router waits for the target's prefetch before it changes the URL.
+ */
+export const VERBS_NAV = { timeout: 15_000 };
