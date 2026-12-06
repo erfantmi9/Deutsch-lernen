@@ -422,6 +422,13 @@
         "close": "Schließen, zurück zum Paket",
         "practiceStep": "Üben: {total, number} Fragen"
       }
+    },
+    "guide": {
+      "uses": "Im Alltag",
+      "pitfalls": "Pass auf",
+      "phrases": "Nützliche Wendungen",
+      "wrong": "Falsch",
+      "right": "Richtig"
     }
   },
   "Dialogues": {
@@ -444,7 +451,12 @@
       "phone": "Telefonieren",
       "family": "Familie",
       "daily-routine": "Tagesablauf",
-      "weather": "Wetter"
+      "weather": "Wetter",
+      "health": "Gesundheit",
+      "transport": "Unterwegs",
+      "housing": "Wohnen & Nachbarn",
+      "work": "Arbeit",
+      "authorities": "Ämter & Formulare"
     },
     "back": "Alle Dialoge",
     "setting": "Situation",

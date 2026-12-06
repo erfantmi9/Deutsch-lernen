@@ -41,4 +41,21 @@ export interface VerbEntry {
   praeteritum?: Conjugation;
   example: I18n3;
   note?: I18n3;
+  /** Where you need it in daily life (2-3). German inside the text is in `backticks`. */
+  uses?: I18n3[];
+  /** Exceptions and common mistakes (1-3), each optionally with a wrong and a right German sentence. */
+  pitfalls?: VerbPitfall[];
+  /** Ready-made everyday phrases with the verb (3-4). */
+  phrases?: VerbPhrase[];
+}
+
+export interface VerbPitfall extends I18n3 {
+  wrong?: string;
+  right?: string;
+}
+
+export interface VerbPhrase {
+  de: string;
+  en: string;
+  fa: string;
 }

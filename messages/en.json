@@ -422,6 +422,13 @@
         "close": "Close, back to the pack",
         "practiceStep": "Practise: {total, number} questions"
       }
+    },
+    "guide": {
+      "uses": "In everyday life",
+      "pitfalls": "Watch out",
+      "phrases": "Useful phrases",
+      "wrong": "Wrong",
+      "right": "Right"
     }
   },
   "Dialogues": {
@@ -444,7 +451,12 @@
       "phone": "On the phone",
       "family": "Family",
       "daily-routine": "Daily routine",
-      "weather": "Weather"
+      "weather": "Weather",
+      "health": "Health",
+      "transport": "Getting around",
+      "housing": "Home & neighbours",
+      "work": "Work",
+      "authorities": "Offices & paperwork"
     },
     "back": "All dialogues",
     "setting": "The scene",

@@ -422,6 +422,13 @@
         "close": "بستن، برگشت به بسته",
         "practiceStep": "تمرین: {total, number} سؤال"
       }
+    },
+    "guide": {
+      "uses": "در زندگی روزمره",
+      "pitfalls": "حواست باشد",
+      "phrases": "عبارت‌های پرکاربرد",
+      "wrong": "غلط",
+      "right": "درست"
     }
   },
   "Dialogues": {
@@ -444,7 +451,12 @@
       "phone": "تلفن",
       "family": "خانواده",
       "daily-routine": "برنامه‌ی روزانه",
-      "weather": "هوا"
+      "weather": "هوا",
+      "health": "سلامت",
+      "transport": "رفت‌وآمد",
+      "housing": "خانه و همسایه",
+      "work": "کار",
+      "authorities": "اداره و کاغذبازی"
     },
     "back": "همه‌ی گفتگوها",
     "setting": "موقعیت",

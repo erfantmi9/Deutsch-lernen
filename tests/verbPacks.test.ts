@@ -66,3 +66,17 @@ describe("fill the table (checkPresentTable)", () => {
     expect(r.wir.result).toBe("wrong");
   });
 });
+
+describe("verb guides (uses, pitfalls, phrases)", () => {
+  it("every verb has a complete guide: German in balanced backticks, wrong/right always as a pair", () => {
+    for (const v of verbs) {
+      expect(v.uses?.length ?? 0, v.id).toBeGreaterThanOrEqual(2);
+      expect(v.pitfalls?.length ?? 0, v.id).toBeGreaterThanOrEqual(1);
+      expect(v.phrases?.length ?? 0, v.id).toBeGreaterThanOrEqual(3);
+      for (const t of [...v.uses!, ...v.pitfalls!]) {
+        for (const s of [t.en, t.fa, t.de]) expect(s.split("`").length % 2, `${v.id}: ${s}`).toBe(1);
+      }
+      for (const p of v.pitfalls!) expect(!p.wrong, v.id).toBe(!p.right);
+    }
+  });
+});

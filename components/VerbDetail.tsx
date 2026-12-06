@@ -8,6 +8,7 @@ import { filterVerbs, parseVerbType, verbs } from "@/lib/verbs";
 import type { VerbEntry, VerbType } from "@/types/verb";
 import AddToReviewButton from "./AddToReviewButton";
 import SpeakButton from "./SpeakButton";
+import VerbGuide from "./VerbGuide";
 import VerbTable from "./VerbTable";
 
 /**
@@ -29,6 +30,8 @@ export default function VerbDetail({ verb }: { verb: VerbEntry }) {
       </div>
 
       <VerbTable key={verb.id} verb={verb} />
+
+      <VerbGuide verb={verb} />
 
       <WithListType verb={verb} part="prevNext" />
     </div>
