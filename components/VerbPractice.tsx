@@ -35,6 +35,7 @@ function PackPractice({ pack }: { pack: VerbPack }) {
       title={title}
       exitHref={`/verbs/packs/${pack.id}`}
       exitLabel={t("packs.backToPack")}
+      sentences
       onRoundEnd={(correct) => {
         if (correct >= PACK_PASS) completePack(pack.id);
       }}

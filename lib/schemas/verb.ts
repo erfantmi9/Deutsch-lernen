@@ -27,7 +27,7 @@ export const VerbEntrySchema = z.object({
     partizip2: TextSchema,
   }),
   praeteritum: ConjugationSchema.optional(),
-  example: I18n3Schema,
+  example: I18n3Schema.extend({ blank: TextSchema.optional() }),
   note: I18n3Schema.optional(),
   uses: z.array(I18n3Schema).min(2).max(3).optional(),
   pitfalls: z

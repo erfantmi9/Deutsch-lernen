@@ -12,6 +12,7 @@ import {
   pickQuestion,
   presentAnswers,
   PRONOUN,
+  sentenceBlank,
   SESSION_LENGTH,
 } from "@/lib/verbDrill";
 import type { DrillMode, DrillQuestion } from "@/lib/verbDrill";
@@ -44,6 +45,7 @@ export default function VerbDrill({
   exitHref,
   exitLabel,
   title,
+  sentences = false,
   onRoundEnd,
   summaryExtra,
 }: {
@@ -52,6 +54,8 @@ export default function VerbDrill({
   /** The summary's way out (to exitHref); default "Back to the verbs". */
   exitLabel?: string;
   title?: string;
+  /** Pack practice: also ask the verb's example sentence with the verb left out (see pickQuestion). */
+  sentences?: boolean;
   /** Called once when a round over the whole pool ends (not a round over the misses), with its correct answers. */
   onRoundEnd?: (correct: number) => void;
   /** Extra content at the top of the summary, e.g. "pack complete" and a link to the next pack. */
@@ -89,12 +93,12 @@ export default function VerbDrill({
   const newQuestion = useCallback(
     (m: DrillMode, lastVerbId: string | null) => {
       const { wrongVerbIds } = useVerbStore.getState();
-      setQuestion(pickQuestion(roundPool.current ?? pool, m, wrongVerbIds, lastVerbId));
+      setQuestion(pickQuestion(roundPool.current ?? pool, m, wrongVerbIds, lastVerbId, Math.random, { sentences }));
       setInput("");
       setAux(null);
       setResult(null);
     },
-    [pool],
+    [pool, sentences],
   );
 
   /** A new round: over the whole pool (null), or over just these verbs (the misses of the last round). */
@@ -157,7 +161,11 @@ export default function VerbDrill({
     const { verb, person, kind } = question;
 
     let res: Result;
-    if (kind === "present") {
+    if (kind === "sentence") {
+      const { answer } = sentenceBlank(verb)!;
+      const outcome = checkAnswer(input, answer);
+      res = { correct: outcome === "correct", umlautHint: outcome === "umlaut", auxWrong: false, expected: answer };
+    } else if (kind === "present") {
       const { display, accepted } = presentAnswers(verb, person);
       const outcome = checkAnswer(input, accepted);
       res = { correct: outcome === "correct", umlautHint: outcome === "umlaut", auxWrong: false, expected: display };
@@ -197,7 +205,9 @@ export default function VerbDrill({
   const { verb, person, kind } = question;
   const translation = verb.translations[locale === "de" ? "en" : locale];
   const hasInput = input.trim().length > 0;
-  const canSubmit = hasInput && (kind === "present" || aux !== null);
+  const canSubmit = hasInput && (kind !== "perfekt" || aux !== null);
+  const gap = kind === "sentence" ? sentenceBlank(verb) : null;
+  const placeholder = kind === "present" ? t("typeForm") : kind === "sentence" ? t("typeMissingWord") : t("typePartizip");
   // Why the primary action is disabled, spelled out.
   const missing = [kind === "perfekt" && aux === null ? t("missingAux") : null, !hasInput ? t("missingAnswer") : null].filter(Boolean);
 
@@ -273,13 +283,42 @@ export default function VerbDrill({
         <form onSubmit={onSubmit} className="space-y-3" noValidate>
           {/* Prompt */}
           <div className="card-hero px-4 py-3 text-center">
-            <p className="eyebrow mb-1">{kind === "present" ? t("tabs.praesens") : t("tabs.perfekt")}</p>
-            <p dir="ltr" lang="de" className="text-3xl font-extrabold">
-              <span className="text-primary">{PRONOUN[person]}</span>
-              {" · "}
-              {verb.infinitive}
+            <p className="eyebrow mb-1">
+              {kind === "sentence" ? t("sentenceEyebrow") : kind === "present" ? t("tabs.praesens") : t("tabs.perfekt")}
             </p>
-            <p className="mt-1 text-sm text-text-muted">{translation}</p>
+            {gap ? (
+              <>
+                {/* The sentence with its verb left out, then the verb to use: "Ich ___ um sieben Uhr auf. (aufstehen)". */}
+                <p data-drill-sentence dir="ltr" lang="de" className="text-2xl font-extrabold leading-snug">
+                  {gap.before}
+                  <span
+                    data-drill-gap
+                    className={
+                      "mx-0.5 inline-block min-w-16 border-b-4 px-1 " +
+                      (result ? (result.correct ? "border-success text-success" : "border-danger text-danger") : "border-primary")
+                    }
+                  >
+                    {result ? gap.answer : <span className="sr-only">___</span>}
+                  </span>
+                  {gap.after}
+                </p>
+                <p className="mt-1 text-lg font-bold">
+                  <bdi dir="ltr" lang="de" className="text-primary">
+                    ({verb.infinitive})
+                  </bdi>
+                </p>
+                <p className="mt-1 text-sm text-text-muted">{verb.example[locale === "de" ? "en" : locale]}</p>
+              </>
+            ) : (
+              <>
+                <p dir="ltr" lang="de" className="text-3xl font-extrabold">
+                  <span className="text-primary">{PRONOUN[person]}</span>
+                  {" · "}
+                  {verb.infinitive}
+                </p>
+                <p className="mt-1 text-sm text-text-muted">{translation}</p>
+              </>
+            )}
             {kind === "present" && verb.separable && (
               <p className="mt-2 rounded-2xl bg-role-verb px-3 py-2 text-xs">{t("separableDrillHint", { prefix: verb.separable.prefix })}</p>
             )}
@@ -310,7 +349,7 @@ export default function VerbDrill({
           {/* Answer input */}
           <div>
             <label htmlFor="verb-answer" className="sr-only">
-              {kind === "present" ? t("typeForm") : t("typePartizip")}
+              {placeholder}
             </label>
             <input
               id="verb-answer"
@@ -319,7 +358,7 @@ export default function VerbDrill({
               onChange={(e) => setInput(e.target.value)}
               // readOnly (not disabled) once answered: the value stays visible and focus moves to the button calmly.
               readOnly={result !== null}
-              placeholder={kind === "present" ? t("typeForm") : t("typePartizip")}
+              placeholder={placeholder}
               dir="ltr"
               lang="de"
               autoComplete="off"
@@ -364,7 +403,7 @@ export default function VerbDrill({
                 <p className="font-bold">
                   {result.correct ? `✓ ${t("correct")}` : `✗ ${t("wrong")}`}{" "}
                   <bdi dir="ltr" lang="de" className="font-extrabold text-text">
-                    {PRONOUN[person]} {result.expected}
+                    {gap ? `${gap.before}${result.expected}${gap.after}` : `${PRONOUN[person]} ${result.expected}`}
                   </bdi>
                 </p>
               </div>

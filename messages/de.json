@@ -203,6 +203,8 @@
     "best": "Beste Serie",
     "typeForm": "Schreib die Verbform",
     "typePartizip": "Schreib das Partizip II",
+    "typeMissingWord": "Schreib das fehlende Wort",
+    "sentenceEyebrow": "Ergänze den Satz",
     "chooseAux": "Wähl das Hilfsverb",
     "separableDrillHint": "Trennbares Verb: Denk auch an das Präfix „{prefix}“.",
     "specialChars": "Sonderzeichen",

@@ -203,6 +203,8 @@
     "best": "بهترین پیاپی",
     "typeForm": "صورت فعل را بنویس",
     "typePartizip": "اسم مفعول (Partizip II) را بنویس",
+    "typeMissingWord": "کلمه‌ی جاافتاده را بنویس",
+    "sentenceEyebrow": "جای خالی جمله را پر کن",
     "chooseAux": "فعل کمکی را انتخاب کن",
     "separableDrillHint": "فعل جداشدنی است: پیشوند «{prefix}» را یادت نرود!",
     "specialChars": "نویسه‌های ویژه",

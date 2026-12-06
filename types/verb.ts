@@ -39,7 +39,12 @@ export interface VerbEntry {
   present: Conjugation;
   perfekt: { auxiliary: "haben" | "sein"; partizip2: string };
   praeteritum?: Conjugation;
-  example: I18n3;
+  /**
+   * `blank`: the finite present-tense word of `de` that the fill-in-the-blank question leaves out (for separable verbs
+   * only the stem part, the prefix stays in the sentence; for reflexive verbs the pronoun stays). Absent when the
+   * sentence has no such word (e.g. it is in the Perfekt).
+   */
+  example: I18n3 & { blank?: string };
   note?: I18n3;
   /** Where you need it in daily life (2-3). German inside the text is in `backticks`. */
   uses?: I18n3[];

@@ -3,7 +3,9 @@ import {
   applyResult,
   checkAnswer,
   checkPerfekt,
+  checkSentenceBlank,
   pickQuestion,
+  sentenceBlank,
   presentAnswers,
   stripUmlauts,
 } from "../lib/verbDrill";
@@ -118,5 +120,37 @@ describe("verb helpers", () => {
     expect(parseVerbUsage("common")).toBe("common");
     expect(parseVerbUsage("nope")).toBeNull();
     expect(parseVerbUsage(null)).toBeNull();
+  });
+});
+
+describe("fill-in-the-blank sentence", () => {
+  it("every example blank is fair: once in the sentence, a present-tense finite form, the prefix after it", () => {
+    const problems = verbs.map((v) => [v.id, checkSentenceBlank(v)]).filter(([, p]) => p !== null);
+    expect(problems).toEqual([]);
+    expect(verbs.filter((v) => v.example.blank).length).toBeGreaterThan(150);
+  });
+  it("leaves out only the stem of a separable verb; the prefix stays in the sentence", () => {
+    expect(sentenceBlank(aufstehen)).toEqual({ before: "Ich ", after: " um sieben Uhr auf.", answer: "stehe" });
+  });
+  it("keeps the reflexive pronoun and matches a capitalised first word", () => {
+    expect(sentenceBlank(getVerb("freuen")!)?.after).toMatch(/^ mich /u);
+    expect(sentenceBlank(getVerb("mitkommen")!)).toMatchObject({ before: "", answer: "Kommst" });
+    expect(checkAnswer("kommst", sentenceBlank(getVerb("mitkommen")!)!.answer)).toBe("correct");
+  });
+  it("flags unfair blanks", () => {
+    const withBlank = (blank: string) => ({ ...aufstehen, example: { ...aufstehen.example, blank } });
+    expect(checkSentenceBlank(withBlank("steh"))).toMatch(/0 times/u);
+    expect(checkSentenceBlank(withBlank("Uhr"))).toMatch(/not a present-tense form/u);
+    expect(checkSentenceBlank({ ...fahren, example: { ...fahren.example, blank: "Bus" } })).not.toBeNull();
+  });
+  it("asks sentences only when asked to, never in Perfekt mode, and only for verbs with a blank", () => {
+    const vorstellen = getVerb("vorstellen")!;
+    const kinds = (mode: "present" | "perfekt" | "mixed", pool = verbs) =>
+      new Set(Array.from({ length: 300 }, () => pickQuestion(pool, mode, [], null, Math.random, { sentences: true }).kind));
+    expect(kinds("present")).toEqual(new Set(["present", "sentence"]));
+    expect(kinds("mixed")).toEqual(new Set(["present", "perfekt", "sentence"]));
+    expect(kinds("perfekt")).toEqual(new Set(["perfekt"]));
+    expect(kinds("present", [vorstellen])).toEqual(new Set(["present"]));
+    for (let i = 0; i < 100; i++) expect(pickQuestion(verbs, "mixed", [], null).kind).not.toBe("sentence");
   });
 });

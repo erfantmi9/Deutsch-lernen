@@ -32,6 +32,7 @@
     },
     "example": {
       "de": "Ich bin müde.",
+      "blank": "bin",
       "en": "I am tired.",
       "fa": "من خسته‌ام."
     },
@@ -136,6 +137,7 @@
     },
     "example": {
       "de": "Ich habe Hunger.",
+      "blank": "habe",
       "en": "I am hungry.",
       "fa": "من گرسنه‌ام."
     },
@@ -232,6 +234,7 @@
     },
     "example": {
       "de": "Wir machen die Hausaufgabe.",
+      "blank": "machen",
       "en": "We are doing the homework.",
       "fa": "ما تکلیف را انجام می‌دهیم."
     },
@@ -321,6 +324,7 @@
     },
     "example": {
       "de": "Sie wohnt in Hamburg.",
+      "blank": "wohnt",
       "en": "She lives in Hamburg.",
       "fa": "او در هامبورگ زندگی می‌کند."
     },
@@ -412,6 +416,7 @@
     },
     "example": {
       "de": "Ich heiße Anna.",
+      "blank": "heiße",
       "en": "My name is Anna.",
       "fa": "اسم من آنا است."
     },
@@ -503,6 +508,7 @@
     },
     "example": {
       "de": "Er geht zur Schule.",
+      "blank": "geht",
       "en": "He goes to school.",
       "fa": "او به مدرسه می‌رود."
     },
@@ -600,6 +606,7 @@
     },
     "example": {
       "de": "Ich fahre mit dem Bus.",
+      "blank": "fahre",
       "en": "I travel by bus.",
       "fa": "من با اتوبوس می‌روم."
     },
@@ -697,6 +704,7 @@
     },
     "example": {
       "de": "Du isst einen Apfel.",
+      "blank": "isst",
       "en": "You are eating an apple.",
       "fa": "تو یک سیب می‌خوری."
     },
@@ -794,6 +802,7 @@
     },
     "example": {
       "de": "Sie spricht gut Deutsch.",
+      "blank": "spricht",
       "en": "She speaks German well.",
       "fa": "او آلمانی را خوب صحبت می‌کند."
     },
@@ -895,6 +904,7 @@
     },
     "example": {
       "de": "Ich kann schwimmen.",
+      "blank": "kann",
       "en": "I can swim.",
       "fa": "من می‌توانم شنا کنم."
     },
@@ -998,6 +1008,7 @@
     },
     "example": {
       "de": "Du musst heute arbeiten.",
+      "blank": "musst",
       "en": "You have to work today.",
       "fa": "تو امروز باید کار کنی."
     },
@@ -1098,6 +1109,7 @@
     },
     "example": {
       "de": "Ich stehe um sieben Uhr auf.",
+      "blank": "stehe",
       "en": "I get up at seven o'clock.",
       "fa": "من ساعت هفت بلند می‌شوم."
     },
@@ -1192,6 +1204,7 @@
     },
     "example": {
       "de": "Ich komme aus Italien.",
+      "blank": "komme",
       "en": "I come from Italy.",
       "fa": "من اهل ایتالیا هستم."
     },
@@ -1288,6 +1301,7 @@
     },
     "example": {
       "de": "Ich lerne Deutsch.",
+      "blank": "lerne",
       "en": "I am learning German.",
       "fa": "من آلمانی یاد می‌گیرم."
     },
@@ -1377,6 +1391,7 @@
     },
     "example": {
       "de": "Er arbeitet im Büro.",
+      "blank": "arbeitet",
       "en": "He works in the office.",
       "fa": "او در دفتر کار می‌کند."
     },
@@ -1473,6 +1488,7 @@
     },
     "example": {
       "de": "Die Kinder spielen im Park.",
+      "blank": "spielen",
       "en": "The children play in the park.",
       "fa": "بچه‌ها در پارک بازی می‌کنند."
     },
@@ -1557,6 +1573,7 @@
     },
     "example": {
       "de": "Ich kaufe ein Brot.",
+      "blank": "kaufe",
       "en": "I buy a loaf of bread.",
       "fa": "من یک نان می‌خرم."
     },
@@ -1634,6 +1651,7 @@
     },
     "example": {
       "de": "Ich trinke Tee.",
+      "blank": "trinke",
       "en": "I drink tea.",
       "fa": "من چای می‌نوشم."
     },
@@ -1729,6 +1747,7 @@
     },
     "example": {
       "de": "Er liest ein Buch.",
+      "blank": "liest",
       "en": "He reads a book.",
       "fa": "او یک کتاب می‌خواند."
     },
@@ -1813,6 +1832,7 @@
     },
     "example": {
       "de": "Ich schreibe eine E-Mail.",
+      "blank": "schreibe",
       "en": "I am writing an email.",
       "fa": "من یک ایمیل می‌نویسم."
     },
@@ -1903,6 +1923,7 @@
     },
     "example": {
       "de": "Ich sehe den Bus.",
+      "blank": "sehe",
       "en": "I see the bus.",
       "fa": "من اتوبوس را می‌بینم."
     },
@@ -1993,6 +2014,7 @@
     },
     "example": {
       "de": "Ich nehme den Bus.",
+      "blank": "nehme",
       "en": "I take the bus.",
       "fa": "من با اتوبوس می‌روم."
     },
@@ -2090,6 +2112,7 @@
     },
     "example": {
       "de": "Er gibt mir das Buch.",
+      "blank": "gibt",
       "en": "He gives me the book.",
       "fa": "او کتاب را به من می‌دهد."
     },
@@ -2182,6 +2205,7 @@
     },
     "example": {
       "de": "Ich weiß das nicht.",
+      "blank": "weiß",
       "en": "I do not know that.",
       "fa": "من این را نمی‌دانم."
     },
@@ -2277,6 +2301,7 @@
     },
     "example": {
       "de": "Ich will nach Berlin fahren.",
+      "blank": "will",
       "en": "I want to go to Berlin.",
       "fa": "من می‌خواهم به برلین بروم."
     },
@@ -2373,6 +2398,7 @@
     },
     "example": {
       "de": "Hier darf man nicht parken.",
+      "blank": "darf",
       "en": "You may not park here.",
       "fa": "اینجا نباید پارک کرد."
     },
@@ -2478,6 +2504,7 @@
     },
     "example": {
       "de": "Ich mag Kaffee.",
+      "blank": "mag",
       "en": "I like coffee.",
       "fa": "من قهوه دوست دارم."
     },
@@ -2567,6 +2594,7 @@
     },
     "example": {
       "de": "Was sagst du?",
+      "blank": "sagst",
       "en": "What are you saying?",
       "fa": "تو چه می‌گویی؟"
     },
@@ -2658,6 +2686,7 @@
     },
     "example": {
       "de": "Ich frage den Lehrer.",
+      "blank": "frage",
       "en": "I ask the teacher.",
       "fa": "من از معلم می‌پرسم."
     },
@@ -2747,6 +2776,7 @@
     },
     "example": {
       "de": "Sie antwortet schnell.",
+      "blank": "antwortet",
       "en": "She answers quickly.",
       "fa": "او سریع پاسخ می‌دهد."
     },
@@ -2833,6 +2863,7 @@
     },
     "example": {
       "de": "Ich höre Musik.",
+      "blank": "höre",
       "en": "I am listening to music.",
       "fa": "من موسیقی گوش می‌دهم."
     },
@@ -2922,6 +2953,7 @@
     },
     "example": {
       "de": "Ich brauche Hilfe.",
+      "blank": "brauche",
       "en": "I need help.",
       "fa": "من به کمک نیاز دارم."
     },
@@ -3011,6 +3043,7 @@
     },
     "example": {
       "de": "Das Brot kostet zwei Euro.",
+      "blank": "kostet",
       "en": "The bread costs two euros.",
       "fa": "نان دو یورو قیمت دارد."
     },
@@ -3101,6 +3134,7 @@
     },
     "example": {
       "de": "Das Kind schläft.",
+      "blank": "schläft",
       "en": "The child is sleeping.",
       "fa": "بچه خواب است."
     },
@@ -3191,6 +3225,7 @@
     },
     "example": {
       "de": "Er läuft schnell.",
+      "blank": "läuft",
       "en": "He runs fast.",
       "fa": "او سریع می‌دود."
     },
@@ -3286,6 +3321,7 @@
     },
     "example": {
       "de": "Sie hilft mir.",
+      "blank": "hilft",
       "en": "She helps me.",
       "fa": "او به من کمک می‌کند."
     },
@@ -3380,6 +3416,7 @@
     },
     "example": {
       "de": "Ich koche Suppe.",
+      "blank": "koche",
       "en": "I am cooking soup.",
       "fa": "من سوپ می‌پزم."
     },
@@ -3471,6 +3508,7 @@
     },
     "example": {
       "de": "Ich rufe meine Mutter an.",
+      "blank": "rufe",
       "en": "I call my mother.",
       "fa": "من به مادرم زنگ می‌زنم."
     },
@@ -3571,6 +3609,7 @@
     },
     "example": {
       "de": "Wir kaufen im Supermarkt ein.",
+      "blank": "kaufen",
       "en": "We shop at the supermarket.",
       "fa": "ما از سوپرمارکت خرید می‌کنیم."
     },
@@ -3666,6 +3705,7 @@
     },
     "example": {
       "de": "Der Zug kommt um acht Uhr an.",
+      "blank": "kommt",
       "en": "The train arrives at eight o'clock.",
       "fa": "قطار ساعت هشت می‌رسد."
     },
@@ -3765,6 +3805,7 @@
     },
     "example": {
       "de": "Ich lade meine Freunde zum Essen ein.",
+      "blank": "lade",
       "en": "I invite my friends for a meal.",
       "fa": "من دوستانم را به غذا دعوت می‌کنم."
     },
@@ -3865,6 +3906,7 @@
     },
     "example": {
       "de": "Kommst du mit ins Kino?",
+      "blank": "Kommst",
       "en": "Are you coming along to the cinema?",
       "fa": "با ما به سینما می‌آیی؟"
     },
@@ -3966,6 +4008,7 @@
     },
     "example": {
       "de": "Der Deutschkurs fängt um neun Uhr an.",
+      "blank": "fängt",
       "en": "The German course starts at nine o'clock.",
       "fa": "کلاس آلمانی ساعت نه شروع می‌شود."
     },
@@ -4066,6 +4109,7 @@
     },
     "example": {
       "de": "Ich mache das Fenster auf.",
+      "blank": "mache",
       "en": "I open the window.",
       "fa": "من پنجره را باز می‌کنم."
     },
@@ -4159,6 +4203,7 @@
     },
     "example": {
       "de": "Machst du bitte die Tür zu?",
+      "blank": "Machst",
       "en": "Will you close the door, please?",
       "fa": "لطفاً در را می‌بندی؟"
     },
@@ -4251,6 +4296,7 @@
     },
     "example": {
       "de": "Abends sieht mein Vater fern.",
+      "blank": "sieht",
       "en": "In the evenings my father watches TV.",
       "fa": "پدرم شب‌ها تلویزیون تماشا می‌کند."
     },
@@ -4344,6 +4390,7 @@
     },
     "example": {
       "de": "Ich hole dich am Bahnhof ab.",
+      "blank": "hole",
       "en": "I'll pick you up at the station.",
       "fa": "من در ایستگاه قطار دنبالت می‌آیم."
     },
@@ -4442,6 +4489,7 @@
     },
     "example": {
       "de": "Wir steigen an der nächsten Haltestelle aus.",
+      "blank": "steigen",
       "en": "We get off at the next stop.",
       "fa": "ما در ایستگاه بعدی پیاده می‌شویم."
     },
@@ -4537,6 +4585,7 @@
     },
     "example": {
       "de": "Er steigt in den Bus ein.",
+      "blank": "steigt",
       "en": "He gets on the bus.",
       "fa": "او سوار اتوبوس می‌شود."
     },
@@ -4625,6 +4674,7 @@
     },
     "example": {
       "de": "In Frankfurt steigen wir um.",
+      "blank": "steigen",
       "en": "We change trains in Frankfurt.",
       "fa": "ما در فرانکفورت قطار عوض می‌کنیم."
     },
@@ -4720,6 +4770,7 @@
     },
     "example": {
       "de": "Ich bringe einen Kuchen mit.",
+      "blank": "bringe",
       "en": "I'm bringing a cake.",
       "fa": "من یک کیک با خودم می‌آورم."
     },
@@ -4802,6 +4853,7 @@
     },
     "example": {
       "de": "Ich freue mich auf das Wochenende.",
+      "blank": "freue",
       "en": "I'm looking forward to the weekend.",
       "fa": "من بی‌صبرانه منتظر آخر هفته هستم."
     },
@@ -4898,6 +4950,7 @@
     },
     "example": {
       "de": "Sie interessiert sich für Musik.",
+      "blank": "interessiert",
       "en": "She is interested in music.",
       "fa": "او به موسیقی علاقه دارد."
     },
@@ -4984,6 +5037,7 @@
     },
     "example": {
       "de": "Ich setze mich auf das Sofa.",
+      "blank": "setze",
       "en": "I sit down on the sofa.",
       "fa": "من روی مبل می‌نشینم."
     },
@@ -5075,6 +5129,7 @@
     },
     "example": {
       "de": "Wir beeilen uns, denn der Bus kommt gleich.",
+      "blank": "beeilen",
       "en": "We hurry, because the bus is coming soon.",
       "fa": "ما عجله می‌کنیم، چون اتوبوس الان می‌آید."
     },
@@ -5166,6 +5221,7 @@
     },
     "example": {
       "de": "Heute bleibe ich zu Hause.",
+      "blank": "bleibe",
       "en": "Today I'm staying at home.",
       "fa": "امروز در خانه می‌مانم."
     },
@@ -5255,6 +5311,7 @@
     },
     "example": {
       "de": "Ich finde meinen Schlüssel nicht.",
+      "blank": "finde",
       "en": "I can't find my key.",
       "fa": "کلیدم را پیدا نمی‌کنم."
     },
@@ -5346,6 +5403,7 @@
     },
     "example": {
       "de": "Am Sonntag besuchen wir meine Oma.",
+      "blank": "besuchen",
       "en": "On Sunday we visit my grandma.",
       "fa": "یکشنبه به دیدن مادربزرگم می‌رویم."
     },
@@ -5425,6 +5483,7 @@
     },
     "example": {
       "de": "Ich bezahle mit Karte.",
+      "blank": "bezahle",
       "en": "I pay by card.",
       "fa": "من با کارت پرداخت می‌کنم."
     },
@@ -5514,6 +5573,7 @@
     },
     "example": {
       "de": "Verstehst du die Frage?",
+      "blank": "Verstehst",
       "en": "Do you understand the question?",
       "fa": "سؤال را می‌فهمی؟"
     },
@@ -5598,6 +5658,7 @@
     },
     "example": {
       "de": "Ich warte auf den Bus.",
+      "blank": "warte",
       "en": "I'm waiting for the bus.",
       "fa": "من منتظر اتوبوس هستم."
     },
@@ -5688,6 +5749,7 @@
     },
     "example": {
       "de": "Er trifft seine Freunde im Café.",
+      "blank": "trifft",
       "en": "He meets his friends at the café.",
       "fa": "او دوستانش را در کافه می‌بیند."
     },
@@ -5780,6 +5842,7 @@
     },
     "example": {
       "de": "Sie vergisst oft ihr Handy.",
+      "blank": "vergisst",
       "en": "She often forgets her phone.",
       "fa": "او اغلب گوشی‌اش را جا می‌گذارد."
     },
@@ -5874,6 +5937,7 @@
     },
     "example": {
       "de": "Der Zug fährt um acht Uhr ab.",
+      "blank": "fährt",
       "en": "The train leaves at eight o'clock.",
       "fa": "قطار ساعت هشت حرکت می‌کند."
     },
@@ -5967,6 +6031,7 @@
     },
     "example": {
       "de": "Ich mache das Licht an.",
+      "blank": "mache",
       "en": "I turn on the light.",
       "fa": "من چراغ را روشن می‌کنم."
     },
@@ -6053,6 +6118,7 @@
     },
     "example": {
       "de": "Er macht den Fernseher aus.",
+      "blank": "macht",
       "en": "He turns off the TV.",
       "fa": "او تلویزیون را خاموش می‌کند."
     },
@@ -6144,6 +6210,7 @@
     },
     "example": {
       "de": "Sie meldet ihren Sohn in der Schule an.",
+      "blank": "meldet",
       "en": "She registers her son at the school.",
       "fa": "او پسرش را در مدرسه ثبت‌نام می‌کند."
     },
@@ -6245,6 +6312,7 @@
     },
     "example": {
       "de": "Wir sehen den Film zusammen an.",
+      "blank": "sehen",
       "en": "We watch the film together.",
       "fa": "ما فیلم را با هم تماشا می‌کنیم."
     },
@@ -6338,6 +6406,7 @@
     },
     "example": {
       "de": "Ich ziehe eine warme Jacke an.",
+      "blank": "ziehe",
       "en": "I put on a warm jacket.",
       "fa": "من یک کاپشن گرم می‌پوشم."
     },
@@ -6426,6 +6495,7 @@
     },
     "example": {
       "de": "Er zieht die Schuhe aus.",
+      "blank": "zieht",
       "en": "He takes off his shoes.",
       "fa": "او کفش‌هایش را درمی‌آورد."
     },
@@ -6519,6 +6589,7 @@
     },
     "example": {
       "de": "Ich fülle das Formular aus.",
+      "blank": "fülle",
       "en": "I fill in the form.",
       "fa": "من فرم را پر می‌کنم."
     },
@@ -6608,6 +6679,7 @@
     },
     "example": {
       "de": "Du siehst heute müde aus.",
+      "blank": "siehst",
       "en": "You look tired today.",
       "fa": "امروز خسته به نظر می‌رسی."
     },
@@ -6708,6 +6780,7 @@
     },
     "example": {
       "de": "Am Samstag gehen wir aus.",
+      "blank": "gehen",
       "en": "On Saturday we go out.",
       "fa": "شنبه بیرون می‌رویم."
     },
@@ -6796,6 +6869,7 @@
     },
     "example": {
       "de": "Ich räume mein Zimmer auf.",
+      "blank": "räume",
       "en": "I tidy up my room.",
       "fa": "من اتاقم را مرتب می‌کنم."
     },
@@ -6884,6 +6958,7 @@
     },
     "example": {
       "de": "Ich wache um sechs Uhr auf.",
+      "blank": "wache",
       "en": "I wake up at six o'clock.",
       "fa": "من ساعت شش بیدار می‌شوم."
     },
@@ -6973,6 +7048,7 @@
     },
     "example": {
       "de": "Das Baby schläft schnell ein.",
+      "blank": "schläft",
       "en": "The baby falls asleep quickly.",
       "fa": "بچه زود خوابش می‌برد."
     },
@@ -7066,6 +7142,7 @@
     },
     "example": {
       "de": "Im Kurs lerne ich neue Leute kennen.",
+      "blank": "lerne",
       "en": "In the course I meet new people.",
       "fa": "در کلاس با آدم‌های تازه آشنا می‌شوم."
     },
@@ -7162,6 +7239,7 @@
     },
     "example": {
       "de": "Ich nehme einen Regenschirm mit.",
+      "blank": "nehme",
       "en": "I take an umbrella with me.",
       "fa": "من یک چتر با خودم می‌برم."
     },
@@ -7255,6 +7333,7 @@
     },
     "example": {
       "de": "Die Kinder hören der Lehrerin zu.",
+      "blank": "hören",
       "en": "The children listen to the teacher.",
       "fa": "بچه‌ها به حرف معلم گوش می‌دهند."
     },
@@ -7350,6 +7429,7 @@
     },
     "example": {
       "de": "Wann kommst du nach Hause zurück?",
+      "blank": "kommst",
       "en": "When are you coming back home?",
       "fa": "کی به خانه برمی‌گردی؟"
     },
@@ -7450,6 +7530,7 @@
     },
     "example": {
       "de": "Wir ziehen nächsten Monat nach Köln um.",
+      "blank": "ziehen",
       "en": "We are moving to Cologne next month.",
       "fa": "ما ماه بعد به کلن اسباب‌کشی می‌کنیم."
     },
@@ -7640,6 +7721,7 @@
     },
     "example": {
       "de": "Ich entschuldige mich für die Verspätung.",
+      "blank": "entschuldige",
       "en": "I apologize for being late.",
       "fa": "بابت تأخیر عذرخواهی می‌کنم."
     },
@@ -7740,6 +7822,7 @@
     },
     "example": {
       "de": "Ich kreuze die richtige Antwort an.",
+      "blank": "kreuze",
       "en": "I tick the right answer.",
       "fa": "من جواب درست را علامت می‌زنم."
     },
@@ -7829,6 +7912,7 @@
     },
     "example": {
       "de": "Das Kind badet jeden Abend.",
+      "blank": "badet",
       "en": "The child takes a bath every evening.",
       "fa": "بچه هر شب حمام می‌کند."
     },
@@ -7908,6 +7992,7 @@
     },
     "example": {
       "de": "Ich dusche jeden Morgen.",
+      "blank": "dusche",
       "en": "I take a shower every morning.",
       "fa": "من هر صبح دوش می‌گیرم."
     },
@@ -7986,6 +8071,7 @@
     },
     "example": {
       "de": "Er wäscht am Sonntag das Auto.",
+      "blank": "wäscht",
       "en": "He washes the car on Sunday.",
       "fa": "او یکشنبه ماشین را می‌شوید."
     },
@@ -8075,6 +8161,7 @@
     },
     "example": {
       "de": "Wir putzen heute die Küche.",
+      "blank": "putzen",
       "en": "We are cleaning the kitchen today.",
       "fa": "ما امروز آشپزخانه را تمیز می‌کنیم."
     },
@@ -8164,6 +8251,7 @@
     },
     "example": {
       "de": "Wir frühstücken um sieben Uhr.",
+      "blank": "frühstücken",
       "en": "We have breakfast at seven o'clock.",
       "fa": "ما ساعت هفت صبحانه می‌خوریم."
     },
@@ -8246,6 +8334,7 @@
     },
     "example": {
       "de": "Ich bekomme heute ein Paket.",
+      "blank": "bekomme",
       "en": "I'm getting a parcel today.",
       "fa": "امروز یک بسته به دستم می‌رسد."
     },
@@ -8342,6 +8431,7 @@
     },
     "example": {
       "de": "Ich benutze oft den Computer.",
+      "blank": "benutze",
       "en": "I often use the computer.",
       "fa": "من زیاد از کامپیوتر استفاده می‌کنم."
     },
@@ -8421,6 +8511,7 @@
     },
     "example": {
       "de": "Der Kurs beginnt um neun Uhr.",
+      "blank": "beginnt",
       "en": "The course starts at nine o'clock.",
       "fa": "کلاس ساعت نه شروع می‌شود."
     },
@@ -8505,6 +8596,7 @@
     },
     "example": {
       "de": "Ich bestelle eine Pizza.",
+      "blank": "bestelle",
       "en": "I order a pizza.",
       "fa": "من یک پیتزا سفارش می‌دهم."
     },
@@ -8587,6 +8679,7 @@
     },
     "example": {
       "de": "Ich bitte dich um Hilfe.",
+      "blank": "bitte",
       "en": "I'm asking you for help.",
       "fa": "از تو کمک می‌خواهم."
     },
@@ -8671,6 +8764,7 @@
     },
     "example": {
       "de": "Der Kellner bringt den Kaffee.",
+      "blank": "bringt",
       "en": "The waiter brings the coffee.",
       "fa": "گارسون قهوه را می‌آورد."
     },
@@ -8755,6 +8849,7 @@
     },
     "example": {
       "de": "Ich buchstabiere meinen Namen.",
+      "blank": "buchstabiere",
       "en": "I spell my name.",
       "fa": "من اسمم را هجی می‌کنم."
     },
@@ -8832,6 +8927,7 @@
     },
     "example": {
       "de": "Ich danke dir für das Geschenk.",
+      "blank": "danke",
       "en": "Thank you for the present.",
       "fa": "بابت هدیه از تو ممنونم."
     },
@@ -8916,6 +9012,7 @@
     },
     "example": {
       "de": "Ich denke oft an meine Familie.",
+      "blank": "denke",
       "en": "I often think of my family.",
       "fa": "من اغلب به خانواده‌ام فکر می‌کنم."
     },
@@ -8995,6 +9092,7 @@
     },
     "example": {
       "de": "Die Lehrerin erklärt die Grammatik.",
+      "blank": "erklärt",
       "en": "The teacher explains the grammar.",
       "fa": "معلم دستور زبان را توضیح می‌دهد."
     },
@@ -9074,6 +9172,7 @@
     },
     "example": {
       "de": "Opa erzählt eine lustige Geschichte.",
+      "blank": "erzählt",
       "en": "Grandpa tells a funny story.",
       "fa": "پدربزرگ یک داستان بامزه تعریف می‌کند."
     },
@@ -9163,6 +9262,7 @@
     },
     "example": {
       "de": "Heute fehlt ein Schüler.",
+      "blank": "fehlt",
       "en": "One student is absent today.",
       "fa": "امروز یک دانش‌آموز غایب است."
     },
@@ -9250,6 +9350,7 @@
     },
     "example": {
       "de": "Wir feiern heute Geburtstag.",
+      "blank": "feiern",
       "en": "We are celebrating a birthday today.",
       "fa": "ما امروز تولد می‌گیریم."
     },
@@ -9334,6 +9435,7 @@
     },
     "example": {
       "de": "Im Sommer fliegen wir nach Spanien.",
+      "blank": "fliegen",
       "en": "In summer we fly to Spain.",
       "fa": "تابستان با هواپیما به اسپانیا می‌رویم."
     },
@@ -9414,6 +9516,7 @@
     },
     "example": {
       "de": "Das Kleid gefällt mir sehr.",
+      "blank": "gefällt",
       "en": "I really like the dress.",
       "fa": "از این پیراهن خیلی خوشم می‌آید."
     },
@@ -9508,6 +9611,7 @@
     },
     "example": {
       "de": "Das Buch gehört mir.",
+      "blank": "gehört",
       "en": "The book belongs to me.",
       "fa": "این کتاب مال من است."
     },
@@ -9597,6 +9701,7 @@
     },
     "example": {
       "de": "Ich glaube, er kommt heute.",
+      "blank": "glaube",
       "en": "I think he's coming today.",
       "fa": "فکر کنم امروز می‌آید."
     },
@@ -9687,6 +9792,7 @@
     },
     "example": {
       "de": "Der Bus hält vor dem Bahnhof.",
+      "blank": "hält",
       "en": "The bus stops in front of the station.",
       "fa": "اتوبوس جلوی ایستگاه قطار نگه می‌دارد."
     },
@@ -9783,6 +9889,7 @@
     },
     "example": {
       "de": "Meine Schwester heiratet im Mai.",
+      "blank": "heiratet",
       "en": "My sister is getting married in May.",
       "fa": "خواهرم ماه مه ازدواج می‌کند."
     },
@@ -9862,6 +9969,7 @@
     },
     "example": {
       "de": "Ich hole dir ein Glas Wasser.",
+      "blank": "hole",
       "en": "I'll get you a glass of water.",
       "fa": "برایت یک لیوان آب می‌آورم."
     },
@@ -9941,6 +10049,7 @@
     },
     "example": {
       "de": "Kennst du meinen Bruder?",
+      "blank": "Kennst",
       "en": "Do you know my brother?",
       "fa": "برادرم را می‌شناسی؟"
     },
@@ -10027,6 +10136,7 @@
     },
     "example": {
       "de": "Die Kinder lachen laut.",
+      "blank": "lachen",
       "en": "The children laugh loudly.",
       "fa": "بچه‌ها بلند می‌خندند."
     },
@@ -10104,6 +10214,7 @@
     },
     "example": {
       "de": "Meine Eltern leben in Teheran.",
+      "blank": "leben",
       "en": "My parents live in Tehran.",
       "fa": "پدر و مادرم در تهران زندگی می‌کنند."
     },
@@ -10187,6 +10298,7 @@
     },
     "example": {
       "de": "Der Regen hört bald auf.",
+      "blank": "hört",
       "en": "The rain will stop soon.",
       "fa": "باران به‌زودی بند می‌آید."
     },
@@ -10271,6 +10383,7 @@
     },
     "example": {
       "de": "Das Buch liegt auf dem Tisch.",
+      "blank": "liegt",
       "en": "The book is lying on the table.",
       "fa": "کتاب روی میز است."
     },
@@ -10367,6 +10480,7 @@
     },
     "example": {
       "de": "Ich liebe meine Familie.",
+      "blank": "liebe",
       "en": "I love my family.",
       "fa": "من خانواده‌ام را دوست دارم."
     },
@@ -10442,6 +10556,7 @@
     },
     "example": {
       "de": "Wir mieten eine kleine Wohnung.",
+      "blank": "mieten",
       "en": "We are renting a small flat.",
       "fa": "ما یک آپارتمان کوچک اجاره می‌کنیم."
     },
@@ -10521,6 +10636,7 @@
     },
     "example": {
       "de": "Herr Braun vermietet ein Zimmer.",
+      "blank": "vermietet",
       "en": "Mr Braun rents out a room.",
       "fa": "آقای براون یک اتاق اجاره می‌دهد."
     },
@@ -10600,6 +10716,7 @@
     },
     "example": {
       "de": "Ich öffne das Fenster.",
+      "blank": "öffne",
       "en": "I open the window.",
       "fa": "من پنجره را باز می‌کنم."
     },
@@ -10684,6 +10801,7 @@
     },
     "example": {
       "de": "Er schließt die Tür.",
+      "blank": "schließt",
       "en": "He closes the door.",
       "fa": "او در را می‌بندد."
     },
@@ -10778,6 +10896,7 @@
     },
     "example": {
       "de": "Ich parke vor dem Haus.",
+      "blank": "parke",
       "en": "I park in front of the house.",
       "fa": "من جلوی خانه پارک می‌کنم."
     },
@@ -10857,6 +10976,7 @@
     },
     "example": {
       "de": "Die Hose passt mir gut.",
+      "blank": "passt",
       "en": "The trousers fit me well.",
       "fa": "شلوار خوب اندازه‌ام است."
     },
@@ -10946,6 +11066,7 @@
     },
     "example": {
       "de": "Mein Vater raucht nicht.",
+      "blank": "raucht",
       "en": "My father doesn't smoke.",
       "fa": "پدرم سیگار نمی‌کشد."
     },
@@ -11028,6 +11149,7 @@
     },
     "example": {
       "de": "Wir reisen gern nach Italien.",
+      "blank": "reisen",
       "en": "We like travelling to Italy.",
       "fa": "ما دوست داریم به ایتالیا سفر کنیم."
     },
@@ -11114,6 +11236,7 @@
     },
     "example": {
       "de": "Er repariert das Fahrrad.",
+      "blank": "repariert",
       "en": "He is repairing the bike.",
       "fa": "او دوچرخه را تعمیر می‌کند."
     },
@@ -11193,6 +11316,7 @@
     },
     "example": {
       "de": "Ich schicke dir eine E-Mail.",
+      "blank": "schicke",
       "en": "I'll send you an email.",
       "fa": "برایت یک ایمیل می‌فرستم."
     },
@@ -11275,6 +11399,7 @@
     },
     "example": {
       "de": "Die Suppe schmeckt sehr gut.",
+      "blank": "schmeckt",
       "en": "The soup tastes very good.",
       "fa": "سوپ خیلی خوشمزه است."
     },
@@ -11359,6 +11484,7 @@
     },
     "example": {
       "de": "Im Sommer schwimme ich im See.",
+      "blank": "schwimme",
       "en": "In summer I swim in the lake.",
       "fa": "تابستان‌ها در دریاچه شنا می‌کنم."
     },
@@ -11445,6 +11571,7 @@
     },
     "example": {
       "de": "Das Kind singt ein Lied.",
+      "blank": "singt",
       "en": "The child is singing a song.",
       "fa": "بچه یک آهنگ می‌خواند."
     },
@@ -11524,6 +11651,7 @@
     },
     "example": {
       "de": "Wir sitzen im Café.",
+      "blank": "sitzen",
       "en": "We are sitting in the café.",
       "fa": "ما در کافه نشسته‌ایم."
     },
@@ -11623,6 +11751,7 @@
     },
     "example": {
       "de": "Du sollst mehr Wasser trinken.",
+      "blank": "sollst",
       "en": "You should drink more water.",
       "fa": "باید آب بیشتری بنوشی."
     },
@@ -11715,6 +11844,7 @@
     },
     "example": {
       "de": "Der Bus steht an der Haltestelle.",
+      "blank": "steht",
       "en": "The bus is standing at the stop.",
       "fa": "اتوبوس در ایستگاه ایستاده است."
     },
@@ -11806,6 +11936,7 @@
     },
     "example": {
       "de": "Ich stelle die Flasche auf den Tisch.",
+      "blank": "stelle",
       "en": "I put the bottle on the table.",
       "fa": "بطری را روی میز می‌گذارم."
     },
@@ -11897,6 +12028,7 @@
     },
     "example": {
       "de": "Ich lege das Handy auf das Bett.",
+      "blank": "lege",
       "en": "I put the phone on the bed.",
       "fa": "گوشی را روی تخت می‌گذارم."
     },
@@ -11988,6 +12120,7 @@
     },
     "example": {
       "de": "Meine Schwester studiert Medizin.",
+      "blank": "studiert",
       "en": "My sister studies medicine.",
       "fa": "خواهرم پزشکی می‌خواند."
     },
@@ -12067,6 +12200,7 @@
     },
     "example": {
       "de": "Ich suche meinen Schlüssel.",
+      "blank": "suche",
       "en": "I'm looking for my key.",
       "fa": "دنبال کلیدم می‌گردم."
     },
@@ -12151,6 +12285,7 @@
     },
     "example": {
       "de": "Anna tanzt sehr gern.",
+      "blank": "tanzt",
       "en": "Anna loves dancing.",
       "fa": "آنا رقصیدن را خیلی دوست دارد."
     },
@@ -12230,6 +12365,7 @@
     },
     "example": {
       "de": "Sie telefoniert mit ihrer Mutter.",
+      "blank": "telefoniert",
       "en": "She is on the phone with her mother.",
       "fa": "او با مادرش تلفنی حرف می‌زند."
     },
@@ -12310,6 +12446,7 @@
     },
     "example": {
       "de": "Er trägt eine blaue Jacke.",
+      "blank": "trägt",
       "en": "He is wearing a blue jacket.",
       "fa": "او یک کت آبی پوشیده است."
     },
@@ -12394,6 +12531,7 @@
     },
     "example": {
       "de": "Was tust du am Wochenende?",
+      "blank": "tust",
       "en": "What are you doing at the weekend?",
       "fa": "آخر هفته چه کار می‌کنی؟"
     },
@@ -12490,6 +12628,7 @@
     },
     "example": {
       "de": "Ich übe jeden Tag Deutsch.",
+      "blank": "übe",
       "en": "I practise German every day.",
       "fa": "هر روز آلمانی تمرین می‌کنم."
     },
@@ -12569,6 +12708,7 @@
     },
     "example": {
       "de": "Wir übernachten im Hotel.",
+      "blank": "übernachten",
       "en": "We are staying the night at a hotel.",
       "fa": "ما شب را در هتل می‌مانیم."
     },
@@ -12648,6 +12788,7 @@
     },
     "example": {
       "de": "Sie verdient gut.",
+      "blank": "verdient",
       "en": "She earns well.",
       "fa": "او درآمد خوبی دارد."
     },
@@ -12732,6 +12873,7 @@
     },
     "example": {
       "de": "Er verkauft sein altes Auto.",
+      "blank": "verkauft",
       "en": "He is selling his old car.",
       "fa": "او ماشین قدیمی‌اش را می‌فروشد."
     },
@@ -12809,6 +12951,7 @@
     },
     "example": {
       "de": "Am Sonntag wandern wir in den Bergen.",
+      "blank": "wandern",
       "en": "On Sunday we go hiking in the mountains.",
       "fa": "یکشنبه در کوهستان پیاده‌روی می‌کنیم."
     },
@@ -12888,6 +13031,7 @@
     },
     "example": {
       "de": "Ich wechsle Geld am Flughafen.",
+      "blank": "wechsle",
       "en": "I change money at the airport.",
       "fa": "در فرودگاه پول تبدیل می‌کنم."
     },
@@ -12976,6 +13120,7 @@
     },
     "example": {
       "de": "Mein Bruder wird Arzt.",
+      "blank": "wird",
       "en": "My brother is becoming a doctor.",
       "fa": "برادرم پزشک می‌شود."
     },
@@ -13068,6 +13213,7 @@
     },
     "example": {
       "de": "Der Lehrer wiederholt die Frage.",
+      "blank": "wiederholt",
       "en": "The teacher repeats the question.",
       "fa": "معلم سؤال را تکرار می‌کند."
     },
@@ -13147,6 +13293,7 @@
     },
     "example": {
       "de": "Ich zahle mit Karte.",
+      "blank": "zahle",
       "en": "I'm paying by card.",
       "fa": "با کارت پرداخت می‌کنم."
     },
@@ -13234,6 +13381,7 @@
     },
     "example": {
       "de": "Ich zeige dir die Stadt.",
+      "blank": "zeige",
       "en": "I'll show you the city.",
       "fa": "شهر را نشانت می‌دهم."
     },
@@ -13316,6 +13464,7 @@
     },
     "example": {
       "de": "Das Kind malt ein Haus.",
+      "blank": "malt",
       "en": "The child is painting a house.",
       "fa": "بچه یک خانه نقاشی می‌کند."
     },
@@ -13393,6 +13542,7 @@
     },
     "example": {
       "de": "Er fotografiert gern Tiere.",
+      "blank": "fotografiert",
       "en": "He likes photographing animals.",
       "fa": "او دوست دارد از حیوانات عکس بگیرد."
     },
@@ -13472,6 +13622,7 @@
     },
     "example": {
       "de": "Wer gewinnt das Spiel?",
+      "blank": "gewinnt",
       "en": "Who is winning the game?",
       "fa": "چه کسی بازی را می‌برد؟"
     },
@@ -13551,6 +13702,7 @@
     },
     "example": {
       "de": "Ich verliere oft meinen Schlüssel.",
+      "blank": "verliere",
       "en": "I often lose my key.",
       "fa": "من اغلب کلیدم را گم می‌کنم."
     },
@@ -13635,6 +13787,7 @@
     },
     "example": {
       "de": "Ich unterschreibe den Vertrag.",
+      "blank": "unterschreibe",
       "en": "I sign the contract.",
       "fa": "قرارداد را امضا می‌کنم."
     },
@@ -13714,6 +13867,7 @@
     },
     "example": {
       "de": "Ich hoffe, du kommst bald.",
+      "blank": "hoffe",
       "en": "I hope you come soon.",
       "fa": "امیدوارم زود بیایی."
     },
@@ -13793,6 +13947,7 @@
     },
     "example": {
       "de": "Was meinst du dazu?",
+      "blank": "meinst",
       "en": "What do you think about it?",
       "fa": "نظرت درباره‌اش چیست؟"
     },
@@ -13877,6 +14032,7 @@
     },
     "example": {
       "de": "Ich wünsche dir viel Glück.",
+      "blank": "wünsche",
       "en": "I wish you good luck.",
       "fa": "برایت آرزوی موفقیت می‌کنم."
     },
@@ -13966,6 +14122,7 @@
     },
     "example": {
       "de": "Ich schenke meiner Mutter Blumen.",
+      "blank": "schenke",
       "en": "I'm giving my mother flowers.",
       "fa": "به مادرم گل هدیه می‌دهم."
     },
@@ -14045,6 +14202,7 @@
     },
     "example": {
       "de": "Sie wählt ein rotes Kleid.",
+      "blank": "wählt",
       "en": "She chooses a red dress.",
       "fa": "او یک لباس قرمز انتخاب می‌کند."
     },
@@ -14127,6 +14285,7 @@
     },
     "example": {
       "de": "Ich gratuliere dir zum Geburtstag.",
+      "blank": "gratuliere",
       "en": "Happy birthday to you!",
       "fa": "تولدت را تبریک می‌گویم."
     },
@@ -14213,6 +14372,7 @@
     },
     "example": {
       "de": "Wir ergänzen die Sätze.",
+      "blank": "ergänzen",
       "en": "We complete the sentences.",
       "fa": "ما جمله‌ها را کامل می‌کنیم."
     },
@@ -14292,6 +14452,7 @@
     },
     "example": {
       "de": "Die Lehrerin korrigiert den Test.",
+      "blank": "korrigiert",
       "en": "The teacher marks the test.",
       "fa": "معلم امتحان را تصحیح می‌کند."
     },

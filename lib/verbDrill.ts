@@ -2,7 +2,7 @@ import { PERSONS } from "../types/verb";
 import type { Person, VerbEntry } from "../types/verb";
 
 export type DrillMode = "present" | "perfekt" | "mixed";
-export type DrillKind = "present" | "perfekt";
+export type DrillKind = "present" | "perfekt" | "sentence";
 export type CheckResult = "correct" | "umlaut" | "wrong";
 
 export interface DrillQuestion {
@@ -85,19 +85,28 @@ function weightedIndex(weights: readonly number[], rng: () => number): number {
   return weights.length - 1;
 }
 
-/** Weighted-random question. Verbs answered wrongly are WRONG_WEIGHT times likelier; never the same verb twice in a row. */
+/**
+ * Weighted-random question. Verbs answered wrongly are WRONG_WEIGHT times likelier; never the same verb twice in a row.
+ * `sentences` (pack practice): the fill-in-the-blank sentence joins as a third kind, for verbs whose example has a blank —
+ * "present" mode then asks a form or a sentence, "mixed" a form, a Perfekt or a sentence, each equally likely.
+ */
 export function pickQuestion(
   pool: readonly VerbEntry[],
   mode: DrillMode,
   wrongVerbIds: readonly string[],
   lastVerbId: string | null,
   rng: () => number = Math.random,
+  { sentences = false }: { sentences?: boolean } = {},
 ): DrillQuestion {
   if (pool.length === 0) throw new Error("pickQuestion: empty pool");
   const candidates = pool.length > 1 ? pool.filter((v) => v.id !== lastVerbId) : pool;
   const weights = candidates.map((v) => (wrongVerbIds.includes(v.id) ? WRONG_WEIGHT : 1));
   const verb = candidates[weightedIndex(weights, rng)];
   const person = PERSONS[Math.min(PERSONS.length - 1, Math.floor(rng() * PERSONS.length))];
+  if (sentences && mode !== "perfekt" && sentenceBlank(verb)) {
+    const kinds: DrillKind[] = mode === "mixed" ? ["present", "perfekt", "sentence"] : ["present", "sentence"];
+    return { verb, person, kind: kinds[Math.min(kinds.length - 1, Math.floor(rng() * kinds.length))] };
+  }
   const kind: DrillKind = mode === "mixed" ? (rng() < 0.5 ? "present" : "perfekt") : mode;
   return { verb, person, kind };
 }
@@ -137,4 +146,43 @@ export function checkPresentTable(verb: VerbEntry, inputs: Readonly<Record<Perso
       return [p, { result: checkAnswer(inputs[p] ?? "", accepted), expected: display }];
     }),
   ) as Record<Person, TableCell>;
+}
+
+export interface SentenceBlank {
+  /** The sentence around the gap. */
+  before: string;
+  after: string;
+  /** The left-out word, as written in the sentence. */
+  answer: string;
+}
+
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+/** `word` as a whole word (not inside another one), case-insensitive. */
+const wholeWord = (word: string, flags = "iu") => new RegExp(`(?<!\\p{L})${escapeRegExp(word)}(?!\\p{L})`, flags);
+
+/** The verb's example sentence with its finite verb left out (see VerbEntry.example.blank), or null without one. */
+export function sentenceBlank(verb: VerbEntry): SentenceBlank | null {
+  const { de, blank } = verb.example;
+  if (!blank) return null;
+  const m = wholeWord(blank).exec(de);
+  if (!m) return null;
+  return { before: de.slice(0, m.index), after: de.slice(m.index + m[0].length), answer: m[0] };
+}
+
+/**
+ * Why the example's blank is not a fair question, or null if it is: it must occur exactly once in the sentence as a
+ * whole word and be the finite part of one of the present-tense forms; a separable verb's prefix must follow it, so
+ * the sentence still shows which verb it is.
+ */
+export function checkSentenceBlank(verb: VerbEntry): string | null {
+  const { de, blank } = verb.example;
+  if (blank === undefined) return null;
+  const count = de.match(wholeWord(blank, "giu"))?.length ?? 0;
+  if (count !== 1) return `"${blank}" occurs ${count} times in the sentence, not once`;
+  const finite = Object.values(verb.present).map((f) => normalizeAnswer(f.split(" ")[0]));
+  if (!finite.includes(normalizeAnswer(blank))) return `"${blank}" is not a present-tense form of "${verb.infinitive}"`;
+  if (verb.separable && !wholeWord(verb.separable.prefix).test(sentenceBlank(verb)!.after)) {
+    return `the prefix "${verb.separable.prefix}" does not follow "${blank}"`;
+  }
+  return null;
 }
