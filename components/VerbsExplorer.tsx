@@ -14,6 +14,7 @@ import VerbsHeader from "./illustrations/headers/VerbsHeader";
 import FilterBar from "./ui/FilterBar";
 import FilterMenu from "./ui/FilterMenu";
 import VerbPackNextCard from "./verbPacks/VerbPackNextCard";
+import VerbReviewCard from "./verbPacks/VerbReviewCard";
 
 const USAGE_LEVEL: Record<VerbUsage, number> = { essential: 3, common: 2, useful: 1 };
 
@@ -111,6 +112,7 @@ export function VerbsExplorerView({
       />
 
       <VerbPackNextCard />
+      <VerbReviewCard />
 
       <FilterBar count={visible.length}>
         <div className="relative flex items-center gap-2">

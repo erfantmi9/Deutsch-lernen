@@ -111,24 +111,46 @@ export function pickQuestion(
   return { verb, person, kind };
 }
 
+/** Right answers in a row that take a verb off the review list (a wrong answer starts the count again). */
+export const REVIEW_CLEAR = 3;
+
+/** Questions in a review round: three per verb to review, at least 5, at most SESSION_LENGTH. */
+export function reviewRoundLength(verbCount: number): number {
+  return Math.min(SESSION_LENGTH, Math.max(5, verbCount * REVIEW_CLEAR));
+}
+
 export interface DrillStats {
   score: number;
   streak: number;
   bestStreak: number;
+  /** The review list: verbs answered wrongly, until they are answered right REVIEW_CLEAR times in a row. */
   wrongVerbIds: string[];
+  /** Right answers in a row so far, for verbs on the review list. */
+  reviewHits: Record<string, number>;
 }
 
 export function applyResult(stats: DrillStats, verbId: string, correct: boolean): DrillStats {
   const streak = correct ? stats.streak + 1 : 0;
+  const onList = stats.wrongVerbIds.includes(verbId);
+  const { [verbId]: hits = 0, ...otherHits } = stats.reviewHits;
+  let wrongVerbIds = stats.wrongVerbIds;
+  let reviewHits = stats.reviewHits;
+  if (!correct) {
+    wrongVerbIds = onList ? wrongVerbIds : [...wrongVerbIds, verbId];
+    reviewHits = { ...otherHits, [verbId]: 0 };
+  } else if (onList) {
+    const next = hits + 1;
+    if (next >= REVIEW_CLEAR) {
+      wrongVerbIds = wrongVerbIds.filter((id) => id !== verbId);
+      reviewHits = otherHits;
+    } else reviewHits = { ...otherHits, [verbId]: next };
+  }
   return {
     score: correct ? stats.score + 1 : stats.score,
     streak,
     bestStreak: Math.max(stats.bestStreak, streak),
-    wrongVerbIds: correct
-      ? stats.wrongVerbIds.filter((id) => id !== verbId)
-      : stats.wrongVerbIds.includes(verbId)
-        ? stats.wrongVerbIds
-        : [...stats.wrongVerbIds, verbId],
+    wrongVerbIds,
+    reviewHits,
   };
 }
 

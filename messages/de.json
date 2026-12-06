@@ -431,6 +431,20 @@
       "phrases": "Nützliche Wendungen",
       "wrong": "Falsch",
       "right": "Richtig"
+    },
+    "review": {
+      "title": "Fehler wiederholen",
+      "cardTitle": "Fehler wiederholen",
+      "cardHint": "{n, plural, one {# Verb} other {# Verben}} zum Wiederholen. {clear}-mal hintereinander richtig, und das Verb ist von der Liste.",
+      "start": "Wiederholen",
+      "emptyTitle": "Nichts zu wiederholen",
+      "emptyBody": "Verben, die du beim Üben falsch machst, landen hier, bis du sie {clear}-mal hintereinander richtig hast.",
+      "toPacks": "Zu den Verbpaketen",
+      "hits": "{n} von {clear} hintereinander richtig",
+      "cleared": "Von der Liste!",
+      "result": "{cleared} von der Liste · {left} noch zu wiederholen",
+      "rest": "Den Rest wiederholen ({n})",
+      "allClear": "Die Liste ist leer."
     }
   },
   "Dialogues": {

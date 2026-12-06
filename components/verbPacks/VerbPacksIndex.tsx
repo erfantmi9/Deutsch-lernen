@@ -6,6 +6,7 @@ import { nextPack, packNumber, packVerbs, PACK_SECTIONS, VERB_PACKS } from "@/li
 import PageHeader from "../PageHeader";
 import VerbsHeader from "../illustrations/headers/VerbsHeader";
 import { useCompletedPacks } from "./useCompletedPacks";
+import VerbReviewCard from "./VerbReviewCard";
 
 const PREVIEW = 4;
 
@@ -38,6 +39,8 @@ export default function VerbPacksIndex() {
           )
         }
       />
+
+      <VerbReviewCard />
 
       {PACK_SECTIONS.map((section) => (
         <section key={section} aria-labelledby={`packs-${section}`} className="space-y-3">

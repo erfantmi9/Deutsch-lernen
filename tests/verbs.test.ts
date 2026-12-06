@@ -4,6 +4,9 @@ import {
   checkAnswer,
   checkPerfekt,
   checkSentenceBlank,
+  REVIEW_CLEAR,
+  reviewRoundLength,
+  SESSION_LENGTH,
   pickQuestion,
   sentenceBlank,
   presentAnswers,
@@ -76,13 +79,13 @@ describe("pickQuestion", () => {
 });
 
 describe("applyResult", () => {
-  const base = { score: 0, streak: 0, bestStreak: 0, wrongVerbIds: [] as string[] };
+  const base = { score: 0, streak: 0, bestStreak: 0, wrongVerbIds: [] as string[], reviewHits: {} as Record<string, number> };
   it("tracks score, streak, best streak and wrong ids", () => {
     const a = applyResult(base, "gehen", true);
     expect(a).toMatchObject({ score: 1, streak: 1, bestStreak: 1 });
     const b = applyResult(a, "sein", false);
     expect(b).toMatchObject({ score: 1, streak: 0, bestStreak: 1, wrongVerbIds: ["sein"] });
-    expect(applyResult(b, "sein", true).wrongVerbIds).toEqual([]);
+    expect(applyResult(b, "sein", true).wrongVerbIds).toEqual(["sein"]); // stays until REVIEW_CLEAR right in a row
   });
 });
 
@@ -152,5 +155,33 @@ describe("fill-in-the-blank sentence", () => {
     expect(kinds("perfekt")).toEqual(new Set(["perfekt"]));
     expect(kinds("present", [vorstellen])).toEqual(new Set(["present"]));
     for (let i = 0; i < 100; i++) expect(pickQuestion(verbs, "mixed", [], null).kind).not.toBe("sentence");
+  });
+});
+
+describe("review list", () => {
+  const base = { score: 0, streak: 0, bestStreak: 0, wrongVerbIds: [] as string[], reviewHits: {} as Record<string, number> };
+  const run = (answers: [string, boolean][]) => answers.reduce((s, [id, ok]) => applyResult(s, id, ok), base);
+  it(`takes a verb off after ${REVIEW_CLEAR} right answers in a row`, () => {
+    const s = run([["sein", false], ["sein", true], ["sein", true]]);
+    expect(s.wrongVerbIds).toEqual(["sein"]);
+    expect(s.reviewHits).toEqual({ sein: 2 });
+    const cleared = applyResult(s, "sein", true);
+    expect(cleared.wrongVerbIds).toEqual([]);
+    expect(cleared.reviewHits).toEqual({});
+  });
+  it("a wrong answer starts the count again", () => {
+    const s = run([["sein", false], ["sein", true], ["sein", true], ["sein", false], ["sein", true]]);
+    expect(s.wrongVerbIds).toEqual(["sein"]);
+    expect(s.reviewHits).toEqual({ sein: 1 });
+  });
+  it("right answers for verbs not on the list change nothing; other verbs keep their count", () => {
+    const s = run([["sein", false], ["haben", false], ["haben", true], ["gehen", true]]);
+    expect(s.wrongVerbIds).toEqual(["sein", "haben"]);
+    expect(s.reviewHits).toEqual({ sein: 0, haben: 1 });
+  });
+  it("a review round asks three questions per verb, between 5 and SESSION_LENGTH", () => {
+    expect(reviewRoundLength(1)).toBe(5);
+    expect(reviewRoundLength(3)).toBe(9);
+    expect(reviewRoundLength(40)).toBe(SESSION_LENGTH);
   });
 });

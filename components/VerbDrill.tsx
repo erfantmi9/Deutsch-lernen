@@ -46,8 +46,10 @@ export default function VerbDrill({
   exitLabel,
   title,
   sentences = false,
+  roundLength = SESSION_LENGTH,
   onRoundEnd,
   summaryExtra,
+  feedbackExtra,
 }: {
   pool: readonly VerbEntry[];
   exitHref: string;
@@ -56,10 +58,14 @@ export default function VerbDrill({
   title?: string;
   /** Pack practice: also ask the verb's example sentence with the verb left out (see pickQuestion). */
   sentences?: boolean;
+  /** Questions in a round (default SESSION_LENGTH). */
+  roundLength?: number;
   /** Called once when a round over the whole pool ends (not a round over the misses), with its correct answers. */
   onRoundEnd?: (correct: number) => void;
   /** Extra content at the top of the summary, e.g. "pack complete" and a link to the next pack. */
   summaryExtra?: (correct: number) => ReactNode;
+  /** Extra content under the answer's feedback, e.g. the verb's progress on the review list. */
+  feedbackExtra?: (verb: VerbEntry, correct: boolean) => ReactNode;
 }) {
   const t = useTranslations("Verbs");
   const locale = useLocale() as "en" | "fa" | "de";
@@ -185,7 +191,7 @@ export default function VerbDrill({
     else setMissed((list) => (list.some((v) => v.id === verb.id) ? list : [...list, verb]));
   };
 
-  const isLast = answered >= SESSION_LENGTH;
+  const isLast = answered >= roundLength;
   const next = () => {
     if (isLast) {
       setFinished(true);
@@ -237,7 +243,7 @@ export default function VerbDrill({
               <div className="flex items-baseline gap-1">
                 <dt className="sr-only">{t("question")}</dt>
                 <dd dir="ltr" data-round-counter className="font-extrabold tabular-nums">
-                  {`${Math.min(answered + (result ? 0 : 1), SESSION_LENGTH)} / ${SESSION_LENGTH}`}
+                  {`${Math.min(answered + (result ? 0 : 1), roundLength)} / ${roundLength}`}
                 </dd>
               </div>
               <div className="flex items-baseline gap-1">
@@ -254,13 +260,13 @@ export default function VerbDrill({
           role="progressbar"
           aria-labelledby="drill-title"
           aria-valuemin={0}
-          aria-valuemax={SESSION_LENGTH}
-          aria-valuenow={finished ? SESSION_LENGTH : answered}
+          aria-valuemax={roundLength}
+          aria-valuenow={finished ? roundLength : answered}
           className="h-2 overflow-hidden rounded-full bg-surface-2"
         >
           <div
             className="h-full rounded-full bg-primary transition-[width] duration-300"
-            style={{ width: `${((finished ? SESSION_LENGTH : answered) / SESSION_LENGTH) * 100}%` }}
+            style={{ width: `${((finished ? roundLength : answered) / roundLength) * 100}%` }}
           />
         </div>
       </div>
@@ -268,6 +274,7 @@ export default function VerbDrill({
       {finished && (
         <Summary
           correct={sessionCorrect}
+          total={roundLength}
           missed={missed}
           bestStreak={bestStreak}
           exitHref={exitHref}
@@ -409,6 +416,7 @@ export default function VerbDrill({
               </div>
               {result.umlautHint && <p className="feedback-hint">⚠ {t("umlautHint")}</p>}
               {result.auxWrong && <p className="feedback-hint">⚠ {t("auxHint", { aux: verb.perfekt.auxiliary })}</p>}
+              {feedbackExtra?.(verb, result.correct)}
             </div>
           )}
         </FeedbackRegion>
@@ -455,6 +463,7 @@ export default function VerbDrill({
 /** End of a round: score, best streak, the verbs missed (each links to its page), then the next steps. */
 function Summary({
   correct,
+  total,
   missed,
   bestStreak,
   exitHref,
@@ -465,6 +474,7 @@ function Summary({
   extra,
 }: {
   correct: number;
+  total: number;
   missed: readonly VerbEntry[];
   bestStreak: number;
   exitHref: string;
@@ -477,7 +487,7 @@ function Summary({
   const t = useTranslations("Verbs");
   const locale = useLocale() as "en" | "fa" | "de";
   const format = useFormatter();
-  const good = correct / SESSION_LENGTH >= 0.8;
+  const good = correct / total >= 0.8;
   return (
     <div data-round-summary className="space-y-4">
       <div className="card-hero space-y-4 p-6 text-center">
@@ -485,7 +495,7 @@ function Summary({
         <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-extrabold outline-none">
           {t("summaryTitle")}
         </h2>
-        <p className="text-lg">{t("summaryScore", { correct, total: SESSION_LENGTH })}</p>
+        <p className="text-lg">{t("summaryScore", { correct, total })}</p>
         <p className="text-sm text-text-muted">
           {t("best")}: <span className="font-extrabold tabular-nums">{format.number(bestStreak)}</span>
         </p>

@@ -431,6 +431,20 @@
       "phrases": "Useful phrases",
       "wrong": "Wrong",
       "right": "Right"
+    },
+    "review": {
+      "title": "Review my mistakes",
+      "cardTitle": "Review my mistakes",
+      "cardHint": "{n, plural, one {# verb} other {# verbs}} to review. {clear} right answers in a row take a verb off the list.",
+      "start": "Review",
+      "emptyTitle": "Nothing to review",
+      "emptyBody": "Verbs you get wrong in practice land here, until you get them right {clear} times in a row.",
+      "toPacks": "To the verb packs",
+      "hits": "{n} of {clear} right in a row",
+      "cleared": "Off the review list!",
+      "result": "{cleared} off the list · {left} still to review",
+      "rest": "Review the rest ({n})",
+      "allClear": "The review list is empty."
     }
   },
   "Dialogues": {
