@@ -65,7 +65,7 @@ test("Perfekt pack practice: only Perfekt questions, no mode switch; all right c
       const { answer } = await sentenceOnScreen(page);
       await page.locator("#verb-answer").fill(answer);
     } else {
-      const prompt = await page.locator("main .card-hero p.text-3xl").innerText();
+      const prompt = await page.locator("[data-drill-prompt]").innerText();
       const v = VERBS.find((x) => x.infinitive === prompt.split("·")[1].trim())!;
       await page.locator("[data-aux-choice] [role=radio]").filter({ hasText: v.perfekt.auxiliary }).click();
       await page.locator("#verb-answer").fill(v.perfekt.partizip2);

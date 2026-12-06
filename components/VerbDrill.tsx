@@ -29,6 +29,9 @@ import { useScrollIntoViewOnChange } from "./ui/useScrollIntoViewOnChange";
 
 const MODES: readonly DrillMode[] = ["present", "perfekt", "mixed"];
 
+/** Font size that keeps "er/sie/es · sich entschuldigen" on one line at 375px (measured: about 23 / 28 / 34 characters). */
+const promptSize = (text: string) => (text.length <= 22 ? "text-3xl" : text.length <= 27 ? "text-2xl" : "text-xl");
+
 interface Result {
   correct: boolean;
   umlautHint: boolean;
@@ -370,7 +373,8 @@ export default function VerbDrill({
               </>
             ) : (
               <>
-                <p dir="ltr" lang="de" className="text-3xl font-extrabold">
+                {/* One line on a 375px phone, so the field and the button stay above the keyboard. */}
+                <p data-drill-prompt dir="ltr" lang="de" className={"font-extrabold " + promptSize(`${PRONOUN[person]} · ${verb.infinitive}`)}>
                   <span className="text-primary">{PRONOUN[person]}</span>
                   {" · "}
                   {verb.infinitive}

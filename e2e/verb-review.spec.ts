@@ -32,7 +32,7 @@ async function withReviewList(page: Page, wrongVerbIds: string[]) {
 /** The right answer to the question on screen, for "sein". */
 async function seinAnswer(page: Page) {
   if (await page.locator("[data-drill-sentence]").isVisible()) return sein.example.blank!;
-  const pronoun = (await page.locator("main .card-hero p.text-3xl .text-primary").innerText()).trim();
+  const pronoun = (await page.locator("[data-drill-prompt] .text-primary").innerText()).trim();
   return sein.present[PRONOUN_PERSON[pronoun]];
 }
 

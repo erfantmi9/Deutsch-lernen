@@ -88,8 +88,13 @@ export function VerbsExplorerView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [practicing]);
 
-  const setFilters = (ty: VerbType | null, to: VerbCategory | null, us: VerbUsage | null) =>
-    router.replace({ pathname: "/verbs", query: query(ty, false, to, us) }, { scroll: false });
+  // The filters only change what this static page shows, so they go straight into the address bar (replace, so Back
+  // leaves the list) and useSearchParams follows: no server round trip, nothing a slow router navigation can drop.
+  // The state must be null: Next.js ignores replaceState calls that carry its own history state (__NA).
+  const setFilters = (ty: VerbType | null, to: VerbCategory | null, us: VerbUsage | null) => {
+    const q = new URLSearchParams(query(ty, false, to, us)).toString();
+    window.history.replaceState(null, "", window.location.pathname + (q ? `?${q}` : ""));
+  };
   const anyFilter = type !== null || topic !== null || usage !== null;
 
   return (
@@ -171,7 +176,7 @@ export function VerbsExplorerView({
           <p className="text-text-muted">{t("empty")}</p>
           <button
             type="button"
-            onClick={() => router.replace({ pathname: "/verbs", query: {} }, { scroll: false })}
+            onClick={() => setFilters(null, null, null)}
             className="btn btn-secondary"
           >
             {t("filterAll")}
