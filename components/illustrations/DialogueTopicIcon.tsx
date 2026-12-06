@@ -70,6 +70,47 @@ function Art({ topic }: { topic: DialogueTopic }) {
           <path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M49 15l-6 6M21 43l-6 6" />
         </>
       );
+    case "health":
+      return (
+        <>
+          <rect x={10} y={10} width={44} height={44} rx={10} fill={COLORS.white} />
+          <path d="M27 18h10v9h9v10h-9v9H27v-9h-9V27h9z" fill={COLORS.red} />
+        </>
+      );
+    case "transport":
+      return (
+        <>
+          <rect x={12} y={8} width={40} height={42} rx={8} fill={COLORS.yellow} />
+          <rect x={17} y={14} width={30} height={16} rx={3} fill={COLORS.white} />
+          <circle cx={21} cy={40} r={3} fill={COLORS.white} />
+          <circle cx={43} cy={40} r={3} fill={COLORS.white} />
+          <path d="M18 50v6M46 50v6" />
+        </>
+      );
+    case "housing":
+      return (
+        <>
+          <path d="M10 30 32 10l22 20" />
+          <path d="M16 26v28h32V26L32 12z" fill={COLORS.blueTint} />
+          <rect x={27} y={38} width={10} height={16} rx={2} fill={COLORS.white} />
+        </>
+      );
+    case "work":
+      return (
+        <>
+          <path d="M24 20v-5a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v5" />
+          <rect x={9} y={20} width={46} height={32} rx={7} fill={COLORS.brown} />
+          <path d="M9 34h46" />
+        </>
+      );
+    case "authorities":
+      return (
+        <>
+          <path d="M8 24 32 10l24 14z" fill={COLORS.greenTint} />
+          <path d="M14 28v20M25 28v20M39 28v20M50 28v20" />
+          <rect x={8} y={50} width={48} height={6} rx={2} fill={COLORS.green} />
+        </>
+      );
     default:
       return (
         <>

@@ -12,6 +12,11 @@ export const DIALOGUE_TOPICS = [
   "family",
   "daily-routine",
   "weather",
+  "health",
+  "transport",
+  "housing",
+  "work",
+  "authorities",
 ] as const;
 export type DialogueTopic = (typeof DIALOGUE_TOPICS)[number];
 
@@ -34,7 +39,7 @@ export interface Dialogue {
   topic: DialogueTopic;
   title: I18n3;
   setting: I18n3;
-  /** Exactly two speakers, 6 to 10 lines. */
+  /** Exactly two speakers, MIN_DIALOGUE_LINES to MAX_DIALOGUE_LINES lines. */
   lines: DialogueLine[];
   /** `noun:<id>` or `verb:<id>`: vocabulary used in the dialogue. */
   vocabIds?: string[];
@@ -48,5 +53,5 @@ export interface Dialogue {
 }
 
 export const MIN_DIALOGUE_LINES = 6;
-export const MAX_DIALOGUE_LINES = 10;
+export const MAX_DIALOGUE_LINES = 16;
 export const QUIZ_QUESTIONS = 4;

@@ -32,9 +32,9 @@ describe("dialogue schema", () => {
   it("accepts a valid dialogue", () => {
     expect(DialogueSchema.safeParse(valid).success).toBe(true);
   });
-  it("needs 6-10 lines, exactly two speakers and four quiz questions", () => {
+  it("needs 6-16 lines, exactly two speakers and four quiz questions", () => {
     expect(DialogueSchema.safeParse({ ...valid, lines: valid.lines.slice(0, 5) }).success).toBe(false);
-    expect(DialogueSchema.safeParse({ ...valid, lines: [...valid.lines, ...valid.lines] }).success).toBe(false);
+    expect(DialogueSchema.safeParse({ ...valid, lines: [...valid.lines, ...valid.lines, ...valid.lines] }).success).toBe(false);
     expect(DialogueSchema.safeParse({ ...valid, lines: valid.lines.map((l, i) => ({ ...l, speaker: i === 0 ? "C" : l.speaker })) }).success).toBe(false);
     expect(DialogueSchema.safeParse({ ...valid, quiz: [quizQ] }).success).toBe(false);
   });
@@ -71,15 +71,15 @@ describe("checkDialogues", () => {
 });
 
 describe("shipped dialogues", () => {
-  it("has 12 dialogues that cover all ten topics", () => {
-    expect(dialogues).toHaveLength(12);
+  it("has 22 dialogues that cover every topic", () => {
+    expect(dialogues).toHaveLength(22);
     const topics = new Set(dialogues.map((d) => d.topic));
     for (const t of DIALOGUE_TOPICS) expect(topics.has(t), t).toBe(true);
   });
-  it("has 6-10 lines, two speakers and four questions each, and no validation problems", () => {
+  it("has 10-16 lines, two speakers and four questions each, and no validation problems", () => {
     for (const d of dialogues) {
-      expect(d.lines.length).toBeGreaterThanOrEqual(6);
-      expect(d.lines.length).toBeLessThanOrEqual(10);
+      expect(d.lines.length).toBeGreaterThanOrEqual(10);
+      expect(d.lines.length).toBeLessThanOrEqual(16);
       expect(speakersOf(d.lines)).toHaveLength(2);
       expect(d.quiz).toHaveLength(4);
     }
@@ -89,7 +89,7 @@ describe("shipped dialogues", () => {
     expect(getDialogue("im-cafe")?.topic).toBe("order-food");
     expect(getDialogue("nope")).toBeUndefined();
     expect(getDialogueNeighbours(dialogues[0].id).prev).toBeNull();
-    expect(getDialogueNeighbours(dialogues[11].id).next).toBeNull();
+    expect(getDialogueNeighbours(dialogues[dialogues.length - 1].id).next).toBeNull();
     expect(getDialogueNeighbours(dialogues[3].id).prev?.id).toBe(dialogues[2].id);
     expect(getDialogueNeighbours("nope")).toEqual({ prev: null, next: null });
   });
