@@ -511,6 +511,7 @@
     "tapHint": "Tap any underlined word to see what it means.",
     "inflected": "“{form}” is a form of “{base}”.",
     "closeWord": "Close",
+    "openVerb": "Open the verb",
     "words": "Words from this dialogue",
     "related": "Grammar behind it",
     "prev": "Previous dialogue",
@@ -518,7 +519,7 @@
     "reset": "Reset dialogue progress",
     "roleplay": {
       "title": "Role-play",
-      "intro": "Pick a role and step into it. Whenever it's your turn, choose what your character says.",
+      "intro": "Pick a level and a role, and step into the scene. When it's your turn, you see what your character wants to say: say it in German.",
       "chooseRole": "Who do you want to be?",
       "playAs": "Play as {name}",
       "yourTurn": "Your turn! What do you say?",
@@ -529,7 +530,23 @@
       "done": "Scene over. Take a bow!",
       "summary": "You nailed {correct} of {total} replies.",
       "again": "Play it again",
-      "otherRole": "Swap roles"
+      "otherRole": "Swap roles",
+      "level": "Level",
+      "levels": {
+        "choose": "Choose the reply",
+        "build": "Build the sentence"
+      },
+      "levelHints": {
+        "choose": "Pick the right line out of three",
+        "build": "Put the words in the right order"
+      },
+      "say": "You want to say",
+      "buildTurn": "Your turn! Tap the words in order.",
+      "yourSentence": "Your sentence",
+      "tiles": "Words",
+      "check": "Check",
+      "sound": "Sound",
+      "tryBuild": "Harder: build the sentences"
     },
     "quiz": {
       "title": "Comprehension quiz",

@@ -511,6 +511,7 @@
     "tapHint": "Tipp auf ein unterstrichenes Wort, dann siehst du, was es bedeutet.",
     "inflected": "„{form}“ ist eine Form von „{base}“.",
     "closeWord": "Schließen",
+    "openVerb": "Zum Verb",
     "words": "Wörter aus diesem Dialog",
     "related": "Passende Grammatiklektionen",
     "prev": "Vorheriger Dialog",
@@ -518,7 +519,7 @@
     "reset": "Dialogfortschritt zurücksetzen",
     "roleplay": {
       "title": "Rollenspiel",
-      "intro": "Wähl eine Rolle – du sprichst für diese Person. Immer wenn du dran bist, wählst du die passende Antwort.",
+      "intro": "Wähl ein Niveau und eine Rolle und spiel die Szene. Wenn du dran bist, siehst du, was deine Figur sagen will: Sag es auf Deutsch.",
       "chooseRole": "Wähl deine Rolle",
       "playAs": "Als {name} spielen",
       "yourTurn": "Du bist dran! Was sagst du?",
@@ -529,7 +530,23 @@
       "done": "Vorhang zu – Rollenspiel geschafft!",
       "summary": "{correct} von {total} Antworten waren richtig.",
       "again": "Gleich noch mal",
-      "otherRole": "Jetzt die andere Rolle"
+      "otherRole": "Jetzt die andere Rolle",
+      "level": "Niveau",
+      "levels": {
+        "choose": "Antwort wählen",
+        "build": "Satz bauen"
+      },
+      "levelHints": {
+        "choose": "Wähl den richtigen Satz aus drei",
+        "build": "Bring die Wörter in die richtige Reihenfolge"
+      },
+      "say": "Du willst sagen",
+      "buildTurn": "Du bist dran! Tipp die Wörter der Reihe nach an.",
+      "yourSentence": "Dein Satz",
+      "tiles": "Wörter",
+      "check": "Prüfen",
+      "sound": "Ton",
+      "tryBuild": "Schwerer: Sätze bauen"
     },
     "quiz": {
       "title": "Hast du alles verstanden?",

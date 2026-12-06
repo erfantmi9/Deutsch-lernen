@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import type { AnnotatedLine } from "@/lib/dialogues";
 import type { WordHit } from "@/lib/wordLookup";
 import SpeakerAvatar from "./SpeakerAvatar";
@@ -17,7 +18,18 @@ type Locale = "en" | "fa" | "de";
  * The meaning opens in a ResponsiveSheet (portalled), so nothing above the chat moves. Word buttons keep the text's
  * line flow and get a 44px tall hit area from a ::before pseudo-element.
  */
-export default function DialoguePlayer({ lines, speakers }: { lines: AnnotatedLine[]; speakers: string[] }) {
+export default function DialoguePlayer({
+  lines,
+  speakers,
+  audio = [],
+  phoneSpeaker,
+}: {
+  lines: AnnotatedLine[];
+  speakers: string[];
+  /** Recorded clip of each line, in the speaker's voice (null: the browser voice). */
+  audio?: readonly (string | null)[];
+  phoneSpeaker?: string;
+}) {
   const t = useTranslations("Dialogues");
   const locale = useLocale() as Locale;
   const translationLocale = locale === "de" ? "en" : locale;
@@ -54,7 +66,7 @@ export default function DialoguePlayer({ lines, speakers }: { lines: AnnotatedLi
               >
                 <div className="flex items-center justify-between gap-3">
                   <p className="eyebrow">{line.speaker}</p>
-                  <SpeakButton text={line.de} compact />
+                  <SpeakButton text={line.de} compact clip={{ src: audio[i] ?? null, fx: line.speaker === phoneSpeaker ? "phone" : "dry" }} />
                 </div>
                 <p dir="ltr" lang="de" className="text-lg font-bold leading-relaxed">
                   {line.tokens.map((tok, j) =>
@@ -90,7 +102,14 @@ export default function DialoguePlayer({ lines, speakers }: { lines: AnnotatedLi
           <div className="space-y-3">
             <p className="text-lg">{word.translations[translationLocale === "fa" ? "fa" : "en"]}</p>
             {word.inflected && <p className="text-sm text-text-muted">{t("inflected", { form: word.surface, base: word.display })}</p>}
-            <AddToReviewButton cardId={`${word.kind}:${word.id}`} word={word.display} />
+            <div className="flex flex-wrap items-center gap-3">
+              <AddToReviewButton cardId={`${word.kind}:${word.id}`} word={word.display} />
+              {word.kind === "verb" && (
+                <Link href={`/verbs/${word.id}`} data-word-verb-link className="btn btn-secondary">
+                  {t("openVerb")} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
+                </Link>
+              )}
+            </div>
           </div>
         )}
       </ResponsiveSheet>

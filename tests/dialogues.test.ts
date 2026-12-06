@@ -3,7 +3,17 @@ import { annotateLines, dialogueDistractors, dialogues, getDialogue, getDialogue
 import { allQuestionsAnswered, scoreQuiz } from "../lib/dialogueLogic";
 import { DialogueSchema } from "../lib/schemas/dialogue";
 import { checkDialogues } from "../lib/validation/contentRules";
-import { buildChoices, buildRolePlayChoices, distractorPool, isQuestionLine, MIN_DISTRACTOR_WORDS, speakersOf } from "../lib/rolePlay";
+import {
+  buildChoices,
+  buildRolePlayChoices,
+  distractorPool,
+  isQuestionLine,
+  MIN_DISTRACTOR_WORDS,
+  sameSentence,
+  shuffleTiles,
+  speakersOf,
+  tileWords,
+} from "../lib/rolePlay";
 import { annotate, buildWordIndex, lookupWord, tokenize } from "../lib/wordLookup";
 import { hashString, mulberry32, seededShuffle } from "../lib/shuffle";
 import { addUnique, applyScore, bestScore, isPassed, PASS_MARK, passedFraction } from "../lib/scoreStats";
@@ -217,6 +227,28 @@ describe("role-play", () => {
     const own = d.lines.flatMap((l, i) => (l.speaker === "Mia" ? [i] : []));
     expect(Object.keys(choices).map(Number)).toEqual(own);
     for (const i of own) expect(choices[i]).toContain(d.lines[i].de);
+  });
+  it("one wrong reply is the same character's line from elsewhere in the scene", () => {
+    const d = getDialogue("im-cafe")!;
+    const own = d.lines.filter((l) => l.speaker === "Mia").map((l) => l.de);
+    const choices = buildRolePlayChoices(d.lines, "Mia", pool, seeded(3));
+    for (const [i, c] of Object.entries(choices)) {
+      const others = own.filter((o) => o !== d.lines[Number(i)].de && o.split(" ").length >= MIN_DISTRACTOR_WORDS);
+      if (others.length > 0) expect(c.filter((x) => others.includes(x))).toHaveLength(1);
+      expect(new Set(c).size).toBe(c.length);
+    }
+  });
+  it("word tiles: punctuation stays on its word; the shuffle is never the answer; order is checked", () => {
+    expect(tileWords(" Haben Sie  Hafermilch? ")).toEqual(["Haben", "Sie", "Hafermilch?"]);
+    for (let i = 0; i < 100; i++) {
+      const tiles = tileWords("Ich hätte gern einen Kaffee.");
+      const order = shuffleTiles(tiles, seeded(i));
+      expect([...order].sort()).toEqual([0, 1, 2, 3, 4]);
+      expect(order.map((k) => tiles[k]).join(" ")).not.toBe(tiles.join(" "));
+    }
+    expect(shuffleTiles(["Ja!"], seeded(1))).toEqual([0]);
+    expect(sameSentence("Ich hätte gern einen Kaffee.", " Ich hätte gern  einen Kaffee.")).toBe(true);
+    expect(sameSentence("Gern ich hätte einen Kaffee.", "Ich hätte gern einen Kaffee.")).toBe(false);
   });
   it("builds pools without the current dialogue or topic", () => {
     const p = distractorPool(
