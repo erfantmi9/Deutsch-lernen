@@ -8,6 +8,7 @@ import { grammarLessons } from "@/lib/grammar";
 import { readingTexts } from "@/lib/reading";
 import { reviewCards } from "@/lib/reviewData";
 import { sentences } from "@/lib/sentences";
+import ClientMessages from "@/components/ClientMessages";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -25,14 +26,16 @@ export default async function ProgressPage({ params }: { params: Promise<{ local
   // Every kind is needed: the review deck's hardest cards can be adjectives, adverbs, prepositions or phrases too.
   const cards = reviewCards;
   return (
-    <ProgressDashboard
-      cards={cards}
-      totals={{
-        grammar: grammarLessons.length,
-        dialogues: dialogues.length,
-        reading: readingTexts.length,
-        sentences: sentences.length,
-      }}
-    />
+    <ClientMessages namespaces={["Badges", "Progress", "Ui"]}>
+      <ProgressDashboard
+        cards={cards}
+        totals={{
+          grammar: grammarLessons.length,
+          dialogues: dialogues.length,
+          reading: readingTexts.length,
+          sentences: sentences.length,
+        }}
+      />
+    </ClientMessages>
   );
 }

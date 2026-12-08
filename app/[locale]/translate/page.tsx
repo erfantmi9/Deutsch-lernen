@@ -6,6 +6,7 @@ import { getLesson } from "@/lib/grammar";
 import { translateLessons } from "@/lib/translate";
 import { vocabById } from "@/lib/vocab";
 import TranslateHome from "@/components/translate/TranslateHome";
+import ClientMessages from "@/components/ClientMessages";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -30,5 +31,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     }),
     words: l.words.map((id) => vocabById.get(id)?.word ?? id),
   }));
-  return <TranslateHome lessons={lessons} />;
+  return (
+    <ClientMessages namespaces={["Translate"]}>
+      <TranslateHome lessons={lessons} />
+    </ClientMessages>
+  );
 }

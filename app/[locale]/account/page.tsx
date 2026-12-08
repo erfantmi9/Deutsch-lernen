@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import Footer from "@/components/nav/Footer";
 import { routing } from "@/i18n/routing";
 import AccountView from "@/components/auth/AccountView";
+import ClientMessages from "@/components/ClientMessages";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -18,9 +19,11 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   setRequestLocale(locale);
   return (
-    <>
-      <AccountView />
-      <Footer locale={locale} />
-    </>
+    <ClientMessages namespaces={["AccountPage", "Ui"]}>
+      <>
+        <AccountView />
+        <Footer locale={locale} />
+      </>
+    </ClientMessages>
   );
 }

@@ -6,6 +6,7 @@ import { pageAlternates } from "@/lib/seo";
 import { reviewCards } from "@/lib/reviewData";
 import { DECK_IDS, deckCards, deckLabelKey, isDeckId } from "@/lib/flashDecks";
 import DeckPlayer from "@/components/flashcards/DeckPlayer";
+import ClientMessages from "@/components/ClientMessages";
 
 export const dynamicParams = false;
 
@@ -34,5 +35,9 @@ export default async function DeckPage({ params }: Props) {
   setRequestLocale(locale);
   if (!isDeckId(deck)) notFound();
   const tv = await getTranslations({ locale, namespace: "Vocabulary" });
-  return <DeckPlayer deckName={tv(deckLabelKey(deck))} cards={deckCards(reviewCards, deck)} />;
+  return (
+    <ClientMessages namespaces={["Decks", "Speech"]}>
+      <DeckPlayer deckName={tv(deckLabelKey(deck))} cards={deckCards(reviewCards, deck)} />
+    </ClientMessages>
+  );
 }

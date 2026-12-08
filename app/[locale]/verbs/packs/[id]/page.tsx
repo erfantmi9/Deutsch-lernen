@@ -5,6 +5,7 @@ import { routing } from "@/i18n/routing";
 import { pageAlternates } from "@/lib/seo";
 import { getPack, VERB_PACKS } from "@/lib/verbPacks";
 import VerbPackView from "@/components/verbPacks/VerbPackView";
+import ClientMessages from "@/components/ClientMessages";
 
 export const dynamicParams = false;
 
@@ -29,5 +30,9 @@ export default async function VerbPackPage({ params }: Props) {
   const { locale, id } = await params;
   setRequestLocale(locale);
   if (!getPack(id)) notFound();
-  return <VerbPackView packId={id} />;
+  return (
+    <ClientMessages namespaces={["Verbs"]}>
+      <VerbPackView packId={id} />
+    </ClientMessages>
+  );
 }

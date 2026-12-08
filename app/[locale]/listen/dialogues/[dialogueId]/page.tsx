@@ -6,6 +6,7 @@ import { pageAlternates } from "@/lib/seo";
 import { dialogues, getDialogue } from "@/lib/dialogues";
 import DialogueListen from "@/components/listen/DialogueListen";
 import { babblePool, dialogueAudio } from "@/lib/audio/listeningAudio";
+import ClientMessages from "@/components/ClientMessages";
 
 export const dynamicParams = false;
 
@@ -34,5 +35,9 @@ export default async function ListenDialoguePage({ params }: Props) {
   const dialogue = getDialogue(dialogueId);
   if (!dialogue) notFound();
   const audio = dialogueAudio(dialogue);
-  return <DialogueListen dialogue={dialogue} audio={audio} babble={babblePool(dialogues, audio)} />;
+  return (
+    <ClientMessages namespaces={["Dialogues", "Listen", "Speech"]}>
+      <DialogueListen dialogue={dialogue} audio={audio} babble={babblePool(dialogues, audio)} />
+    </ClientMessages>
+  );
 }

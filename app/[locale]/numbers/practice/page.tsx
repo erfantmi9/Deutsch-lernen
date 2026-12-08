@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { pageAlternates } from "@/lib/seo";
 import NumbersDrill from "@/components/NumbersDrill";
+import ClientMessages from "@/components/ClientMessages";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -25,8 +26,10 @@ export default async function NumbersPracticePage({ params }: { params: Promise<
   const { locale } = await params;
   setRequestLocale(locale);
   return (
-    <div data-focus-mode>
-      <NumbersDrill />
-    </div>
+    <ClientMessages namespaces={["Grammar", "Numbers", "Ui"]}>
+      <div data-focus-mode>
+        <NumbersDrill />
+      </div>
+    </ClientMessages>
   );
 }

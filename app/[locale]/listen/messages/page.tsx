@@ -6,6 +6,7 @@ import MessagesDrill from "@/components/listen/MessagesDrill";
 import { listeningMessages } from "@/lib/listening";
 import { dialogues } from "@/lib/dialogues";
 import { babblePool, messageAudio } from "@/lib/audio/listeningAudio";
+import ClientMessages from "@/components/ClientMessages";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -21,10 +22,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   setRequestLocale(locale);
   return (
-    <MessagesDrill
-      messages={[...listeningMessages]}
-      audio={Object.fromEntries(listeningMessages.map((m) => [m.id, messageAudio(m)]))}
-      babble={babblePool(dialogues)}
-    />
+    <ClientMessages namespaces={["Listen", "Speech", "Ui"]}>
+      <MessagesDrill
+        messages={[...listeningMessages]}
+        audio={Object.fromEntries(listeningMessages.map((m) => [m.id, messageAudio(m)]))}
+        babble={babblePool(dialogues)}
+      />
+    </ClientMessages>
   );
 }

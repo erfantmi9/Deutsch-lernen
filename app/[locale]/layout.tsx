@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import type { ReactNode } from "react";
 import { Nunito, Vazirmatn } from "next/font/google";
 import { notFound } from "next/navigation";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, RTL_LOCALES } from "@/i18n/routing";
 import Header from "@/components/nav/Header";
@@ -10,6 +11,7 @@ import BottomNav from "@/components/nav/BottomNav";
 import SignupNudge from "@/components/SignupNudge";
 import RegisterSW from "@/components/RegisterSW";
 import VisitTracker from "@/components/VisitTracker";
+import ClientMessages from "@/components/ClientMessages";
 import { SITE_NAME, siteUrl, THEME_COLOR } from "@/lib/site";
 import { THEME_INIT_SCRIPT, ThemeProvider } from "@/components/theme/ThemeProvider";
 import "../globals.css";
@@ -83,7 +85,8 @@ export default async function LocaleLayout({
       <body className={locale === "fa" ? "font-vazir" : "font-sans"}>
         {/* Theme before first paint: an inline, parser-blocking script runs before any of the content below is painted. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-        <NextIntlClientProvider>
+        {/* Only what the header, bottom nav and sign-up nudge use; each page passes its own (components/ClientMessages.tsx). */}
+        <ClientMessages namespaces={["Account", "Nav", "Nudge"]}>
           <ThemeProvider>
             <a
               href="#main"
@@ -91,19 +94,27 @@ export default async function LocaleLayout({
             >
               {tNav("skipToContent")}
             </a>
-            <Header />
+            {/* Each Suspense boundary hydrates on its own. Without them, when a header component's JS chunk arrived late
+                (cold server, slow network), hydration paused inside the header and resumed one level too deep in the DOM
+                -> error #418 and a client re-render of the whole page (e2e/hydration.spec.ts). Nothing here suspends on
+                the server, so the HTML is complete and no fallback is ever shown. */}
+            <Suspense>
+              <Header />
+            </Suspense>
             <main id="main" tabIndex={-1} className="mx-auto w-full max-w-4xl px-4 pb-[calc(var(--bottom-chrome-h)+1.5rem)] pt-6 outline-none short:pt-3 lg:pb-16">
               {children}
             </main>
-            <SignupNudge />
-            <BottomNav />
-            <VisitTracker />
-            <RegisterSW />
+            <Suspense>
+              <SignupNudge />
+              <BottomNav />
+              <VisitTracker />
+              <RegisterSW />
+            </Suspense>
             {/* Portal target for sheets and dialogs (components/ui/ResponsiveSheet.tsx). Server-rendered and empty, so React
                 owns it before anything is portalled into it. */}
             <div id="overlay-root" />
           </ThemeProvider>
-        </NextIntlClientProvider>
+        </ClientMessages>
       </body>
     </html>
   );

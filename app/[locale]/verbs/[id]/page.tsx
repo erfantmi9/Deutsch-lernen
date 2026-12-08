@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import { pageAlternates } from "@/lib/seo";
-import { getVerb, verbs } from "@/lib/verbs";
+import { getVerb } from "@/lib/verbs";
 import VerbDetail from "@/components/VerbDetail";
+import ClientMessages from "@/components/ClientMessages";
 
-export const dynamicParams = false;
+// Not prerendered: each verb page is rendered on its first visit and then served from Vercel's cache like a static page
+// (ISR). Prerendering every verb in every language made this route the largest part of each deployment, and Vercel
+// keeps the last deployments' files. An unknown id still gets a 404 (notFound below).
+export const dynamicParams = true;
 
 export function generateStaticParams() {
-  return routing.locales.flatMap((locale) => verbs.map((v) => ({ locale, id: v.id })));
+  return [];
 }
 
 type Props = { params: Promise<{ locale: string; id: string }> };
@@ -32,5 +35,9 @@ export default async function VerbPage({ params }: Props) {
   if (!verb) notFound();
 
   // The whole body is in the static HTML; only VerbDetail's filter-dependent links read ?type= (own Suspense boundaries).
-  return <VerbDetail verb={verb} />;
+  return (
+    <ClientMessages namespaces={["Review", "Speech", "Verbs"]}>
+      <VerbDetail verb={verb} />
+    </ClientMessages>
+  );
 }

@@ -6,6 +6,7 @@ import { pageAlternates } from "@/lib/seo";
 import LessonView from "@/components/LessonView";
 import { getLesson, getLessonExercises, getNeighbours, glossary, grammarLessons } from "@/lib/grammar";
 import type { Locale } from "@/lib/grammarText";
+import ClientMessages from "@/components/ClientMessages";
 
 export const dynamicParams = false;
 
@@ -34,12 +35,14 @@ export default async function GrammarLessonPage({ params }: Props) {
   const link = (l: typeof prev) => (l ? { id: l.id, title: l.title } : null);
 
   return (
-    <LessonView
-      lesson={lesson}
-      exercises={getLessonExercises(lesson)}
-      glossary={[...glossary]}
-      prev={link(prev)}
-      next={link(next)}
-    />
+    <ClientMessages namespaces={["Grammar"]}>
+      <LessonView
+        lesson={lesson}
+        exercises={getLessonExercises(lesson)}
+        glossary={[...glossary]}
+        prev={link(prev)}
+        next={link(next)}
+      />
+    </ClientMessages>
   );
 }

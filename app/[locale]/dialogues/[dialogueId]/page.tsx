@@ -14,6 +14,7 @@ import {
 } from "@/lib/dialogues";
 import { getLesson } from "@/lib/grammar";
 import { dialogueAudio } from "@/lib/audio/listeningAudio";
+import ClientMessages from "@/components/ClientMessages";
 
 export const dynamicParams = false;
 
@@ -46,15 +47,17 @@ export default async function DialoguePage({ params }: Props) {
   });
 
   return (
-    <DialogueView
-      dialogue={dialogue}
-      annotated={annotateLines(dialogue)}
-      audio={dialogueAudio(dialogue)}
-      pool={dialogueDistractors(dialogue)}
-      words={resolveVocabIds(dialogue.vocabIds)}
-      lessons={lessons}
-      prev={link(prev)}
-      next={link(next)}
-    />
+    <ClientMessages namespaces={["Dialogues", "Review", "Speak", "Speech", "Ui"]}>
+      <DialogueView
+        dialogue={dialogue}
+        annotated={annotateLines(dialogue)}
+        audio={dialogueAudio(dialogue)}
+        pool={dialogueDistractors(dialogue)}
+        words={resolveVocabIds(dialogue.vocabIds)}
+        lessons={lessons}
+        prev={link(prev)}
+        next={link(next)}
+      />
+    </ClientMessages>
   );
 }

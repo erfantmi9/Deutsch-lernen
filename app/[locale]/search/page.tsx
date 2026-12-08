@@ -11,6 +11,7 @@ import type { SearchLocale } from "@/lib/search";
 import { verbs } from "@/lib/verbs";
 import { vocab } from "@/lib/vocab";
 import { adjectives, adverbs, phrases, prepositions } from "@/lib/vocabExtended";
+import ClientMessages from "@/components/ClientMessages";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -36,5 +37,9 @@ export default async function SearchPage({ params }: { params: Promise<{ locale:
     dialogues,
     reading: readingTexts,
   });
-  return <SearchView items={items} />;
+  return (
+    <ClientMessages namespaces={["Search"]}>
+      <SearchView items={items} />
+    </ClientMessages>
+  );
 }

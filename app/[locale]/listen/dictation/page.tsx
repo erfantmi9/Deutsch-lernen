@@ -6,6 +6,7 @@ import DictationDrill from "@/components/listen/DictationDrill";
 import { dictationPool } from "@/lib/listening";
 import { dialogues } from "@/lib/dialogues";
 import { babblePool, dictationAudio } from "@/lib/audio/listeningAudio";
+import ClientMessages from "@/components/ClientMessages";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -20,5 +21,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <DictationDrill pool={dictationPool().map((s) => ({ ...s, audio: dictationAudio(s) }))} babble={babblePool(dialogues)} />;
+  return (
+    <ClientMessages namespaces={["Grammar", "Listen", "Speech", "Ui"]}>
+      <DictationDrill pool={dictationPool().map((s) => ({ ...s, audio: dictationAudio(s) }))} babble={babblePool(dialogues)} />
+    </ClientMessages>
+  );
 }

@@ -5,6 +5,7 @@ import { pageAlternates } from "@/lib/seo";
 import ListenDrill from "@/components/ListenDrill";
 import { isDrillCard } from "@/lib/listenDrill";
 import { reviewCards } from "@/lib/reviewData";
+import ClientMessages from "@/components/ClientMessages";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -19,5 +20,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <ListenDrill cards={reviewCards.filter(isDrillCard)} />;
+  return (
+    <ClientMessages namespaces={["Listen", "Speech", "Ui"]}>
+      <ListenDrill cards={reviewCards.filter(isDrillCard)} />
+    </ClientMessages>
+  );
 }
