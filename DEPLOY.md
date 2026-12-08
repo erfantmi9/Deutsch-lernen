@@ -1,6 +1,7 @@
 # Deploying to Vercel
 
-No custom Vercel configuration is needed (no `vercel.json`). Every page is static. The only server code is
+The only Vercel configuration is `vercel.json`, which limits Git deployments to `main` (see section 4). Almost every
+page is static. The only server code is
 `/api/auth/*` (sign-in, Auth.js) and `/api/progress` (progress sync), which run as Vercel Functions and use a
 Neon Postgres database. Without the database and sign-in variables the app still works, signed out, as before.
 
@@ -80,7 +81,17 @@ The background of each place (café, supermarket, station, street, home, office)
 
 ## 4. Deploy
 
-Pushing to `main` deploys automatically. From the CLI:
+Pushing to `main` deploys automatically. Other branches do not deploy: `vercel.json` turns Git deployments off for
+every branch (`"**": false`, which also matches names with `/` such as `feat/x`) and back on for `main`. The Hobby
+plan has a 10 GB limit on deployment storage and Vercel keeps recent deployments, so a preview for every pushed branch
+filled it. To preview a branch anyway, deploy it by hand with `vercel` (below).
+
+Each deployment is about 160 MB of build output, almost all prerendered pages. Two things keep it there:
+- Every page passes its client components only the message namespaces they use (`components/ClientMessages.tsx`). A
+  bare `<NextIntlClientProvider>` put the whole message file into every page, twice (.html and .rsc).
+- Verb pages (`/[locale]/verbs/[id]`) are not prerendered: each is rendered on its first visit and then cached (ISR).
+
+From the CLI:
 
 ```bash
 npm i -g vercel
