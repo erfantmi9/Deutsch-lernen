@@ -6,6 +6,7 @@ import { pageAlternates } from "@/lib/seo";
 import GrammarExerciseRunner from "@/components/GrammarExerciseRunner";
 import { getLesson, getLessonExercises, grammarLessons } from "@/lib/grammar";
 import type { Locale } from "@/lib/grammarText";
+import ClientMessages from "@/components/ClientMessages";
 
 export const dynamicParams = false;
 
@@ -39,8 +40,10 @@ export default async function GrammarPracticePage({ params }: Props) {
   const lesson = getLesson(lessonId);
   if (!lesson) notFound();
   return (
-    <div id="practice" data-focus-mode>
-      <GrammarExerciseRunner lessonId={lesson.id} lessonTitle={lesson.title[locale as Locale]} exercises={getLessonExercises(lesson)} />
-    </div>
+    <ClientMessages namespaces={["Grammar", "Ui"]}>
+      <div id="practice" data-focus-mode>
+        <GrammarExerciseRunner lessonId={lesson.id} lessonTitle={lesson.title[locale as Locale]} exercises={getLessonExercises(lesson)} />
+      </div>
+    </ClientMessages>
   );
 }

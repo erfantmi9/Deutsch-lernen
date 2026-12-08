@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { pageAlternates } from "@/lib/seo";
 import VerbPractice from "@/components/VerbPractice";
+import ClientMessages from "@/components/ClientMessages";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -30,16 +31,18 @@ export default async function VerbPracticePage({ params }: { params: Promise<{ l
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Verbs" });
   return (
-    <div data-focus-mode>
-      <Suspense
-        fallback={
-          <div role="status" className="py-16 text-center text-text-muted">
-            {t("loading")}
-          </div>
-        }
-      >
-        <VerbPractice />
-      </Suspense>
-    </div>
+    <ClientMessages namespaces={["Grammar", "Ui", "Verbs"]}>
+      <div data-focus-mode>
+        <Suspense
+          fallback={
+            <div role="status" className="py-16 text-center text-text-muted">
+              {t("loading")}
+            </div>
+          }
+        >
+          <VerbPractice />
+        </Suspense>
+      </div>
+    </ClientMessages>
   );
 }

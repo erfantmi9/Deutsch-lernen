@@ -5,6 +5,7 @@ import { pageAlternates } from "@/lib/seo";
 import { dialogues } from "@/lib/dialogues";
 import { dictationPool, listeningMessages } from "@/lib/listening";
 import ListenHub from "@/components/listen/ListenHub";
+import ClientMessages from "@/components/ClientMessages";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -21,12 +22,14 @@ export default async function ListenPage({ params }: { params: Promise<{ locale:
   setRequestLocale(locale);
   const pool = dictationPool();
   return (
-    <ListenHub
-      dictationTotal={pool.length}
-      messagesTotal={listeningMessages.length}
-      dictationIds={pool.map((s) => s.id)}
-      messageIds={listeningMessages.map((m) => m.id)}
-      dialogues={dialogues.map((d) => ({ id: d.id, title: d.title, topic: d.topic }))}
-    />
+    <ClientMessages namespaces={["Dialogues", "Listen"]}>
+      <ListenHub
+        dictationTotal={pool.length}
+        messagesTotal={listeningMessages.length}
+        dictationIds={pool.map((s) => s.id)}
+        messageIds={listeningMessages.map((m) => m.id)}
+        dialogues={dialogues.map((d) => ({ id: d.id, title: d.title, topic: d.topic }))}
+      />
+    </ClientMessages>
   );
 }

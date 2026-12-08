@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { pageAlternates } from "@/lib/seo";
 import NumbersExplorer from "@/components/NumbersExplorer";
+import ClientMessages from "@/components/ClientMessages";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -17,5 +18,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function NumbersPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <NumbersExplorer />;
+  return (
+    <ClientMessages namespaces={["Numbers"]}>
+      <NumbersExplorer />
+    </ClientMessages>
+  );
 }

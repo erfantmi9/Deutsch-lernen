@@ -12,6 +12,7 @@ import { vocabById } from "@/lib/vocab";
 import TranslateLessonView from "@/components/translate/TranslateLessonView";
 import type { LessonVerb, LessonWord } from "@/components/translate/TranslateLessonView";
 import type { I18n3 } from "@/types/common";
+import ClientMessages from "@/components/ClientMessages";
 
 export const dynamicParams = false;
 
@@ -63,13 +64,15 @@ export default async function Page({ params }: Props) {
 
   const next = nextTranslateLesson(lesson.id);
   return (
-    <TranslateLessonView
-      lesson={lesson}
-      words={words}
-      verbs={lessonVerbs}
-      grammarTitles={grammarTitles}
-      forms={forms}
-      next={next ? { id: next.id, title: next.title } : null}
-    />
+    <ClientMessages namespaces={["Grammar", "Review", "Speak", "Speech", "Translate", "Ui", "Vocabulary"]}>
+      <TranslateLessonView
+        lesson={lesson}
+        words={words}
+        verbs={lessonVerbs}
+        grammarTitles={grammarTitles}
+        forms={forms}
+        next={next ? { id: next.id, title: next.title } : null}
+      />
+    </ClientMessages>
   );
 }

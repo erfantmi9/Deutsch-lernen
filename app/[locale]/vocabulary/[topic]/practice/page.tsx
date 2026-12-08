@@ -6,6 +6,7 @@ import { pageAlternates } from "@/lib/seo";
 import { reviewCards } from "@/lib/reviewData";
 import { getTopic, TOPIC_IDS, topicCards, topicLabelKey } from "@/lib/vocabTopics";
 import TopicPractice from "@/components/vocab/TopicPractice";
+import ClientMessages from "@/components/ClientMessages";
 
 export const dynamicParams = false;
 
@@ -35,5 +36,9 @@ export default async function TopicPracticePage({ params }: Props) {
   setRequestLocale(locale);
   const topic = getTopic(id);
   if (!topic) notFound();
-  return <TopicPractice topicId={topic.id} cards={topicCards(reviewCards, topic)} />;
+  return (
+    <ClientMessages namespaces={["Review", "Speech", "TopicPractice", "Vocabulary"]}>
+      <TopicPractice topicId={topic.id} cards={topicCards(reviewCards, topic)} />
+    </ClientMessages>
+  );
 }

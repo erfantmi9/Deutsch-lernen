@@ -3,11 +3,16 @@ import { useTranslations } from "next-intl";
 import ArticleQuiz from "@/components/ArticleQuiz";
 import PageHeader from "@/components/PageHeader";
 import ArcadeHeader from "@/components/illustrations/headers/ArcadeHeader";
+import ClientMessages from "@/components/ClientMessages";
 
 export default async function ArcadePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <Arcade />;
+  return (
+    <ClientMessages namespaces={["Arcade", "Articles", "Category", "Explain", "Ui"]}>
+      <Arcade />
+    </ClientMessages>
+  );
 }
 
 function Arcade() {

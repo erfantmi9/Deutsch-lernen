@@ -6,6 +6,7 @@ import ExamView from "@/components/ExamView";
 import { exam } from "@/lib/examData";
 import { getReadingText } from "@/lib/reading";
 import type { ReadingText } from "@/types/reading";
+import ClientMessages from "@/components/ClientMessages";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -21,5 +22,9 @@ export default async function ExamPage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   setRequestLocale(locale);
   const texts = exam.lesen.textIds.map((id) => getReadingText(id)).filter((x): x is ReadingText => x !== undefined);
-  return <ExamView data={exam} texts={texts} />;
+  return (
+    <ClientMessages namespaces={["Dialogues", "Exam", "Grammar", "Reading", "Speech", "Ui"]}>
+      <ExamView data={exam} texts={texts} />
+    </ClientMessages>
+  );
 }

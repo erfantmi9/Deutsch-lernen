@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import Footer from "@/components/nav/Footer";
 import { routing } from "@/i18n/routing";
 import LoginForm from "@/components/LoginForm";
+import ClientMessages from "@/components/ClientMessages";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -18,9 +19,11 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   setRequestLocale(locale);
   return (
-    <>
-      <LoginForm googleEnabled={Boolean(process.env.AUTH_GOOGLE_ID)} />
-      <Footer locale={locale} />
-    </>
+    <ClientMessages namespaces={["Login"]}>
+      <>
+        <LoginForm googleEnabled={Boolean(process.env.AUTH_GOOGLE_ID)} />
+        <Footer locale={locale} />
+      </>
+    </ClientMessages>
   );
 }

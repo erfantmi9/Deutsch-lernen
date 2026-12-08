@@ -4,6 +4,7 @@ import { routing } from "@/i18n/routing";
 import { pageAlternates } from "@/lib/seo";
 import ReadingIndex from "@/components/ReadingIndex";
 import { readingTexts } from "@/lib/reading";
+import ClientMessages from "@/components/ClientMessages";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -22,5 +23,9 @@ export default async function ReadingPage({ params }: { params: Promise<{ locale
   // Only what the cards need: the texts and tasks stay out of this page's client bundle.
   const cards = readingTexts.map((t) => ({ id: t.id, kind: t.kind, title: t.title, taskCount: t.tasks.length }));
 
-  return <ReadingIndex cards={cards} />;
+  return (
+    <ClientMessages namespaces={["Reading", "Ui"]}>
+      <ReadingIndex cards={cards} />
+    </ClientMessages>
+  );
 }

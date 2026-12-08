@@ -5,6 +5,7 @@ import { pageAlternates } from "@/lib/seo";
 import RepeatDrill from "@/components/speak/RepeatDrill";
 import { dictationPool } from "@/lib/listening";
 import { dictationAudio } from "@/lib/audio/listeningAudio";
+import ClientMessages from "@/components/ClientMessages";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -19,5 +20,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <RepeatDrill pool={dictationPool().map((s) => ({ ...s, src: dictationAudio(s).src }))} />;
+  return (
+    <ClientMessages namespaces={["Listen", "Speak", "Speech", "Ui"]}>
+      <RepeatDrill pool={dictationPool().map((s) => ({ ...s, src: dictationAudio(s).src }))} />
+    </ClientMessages>
+  );
 }

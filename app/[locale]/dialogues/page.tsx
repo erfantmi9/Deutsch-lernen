@@ -4,6 +4,7 @@ import { routing } from "@/i18n/routing";
 import { pageAlternates } from "@/lib/seo";
 import DialoguesIndex from "@/components/DialoguesIndex";
 import { dialogues } from "@/lib/dialogues";
+import ClientMessages from "@/components/ClientMessages";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -28,5 +29,9 @@ export default async function DialoguesPage({ params }: { params: Promise<{ loca
     lineCount: d.lines.length,
   }));
 
-  return <DialoguesIndex cards={cards} />;
+  return (
+    <ClientMessages namespaces={["Dialogues", "Ui"]}>
+      <DialoguesIndex cards={cards} />
+    </ClientMessages>
+  );
 }

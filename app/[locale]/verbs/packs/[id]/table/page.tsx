@@ -5,6 +5,7 @@ import { routing } from "@/i18n/routing";
 import { pageAlternates } from "@/lib/seo";
 import { getPack, VERB_PACKS } from "@/lib/verbPacks";
 import VerbTableDrill from "@/components/verbPacks/VerbTableDrill";
+import ClientMessages from "@/components/ClientMessages";
 
 export const dynamicParams = false;
 
@@ -33,8 +34,10 @@ export default async function VerbTablePage({ params }: Props) {
   setRequestLocale(locale);
   if (!getPack(id)) notFound();
   return (
-    <div data-focus-mode>
-      <VerbTableDrill packId={id} />
-    </div>
+    <ClientMessages namespaces={["Grammar", "Verbs"]}>
+      <div data-focus-mode>
+        <VerbTableDrill packId={id} />
+      </div>
+    </ClientMessages>
   );
 }

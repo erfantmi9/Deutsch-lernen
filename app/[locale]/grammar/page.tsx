@@ -4,6 +4,7 @@ import { routing } from "@/i18n/routing";
 import { pageAlternates } from "@/lib/seo";
 import GrammarIndex from "@/components/GrammarIndex";
 import { grammarLessons } from "@/lib/grammar";
+import ClientMessages from "@/components/ClientMessages";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -29,5 +30,9 @@ export default async function GrammarPage({ params }: { params: Promise<{ locale
     exerciseIds,
   }));
 
-  return <GrammarIndex lessons={cards} />;
+  return (
+    <ClientMessages namespaces={["Grammar", "Ui"]}>
+      <GrammarIndex lessons={cards} />
+    </ClientMessages>
+  );
 }

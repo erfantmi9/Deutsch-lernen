@@ -5,6 +5,7 @@ import { routing } from "@/i18n/routing";
 import { pageAlternates } from "@/lib/seo";
 import ReadingView from "@/components/ReadingView";
 import { getReadingNeighbours, getReadingText, readingTexts } from "@/lib/reading";
+import ClientMessages from "@/components/ClientMessages";
 
 export const dynamicParams = false;
 
@@ -31,5 +32,9 @@ export default async function ReadingTextPage({ params }: Props) {
   const { prev, next } = getReadingNeighbours(text.id);
   const link = (t: typeof prev) => (t ? { id: t.id, title: t.title } : null);
 
-  return <ReadingView text={text} prev={link(prev)} next={link(next)} />;
+  return (
+    <ClientMessages namespaces={["Dialogues", "Reading", "Speech", "Ui"]}>
+      <ReadingView text={text} prev={link(prev)} next={link(next)} />
+    </ClientMessages>
+  );
 }
