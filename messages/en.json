@@ -108,7 +108,24 @@
     "resetConfirmTitle": "Start from zero?",
     "resetConfirmBody": "Your score, streak and best streak go back to zero.",
     "why": "Why?",
-    "subtitle": "Pick the right article and keep your streak alive."
+    "subtitle": "Pick the right article and keep your streak alive.",
+    "mode": "Which words?",
+    "modes": {
+      "today": "Today",
+      "all": "All words"
+    },
+    "todayHint": "{count, number} new nouns a day, plus the ones you got wrong. Get each new noun right twice.",
+    "todayProgress": "Today's words: {done, number} of {total, number} right answers",
+    "todayDoneTitle": "Today's words are done!",
+    "todayDoneText": "You got each of these new nouns right twice.",
+    "todayMistakes": "{count, plural, one {# word is still on your mistakes list. It'll be back.} other {# words are still on your mistakes list. They'll be back.}}",
+    "practiseMore": "Practise more",
+    "topicsLabel": "New words from:",
+    "topicsAll": "All topics",
+    "topicsCount": "{count, plural, one {# topic} other {# topics}}",
+    "topicsTitle": "Topics for new words",
+    "topicsHint": "Pick one or more. Words you've already answered today stay.",
+    "topicsDone": "Done"
   },
   "Articles": {
     "der": "der",

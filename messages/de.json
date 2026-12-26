@@ -108,7 +108,24 @@
     "resetConfirmTitle": "Fortschritt zurücksetzen?",
     "resetConfirmBody": "Punkte, Serie und beste Serie werden auf null gesetzt.",
     "why": "Warum?",
-    "subtitle": "Wähl den richtigen Artikel und bau deine Serie aus. Wie weit kommst du?"
+    "subtitle": "Wähl den richtigen Artikel und bau deine Serie aus. Wie weit kommst du?",
+    "mode": "Welche Wörter?",
+    "modes": {
+      "today": "Heute",
+      "all": "Alle Wörter"
+    },
+    "todayHint": "Jeden Tag {count, number} neue Nomen, dazu die, die du falsch hattest. Jedes neue Nomen musst du zweimal richtig haben.",
+    "todayProgress": "Wörter von heute: {done, number} von {total, number} richtigen Antworten",
+    "todayDoneTitle": "Die Wörter für heute sind geschafft!",
+    "todayDoneText": "Jedes dieser neuen Nomen hattest du zweimal richtig.",
+    "todayMistakes": "{count, plural, one {# Wort steht noch auf deiner Fehlerliste. Es kommt wieder.} other {# Wörter stehen noch auf deiner Fehlerliste. Sie kommen wieder.}}",
+    "practiseMore": "Weiter üben",
+    "topicsLabel": "Neue Wörter aus:",
+    "topicsAll": "Alle Themen",
+    "topicsCount": "{count, plural, one {# Thema} other {# Themen}}",
+    "topicsTitle": "Themen für neue Wörter",
+    "topicsHint": "Wähl eins oder mehrere. Wörter, die du heute schon beantwortet hast, bleiben.",
+    "topicsDone": "Fertig"
   },
   "Articles": {
     "der": "der",

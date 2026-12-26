@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import { readdirSync, readFileSync } from "node:fs";
 import { expectBelowHeader, expectClearOfBar, quizWrites, seedQuiz, shot } from "./helpers";
 
 const candy = (page: Page) => page.locator("section [role=group] button.candy");
@@ -157,6 +158,111 @@ for (const locale of ["en", "fa"] as const) {
       await expect(page.locator("dialog[open]")).toBeVisible();
       await page.keyboard.press("Escape");
       await expect(page.locator("dialog[open]")).toHaveCount(0);
+    });
+  });
+}
+
+// ---------- "Today": the small daily set ----------
+
+const M = { en: JSON.parse(readFileSync("messages/en.json", "utf8")), fa: JSON.parse(readFileSync("messages/fa.json", "utf8")) };
+type Noun = { id: string; word: string; article: "der" | "die" | "das"; category: string };
+const NOUNS = readdirSync("data/vocab/a1")
+  .flatMap((f) => JSON.parse(readFileSync(`data/vocab/a1/${f}`, "utf8")) as Noun[])
+  .filter((n) => "article" in n);
+const saved = (page: Page, store = "quiz") =>
+  page.evaluate((k) => JSON.parse(localStorage.getItem(`deutsch-learner:${k}`) ?? "null")?.state, store);
+const summary = (page: Page) => page.locator("[data-today-summary]");
+
+/** Answers the noun on screen (rightly or wrongly) and moves on. Returns its id. */
+async function answerNoun(page: Page, right = true) {
+  const word = (await page.locator("p[lang=de]").first().innerText()).trim();
+  const noun = NOUNS.find((n) => n.word === word)!;
+  const i = ["der", "die", "das"].indexOf(noun.article);
+  await candy(page).nth(right ? i : (i + 1) % 3).click();
+  await expect(action(page)).toHaveAttribute("aria-disabled", "false");
+  await action(page).click();
+  return noun.id;
+}
+
+for (const locale of ["en", "fa"] as const) {
+  const a = M[locale].Arcade;
+  test.describe(`arcade: today's set (${locale})`, () => {
+    test("a set to its end: a missed noun, a reload, the summary, practise more", async ({ page }, testInfo) => {
+      await seedQuiz(page, false);
+      await page.goto(`/${locale}/arcade`);
+      await expect(candy(page)).toHaveCount(3);
+      await expect(page.locator("[data-arcade-mode=today]")).toHaveAttribute("aria-checked", "true");
+      const { newIds } = (await saved(page)).daily;
+      expect(newIds).toHaveLength(5);
+
+      const missed = await answerNoun(page, false);
+      expect(newIds).toContain(missed);
+      await expect.poll(async () => Object.keys((await saved(page, "srs"))?.cards ?? {})).toEqual([`noun:${missed}`]);
+      let right = (await answerNoun(page)) === missed ? 1 : 0; // right answers to the missed noun
+
+      await page.reload();
+      await expect(candy(page)).toHaveCount(3);
+      expect((await saved(page)).daily.newIds).toEqual(newIds);
+      await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "1");
+
+      let asked = 0;
+      while ((await summary(page).count()) === 0) {
+        const id = await answerNoun(page);
+        expect(newIds).toContain(id);
+        if (id === missed) right++;
+        expect(++asked).toBeLessThan(30);
+      }
+      await expect(summary(page).getByRole("heading", { name: a.todayDoneTitle })).toBeFocused();
+      await expect(summary(page).locator("li")).toHaveCount(5);
+      await expect(summary(page).getByRole("button", { name: a.practiseMore })).toBeInViewport({ ratio: 1 });
+      await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "10");
+      await expect(action(page)).toHaveCount(0);
+      expect((await saved(page)).wrongWordIds).toEqual(right >= 3 ? [] : [missed]); // two right answers finish it for today, three take it off the list
+      await shot(page, testInfo, "arcade", locale, "5-today-done");
+
+      await page.reload();
+      await expect(summary(page)).toBeVisible(); // still done
+
+      await summary(page).getByRole("button", { name: a.practiseMore }).click();
+      await expect(candy(page)).toHaveCount(3);
+      await expect(action(page)).toBeFocused();
+      expect((await saved(page)).daily.newIds).toEqual(newIds);
+    });
+
+    test("topics: the new nouns come from the chosen ones", async ({ page }, testInfo) => {
+      await seedQuiz(page, false);
+      await page.goto(`/${locale}/arcade`);
+      const open = page.locator("[data-arcade-topics]");
+      await expect(open).toContainText(a.topicsAll);
+      await open.click();
+      const sheet = page.getByRole("dialog");
+      await sheet.locator("[data-topic=animals]").click();
+      await sheet.locator("[data-topic=body]").click();
+      await page.keyboard.press("1"); // answers nothing behind the sheet
+      expect((await sheet.locator("[data-topic=body]").boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      await shot(page, testInfo, "arcade", locale, "6-topics");
+      await sheet.getByRole("button", { name: a.topicsDone }).click();
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(open).toBeFocused();
+      const { daily, topics, score, streak } = await saved(page);
+      expect([...topics].sort()).toEqual(["animals", "body"]);
+      expect(daily.hits).toEqual({});
+      expect([score, streak]).toEqual([0, 0]);
+      for (const id of daily.newIds) expect(["animals", "body"]).toContain(NOUNS.find((n) => n.id === id)!.category);
+      const word = (await page.locator("p[lang=de]").first().innerText()).trim();
+      expect(daily.newIds).toContain(NOUNS.find((n) => n.word === word)!.id);
+    });
+
+    test('"All words" stays endless and is remembered', async ({ page }) => {
+      await seedQuiz(page, false);
+      await page.goto(`/${locale}/arcade`);
+      await page.locator("[data-arcade-mode=all]").click();
+      await expect(page.getByRole("progressbar")).toHaveCount(0);
+      for (let i = 0; i < 12; i++) await answerNoun(page);
+      await expect(summary(page)).toHaveCount(0);
+      expect((await saved(page)).daily.hits).toEqual({}); // the day's set is untouched
+      await page.reload();
+      await expect(page.locator("[data-arcade-mode=all]")).toHaveAttribute("aria-checked", "true");
     });
   });
 }

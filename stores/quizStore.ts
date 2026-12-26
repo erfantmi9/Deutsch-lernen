@@ -2,10 +2,21 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { recordActivity } from "./activityStore";
 import { ensureSrsHydrated, useSrsStore } from "./srsStore";
-import { applyArticleAnswer } from "@/lib/articleTraining";
+import {
+  applyArticleAnswer,
+  applyDailyAnswer,
+  changeTopics,
+  dailySetFor,
+  inDailySet,
+  isNewNounDone,
+  pickDailyNoun,
+  repeatDaily,
+} from "@/lib/articleTraining";
+import type { ArcadeMode, DailyOptions, DailySet } from "@/lib/articleTraining";
+import { dateKey } from "@/lib/dateKey";
 import { cardId } from "@/lib/reviewCards";
-import { vocab } from "@/lib/vocab";
-import type { Article, VocabEntry } from "@/types/vocab";
+import { vocab, vocabById } from "@/lib/vocab";
+import type { Article, VocabCategory, VocabEntry } from "@/types/vocab";
 
 /** Plural-only nouns always take the plural "die", so asking for their gender would teach the wrong thing. */
 const quizVocab = vocab.filter((w) => !w.pluralOnly);
@@ -29,7 +40,22 @@ interface QuizState {
   /** User setting: move on by itself ~1s after a correct answer. Persisted, default on. */
   autoAdvance: boolean;
   setAutoAdvance: (on: boolean) => void;
+  /** "today" (default): the day's small set. "all": endless, from every noun. */
+  mode: ArcadeMode;
+  /** Topics for the day's new nouns; empty = all. */
+  topics: VocabCategory[];
+  /** The day's set; null until the first visit. */
+  daily: DailySet | null;
+  /** New nouns finished in a daily set. */
+  introducedIds: string[];
+  setMode: (mode: ArcadeMode) => void;
+  setTopics: (topics: VocabCategory[]) => void;
+  /** Makes sure the question on screen belongs to the current mode and day. Leaves an answered one alone. */
+  resume: () => void;
+  /** Another round of the day's set. */
+  practiseMore: () => void;
   answer: (article: Article) => void;
+  /** The next question. In "today" mode `currentWord` becomes null when the set is done. */
   next: () => void;
   reset: () => void;
 }
@@ -59,6 +85,23 @@ export function pickWord(
   return pool[pool.length - 1];
 }
 
+type DailyInput = Pick<QuizState, "topics" | "wrongWordIds" | "introducedIds">;
+const dailyOptions = ({ topics, wrongWordIds, introducedIds }: DailyInput): DailyOptions => ({
+  today: dateKey(),
+  nouns: vocab,
+  topics,
+  wrongWordIds,
+  introducedIds,
+});
+
+/** The question after `lastId` in the current mode, with today's set (made here on the first visit of the day). */
+function nextQuestion(s: QuizState, lastId: string | null): Pick<QuizState, "currentWord" | "lastAnswer" | "daily"> {
+  if (s.mode === "all") return { currentWord: pickWord(lastId, s.wrongWordIds), lastAnswer: null, daily: s.daily };
+  const daily = dailySetFor(s.daily, dailyOptions(s), Math.random);
+  const id = pickDailyNoun(daily, lastId, Math.random);
+  return { currentWord: id === null ? null : (vocabById.get(id) ?? null), lastAnswer: null, daily };
+}
+
 export const useQuizStore = create<QuizState>()(
   persist(
     (set, get) => ({
@@ -71,40 +114,67 @@ export const useQuizStore = create<QuizState>()(
       wrongWordHits: {},
       autoAdvance: true,
       setAutoAdvance: (on) => set({ autoAdvance: on }),
+      mode: "today",
+      topics: [],
+      daily: null,
+      introducedIds: [],
+
+      setMode: (mode) => {
+        if (mode === get().mode) return;
+        set((s) => ({ mode, ...nextQuestion({ ...s, mode }, s.currentWord?.id ?? null) }));
+      },
+
+      setTopics: (topics) =>
+        set((s) => {
+          const options = dailyOptions({ ...s, topics });
+          const daily = changeTopics(dailySetFor(s.daily, options, Math.random), options, Math.random);
+          const { currentWord, lastAnswer } = s;
+          const keep = s.mode === "all" || (currentWord ? lastAnswer !== null || inDailySet(daily, currentWord.id) : false);
+          return { topics, daily, ...(keep ? {} : nextQuestion({ ...s, topics, daily }, null)) };
+        }),
+
+      resume: () => {
+        const s = get();
+        if (s.currentWord && s.lastAnswer?.wordId === s.currentWord.id) return;
+        if (s.currentWord && (s.mode === "all" || (s.daily?.date === dateKey() && inDailySet(s.daily, s.currentWord.id)))) return;
+        set(nextQuestion(s, null));
+      },
+
+      practiseMore: () =>
+        set((s) => {
+          const options = dailyOptions(s);
+          // After midnight this is simply the new day's set.
+          const daily = s.daily?.date === options.today ? repeatDaily(s.daily, options) : s.daily;
+          return nextQuestion({ ...s, daily }, null);
+        }),
 
       answer: (article) => {
-        const { currentWord, lastAnswer, streak, bestStreak, score, wrongWordIds, wrongWordHits } = get();
+        const { currentWord, lastAnswer, streak, bestStreak, score, wrongWordIds, wrongWordHits, mode, daily: before, introducedIds } = get();
         if (!currentWord) return;
         if (lastAnswer && lastAnswer.wordId === currentWord.id) return; // already answered
 
         const correct = article === currentWord.article;
+        const daily = mode === "today" && before ? applyDailyAnswer(before, currentWord.id, correct) : before;
+        const introduced = daily !== null && isNewNounDone(daily, currentWord.id) && !introducedIds.includes(currentWord.id);
         set({
           lastAnswer: { wordId: currentWord.id, chosen: article, correct },
+          daily,
+          introducedIds: introduced ? [...introducedIds, currentWord.id] : introducedIds,
           ...applyArticleAnswer({ score, streak, bestStreak, wrongWordIds, wrongWordHits }, currentWord.id, correct),
         });
         if (!correct) void addToReview(currentWord.id);
         recordActivity();
       },
 
-      next: () => {
-        const { currentWord, wrongWordIds } = get();
-        set({
-          currentWord: pickWord(currentWord?.id ?? null, wrongWordIds),
-          lastAnswer: null,
-        });
-      },
+      next: () => set((s) => nextQuestion(s, s.currentWord?.id ?? null)),
 
-      reset: () => {
-        set({
-          score: 0,
-          streak: 0,
-          bestStreak: 0,
-          wrongWordIds: [],
-          wrongWordHits: {},
-          lastAnswer: null,
-          currentWord: pickWord(get().currentWord?.id ?? null, []),
-        });
-      },
+      reset: () =>
+        set((s) => {
+          const zero = { score: 0, streak: 0, bestStreak: 0, wrongWordIds: [], wrongWordHits: {}, introducedIds: [] };
+          // The day keeps its new nouns, from the start.
+          const daily: DailySet | null = s.daily && { date: s.daily.date, newIds: s.daily.newIds, mistakeIds: [], hits: {} };
+          return { ...zero, ...nextQuestion({ ...s, ...zero, daily }, s.currentWord?.id ?? null) };
+        }),
     }),
     {
       name: "deutsch-learner:quiz",
@@ -117,6 +187,10 @@ export const useQuizStore = create<QuizState>()(
         wrongWordIds: s.wrongWordIds,
         wrongWordHits: s.wrongWordHits,
         autoAdvance: s.autoAdvance,
+        mode: s.mode,
+        topics: s.topics,
+        daily: s.daily,
+        introducedIds: s.introducedIds,
       }),
     },
   ),
