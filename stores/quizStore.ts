@@ -1,6 +1,9 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { recordActivity } from "./activityStore";
+import { ensureSrsHydrated, useSrsStore } from "./srsStore";
+import { applyArticleAnswer } from "@/lib/articleTraining";
+import { cardId } from "@/lib/reviewCards";
 import { vocab } from "@/lib/vocab";
 import type { Article, VocabEntry } from "@/types/vocab";
 
@@ -19,7 +22,10 @@ interface QuizState {
   streak: number;
   bestStreak: number;
   lastAnswer: LastAnswer | null;
+  /** The mistakes list: nouns answered wrongly, until they are answered right MISTAKE_CLEAR times. */
   wrongWordIds: string[];
+  /** Right answers so far, for nouns on the mistakes list. */
+  wrongWordHits: Record<string, number>;
   /** User setting: move on by itself ~1s after a correct answer. Persisted, default on. */
   autoAdvance: boolean;
   setAutoAdvance: (on: boolean) => void;
@@ -29,6 +35,12 @@ interface QuizState {
 }
 
 const WRONG_WEIGHT = 4;
+
+/** A missed noun joins the review deck. The saved deck loads first, so it is never overwritten; a card already in it stays as it is. */
+async function addToReview(wordId: string) {
+  await ensureSrsHydrated();
+  useSrsStore.getState().addCards([cardId("noun", wordId)]);
+}
 
 /** Weighted random pick. Words answered wrongly are WRONG_WEIGHT times likelier. Never repeats `excludeId`. */
 export function pickWord(
@@ -56,27 +68,21 @@ export const useQuizStore = create<QuizState>()(
       bestStreak: 0,
       lastAnswer: null,
       wrongWordIds: [],
+      wrongWordHits: {},
       autoAdvance: true,
       setAutoAdvance: (on) => set({ autoAdvance: on }),
 
       answer: (article) => {
-        const { currentWord, lastAnswer, streak, bestStreak, score, wrongWordIds } = get();
+        const { currentWord, lastAnswer, streak, bestStreak, score, wrongWordIds, wrongWordHits } = get();
         if (!currentWord) return;
         if (lastAnswer && lastAnswer.wordId === currentWord.id) return; // already answered
 
         const correct = article === currentWord.article;
-        const newStreak = correct ? streak + 1 : 0;
         set({
           lastAnswer: { wordId: currentWord.id, chosen: article, correct },
-          score: correct ? score + 1 : score,
-          streak: newStreak,
-          bestStreak: Math.max(bestStreak, newStreak),
-          wrongWordIds: correct
-            ? wrongWordIds.filter((id) => id !== currentWord.id)
-            : wrongWordIds.includes(currentWord.id)
-              ? wrongWordIds
-              : [...wrongWordIds, currentWord.id],
+          ...applyArticleAnswer({ score, streak, bestStreak, wrongWordIds, wrongWordHits }, currentWord.id, correct),
         });
+        if (!correct) void addToReview(currentWord.id);
         recordActivity();
       },
 
@@ -94,6 +100,7 @@ export const useQuizStore = create<QuizState>()(
           streak: 0,
           bestStreak: 0,
           wrongWordIds: [],
+          wrongWordHits: {},
           lastAnswer: null,
           currentWord: pickWord(get().currentWord?.id ?? null, []),
         });
@@ -108,6 +115,7 @@ export const useQuizStore = create<QuizState>()(
         streak: s.streak,
         bestStreak: s.bestStreak,
         wrongWordIds: s.wrongWordIds,
+        wrongWordHits: s.wrongWordHits,
         autoAdvance: s.autoAdvance,
       }),
     },
