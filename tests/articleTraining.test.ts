@@ -6,6 +6,7 @@ import {
   dailyOpen,
   dailyProgress,
   dailySetFor,
+  gradeAllowed,
   isNewNounDone,
   MISTAKE_CLEAR,
   NEW_PER_DAY,
@@ -13,6 +14,7 @@ import {
   repeatDaily,
 } from "@/lib/articleTraining";
 import type { ArticleStats, DailyOptions } from "@/lib/articleTraining";
+import { GRADES } from "@/lib/srs";
 import { mulberry32 } from "@/lib/shuffle";
 import { vocab, vocabById } from "@/lib/vocab";
 
@@ -163,5 +165,17 @@ describe("the day's set", () => {
     const set = dailySetFor(null, options({ wrongWordIds: ["kopf"] }), mulberry32(8));
     const again = repeatDaily({ ...set, finished: true }, { nouns: vocab, wrongWordIds: ["hand", set.newIds[0]] });
     expect(again).toMatchObject({ date: set.date, newIds: set.newIds, mistakeIds: ["hand"], hits: {}, finished: true });
+  });
+});
+
+describe("article step of a review card", () => {
+  it("a wrong article leaves only again and hard", () => {
+    expect(GRADES.filter((g) => gradeAllowed(g, "die", "der"))).toEqual(["again", "hard"]);
+    expect(GRADES.filter((g) => gradeAllowed(g, "der", "der"))).toEqual(GRADES);
+  });
+
+  it("nothing can be graded before the choice; cards without an article are not limited", () => {
+    expect(GRADES.filter((g) => gradeAllowed(g, null, "der"))).toEqual([]);
+    expect(GRADES.filter((g) => gradeAllowed(g, null, undefined))).toEqual(GRADES);
   });
 });

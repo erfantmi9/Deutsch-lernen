@@ -3,12 +3,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { gradeAllowed } from "@/lib/articleTraining";
 import { dateKey } from "@/lib/dateKey";
 import type { ReviewCard } from "@/lib/reviewCards";
 import { buildQueue, clampNewPerDay, deckStats, GRADES, previewInterval, requeueAfterAgain } from "@/lib/srs";
 import type { Grade } from "@/lib/srs";
 import { useSession } from "@/lib/useSession";
 import { ensureSrsHydrated, useSrsStore } from "@/stores/srsStore";
+import type { Article } from "@/types/vocab";
 import CardFront from "./CardFront";
 import DeckGrid from "./flashcards/DeckGrid";
 import SpeakButton from "./SpeakButton";
@@ -24,6 +26,8 @@ interface Session {
   queue: string[];
   index: number;
   flipped: boolean;
+  /** The article chosen for this card; null before the choice, and on cards that do not ask for one. */
+  article: Article | null;
   counts: Record<Grade, number>;
   /** Answers that were scheduled (a repeat of a missed card is practice only). */
   answered: number;
@@ -35,6 +39,13 @@ const GRADE_STYLE: Record<Grade, string> = {
   good: "btn btn-primary",
   easy: "btn border border-success bg-success-soft text-success",
 };
+
+const ARTICLES: readonly Article[] = ["der", "die", "das"];
+// Full static class strings so Tailwind's JIT can see them.
+const CANDY: Record<Article, string> = { der: "candy candy-der", die: "candy candy-die", das: "candy candy-das" };
+
+/** "Kopf" for "der Kopf": the front of a noun card, which must not give its article away. */
+const nounOf = (card: ReviewCard) => card.front.replace(/^(der|die|das) /, "");
 
 const emptyCounts = (): Record<Grade, number> => ({ again: 0, hard: 0, good: 0, easy: 0 });
 
@@ -96,12 +107,13 @@ export default function ReviewView({ cards: catalog }: { cards: readonly ReviewC
     setMessage(null);
     setSummary(null);
     repeated.current = new Set();
-    setSession({ queue: playable, index: 0, flipped: false, counts: emptyCounts(), answered: 0 });
+    setSession({ queue: playable, index: 0, flipped: false, article: null, counts: emptyCounts(), answered: 0 });
   };
 
   const repeated = useRef<Set<string>>(new Set());
   const statusRef = useRef<HTMLDivElement>(null);
   const primaryRef = useRef<HTMLButtonElement>(null);
+  const againRef = useRef<HTMLButtonElement>(null);
   const summaryRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (summary) summaryRef.current?.focus();
@@ -111,6 +123,7 @@ export default function ReviewView({ cards: catalog }: { cards: readonly ReviewC
     (g: Grade) => {
       if (!session || !session.flipped) return;
       const id = session.queue[session.index];
+      if (!gradeAllowed(g, session.article, byId.get(id)?.article)) return;
       // A repeat of a card missed earlier in this session is practice only: it is not scheduled again.
       const isRepeat = session.queue.indexOf(id) < session.index;
       if (!isRepeat) grade(id, g);
@@ -122,6 +135,7 @@ export default function ReviewView({ cards: catalog }: { cards: readonly ReviewC
         queue,
         index: session.index + 1,
         flipped: false,
+        article: null,
         counts: isRepeat ? session.counts : { ...session.counts, [g]: session.counts[g] + 1 },
         answered: isRepeat ? session.answered : session.answered + 1,
       };
@@ -132,10 +146,23 @@ export default function ReviewView({ cards: catalog }: { cards: readonly ReviewC
         setSession(next);
       }
     },
-    [session, grade],
+    [session, grade, byId],
   );
 
   const flip = useCallback(() => setSession((s) => (s && !s.flipped ? { ...s, flipped: true } : s)), []);
+
+  /** The article of the card on screen, while it still has to be chosen. */
+  const asked = session && !session.flipped ? byId.get(session.queue[session.index])?.article : undefined;
+
+  /** Shows the answer. The der/die/das buttons go away, so focus moves to the grade that is likely next. */
+  const chooseArticle = useCallback(
+    (a: Article) => {
+      if (!asked) return;
+      setSession((s) => (s && !s.flipped ? { ...s, flipped: true, article: a } : s));
+      (a === asked ? primaryRef : againRef).current?.focus({ preventScroll: true });
+    },
+    [asked],
+  );
 
   useEffect(() => {
     if (!session) return;
@@ -143,6 +170,16 @@ export default function ReviewView({ cards: catalog }: { cards: readonly ReviewC
       const target = e.target as HTMLElement | null;
       if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT")) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      // A held key must not choose the article and then grade the card (or press the button that just got the focus).
+      if (e.repeat && ["1", "2", "3", "4", "Enter"].includes(e.key)) {
+        e.preventDefault();
+        return;
+      }
+      if (asked) {
+        const a = ARTICLES[["1", "2", "3"].indexOf(e.key)];
+        if (a && !askLeave) chooseArticle(a);
+        return;
+      }
       if (e.key === " " && !session.flipped) {
         e.preventDefault();
         flip();
@@ -152,7 +189,7 @@ export default function ReviewView({ cards: catalog }: { cards: readonly ReviewC
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [session, flip, answer]);
+  }, [session, flip, answer, asked, chooseArticle, askLeave]);
 
   if (!ready) {
     return (
@@ -170,6 +207,8 @@ export default function ReviewView({ cards: catalog }: { cards: readonly ReviewC
     const exampleTr = card.example?.[tr];
     const progress = t("progress", { current: session.index + 1, total: session.queue.length });
     const srsCard = cards[card.id] ?? { id: card.id, ease: 2.5, interval: 0, reps: 0, lapses: 0, due: today, added: today };
+    const canGrade = (g: Grade) => session.flipped && gradeAllowed(g, session.article, card.article);
+    const articleWrong = session.article !== null && session.article !== card.article;
     const intervalOf = (g: Grade) => t("nextIn", { days: previewInterval(srsCard, g, today) });
     const gradeLabel = (g: Grade) => (
       <span className="flex flex-col items-center leading-tight">
@@ -187,12 +226,13 @@ export default function ReviewView({ cards: catalog }: { cards: readonly ReviewC
     const gradeButton = (g: Grade) => (
       <button
         key={g}
+        ref={g === "again" ? againRef : undefined}
         type="button"
         data-grade={g}
-        aria-disabled={!session.flipped}
+        aria-disabled={!canGrade(g)}
         aria-label={t("gradeAria", { grade: t(`grades.${g}`), interval: intervalOf(g) })}
         onClick={() => {
-          if (!session.flipped) return;
+          if (!canGrade(g)) return;
           answer(g);
           primaryRef.current?.focus();
         }}
@@ -245,16 +285,33 @@ export default function ReviewView({ cards: catalog }: { cards: readonly ReviewC
           <div className="space-y-1">
             <p className="eyebrow">{t("front")}</p>
             <div className="flex items-center justify-center gap-3">
-              <CardFront card={card} className="text-3xl sm:text-4xl" />
-              <SpeakButton text={card.front} compact />
+              {/* A noun stays without its article here, also once it is shown below: nothing moves. */}
+              {card.article ? (
+                <bdi dir="ltr" lang="de" className="text-3xl font-extrabold sm:text-4xl">
+                  {nounOf(card)}
+                </bdi>
+              ) : (
+                <CardFront card={card} className="text-3xl sm:text-4xl" />
+              )}
+              <SpeakButton text={asked ? nounOf(card) : card.front} compact />
             </div>
           </div>
 
-          {/* Reserved: revealing the answer never moves the card or the page. */}
-          <div data-review-answer className="min-h-48 space-y-3 border-t border-border pt-5">
+          {/* Reserved: revealing the answer never moves the card or the page. Noun cards also show the article's verdict,
+              which wraps on phones for long nouns. */}
+          <div data-review-answer className={"space-y-3 border-t border-border pt-5 " + (card.article ? "min-h-64 sm:min-h-52" : "min-h-48")}>
             {session.flipped ? (
               <>
-                <p className="eyebrow">{t("answer")}</p>
+                {session.article ? (
+                  <p data-article-verdict className={"font-extrabold " + (articleWrong ? "text-danger" : "text-success")}>
+                    <span aria-hidden="true">{articleWrong ? "✗" : "✓"}</span> {t(articleWrong ? "articleWrong" : "articleRight")}{" "}
+                    <span className="text-text">
+                      <CardFront card={card} className="text-lg" />
+                    </span>
+                  </p>
+                ) : (
+                  <p className="eyebrow">{t("answer")}</p>
+                )}
                 <p lang={tr} className="text-2xl font-extrabold">
                   {card.translations[tr]}
                 </p>
@@ -278,20 +335,58 @@ export default function ReviewView({ cards: catalog }: { cards: readonly ReviewC
                   </p>
                 )}
               </>
+            ) : card.article ? (
+              <>
+                <p className="pt-3 text-sm font-semibold text-text-muted">{t("articlePrompt")}</p>
+                <div role="group" aria-label={t("articlePrompt")} className="grid grid-cols-3 gap-3">
+                  {ARTICLES.map((a, i) => (
+                    <button key={a} type="button" onClick={() => chooseArticle(a)} aria-label={`${a} (${i + 1})`} className={CANDY[a]}>
+                      <span aria-hidden="true" className="candy-key">
+                        {i + 1}
+                      </span>
+                      <bdi dir="ltr" lang="de">
+                        {a}
+                      </bdi>
+                    </button>
+                  ))}
+                </div>
+              </>
             ) : (
               <p className="pt-8 text-sm text-text-muted">{t("thinkFirst")}</p>
             )}
           </div>
         </section>
 
-        <p className="hidden text-center text-xs text-text-muted sm:block">{session.flipped ? t("againHint") : t("keyboardHint")}</p>
+        <p className="hidden text-center text-xs text-text-muted sm:block">
+          {asked ? t("articleKeyboardHint") : articleWrong ? t("articleWrongHint") : session.flipped ? t("againHint") : t("keyboardHint")}
+        </p>
 
         {/* The bar status is the page's single live region: the progress, then the answer once it is shown. */}
         <StickyActionBar
           ref={primaryRef}
           label={session.flipped ? gradeLabel("good") : t("showAnswer")}
           onAction={session.flipped ? () => answer("good") : flip}
-          status={session.flipped ? t("answerStatus", { answer: card.translations[tr] }) : progress}
+          disabled={asked !== undefined || (session.flipped && !canGrade("good"))}
+          status={
+            asked ? (
+              `${progress} · ${t("articleChoose")}`
+            ) : session.flipped ? (
+              <>
+                {session.article && (
+                  <>
+                    {t(articleWrong ? "articleWrong" : "articleRight")}{" "}
+                    <bdi dir="ltr" lang="de">
+                      {card.front}
+                    </bdi>
+                    {" · "}
+                  </>
+                )}
+                {t("answerStatus", { answer: card.translations[tr] })}
+              </>
+            ) : (
+              progress
+            )
+          }
           secondary={GRADES.slice(0, 2).map(gradeButton)}
           trailing={gradeButton("easy")}
         />

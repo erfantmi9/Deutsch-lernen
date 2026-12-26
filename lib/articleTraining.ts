@@ -1,9 +1,10 @@
 /** Rules of the der/die/das training (arcade and review). Pure: the random source and the day are passed in. */
 
-import type { VocabCategory, VocabEntry } from "../types/vocab";
+import type { Article, VocabCategory, VocabEntry } from "../types/vocab";
 import type { DateKey } from "./dateKey";
 import { shuffled } from "./shuffle";
 import type { Rng } from "./shuffle";
+import type { Grade } from "./srs";
 
 /** Right answers that take a noun off the mistakes list (a wrong answer starts the count again). */
 export const MISTAKE_CLEAR = 3;
@@ -152,4 +153,14 @@ export function dailyProgress(set: DailySet): { done: number; total: number } {
     done: ids.reduce((n, id) => n + Math.min(set.hits[id] ?? 0, needed(set, id)), 0),
     total: ids.reduce((n, id) => n + needed(set, id), 0),
   };
+}
+
+/**
+ * Review: which grades a card allows. A card with an `article` asks for it first; choosing the wrong one means the noun
+ * is not known yet, so only again and hard are left.
+ */
+export function gradeAllowed(grade: Grade, chosen: Article | null, article: Article | undefined): boolean {
+  if (!article) return true;
+  if (chosen === null) return false;
+  return chosen === article || grade === "again" || grade === "hard";
 }

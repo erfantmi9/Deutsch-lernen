@@ -1160,7 +1160,13 @@
     "announceAdded": "{word} zu den Karteikarten hinzugefügt",
     "announceAddedPlain": "Zu den Karteikarten hinzugefügt",
     "announceRemoved": "{word} aus den Karteikarten entfernt",
-    "announceRemovedPlain": "Aus den Karteikarten entfernt"
+    "announceRemovedPlain": "Aus den Karteikarten entfernt",
+    "articlePrompt": "Welcher Artikel: der, die oder das?",
+    "articleChoose": "Wähl der, die oder das",
+    "articleRight": "Richtig!",
+    "articleWrong": "Knapp daneben! Richtig ist",
+    "articleKeyboardHint": "Tastatur: 1 = der, 2 = die, 3 = das. Danach bewertest du mit 1 bis 4.",
+    "articleWrongHint": "Der Artikel war falsch, deshalb gehen diesmal nur Nochmal oder Schwer."
   },
   "Decks": {
     "title": "Fertige Stapel",

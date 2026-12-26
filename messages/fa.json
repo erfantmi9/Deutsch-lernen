@@ -1160,7 +1160,13 @@
     "announceAdded": "«{word}» به فلش‌کارت‌ها اضافه شد",
     "announceAddedPlain": "به فلش‌کارت‌ها اضافه شد",
     "announceRemoved": "«{word}» از فلش‌کارت‌ها حذف شد",
-    "announceRemovedPlain": "از فلش‌کارت‌ها حذف شد"
+    "announceRemovedPlain": "از فلش‌کارت‌ها حذف شد",
+    "articlePrompt": "کدام آرتیکل: der، die یا das؟",
+    "articleChoose": "der، die یا das را انتخاب کن",
+    "articleRight": "درست بود!",
+    "articleWrong": "نزدیک بود! جواب درست:",
+    "articleKeyboardHint": "صفحه‌کلید: ۱ = der، ۲ = die، ۳ = das. بعدش ۱ تا ۴ برای نمره دادن است.",
+    "articleWrongHint": "آرتیکل اشتباه بود، پس این بار فقط «دوباره» یا «سخت» را می‌شود زد."
   },
   "Decks": {
     "title": "دسته‌های آماده",

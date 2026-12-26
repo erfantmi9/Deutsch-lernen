@@ -1160,7 +1160,13 @@
     "announceAdded": "{word} added to flashcards",
     "announceAddedPlain": "Added to flashcards",
     "announceRemoved": "{word} removed from flashcards",
-    "announceRemovedPlain": "Removed from flashcards"
+    "announceRemovedPlain": "Removed from flashcards",
+    "articlePrompt": "Which article: der, die or das?",
+    "articleChoose": "Choose der, die or das",
+    "articleRight": "Right!",
+    "articleWrong": "Not quite! It's",
+    "articleKeyboardHint": "Keyboard: 1 = der, 2 = die, 3 = das. After that, 1 to 4 choose the grade.",
+    "articleWrongHint": "The article was wrong, so only Again or Hard this time."
   },
   "Decks": {
     "title": "Ready-made decks",

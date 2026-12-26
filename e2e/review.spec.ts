@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { expectClearOfBar, shot } from "./helpers";
 
 // Review (spaced repetition). The deck is seeded in localStorage (stores/srsStore.ts, "deutsch-learner:srs", v1).
@@ -16,15 +16,24 @@ const docBox = (page: Page, sel: string) =>
     return { top: r.top + window.scrollY, height: r.height };
   });
 
-const IDS = ["noun:kopf", "noun:hand", "noun:arm"];
+// The nouns with the longest answers: word, plural, translation and example together.
+type Noun = { id: string; word: string; plural: string; pluralOnly?: true; example: Record<string, string> };
+const LONG_NOUNS = readdirSync("data/vocab/a1")
+  .flatMap((f) => JSON.parse(readFileSync(`data/vocab/a1/${f}`, "utf8")) as Noun[])
+  .filter((n) => "article" in n && !n.pluralOnly)
+  .sort((a, b) => b.example.de.length + b.example.fa.length + b.word.length - (a.example.de.length + a.example.fa.length + a.word.length))
+  .slice(0, 10);
 
-async function seedDeck(page: Page) {
+// Cards without an article: the answer opens with "Show answer". Noun cards ask for der/die/das first (tests at the end).
+const IDS = ["adjective:rot", "adverb:heute", "preposition:mit"];
+
+async function seedDeck(page: Page, deck: readonly string[] = IDS) {
   await page.addInitScript((ids) => {
     if (sessionStorage.getItem("seeded")) return;
     const cards = Object.fromEntries(ids.map((id) => [id, { id, ease: 2.5, interval: 0, reps: 0, lapses: 0, due: "2024-01-01", added: "2024-01-01" }]));
     localStorage.setItem("deutsch-learner:srs", JSON.stringify({ state: { cards, log: {}, newPerDay: 10 }, version: 1 }));
     sessionStorage.setItem("seeded", "1");
-  }, IDS);
+  }, deck);
 }
 
 async function startSession(page: Page, locale: "en" | "fa") {
@@ -136,5 +145,188 @@ for (const locale of ["en", "fa"] as const) {
     test.use({ viewport: { width: 1366, height: 650 } });
     test.beforeEach(({ isMobile }) => test.skip(isMobile, "desktop size: run once, in the desktop project"));
     reviewTests(locale, "-1366x650");
+  });
+}
+
+// ---------- noun cards: the article first ----------
+
+const candy = (page: Page) => page.locator("[data-review-answer] button.candy");
+const gradeKey = (page: Page, g: string) => (g === "good" ? action(page) : bar(page).locator(`[data-grade=${g}]`));
+const savedCard = (page: Page, id: string) =>
+  page.evaluate((cid) => JSON.parse(localStorage.getItem("deutsch-learner:srs")!).state.cards[cid], id);
+
+async function startNouns(page: Page, locale: "en" | "fa", deck: readonly string[]) {
+  await seedDeck(page, deck);
+  await page.goto(`/${locale}/review`);
+  await page.getByRole("button", { name: M[locale].Review.start }).click();
+}
+
+for (const locale of ["en", "fa"] as const) {
+  const r = M[locale].Review;
+  test.describe(`review: the article first (${locale})`, () => {
+    test("nothing gives the article away before the choice", async ({ page }, testInfo) => {
+      await startNouns(page, locale, ["noun:kopf"]);
+      await expect(candy(page)).toHaveCount(3);
+      const cardBox = page.getByRole("region", { name: r.cardAria });
+      await expect(cardBox.locator("bdi").first()).toHaveText("Kopf");
+      const speak = cardBox.locator("[data-speak-button]");
+      for (const attr of ["aria-label", "title"]) {
+        const label = await speak.getAttribute(attr);
+        expect(label).toContain("Kopf");
+        expect(label).not.toMatch(/\b(der|die|das)\b/);
+      }
+      // No text or attribute on the whole page pairs the noun with an article, and nothing is coloured by one.
+      const leaks = await page.evaluate(() =>
+        [...document.querySelectorAll("body *:not(script)")].flatMap((el) => {
+          const own = [...el.attributes].map((a) => a.value);
+          return [...own, el.closest("script") ? "" : (el as HTMLElement).innerText ?? ""].filter((v) => /\b(der|die|das)\s+Kopf|Köpfe/i.test(v));
+        }),
+      );
+      expect(leaks).toEqual([]);
+      await expect(cardBox.locator(".text-der, .text-die, .text-das")).toHaveCount(0);
+      await expect(action(page)).toHaveAttribute("aria-disabled", "true");
+      await expect(bar(page).locator("[role=status]")).toContainText(r.articleChoose);
+      expect(await liveRegions(page)).toBe(1);
+      for (let i = 0; i < 3; i++) expect((await candy(page).nth(i).boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      await expectClearOfBar(page, candy(page).first());
+      await shot(page, testInfo, "review", locale, "5-article-ask");
+    });
+
+    test("what is spoken before the choice is the noun alone", async ({ page }) => {
+      await page.addInitScript(() => {
+        const spoken: string[] = [];
+        (window as unknown as { spoken: string[] }).spoken = spoken;
+        const voice = { lang: "de-DE", name: "Test", default: true, localService: true, voiceURI: "test" };
+        const synth = Object.assign(new EventTarget(), {
+          speaking: false,
+          pending: false,
+          paused: false,
+          getVoices: () => [voice],
+          speak: (u: { text: string }) => void spoken.push(u.text),
+          cancel() {},
+          pause() {},
+          resume() {},
+        });
+        Object.defineProperty(window, "speechSynthesis", { value: synth, configurable: true });
+        class Utterance extends EventTarget {
+          voice: unknown = null;
+          lang = "";
+          rate = 1;
+          constructor(public text: string) {
+            super();
+          }
+        }
+        Object.defineProperty(window, "SpeechSynthesisUtterance", { value: Utterance, configurable: true });
+      });
+      await startNouns(page, locale, ["noun:kopf"]);
+      const speak = page.locator("[data-review-answer]").locator("xpath=preceding-sibling::*").locator("[data-speak-button]");
+      await speak.click();
+      await expect.poll(() => page.evaluate(() => (window as unknown as { spoken: string[] }).spoken)).toEqual(["Kopf"]);
+      await candy(page).first().click();
+      await speak.click();
+      await expect.poll(() => page.evaluate(() => (window as unknown as { spoken: string[] }).spoken.at(-1))).toBe("der Kopf");
+    });
+
+    test("a wrong article leaves only Again and Hard", async ({ page }, testInfo) => {
+      await startNouns(page, locale, ["noun:kopf"]);
+      const before = await docBox(page, "[data-review-answer]");
+      await candy(page).nth(1).click(); // die
+      const verdict = page.locator("[data-article-verdict]");
+      await expect(verdict).toContainText(r.articleWrong);
+      await expect(verdict.locator("bdi")).toHaveText("der Kopf");
+      await expect(verdict.locator(".text-der")).toHaveText("der");
+      await expect(answerBox(page)).toContainText("die Köpfe");
+      await expect(answerBox(page)).toContainText("Der Kopf tut weh.");
+      for (const g of ["again", "hard"]) await expect(gradeKey(page, g)).toHaveAttribute("aria-disabled", "false");
+      for (const g of ["good", "easy"]) await expect(gradeKey(page, g)).toHaveAttribute("aria-disabled", "true");
+      await expect(gradeKey(page, "again")).toBeFocused();
+      await expect(bar(page).locator("[role=status]")).toContainText("der Kopf");
+      const after = await docBox(page, "[data-review-answer]");
+      expect(Math.abs(after.top - before.top)).toBeLessThanOrEqual(1);
+      expect(Math.abs(after.height - before.height)).toBeLessThanOrEqual(1);
+      await shot(page, testInfo, "review", locale, "6-article-wrong");
+
+      // Neither the buttons nor the keys of Good and Easy do anything.
+      await gradeKey(page, "good").click({ force: true });
+      await gradeKey(page, "easy").click({ force: true });
+      await page.keyboard.press("3");
+      await page.keyboard.press("4");
+      await expect(verdict).toBeVisible();
+      expect((await savedCard(page, "noun:kopf")).last).toBeUndefined();
+
+      await gradeKey(page, "hard").click();
+      await expect(page.getByRole("heading", { level: 1, name: r.summaryTitle })).toBeVisible();
+      expect(await savedCard(page, "noun:kopf")).toMatchObject({ reps: 1, interval: 1 });
+    });
+
+    test("a right article allows every grade", async ({ page }, testInfo) => {
+      await startNouns(page, locale, ["noun:kopf"]);
+      await candy(page).first().click();
+      await expect(page.locator("[data-article-verdict]")).toContainText(r.articleRight);
+      for (const g of ["again", "hard", "good", "easy"]) await expect(gradeKey(page, g)).toHaveAttribute("aria-disabled", "false");
+      await expect(action(page)).toBeFocused();
+      await shot(page, testInfo, "review", locale, "7-article-right");
+      await action(page).click();
+      expect(await savedCard(page, "noun:kopf")).toMatchObject({ reps: 1, interval: 2 });
+    });
+
+    test("keyboard: one key press chooses the article or grades, never both", async ({ page }) => {
+      await startNouns(page, locale, ["noun:arm", "noun:kopf"]);
+      await expect(candy(page)).toHaveCount(3);
+      const status = bar(page).locator("[role=status]");
+      const at = (n: number) => r.progress.replace("{current}", String(n)).replace("{total}", "2");
+
+      // Held down: chooses the article (der Arm), the repeats do not grade.
+      await page.keyboard.down("1");
+      for (let i = 0; i < 4; i++) await page.keyboard.down("1");
+      await page.keyboard.up("1");
+      await expect(page.locator("[data-article-verdict]")).toContainText(r.articleRight);
+      expect((await savedCard(page, "noun:arm")).last).toBeUndefined();
+
+      // Grading does not choose the next card's article, held down or not.
+      await page.keyboard.down("3");
+      await page.keyboard.down("3");
+      await page.keyboard.up("3");
+      await expect(status).toContainText(at(2));
+      await expect(candy(page)).toHaveCount(3);
+      expect(await savedCard(page, "noun:arm")).toMatchObject({ reps: 1, interval: 2 });
+
+      // Enter held on an article button: focus moves to the grade, which the repeats must not press.
+      await candy(page).first().focus();
+      await page.keyboard.down("Enter");
+      for (let i = 0; i < 3; i++) await page.keyboard.down("Enter");
+      await page.keyboard.up("Enter");
+      await expect(page.locator("[data-article-verdict]")).toBeVisible();
+      expect((await savedCard(page, "noun:kopf")).last).toBeUndefined();
+      await page.keyboard.press("4");
+      await expect(page.getByRole("heading", { level: 1, name: r.summaryTitle })).toBeVisible();
+    });
+
+    test("plural-only nouns and other cards skip the step", async ({ page }) => {
+      await startNouns(page, locale, ["adjective:rot", "noun:eltern"]);
+      await expect(action(page)).toHaveText(r.showAnswer);
+      await expect(candy(page)).toHaveCount(0);
+      await page.keyboard.press("Space");
+      await page.keyboard.press("3");
+      await expect(page.getByRole("region", { name: r.cardAria })).toContainText("die Eltern");
+      await expect(candy(page)).toHaveCount(0);
+      await expect(action(page)).toHaveText(r.showAnswer);
+      await expect(action(page)).toHaveAttribute("aria-disabled", "false");
+    });
+
+    test("long nouns: choosing moves nothing", async ({ page }) => {
+      const deck = LONG_NOUNS.map((n) => `noun:${n.id}`);
+      await startNouns(page, locale, deck);
+      for (let i = 0; i < deck.length; i++) {
+        await expect(candy(page)).toHaveCount(3);
+        const before = await docBox(page, "[data-review-answer]");
+        await candy(page).first().click();
+        const after = await docBox(page, "[data-review-answer]");
+        const noun = await page.locator("[data-article-verdict] bdi").innerText();
+        expect(Math.abs(after.top - before.top), noun).toBeLessThanOrEqual(1);
+        expect(Math.abs(after.height - before.height), noun).toBeLessThanOrEqual(1);
+        await gradeKey(page, "hard").click();
+      }
+    });
   });
 }
