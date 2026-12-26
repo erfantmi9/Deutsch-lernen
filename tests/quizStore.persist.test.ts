@@ -113,4 +113,25 @@ describe("quizStore persisted shape", () => {
     expect(get().currentWord).not.toBeNull();
     expect(get().daily!.newIds).toEqual(newIds);
   });
+
+  it("a reload keeps the day's 10 mistakes, also after practise more", async () => {
+    const { vocab } = await import("@/lib/vocab");
+    const wrongWordIds = vocab.filter((w) => !w.pluralOnly).slice(0, 25).map((w) => w.id);
+    mem.set(KEY, JSON.stringify({ state: { score: 0, streak: 0, bestStreak: 0, wrongWordIds }, version: 1 }));
+    const reload = async () => {
+      vi.resetModules();
+      const { useQuizStore } = await import("@/stores/quizStore");
+      await useQuizStore.persist.rehydrate();
+      useQuizStore.getState().resume();
+      return useQuizStore.getState();
+    };
+    const first = await reload();
+    expect(first.daily!.mistakeIds).toEqual(wrongWordIds.slice(0, 10));
+    const again = await reload();
+    expect(again.daily).toEqual(first.daily);
+    again.practiseMore();
+    const more = await reload();
+    expect(more.daily!.mistakeIds).toEqual(wrongWordIds.slice(0, 20));
+    expect(more.wrongWordIds).toEqual(wrongWordIds); // the list itself is untouched
+  });
 });

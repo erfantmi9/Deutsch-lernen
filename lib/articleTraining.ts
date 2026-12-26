@@ -48,6 +48,8 @@ export type ArcadeMode = "today" | "all";
 
 /** New nouns in a day's set. */
 export const NEW_PER_DAY = 5;
+/** Nouns from the mistakes list in a day's set, oldest first; "practise more" adds up to as many again. */
+export const MISTAKES_PER_DAY = 10;
 /** Right answers (not necessarily in a row) that finish a new noun for the day; a noun from the mistakes list needs one. */
 export const NEW_HITS = 2;
 export const MISTAKE_HITS = 1;
@@ -57,7 +59,7 @@ export interface DailySet {
   /** The local day it was made for. */
   date: DateKey;
   newIds: string[];
-  /** The mistakes list as it was when the set was made (without the new nouns). */
+  /** The oldest nouns of the mistakes list when the set was made (without the new nouns); the rest wait for the next days. */
   mistakeIds: string[];
   /** Right answers in this round per noun; 0 = answered, but not right yet. */
   hits: Record<string, number>;
@@ -88,7 +90,7 @@ function drawNew(count: number, taken: readonly string[], o: DailyOptions, rng: 
   return [...shuffled(fresh, rng), ...shuffled(known, rng)].slice(0, Math.max(0, count));
 }
 
-/** Mistakes for a round: only nouns that still exist and can be asked. */
+/** The mistakes list, oldest first: only nouns that still exist, can be asked and are not among the new ones. */
 function currentMistakes(newIds: readonly string[], o: Pick<DailyOptions, "nouns" | "wrongWordIds">): string[] {
   const ids = new Set(askable(o.nouns).map((n) => n.id));
   return o.wrongWordIds.filter((id) => ids.has(id) && !newIds.includes(id));
@@ -102,7 +104,7 @@ export function dailySetFor(saved: DailySet | null, o: DailyOptions, rng: Rng): 
     return { ...saved, newIds: saved.newIds.filter((id) => ids.has(id)), mistakeIds: saved.mistakeIds.filter((id) => ids.has(id)) };
   }
   const newIds = drawNew(NEW_PER_DAY, [], o, rng);
-  return { date: o.today, newIds, mistakeIds: currentMistakes(newIds, o), hits: {} };
+  return { date: o.today, newIds, mistakeIds: currentMistakes(newIds, o).slice(0, MISTAKES_PER_DAY), hits: {} };
 }
 
 /** New topics, chosen during the day: nouns already answered (and those that fit the topics) stay, the others are swapped. */
@@ -141,9 +143,12 @@ export function pickDailyNoun(set: DailySet, lastId: string | null, rng: Rng): s
   return pool[Math.min(pool.length - 1, Math.floor(rng() * pool.length))];
 }
 
-/** "Practise more": the day's nouns once more, with the mistakes as they are now. */
+/** "Practise more": the day's nouns once more (without mistakes cleared meanwhile), and the next mistakes from the list. */
 export function repeatDaily(set: DailySet, o: Pick<DailyOptions, "nouns" | "wrongWordIds">): DailySet {
-  return { ...set, mistakeIds: currentMistakes(set.newIds, o), hits: {} };
+  const mistakes = currentMistakes(set.newIds, o);
+  const kept = mistakes.filter((id) => set.mistakeIds.includes(id));
+  const further = mistakes.filter((id) => !set.mistakeIds.includes(id)).slice(0, MISTAKES_PER_DAY);
+  return { ...set, mistakeIds: [...kept, ...further], hits: {} };
 }
 
 /** Right answers given and needed in this round, for the progress bar. */

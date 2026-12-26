@@ -9,6 +9,7 @@ import {
   gradeAllowed,
   isNewNounDone,
   MISTAKE_CLEAR,
+  MISTAKES_PER_DAY,
   NEW_PER_DAY,
   pickDailyNoun,
   repeatDaily,
@@ -165,6 +166,49 @@ describe("the day's set", () => {
     const set = dailySetFor(null, options({ wrongWordIds: ["kopf"] }), mulberry32(8));
     const again = repeatDaily({ ...set, finished: true }, { nouns: vocab, wrongWordIds: ["hand", set.newIds[0]] });
     expect(again).toMatchObject({ date: set.date, newIds: set.newIds, mistakeIds: ["hand"], hits: {}, finished: true });
+  });
+});
+
+describe("at most 10 mistakes a day", () => {
+  const nouns = vocab.filter((w) => !w.pluralOnly);
+  const wrongWordIds = nouns.slice(0, 25).map((w) => w.id).reverse(); // not in dictionary order: the list's own order counts
+  const options = (over: Partial<DailyOptions> = {}): DailyOptions => ({
+    today: "2026-03-01",
+    nouns: vocab,
+    topics: [],
+    wrongWordIds,
+    introducedIds: [],
+    ...over,
+  });
+
+  it("takes the 10 oldest; the rest wait and are not asked as new", () => {
+    expect(MISTAKES_PER_DAY).toBe(10);
+    const set = dailySetFor(null, options(), mulberry32(1));
+    expect(set.mistakeIds).toEqual(wrongWordIds.slice(0, 10));
+    expect(set.newIds.filter((id) => wrongWordIds.includes(id))).toEqual([]);
+    expect(dailyProgress(set).total).toBe(20);
+  });
+
+  it("a repeated mistake keeps its place, a first one goes to the end", () => {
+    const s = answers(answers(stats({ wrongWordIds: ["kopf", "hand"] }), "kopf", false), "arm", false);
+    expect(s.wrongWordIds).toEqual(["kopf", "hand", "arm"]);
+  });
+
+  it("the selection stays for the day; the next day moves on past the cleared ones", () => {
+    const set = dailySetFor(null, options(), mulberry32(1));
+    const left = wrongWordIds.slice(4);
+    expect(dailySetFor(set, options({ wrongWordIds: left }), mulberry32(2))).toBe(set);
+    expect(dailySetFor(set, options({ wrongWordIds: left, today: "2026-03-02" }), mulberry32(2)).mistakeIds).toEqual(left.slice(0, 10));
+  });
+
+  it("practise more keeps the day's mistakes and adds the next 10, then what is left", () => {
+    const set = dailySetFor(null, options(), mulberry32(1));
+    const second = repeatDaily(set, options());
+    expect(second.mistakeIds).toEqual(wrongWordIds.slice(0, 20));
+    expect(second.newIds).toEqual(set.newIds);
+    expect(repeatDaily(second, options()).mistakeIds).toEqual(wrongWordIds);
+    // Mistakes cleared meanwhile leave the round.
+    expect(repeatDaily(set, options({ wrongWordIds: wrongWordIds.slice(2) })).mistakeIds).toEqual(wrongWordIds.slice(2, 20));
   });
 });
 
