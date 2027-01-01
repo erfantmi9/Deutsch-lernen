@@ -307,7 +307,8 @@
       "next": "Next",
       "nextTitle": "Next step",
       "allDone": "You've finished every pack! Keep them fresh with free practice.",
-      "start": "Start",
+      "continue": "Continue: {pack}",
+      "freePractice": "Free practice",
       "allPacks": "All packs",
       "openPacks": "Learn step by step with packs",
       "progress": "{done} of {total} packs",
@@ -1814,6 +1815,44 @@
       "day": "Hello, good day",
       "evening": "Good evening",
       "night": "Still awake?"
+    }
+  },
+  "Today": {
+    "title": "Today's practice",
+    "subtitle": "One session of about 15 minutes: review, articles, your class lesson and a dialogue.",
+    "close": "Close. Your place is saved",
+    "count": "Question {current, number} of {total, number}",
+    "loading": "Getting your session ready…",
+    "parts": {
+      "review": "Review",
+      "articles": "Articles",
+      "lesson": "Lesson {n, number}",
+      "earlier": "Once more: lesson {n, number}",
+      "dialogue": "From the dialogue"
+    },
+    "next": "Next",
+    "finish": "Finish",
+    "listenFirst": "Listen first, without the text.",
+    "showText": "Show the text",
+    "sayAlone": "This browser can't hear you. Say the sentence aloud, then go on.",
+    "doneTitle": "Done for today!",
+    "doneText": "{count, plural, one {# question} other {# questions}} done. See you tomorrow!",
+    "toHome": "Back to home",
+    "pickTitle": "Which lesson is your class at?",
+    "pickText": "Your daily practice follows your class. You can change the lesson any time.",
+    "classLesson": "Class lesson",
+    "noClass": "No class",
+    "lessonOption": "Lesson {n, number}",
+    "earlierLabel": "Repeat",
+    "earlierAuto": "Auto (lesson {n, number})",
+    "home": {
+      "eyebrow": "Class lesson {n, number}",
+      "start": "Start today's practice",
+      "resume": "Continue today's practice",
+      "summary": "See today's result",
+      "hint": "About 15 minutes. You can stop at any time and carry on later today.",
+      "hintDone": "Your next session is ready tomorrow.",
+      "allSections": "All sections"
     }
   },
   "Search": {

@@ -14,6 +14,9 @@ interface VerbState {
   /** Verb packs (lib/verbPacks.ts) completed with a good round; kept by "reset", which only clears the drill score. */
   completedPacks: string[];
   completePack: (packId: string) => void;
+  /** Packs whose table was filled in to the end (right or wrong): the first of a pack's two steps. */
+  tablesDone: string[];
+  completeTable: (packId: string) => void;
   setMode: (mode: DrillMode) => void;
   recordResult: (verbId: string, correct: boolean) => void;
   reset: () => void;
@@ -29,10 +32,16 @@ export const useVerbStore = create<VerbState>()(
       reviewHits: {},
       mode: "present",
       completedPacks: [],
+      tablesDone: [],
 
       completePack: (packId) => {
         const { completedPacks } = get();
         if (!completedPacks.includes(packId)) set({ completedPacks: [...completedPacks, packId] });
+      },
+
+      completeTable: (packId) => {
+        const { tablesDone } = get();
+        if (!tablesDone.includes(packId)) set({ tablesDone: [...tablesDone, packId] });
       },
 
       setMode: (mode) => set({ mode }),
@@ -57,6 +66,7 @@ export const useVerbStore = create<VerbState>()(
         reviewHits: s.reviewHits,
         mode: s.mode,
         completedPacks: s.completedPacks,
+        tablesDone: s.tablesDone,
       }),
     },
   ),

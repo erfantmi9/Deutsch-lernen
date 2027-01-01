@@ -105,6 +105,22 @@ export function nextPack(completed: readonly string[]): VerbPack | undefined {
   return VERB_PACKS.find((p) => !completed.includes(p.id));
 }
 
+export interface PackStep {
+  pack: VerbPack;
+  /** 1. fill the table, 2. the practice round that completes the pack. */
+  step: "table" | "practice";
+  href: string;
+}
+
+/** What to open next: the unfinished step of the first pack not completed yet; undefined once all are done. */
+export function nextPackStep(completed: readonly string[], tablesDone: readonly string[]): PackStep | undefined {
+  const pack = nextPack(completed);
+  if (!pack) return undefined;
+  return tablesDone.includes(pack.id)
+    ? { pack, step: "practice", href: `/verbs/practice?pack=${pack.id}` }
+    : { pack, step: "table", href: `/verbs/packs/${pack.id}/table` };
+}
+
 export function neighbours(pack: VerbPack): { prev?: VerbPack; next?: VerbPack } {
   const i = VERB_PACKS.indexOf(pack);
   return { prev: VERB_PACKS[i - 1], next: VERB_PACKS[i + 1] };

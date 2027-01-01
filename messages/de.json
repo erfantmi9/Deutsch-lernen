@@ -307,7 +307,8 @@
       "next": "Als Nächstes",
       "nextTitle": "Nächster Schritt",
       "allDone": "Du hast alle Pakete geschafft! Wiederhole sie im freien Üben.",
-      "start": "Los",
+      "continue": "Weiter: {pack}",
+      "freePractice": "Freies Üben",
       "allPacks": "Alle Pakete",
       "openPacks": "Schritt für Schritt mit Paketen lernen",
       "progress": "{done} von {total} Paketen",
@@ -1814,6 +1815,44 @@
       "day": "Guten Tag",
       "evening": "Guten Abend",
       "night": "Noch wach?"
+    }
+  },
+  "Today": {
+    "title": "Übung für heute",
+    "subtitle": "Eine Runde von etwa 15 Minuten: Wiederholung, Artikel, deine Kurslektion und ein Dialog.",
+    "close": "Schließen. Dein Stand ist gespeichert",
+    "count": "Frage {current, number} von {total, number}",
+    "loading": "Deine Übung wird vorbereitet…",
+    "parts": {
+      "review": "Wiederholung",
+      "articles": "Artikel",
+      "lesson": "Lektion {n, number}",
+      "earlier": "Noch einmal: Lektion {n, number}",
+      "dialogue": "Aus dem Dialog"
+    },
+    "next": "Weiter",
+    "finish": "Fertig",
+    "listenFirst": "Hör zuerst zu, ohne Text.",
+    "showText": "Text zeigen",
+    "sayAlone": "Dieser Browser kann dich nicht hören. Sprich den Satz laut und mach dann weiter.",
+    "doneTitle": "Für heute geschafft!",
+    "doneText": "{count, plural, one {# Frage} other {# Fragen}} beantwortet. Bis morgen!",
+    "toHome": "Zurück zum Start",
+    "pickTitle": "Bei welcher Lektion ist dein Kurs?",
+    "pickText": "Deine tägliche Übung folgt deinem Kurs. Du kannst die Lektion jederzeit ändern.",
+    "classLesson": "Kurslektion",
+    "noClass": "Kein Kurs",
+    "lessonOption": "Lektion {n, number}",
+    "earlierLabel": "Wiederholen",
+    "earlierAuto": "Auto (Lektion {n, number})",
+    "home": {
+      "eyebrow": "Kurslektion {n, number}",
+      "start": "Heutige Übung starten",
+      "resume": "Heutige Übung fortsetzen",
+      "summary": "Ergebnis von heute",
+      "hint": "Etwa 15 Minuten. Du kannst jederzeit aufhören und heute noch weitermachen.",
+      "hintDone": "Morgen wartet die nächste Runde.",
+      "allSections": "Alle Bereiche"
     }
   },
   "Search": {

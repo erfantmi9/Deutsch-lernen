@@ -3,12 +3,15 @@ import { gotoVerbs, VERBS_NAV } from "./helpers";
 
 for (const locale of ["en", "fa"] as const) {
   test.describe(`verb packs (${locale})`, () => {
-    test("the list suggests pack 1; its page teaches the pattern and opens the pack's practice", async ({ page }) => {
+    test("the list's one main button opens pack 1's table; the pack page teaches the pattern and opens the practice", async ({ page }) => {
       await gotoVerbs(page, `/${locale}/verbs`);
       const card = page.locator("[data-pack-next]");
       await expect(card).toBeVisible();
+      await expect(page.locator("main .btn-primary:visible")).toHaveCount(1);
       await card.locator("[data-pack-start]").click();
-      await expect(page).toHaveURL(new RegExp(`/${locale}/verbs/packs/core$`), VERBS_NAV);
+      await expect(page).toHaveURL(new RegExp(`/${locale}/verbs/packs/core/table$`), VERBS_NAV);
+
+      await page.goto(`/${locale}/verbs/packs/core`);
       await expect(page.locator("main h1")).toHaveCount(1);
       await expect(page.locator("main h1")).toBeVisible();
       await expect(page.locator("[data-pack-focus]")).toContainText("ich bin");
@@ -50,9 +53,27 @@ for (const locale of ["en", "fa"] as const) {
       await expect(page.locator("[data-pack=core][data-done]")).toBeVisible();
       await expect(page.locator("[data-packs-progress]")).toContainText(locale === "fa" ? "۱" : "1");
       await gotoVerbs(page, `/${locale}/verbs`);
-      await expect(page.locator("[data-pack-start]")).toHaveAttribute("href", new RegExp(`/${locale}/verbs/packs/regular-1$`));
+      await expect(page.locator("[data-pack-start]")).toHaveAttribute("href", new RegExp(`/${locale}/verbs/packs/regular-1/table$`));
       await page.goto(`/${locale}/verbs/packs/core`);
       await expect(page.locator("[data-pack-done]")).toBeVisible();
+    });
+
+    test("with the table done the main button opens the pack's practice; with every pack done, free practice leads", async ({ page }) => {
+      const seed = (state: object) =>
+        page.evaluate(
+          (s) => localStorage.setItem("deutsch-learner:verbs", JSON.stringify({ state: { score: 0, streak: 0, bestStreak: 0, wrongVerbIds: [], mode: "present", ...s }, version: 1 })),
+          state,
+        );
+      await page.goto(`/${locale}/verbs/packs`);
+      const all = await page.locator("[data-pack]").evaluateAll((els) => els.map((e) => e.getAttribute("data-pack")));
+      await seed({ completedPacks: [], tablesDone: ["core"] });
+      await gotoVerbs(page, `/${locale}/verbs`);
+      await expect(page.locator("[data-pack-start]")).toHaveAttribute("href", new RegExp(`/${locale}/verbs/practice\\?pack=core$`));
+      await seed({ completedPacks: all, tablesDone: [] });
+      await gotoVerbs(page, `/${locale}/verbs`);
+      await expect(page.locator("[data-pack-start]")).toHaveCount(0);
+      await expect(page.locator("main .btn-primary:visible")).toHaveCount(1);
+      await expect(page.locator("main a[data-practice-link].btn-primary")).toBeVisible();
     });
   });
 }

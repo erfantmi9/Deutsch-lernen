@@ -4,6 +4,7 @@ import { useEffect, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
+import { nextPackStep } from "@/lib/verbPacks";
 import { useVerbStore } from "@/stores/verbStore";
 import { filterVerbs, getAvailableCategories, getAvailableTypes, parseVerbCategory, parseVerbType, parseVerbUsage, sortByUsage } from "@/lib/verbs";
 import { VERB_USAGES } from "@/types/verb";
@@ -14,6 +15,7 @@ import VerbsHeader from "./illustrations/headers/VerbsHeader";
 import FilterBar from "./ui/FilterBar";
 import FilterMenu from "./ui/FilterMenu";
 import VerbPackNextCard from "./verbPacks/VerbPackNextCard";
+import { useCompletedPacks } from "./verbPacks/useCompletedPacks";
 import VerbReviewCard from "./verbPacks/VerbReviewCard";
 
 const USAGE_LEVEL: Record<VerbUsage, number> = { essential: 3, common: 2, useful: 1 };
@@ -62,6 +64,9 @@ export function VerbsExplorerView({
   useEffect(() => {
     void useVerbStore.persist.rehydrate();
   }, []);
+  // The next pack is the page's main button; once every pack is done that is free practice.
+  const completed = useCompletedPacks();
+  const freeBtn = "btn " + (completed && !nextPackStep(completed, []) ? "btn-primary" : "btn-secondary");
   const wrong = useMemo(() => new Set(wrongVerbIds), [wrongVerbIds]);
 
   const types = useMemo(() => getAvailableTypes(), []);
@@ -103,21 +108,23 @@ export function VerbsExplorerView({
         title={t("title")}
         subtitle={t("subtitle")}
         illustration={<VerbsHeader size="100%" />}
-        actions={
-          visible.length > 0 ? (
-            <Link href={{ pathname: "/verbs/practice", query: query(type, false) }} data-practice-link className="btn btn-primary">
-              {t("practice")} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
-            </Link>
-          ) : (
-            <button type="button" disabled className="btn btn-primary">
-              {t("practice")} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
-            </button>
-          )
-        }
       />
 
       <VerbPackNextCard />
-      <VerbReviewCard />
+      <VerbReviewCard primary={false} />
+
+      {/* Practice over the verbs the filters leave. */}
+      <div className="flex">
+        {visible.length > 0 ? (
+          <Link href={{ pathname: "/verbs/practice", query: query(type, false) }} data-practice-link className={freeBtn}>
+            {t("packs.freePractice")} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
+          </Link>
+        ) : (
+          <button type="button" disabled className={freeBtn}>
+            {t("packs.freePractice")} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
+          </button>
+        )}
+      </div>
 
       <FilterBar count={visible.length}>
         <div className="relative flex items-center gap-2">

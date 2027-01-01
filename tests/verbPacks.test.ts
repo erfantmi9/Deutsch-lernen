@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getPack, isPerfektPack, nextPack, packNumber, packVerbs, PACK_SECTIONS, VERB_PACKS } from "../lib/verbPacks";
+import { getPack, isPerfektPack, nextPack, nextPackStep, packNumber, packVerbs, PACK_SECTIONS, VERB_PACKS } from "../lib/verbPacks";
 import { getVerb, verbs } from "../lib/verbs";
 import { checkPerfektTable, checkPresentTable } from "../lib/verbDrill";
 import { perfektForms } from "../lib/verbs";
@@ -106,5 +106,15 @@ describe("verb guides (uses, pitfalls, phrases)", () => {
       }
       for (const p of v.pitfalls!) expect(!p.wrong, v.id).toBe(!p.right);
     }
+  });
+});
+
+describe("next pack step", () => {
+  const ids = VERB_PACKS.map((p) => p.id);
+  it("is the table, then the practice, then the next pack; nothing once all are done", () => {
+    expect(nextPackStep([], [])?.href).toBe(`/verbs/packs/${ids[0]}/table`);
+    expect(nextPackStep([], [ids[0]])?.href).toBe(`/verbs/practice?pack=${ids[0]}`);
+    expect(nextPackStep([ids[0]], [ids[0]])).toMatchObject({ step: "table", href: `/verbs/packs/${ids[1]}/table` });
+    expect(nextPackStep(ids, [])).toBeUndefined();
   });
 });

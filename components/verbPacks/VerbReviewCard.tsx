@@ -8,9 +8,10 @@ import { useVerbStore } from "@/stores/verbStore";
 
 /**
  * "Review my mistakes": the way to /verbs/practice?review=1, with how many verbs are on the review list. Nothing while
- * the list is empty, or before the persisted store has loaded (the static HTML has no card).
+ * the list is empty, or before the persisted store has loaded (the static HTML has no card). `primary`: false where the
+ * page already has its one main button (/verbs).
  */
-export default function VerbReviewCard() {
+export default function VerbReviewCard({ primary = true }: { primary?: boolean }) {
   const t = useTranslations("Verbs.review");
   const count = useVerbStore((s) => s.wrongVerbIds.length);
   const [ready, setReady] = useState(false);
@@ -40,7 +41,7 @@ export default function VerbReviewCard() {
         </h2>
         <p className="text-sm text-text-muted">{t("cardHint", { n: count, clear: REVIEW_CLEAR })}</p>
       </div>
-      <Link href={{ pathname: "/verbs/practice", query: { review: "1" } }} data-review-start className="btn btn-primary">
+      <Link href={{ pathname: "/verbs/practice", query: { review: "1" } }} data-review-start className={"btn " + (primary ? "btn-primary" : "btn-secondary")}>
         {t("start")}{" "}
         <span aria-hidden="true" className="rtl:-scale-x-100">
           →

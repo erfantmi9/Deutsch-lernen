@@ -9,6 +9,7 @@ import { checkPerfektTable, checkPresentTable, PRONOUN, SESSION_LENGTH } from "@
 import { perfektForms } from "@/lib/verbs";
 import type { TableCell } from "@/lib/verbDrill";
 import { recordActivity } from "@/stores/activityStore";
+import { useVerbStore } from "@/stores/verbStore";
 import { PERSONS } from "@/types/verb";
 import type { Person, VerbEntry } from "@/types/verb";
 import Mascot from "../illustrations/Mascot";
@@ -50,6 +51,12 @@ export default function VerbTableDrill({ packId }: { packId: string }) {
   const summaryHeadingRef = useRef<HTMLHeadingElement>(null);
   const feedbackRef = useScrollIntoViewOnChange<HTMLDivElement>(cells, { enabled: cells !== null, focus: false, block: "nearest" });
 
+  // Loaded before the first write, or the saved verb progress would be replaced.
+  const completeTable = useVerbStore((s) => s.completeTable);
+  useEffect(() => {
+    void useVerbStore.persist.rehydrate();
+  }, []);
+
   const verb = list[index];
   const isLast = index === list.length - 1;
 
@@ -74,6 +81,7 @@ export default function VerbTableDrill({ packId }: { packId: string }) {
 
   const next = () => {
     if (isLast) {
+      completeTable(pack.id);
       setFinished(true);
       return;
     }
