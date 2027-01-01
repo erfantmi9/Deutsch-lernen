@@ -53,6 +53,23 @@ export function topicCards(cards: readonly ReviewCard[], topic: Topic): ReviewCa
   return cards.filter((c) => c.kind === topic.kind && (topic.category === undefined || c.group === topic.category));
 }
 
+/** "food" or "travel:holiday" (topic:subgroup); undefined when either does not exist. */
+export function parseTopicRef(ref: string): { topic: Topic; subgroup: string | null } | undefined {
+  const [id, subgroup, ...rest] = ref.split(":");
+  const topic = getTopic(id);
+  if (!topic || rest.length > 0) return undefined;
+  if (subgroup === undefined) return { topic, subgroup: null };
+  return topic.subgroups.includes(subgroup) ? { topic, subgroup } : undefined;
+}
+
+/** The cards of a topic reference (see parseTopicRef); none when it does not exist. */
+export function topicRefCards(cards: readonly ReviewCard[], ref: string): ReviewCard[] {
+  const parsed = parseTopicRef(ref);
+  if (!parsed) return [];
+  const all = topicCards(cards, parsed.topic);
+  return parsed.subgroup === null ? all : all.filter((c) => cardSubgroup(c) === parsed.subgroup);
+}
+
 /** The topic a card is listed under, or undefined for verbs (they have their own page). */
 export function topicOfCard(card: ReviewCard): TopicId | undefined {
   if (card.kind === "noun") return card.group as VocabCategory | undefined;

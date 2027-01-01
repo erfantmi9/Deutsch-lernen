@@ -1,6 +1,7 @@
 /** localStorage keys of the zustand stores that are synced to the account. */
 export const SYNCED_KEYS = [
   "deutsch-learner:activity",
+  "deutsch-learner:course",
   "deutsch-learner:dialogues",
   "deutsch-learner:exam",
   "deutsch-learner:grammar",

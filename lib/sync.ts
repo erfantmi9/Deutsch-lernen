@@ -2,6 +2,7 @@
 
 import type { StoreApi, UseBoundStore } from "zustand";
 import { useActivityStore } from "@/stores/activityStore";
+import { useCourseStore } from "@/stores/courseStore";
 import { useDialogueStore } from "@/stores/dialogueStore";
 import { useExamStore } from "@/stores/examStore";
 import { useGrammarStore } from "@/stores/grammarStore";
@@ -25,6 +26,7 @@ type PersistedStore = UseBoundStore<StoreApi<unknown>> & {
 
 const STORES = [
   useActivityStore,
+  useCourseStore,
   useDialogueStore,
   useExamStore,
   useGrammarStore,

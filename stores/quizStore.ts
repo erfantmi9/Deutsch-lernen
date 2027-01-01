@@ -55,6 +55,10 @@ interface QuizState {
   /** Another round of the day's set. */
   practiseMore: () => void;
   answer: (article: Article) => void;
+  /** Today's set, made now if there is none yet: for practice outside the arcade (/today). Saves nothing else. */
+  todaysSet: () => DailySet;
+  /** Records one answer about any noun, like `answer`, without touching the arcade's question. */
+  recordAnswer: (wordId: string, article: Article) => void;
   /** The next question. In "today" mode `currentWord` becomes null when the set is done. */
   next: () => void;
   reset: () => void;
@@ -100,6 +104,18 @@ function nextQuestion(s: QuizState, lastId: string | null): Pick<QuizState, "cur
   const daily = dailySetFor(s.daily, dailyOptions(s), Math.random);
   const id = pickDailyNoun(daily, lastId, Math.random);
   return { currentWord: id === null ? null : (vocabById.get(id) ?? null), lastAnswer: null, daily };
+}
+
+/** What one answer changes: the score, the mistakes list and, with `inDaily`, the day's set. */
+function answered(s: QuizState, wordId: string, correct: boolean, inDaily: boolean) {
+  const { score, streak, bestStreak, wrongWordIds, wrongWordHits, introducedIds } = s;
+  const daily = inDaily && s.daily ? applyDailyAnswer(s.daily, wordId, correct) : s.daily;
+  const introduced = daily !== null && isNewNounDone(daily, wordId) && !introducedIds.includes(wordId);
+  return {
+    daily,
+    introducedIds: introduced ? [...introducedIds, wordId] : introducedIds,
+    ...applyArticleAnswer({ score, streak, bestStreak, wrongWordIds, wrongWordHits }, wordId, correct),
+  };
 }
 
 export const useQuizStore = create<QuizState>()(
@@ -149,20 +165,31 @@ export const useQuizStore = create<QuizState>()(
         }),
 
       answer: (article) => {
-        const { currentWord, lastAnswer, streak, bestStreak, score, wrongWordIds, wrongWordHits, mode, daily: before, introducedIds } = get();
+        const { currentWord, lastAnswer, mode } = get();
         if (!currentWord) return;
         if (lastAnswer && lastAnswer.wordId === currentWord.id) return; // already answered
 
         const correct = article === currentWord.article;
-        const daily = mode === "today" && before ? applyDailyAnswer(before, currentWord.id, correct) : before;
-        const introduced = daily !== null && isNewNounDone(daily, currentWord.id) && !introducedIds.includes(currentWord.id);
-        set({
+        set((s) => ({
           lastAnswer: { wordId: currentWord.id, chosen: article, correct },
-          daily,
-          introducedIds: introduced ? [...introducedIds, currentWord.id] : introducedIds,
-          ...applyArticleAnswer({ score, streak, bestStreak, wrongWordIds, wrongWordHits }, currentWord.id, correct),
-        });
+          ...answered(s, currentWord.id, correct, mode === "today"),
+        }));
         if (!correct) void addToReview(currentWord.id);
+        recordActivity();
+      },
+
+      todaysSet: () => {
+        const daily = dailySetFor(get().daily, dailyOptions(get()), Math.random);
+        if (daily !== get().daily) set({ daily });
+        return daily;
+      },
+
+      recordAnswer: (wordId, article) => {
+        const word = vocabById.get(wordId);
+        if (!word) return;
+        const correct = article === word.article;
+        set((s) => answered(s, wordId, correct, true));
+        if (!correct) void addToReview(wordId);
         recordActivity();
       },
 

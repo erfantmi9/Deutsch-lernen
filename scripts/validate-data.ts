@@ -13,6 +13,7 @@ import { SentenceListSchema } from "../lib/schemas/sentence";
 import { VerbListSchema } from "../lib/schemas/verb";
 import { VocabListSchema } from "../lib/schemas/vocab";
 import { AdjectiveListSchema, AdverbListSchema, PhraseListSchema, PrepositionListSchema } from "../lib/schemas/vocabExtended";
+import { CourseLessonListSchema } from "../lib/schemas/course";
 import { ExamSchema } from "../lib/schemas/exam";
 import { TranslateLessonListSchema } from "../lib/schemas/translate";
 import { buildVerbForms } from "../lib/translateCheck";
@@ -24,6 +25,7 @@ import { dictationPool } from "../lib/listening";
 import { clipJobs } from "../lib/audio/clips";
 import { AUDIO_DIR, MANIFEST_FILE } from "../lib/audio/manifest";
 import type { AudioManifest } from "../lib/audio/manifest";
+import { checkCourse } from "../lib/validation/courseRules";
 import { checkExam } from "../lib/validation/examRules";
 import { checkMessages } from "../lib/validation/messageRules";
 import { checkGrammarData } from "../lib/validation/grammarRules";
@@ -31,6 +33,7 @@ import { checkAdjective, checkAdverb, checkNounExample, checkPhrase, checkPrepos
 import { checkNoun, checkSentence, checkVerb, findDuplicateIds } from "../lib/validation/rules";
 import type { Problem } from "../lib/validation/rules";
 import type { GlossaryEntry, GrammarExercise, GrammarLesson } from "../types/grammar";
+import type { CourseLesson } from "../types/course";
 import type { Dialogue } from "../types/dialogue";
 import type { ListeningMessage, MinimalPair } from "../types/listening";
 import { MAX_MESSAGE_WORDS, MIN_MESSAGE_WORDS, SOUND_CONTRASTS } from "../types/listening";
@@ -343,6 +346,15 @@ for (const file of jsonFiles("data/translate")) {
 const translateOrders = translateLessons.map((l) => l.order);
 if (new Set(translateOrders).size !== translateOrders.length) report("data/translate", "-", { severity: "error", message: "lesson order numbers must be unique" });
 
+// ---- the learner's class: what each lesson covers ----
+const COURSE_FILE = "data/course/lessons.json";
+const courseLessons = loadFile<CourseLesson>(COURSE_FILE, CourseLessonListSchema as unknown as ZodType<CourseLesson[]>);
+const courseProblems = checkCourse(courseLessons, {
+  grammarIds: new Set(grammarLessons.map((l) => l.id)),
+  dialogueIds: new Set(dialogueEntries.map((d) => d.id)),
+});
+for (const { id, problem } of courseProblems) report(COURSE_FILE, id, problem);
+
 // ---- every JSON file in data/ is covered ----
 for (const file of jsonFiles("data")) {
   const rel = file.replaceAll("\\", "/");
@@ -360,6 +372,6 @@ for (const loc of ["fa", "de"]) {
 for (const p of findDuplicateIds(seen)) report("(all files)", "-", p);
 
 console.log(
-  `\nValidated ${vocabFiles.length} noun file(s), ${extendedCount} adjective/adverb/preposition/phrase item(s), ${grammarLessons.length} grammar lesson(s), ${grammarExercises.length} grammar exercise(s), ${glossaryEntries.length} glossary term(s), ${cardinalEntries.length} cardinal(s), ${ordinalEntries.length} ordinal(s), ${calendarItems} calendar item(s), ${dialogueEntries.length} dialogue(s), ${readingEntries.length} reading text(s), ${listeningMessages.length} listening message(s), ${pairs.length} minimal pair(s), ${recordedClips} recording(s), ${examItems} exam item(s), ${translateLessons.length} translation lesson(s), 3 message file(s); ${seen.length} entries in total: ${errors} error(s), ${warnings} warning(s).`,
+  `\nValidated ${vocabFiles.length} noun file(s), ${extendedCount} adjective/adverb/preposition/phrase item(s), ${grammarLessons.length} grammar lesson(s), ${grammarExercises.length} grammar exercise(s), ${glossaryEntries.length} glossary term(s), ${cardinalEntries.length} cardinal(s), ${ordinalEntries.length} ordinal(s), ${calendarItems} calendar item(s), ${dialogueEntries.length} dialogue(s), ${readingEntries.length} reading text(s), ${listeningMessages.length} listening message(s), ${pairs.length} minimal pair(s), ${recordedClips} recording(s), ${examItems} exam item(s), ${translateLessons.length} translation lesson(s), ${courseLessons.length} class lesson(s), 3 message file(s); ${seen.length} entries in total: ${errors} error(s), ${warnings} warning(s).`,
 );
 process.exit(errors > 0 ? 1 : 0);
