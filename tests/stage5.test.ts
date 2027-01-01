@@ -23,7 +23,7 @@ import {
 import type { ExamAttempt } from "@/lib/exam";
 import { exam } from "@/lib/examData";
 import { grammarLessons } from "@/lib/grammar";
-import { evaluatePath, emptyPathInput, goalFraction, PATH_STEPS, resumeSection } from "@/lib/learningPath";
+import { evaluatePath, emptyPathInput, goalFraction, pathLinks, PATH_STEPS, resumeSection } from "@/lib/learningPath";
 import { buildNumberQuestion, buildWordQuestion, checkListenAnswer, isDrillCard, normaliseDigits, OPTION_COUNT } from "@/lib/listenDrill";
 import { cardinal } from "@/lib/numbers";
 import { getReadingText, readingTexts } from "@/lib/reading";
@@ -253,9 +253,11 @@ describe("learning path", () => {
   it("only points at lessons and pages that exist", () => {
     const lessonIds = new Set(grammarLessons.map((l) => l.id));
     for (const step of PATH_STEPS) {
-      const m = /^\/grammar\/(.+)$/.exec(step.href);
-      if (m) expect(lessonIds.has(m[1]), step.href).toBe(true);
-      else expect(existsSync(join(process.cwd(), "app", "[locale]", step.href, "page.tsx")), step.href).toBe(true);
+      // Every step opens an exercise: a practice page of a lesson or topic, or a page that is the exercise.
+      const href = step.href.split("?")[0];
+      const m = /^\/(grammar|vocabulary)\/([^/]+)\/practice$/.exec(href);
+      if (m) expect(m[1] === "grammar" ? lessonIds.has(m[2]) : (TOPIC_IDS as readonly string[]).includes(m[2]), href).toBe(true);
+      else expect(existsSync(join(process.cwd(), "app", "[locale]", href, "page.tsx")), href).toBe(true);
     }
   });
 
@@ -269,6 +271,21 @@ describe("learning path", () => {
     expect(resumeSection("/")).toBeNull();
     expect(resumeSection("/progress")).toBeNull();
     expect(resumeSection("/search")).toBeNull();
+  });
+});
+
+describe("path links that follow the progress", () => {
+  const ids = { dialogueIds: ["d1", "d2"], readingIds: ["r1", "r2"] };
+  const href = (links: ReturnType<typeof pathLinks>, id: string) => evaluatePath(emptyPathInput(), links).find((s) => s.id === id)?.href;
+  it("open the next exercise that is not passed yet, and the first one again when all are", () => {
+    const fresh = pathLinks({ ...ids, completedPacks: [], tablesDone: [], dialogueResults: {}, readingResults: {} });
+    expect(href(fresh, "verbs")).toBe("/verbs/packs/core/table");
+    expect(href(fresh, "dialogues")).toBe("/dialogues/d1");
+    const passed = { best: 3, attempts: 1 };
+    const later = pathLinks({ ...ids, completedPacks: [], tablesDone: ["core"], dialogueResults: { d1: passed }, readingResults: { r1: passed, r2: passed } });
+    expect(href(later, "verbs")).toBe("/verbs/practice?pack=core");
+    expect(href(later, "dialogues")).toBe("/dialogues/d2");
+    expect(href(later, "reading")).toBe("/reading/r1");
   });
 });
 

@@ -97,6 +97,14 @@ export default function ReviewView({ cards: catalog }: { cards: readonly ReviewC
   };
 
   const repeated = useRef<Set<string>>(new Set());
+  // ?start=1 (the review step of the home page's path): straight to the first card, if any is waiting.
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (!ready || autoStarted.current) return;
+    autoStarted.current = true;
+    if (playable.length > 0 && new URLSearchParams(window.location.search).get("start") === "1") start();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
   const statusRef = useRef<HTMLDivElement>(null);
   const summaryRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {

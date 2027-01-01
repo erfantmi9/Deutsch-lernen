@@ -13,6 +13,7 @@ import RegisterSW from "@/components/RegisterSW";
 import VisitTracker from "@/components/VisitTracker";
 import ClientMessages from "@/components/ClientMessages";
 import { SITE_NAME, siteUrl, THEME_COLOR } from "@/lib/site";
+import { CLASS_INIT_SCRIPT } from "@/lib/classLesson";
 import { THEME_INIT_SCRIPT, ThemeProvider } from "@/components/theme/ThemeProvider";
 import "../globals.css";
 
@@ -85,6 +86,8 @@ export default async function LocaleLayout({
       <body className={locale === "fa" ? "font-vazir" : "font-sans"}>
         {/* Theme before first paint: an inline, parser-blocking script runs before any of the content below is painted. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {/* The same for the home page's collapsed sections (components/AllSections.tsx). */}
+        <script dangerouslySetInnerHTML={{ __html: CLASS_INIT_SCRIPT }} />
         {/* Only what the header, bottom nav and sign-up nudge use; each page passes its own (components/ClientMessages.tsx). */}
         <ClientMessages namespaces={["Account", "Nav", "Nudge"]}>
           <ThemeProvider>

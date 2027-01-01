@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { shot } from "./helpers";
+import { shot, VERBS_NAV } from "./helpers";
 
 // Home: one "today" card with a single main button (due review first, then the next path step), the path as a
 // timeline, the daily goal only after the first answer, and no hydration shift above the button.
@@ -39,6 +39,8 @@ function homeTests(locale: "en" | "fa") {
     await expect(page.locator("[data-today-why]")).toHaveText(p.steps.articles.why);
     await expect(page.getByRole("list", { name: p.howTitle })).toBeVisible();
     await expect(page.locator("[data-goal]")).toHaveCount(0);
+    await expect(page.locator("[data-sections-toggle]")).toBeHidden();
+    await expect(page.locator("#sections-title")).toBeVisible();
     await expect(page.locator("[data-resume-link]")).toHaveCount(0);
     await expect(page.locator("main a[aria-current='step']")).toHaveAttribute("href", `/${locale}/arcade`);
     await shot(page, testInfo, "home", locale, "1-new");
@@ -62,7 +64,7 @@ function homeTests(locale: "en" | "fa") {
     await seedReturning(page, { dueCards: false });
     await page.goto(`/${locale}`);
     const cta = page.locator("a[data-hero-cta]");
-    await expect(cta).toHaveAttribute("href", `/${locale}/grammar/pronouns`);
+    await expect(cta).toHaveAttribute("href", `/${locale}/grammar/pronouns/practice`);
     await expect(cta).toContainText(p.startStep);
     await expect(page.locator("#today-title")).toHaveText(p.steps.pronouns.title);
     await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "1");
@@ -71,7 +73,7 @@ function homeTests(locale: "en" | "fa") {
     await shot(page, testInfo, "home", locale, "2-returning");
 
     await cta.click();
-    await expect(page).toHaveURL(new RegExp(`/${locale}/grammar/pronouns$`));
+    await expect(page).toHaveURL(new RegExp(`/${locale}/grammar/pronouns/practice$`), VERBS_NAV);
   });
 
   test(`due cards come first, with a way to skip to the next step`, async ({ page }, testInfo) => {
@@ -80,7 +82,7 @@ function homeTests(locale: "en" | "fa") {
     const cta = page.locator("a[data-hero-cta]");
     await expect(cta).toHaveAttribute("href", `/${locale}/review`);
     await expect(page.locator("#today-title")).toContainText(/[2۲]/);
-    await expect(page.locator("[data-skip-link]")).toHaveAttribute("href", `/${locale}/grammar/pronouns`);
+    await expect(page.locator("[data-skip-link]")).toHaveAttribute("href", `/${locale}/grammar/pronouns/practice`);
     // Only one main button: the resume link is not offered on top of review + skip.
     await expect(page.locator("[data-resume-link]")).toHaveCount(0);
     await shot(page, testInfo, "home", locale, "3-due");
@@ -138,6 +140,52 @@ function homeTests(locale: "en" | "fa") {
     const pills = page.getByRole("group", { name: p.goalChoose }).getByRole("button");
     await expect(pills).toHaveCount(3);
     for (const b of await pills.all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  });
+
+  test(`class lesson chosen: one button to /today, the rest behind "All sections", nothing moves while loading`, async ({ page }, testInfo) => {
+    const T = M[locale].Today;
+    await seedReturning(page, { dueCards: true });
+    await page.addInitScript(() => {
+      localStorage.setItem("deutsch-learner:course", JSON.stringify({ state: { lesson: 3, earlierChoice: null, session: null, finished: {} }, version: 1 }));
+      const w = window as unknown as { __tops: Record<string, number[]> };
+      w.__tops = { cta: [], sections: [] };
+      let n = 0;
+      const tick = () => {
+        for (const [key, sel] of [["cta", "[data-hero-cta]"], ["sections", "[data-sections-toggle]"]]) {
+          const el = document.querySelector(sel);
+          const main = document.querySelector("[data-today]");
+          if (el && main) w.__tops[key].push(Math.round(el.getBoundingClientRect().top - main.getBoundingClientRect().top));
+        }
+        if (n++ < 300) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    await page.goto(`/${locale}`);
+    const cta = page.locator("a[data-hero-cta]");
+    await expect(cta).toHaveAttribute("href", `/${locale}/today`);
+    await expect(cta).toContainText(T.home.start);
+    await expect(page.locator("main .btn-primary:visible")).toHaveCount(1);
+    await expect(page.locator("[data-skip-link], [data-resume-link], [data-today-why]")).toHaveCount(0);
+    await page.waitForTimeout(500);
+    const tops = await page.evaluate(() => (window as unknown as { __tops: Record<string, number[]> }).__tops);
+    expect([...new Set(tops.cta)], "button top").toHaveLength(1);
+    expect([...new Set(tops.sections)], "All sections top").toHaveLength(1);
+
+    const toggle = page.locator("[data-sections-toggle]");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator("#sections-title")).toBeHidden();
+    await expect(page.locator("main a[aria-current='step']")).toBeHidden();
+    await shot(page, testInfo, "home", locale, "4-class");
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator("#sections-title")).toBeVisible();
+    await expect(page.locator("main a[aria-current='step']")).toBeVisible();
+
+    // Back to no class: the path step leads again and everything is open.
+    await page.locator("[data-class-lesson]").selectOption("");
+    await expect(cta).toHaveAttribute("href", `/${locale}/review`);
+    await expect(toggle).toBeHidden();
+    await expect(page.locator("#sections-title")).toBeVisible();
   });
 }
 

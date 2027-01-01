@@ -8,15 +8,16 @@ import { GOAL_CHOICES, goalFraction } from "@/lib/learningPath";
 import { useLearnStore } from "@/stores/learnStore";
 import ProgressRing from "./ProgressRing";
 import { useHomeProgress } from "./useHomeProgress";
+import type { HomeContent } from "./useHomeProgress";
 
 /**
  * Home page: the recommended path as one vertical line of steps, the current one highlighted. Done steps stay
  * clickable for repetition. The daily goal and streak appear only once the learner has answered something, so a
  * first visit shows nothing but the way in.
  */
-export default function HomePath() {
+export default function HomePath(content: HomeContent) {
   const t = useTranslations("Path");
-  const { ready, steps } = useHomeProgress();
+  const { ready, steps } = useHomeProgress(content);
   const doneCount = steps.filter((s) => s.done).length;
 
   return (
@@ -69,10 +70,10 @@ export default function HomePath() {
 }
 
 /** Daily goal and streak. Rendered only after the first answer: before that there is nothing to measure. */
-export function HomeGoal() {
+export function HomeGoal(content: HomeContent) {
   const t = useTranslations("Path");
   const setGoal = useLearnStore((s) => s.setDailyGoal);
-  const { ready, hasActivity, todayCount, goal, streakDays } = useHomeProgress();
+  const { ready, hasActivity, todayCount, goal, streakDays } = useHomeProgress(content);
   if (!ready || !hasActivity) return null;
 
   const fraction = goalFraction(todayCount, goal);

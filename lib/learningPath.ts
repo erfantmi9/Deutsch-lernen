@@ -1,5 +1,9 @@
 /** The recommended order through the course, and which step is next. Pure. */
 
+import { isPassed } from "./scoreStats";
+import type { ScoreMap } from "./scoreStats";
+import { nextPackStep } from "./verbPacks";
+
 export interface PathInput {
   quizBestStreak: number;
   verbScore: number;
@@ -16,24 +20,44 @@ export interface PathInput {
 
 export interface PathStepDef {
   id: string;
+  /** Opens the exercise itself. Steps whose next exercise depends on progress get it from pathLinks(). */
   href: string;
   done: (i: PathInput) => boolean;
 }
 
 export const PATH_STEPS: readonly PathStepDef[] = [
   { id: "articles", href: "/arcade", done: (i) => i.quizBestStreak >= 5 },
-  { id: "pronouns", href: "/grammar/pronouns", done: (i) => i.completedLessonIds.includes("pronouns") },
-  { id: "verbs", href: "/verbs", done: (i) => i.verbScore >= 10 },
-  { id: "cases", href: "/grammar/nom-akk", done: (i) => i.completedLessonIds.includes("nom-akk") },
-  { id: "vocabulary", href: "/vocabulary", done: (i) => i.reviewDeckSize >= 10 },
-  { id: "numbers", href: "/numbers", done: (i) => i.numbersProgress >= 0.5 },
-  { id: "modal", href: "/grammar/modal", done: (i) => i.completedLessonIds.includes("modal") },
+  { id: "pronouns", href: "/grammar/pronouns/practice", done: (i) => i.completedLessonIds.includes("pronouns") },
+  { id: "verbs", href: "/verbs/practice", done: (i) => i.verbScore >= 10 },
+  { id: "cases", href: "/grammar/nom-akk/practice", done: (i) => i.completedLessonIds.includes("nom-akk") },
+  { id: "vocabulary", href: "/vocabulary/food/practice", done: (i) => i.reviewDeckSize >= 10 },
+  { id: "numbers", href: "/numbers/practice", done: (i) => i.numbersProgress >= 0.5 },
+  { id: "modal", href: "/grammar/modal/practice", done: (i) => i.completedLessonIds.includes("modal") },
   { id: "dialogues", href: "/dialogues", done: (i) => i.dialoguesPassed >= 3 },
   { id: "reading", href: "/reading", done: (i) => i.readingPassed >= 3 },
   { id: "sentences", href: "/sentences", done: (i) => i.sentencesSolved >= 10 },
-  { id: "review", href: "/review", done: (i) => i.reviewAnswers >= 50 },
+  { id: "review", href: "/review?start=1", done: (i) => i.reviewAnswers >= 50 },
   { id: "exam", href: "/exam", done: (i) => i.examAttempts >= 1 },
 ];
+
+export type PathLinks = Partial<Record<string, string>>;
+
+/** The exercises that depend on progress: the next step of the verb packs, the next dialogue and text not passed yet. */
+export function pathLinks(i: {
+  completedPacks: readonly string[];
+  tablesDone: readonly string[];
+  dialogueIds: readonly string[];
+  dialogueResults: ScoreMap;
+  readingIds: readonly string[];
+  readingResults: ScoreMap;
+}): PathLinks {
+  const nextOf = (ids: readonly string[], results: ScoreMap) => ids.find((id) => !isPassed(results, id)) ?? ids[0];
+  return {
+    verbs: nextPackStep(i.completedPacks, i.tablesDone)?.href,
+    dialogues: `/dialogues/${nextOf(i.dialogueIds, i.dialogueResults)}`,
+    reading: `/reading/${nextOf(i.readingIds, i.readingResults)}`,
+  };
+}
 
 export interface PathStep {
   id: string;
@@ -43,13 +67,13 @@ export interface PathStep {
   current: boolean;
 }
 
-export function evaluatePath(input: PathInput): PathStep[] {
+export function evaluatePath(input: PathInput, links: PathLinks = {}): PathStep[] {
   let currentFound = false;
   return PATH_STEPS.map((s) => {
     const done = s.done(input);
     const current = !done && !currentFound;
     if (current) currentFound = true;
-    return { id: s.id, href: s.href, done, current };
+    return { id: s.id, href: links[s.id] ?? s.href, done, current };
   });
 }
 
@@ -83,6 +107,6 @@ export type ResumeSection = (typeof RESUMABLE)[number];
 
 /** Returns the section of a locale-less pathname when it can be resumed, otherwise null. */
 export function resumeSection(pathname: string): ResumeSection | null {
-  const seg = pathname.split("/").filter(Boolean)[0];
+  const seg = pathname.split("?")[0].split("/").filter(Boolean)[0];
   return (RESUMABLE as readonly string[]).includes(seg) ? (seg as ResumeSection) : null;
 }

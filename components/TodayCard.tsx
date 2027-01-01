@@ -5,7 +5,9 @@ import { Link } from "@/i18n/navigation";
 import { GREETING_DE, greetingKind } from "@/lib/greeting";
 import { resumeSection } from "@/lib/learningPath";
 import Mascot from "./illustrations/Mascot";
+import LessonPicker from "./today/LessonPicker";
 import { useHomeProgress } from "./useHomeProgress";
+import type { HomeContent } from "./useHomeProgress";
 
 const Arrow = () => (
   <span aria-hidden="true" className="rtl:-scale-x-100">
@@ -19,18 +21,23 @@ const GREETING = "flex min-h-11 min-w-0 items-center gap-2 sm:pe-28";
 const EYEBROW = "flex min-h-8 items-center gap-3";
 // One line on every screen: the longest title ("Nominativ und Akkusativ") fits at 375px in text-xl.
 const TITLE = "min-h-8 truncate text-xl font-extrabold leading-8 sm:min-h-9 sm:pe-28 sm:text-3xl sm:leading-9";
-const CTA = "btn btn-primary h-14 w-full px-6 text-lg sm:w-auto sm:min-w-72";
+// align-top: the empty skeleton and the labelled button take the same line, so nothing below moves.
+const CTA = "btn btn-primary h-14 align-top w-full px-6 text-lg sm:w-auto sm:min-w-72";
 const HINT = "min-h-10 text-sm leading-5 text-text-muted";
+const CLASS_CTA = { new: "home.start", started: "home.resume", done: "home.summary" } as const;
 
 /**
  * The one thing to do now, at the top of the home page. Priority: cards due for review first (short, and forgotten
  * otherwise), then the next step of the learning path. A first-time visitor also sees how the app works.
+ * With a class lesson chosen it is always the daily session, /today, which has the due cards in it.
  */
-export default function TodayCard() {
+export default function TodayCard(content: HomeContent) {
   const t = useTranslations("Path");
+  const tToday = useTranslations("Today");
   const tNav = useTranslations("Nav");
   const locale = useLocale();
-  const { ready, steps, nextStep, due, isNew, resume } = useHomeProgress();
+  const { ready, lesson, session, steps, nextStep, due, isNew, resume } = useHomeProgress(content);
+  const inClass = ready && lesson !== null;
 
   const doneCount = steps.filter((s) => s.done).length;
   const stepNumber = Math.max(1, steps.findIndex((s) => s.id === nextStep.id) + 1);
@@ -62,6 +69,8 @@ export default function TodayCard() {
       <div className={EYEBROW} data-today-eyebrow>
         {!ready ? (
           <span className="sr-only">{t("loading")}</span>
+        ) : inClass ? (
+          <span className="eyebrow">{tToday("home.eyebrow", { n: lesson })}</span>
         ) : isNew ? (
           <span className="eyebrow">{t("firstStep")}</span>
         ) : (
@@ -84,6 +93,8 @@ export default function TodayCard() {
       <h2 id="today-title" className={TITLE}>
         {!ready ? (
           <span aria-hidden="true" className="block h-8 w-64 max-w-full animate-pulse rounded-xl bg-surface-2 sm:h-9" />
+        ) : inClass ? (
+          tToday(session === "done" ? "doneTitle" : "title")
         ) : reviewFirst ? (
           t("reviewTitle", { count: due })
         ) : (
@@ -96,6 +107,11 @@ export default function TodayCard() {
           <span data-hero-cta aria-busy="true" className={CTA + " animate-pulse opacity-60 hover:translate-y-0"}>
             <span className="sr-only">{t("loading")}</span>
           </span>
+        ) : inClass ? (
+          <Link data-hero-cta href="/today" className={CTA}>
+            <span className="truncate">{tToday(CLASS_CTA[session])}</span>
+            <Arrow />
+          </Link>
         ) : (
           <Link data-hero-cta href={reviewFirst ? "/review" : nextStep.href} className={CTA}>
             <span className="truncate">{reviewFirst ? t("dueButton") : isNew ? t("startFirst") : t("startStep")}</span>
@@ -105,6 +121,8 @@ export default function TodayCard() {
         <p data-hero-hint className={HINT}>
           {!ready ? (
             ""
+          ) : inClass ? (
+            tToday(session === "done" ? "home.hintDone" : "home.hint")
           ) : reviewFirst ? (
             <Link data-skip-link href={nextStep.href} className="font-bold text-text underline">
               {t("skipToStep", { step: stepTitle })}
@@ -115,15 +133,16 @@ export default function TodayCard() {
             </>
           )}
         </p>
+        <LessonPicker ready={ready} />
       </div>
 
-      {ready && (
+      {ready && !inClass && (
         <p data-today-why className="max-w-prose border-t border-border pt-4 leading-6 text-text-muted">
           {reviewFirst ? t("reviewWhy") : t(`steps.${nextStep.id}.why`)}
         </p>
       )}
 
-      {ready && isNew && (
+      {ready && !inClass && isNew && (
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span className="font-bold">{t("howTitle")}:</span>
           <ol aria-label={t("howTitle")} className="flex flex-wrap items-center gap-1 text-xs font-bold">
@@ -143,7 +162,7 @@ export default function TodayCard() {
         </div>
       )}
 
-      {ready && resumeElsewhere && (
+      {ready && !inClass && resumeElsewhere && (
         <p>
           <Link data-resume-link href={resumeElsewhere.href} className="text-sm font-bold text-primary underline">
             {t("backTo", { section: tNav(resumeElsewhere.section) })}
