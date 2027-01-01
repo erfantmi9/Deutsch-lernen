@@ -1,72 +1,72 @@
 [
   {
-    "lesson": 1,
+    "unit": 1,
     "grammar": ["pronouns", "questions"],
     "vocabulary": ["phrases", "school:classroom"],
     "dialogues": ["kennenlernen"]
   },
   {
-    "lesson": 2,
+    "unit": 2,
     "grammar": ["possessives", "pronouns"],
     "vocabulary": ["family", "animals:pets"],
     "dialogues": ["meine-familie", "neuer-kollege"]
   },
   {
-    "lesson": 3,
+    "unit": 3,
     "grammar": ["nom-akk", "plural", "negation"],
     "vocabulary": ["food", "colors", "adjectives:color"],
     "dialogues": ["beim-baecker", "im-cafe"]
   },
   {
-    "lesson": 4,
+    "unit": 4,
     "grammar": ["nom-akk", "time-prepositions"],
     "vocabulary": ["jobs"],
     "dialogues": ["neuer-kollege", "termin-machen"]
   },
   {
-    "lesson": 5,
+    "unit": 5,
     "grammar": ["modal", "separable", "word-order"],
     "vocabulary": ["hobbies", "time"],
     "dialogues": ["mein-tag", "am-telefon"]
   },
   {
-    "lesson": 6,
+    "unit": 6,
     "grammar": ["es-gibt", "wechsel", "plural"],
     "vocabulary": ["city", "home"],
     "dialogues": ["nach-dem-weg-fragen", "heizung-kaputt"]
   },
   {
-    "lesson": 7,
+    "unit": 7,
     "grammar": ["perfekt", "time-prepositions"],
     "vocabulary": ["weather", "time"],
     "dialogues": ["das-wetter", "formular-ausfuellen"]
   },
   {
-    "lesson": 8,
+    "unit": 8,
     "grammar": ["dative", "questions"],
     "vocabulary": ["travel"],
     "dialogues": ["zug-verspaetung", "anmeldung-buergeramt"]
   },
   {
-    "lesson": 9,
+    "unit": 9,
     "grammar": ["modal", "imperative", "negation"],
     "vocabulary": ["shopping", "clothes"],
     "dialogues": ["jacke-kaufen", "im-restaurant-bezahlen"]
   },
   {
-    "lesson": 10,
+    "unit": 10,
     "grammar": ["perfekt", "conjunctions"],
     "vocabulary": ["travel:holiday", "weather"],
     "dialogues": ["mittagspause", "das-wetter"]
   },
   {
-    "lesson": 11,
+    "unit": 11,
     "grammar": ["imperative", "dative", "modal"],
     "vocabulary": ["body", "health"],
     "dialogues": ["beim-arzt", "in-der-apotheke"]
   },
   {
-    "lesson": 12,
+    "unit": 12,
     "grammar": ["perfekt", "modal"],
     "vocabulary": ["jobs", "health"],
     "dialogues": ["krank-melden", "mittagspause"]

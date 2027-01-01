@@ -396,20 +396,6 @@ html {
     --feedback-min-h-lg: 10rem;
   }
 }
-/*
- * Home with a class lesson chosen: the path and the section cards are folded behind one "All sections" button. The
- * attribute is on <html> before the first paint (lib/classLesson.ts), so nothing folds up after loading. Without a
- * lesson, or without JavaScript, everything is open and there is no button.
- */
-[data-sections-toggle] {
-  display: none;
-}
-html[data-in-class] [data-sections-toggle] {
-  display: flex;
-}
-html[data-in-class] [data-home-sections]:not([data-open]) [data-folded] {
-  display: none;
-}
 /* PageHeader compact mode: illustrated card by default, title only on phones and short screens. */
 .ph-compact {
   display: none;

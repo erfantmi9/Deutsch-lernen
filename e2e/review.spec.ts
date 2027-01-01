@@ -330,12 +330,3 @@ for (const locale of ["en", "fa"] as const) {
     });
   });
 }
-
-test("?start=1 (the review step of the home path) opens the first card; without due cards the page is as always", async ({ page }) => {
-  await page.goto("/en/review?start=1");
-  await expect(page.locator("main h1")).toBeVisible();
-  await expect(page.locator("[data-review-answer]")).toHaveCount(0);
-  await seedDeck(page);
-  await page.reload();
-  await expect(action(page)).toHaveText(M.en.Review.showAnswer);
-});

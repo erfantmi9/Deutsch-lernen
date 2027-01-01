@@ -1,48 +1,55 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { shot, VERBS_NAV } from "./helpers";
+import { shot } from "./helpers";
 
-// Home: one "today" card with a single main button (due review first, then the next path step), the path as a
-// timeline, the daily goal only after the first answer, and no hydration shift above the button.
+// Home: today's session with one button and nothing to choose, the path of 12 units, the daily goal after the first
+// answer, everything else folded, and no hydration shift.
 
 const M = { en: JSON.parse(readFileSync("messages/en.json", "utf8")), fa: JSON.parse(readFileSync("messages/fa.json", "utf8")) };
+const hero = (page: Page) => page.locator("[data-today]");
+const cta = (page: Page) => page.locator("a[data-hero-cta]");
 
-/** A user who finished the articles step (best streak 5), was last on /verbs and answered something today. */
-async function seedReturning(page: Page, opts: { dueCards: boolean }) {
-  await page.addInitScript((due) => {
-    localStorage.setItem("deutsch-learner:quiz", JSON.stringify({ state: { autoAdvance: false, score: 5, streak: 0, bestStreak: 5, wrongWordIds: [] }, version: 1 }));
-    localStorage.setItem("deutsch-learner:learn", JSON.stringify({ state: { lastVisit: "/verbs", dailyGoal: 40 }, version: 1 }));
-    const d = new Date();
-    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    localStorage.setItem("deutsch-learner:activity", JSON.stringify({ state: { days: { [today]: 3 } }, version: 1 }));
-    if (due) {
-      const card = (id: string) => ({ id, ease: 2.5, interval: 1, reps: 1, lapses: 0, due: "2024-01-02", added: "2024-01-01", last: "2024-01-01" });
-      localStorage.setItem(
-        "deutsch-learner:srs",
-        JSON.stringify({ state: { cards: { "noun:kopf": card("noun:kopf"), "noun:hand": card("noun:hand") }, log: {}, newPerDay: 10 }, version: 1 }),
-      );
-    }
-  }, opts.dueCards);
+interface Course { unit: number | null; completed: number[]; finished?: Record<string, number>; session?: "started" | "done" }
+
+/** Someone who answered something today, at the given place on the path. */
+async function seed(page: Page, { session, ...course }: Course) {
+  await page.addInitScript(
+    ({ course, session }) => {
+      const d = new Date();
+      const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      localStorage.setItem("deutsch-learner:activity", JSON.stringify({ state: { days: { [today]: 3 } }, version: 1 }));
+      const questions = ["kopf", "hand"].map((id) => ({ part: "articles", kind: "article", id, unit: null }));
+      const saved = session ? { date: today, unit: course.unit, questions, answered: session === "done" ? 2 : 1, ...(session === "done" ? { finished: true } : {}) } : null;
+      localStorage.setItem("deutsch-learner:course", JSON.stringify({ state: { finished: {}, ...course, session: saved, extra: null }, version: 2 }));
+    },
+    { course, session },
+  );
+}
+
+/** Nothing to choose or to set in the hero, whatever its state. */
+async function expectNoPicker(page: Page) {
+  await expect(hero(page).locator("select, input, button, [role=combobox], [role=listbox], [role=radio], details")).toHaveCount(0);
+  await expect(hero(page).locator("a")).toHaveCount(1);
+  await expect(page.locator("main select")).toHaveCount(0);
 }
 
 function homeTests(locale: "en" | "fa") {
-  const p = M[locale].Path;
+  const { Path: p, Today: T, Units: U } = M[locale];
+  const unitLine = (n: number) => new RegExp(`${n === 1 ? "[1۱]" : "[3۳]"} · ${U.names[n]}$`);
 
-  test(`new user: one button that starts step 1, how it works, no daily goal yet`, async ({ page }, testInfo) => {
+  test(`new user: today's practice of unit 1, one button, no picker, no daily goal yet`, async ({ page }, testInfo) => {
     await page.goto(`/${locale}`);
-    const cta = page.locator("a[data-hero-cta]");
-    await expect(cta).toHaveAttribute("href", `/${locale}/arcade`);
-    await expect(cta).toContainText(p.startFirst);
-    await expect(page.locator("[data-today-eyebrow]")).toContainText(p.firstStep);
-    await expect(page.locator("[data-hero-hint]")).toContainText(p.steps.articles.desc);
-    await expect(page.locator("[data-today-why]")).toHaveText(p.steps.articles.why);
-    await expect(page.getByRole("list", { name: p.howTitle })).toBeVisible();
+    await expect(cta(page)).toHaveAttribute("href", `/${locale}/today`);
+    await expect(cta(page)).toContainText(T.home.start);
+    await expect(page.locator("#today-title")).toHaveText(T.title);
+    await expect(page.locator("[data-today-unit]")).toHaveText(unitLine(1));
+    await expectNoPicker(page);
+    await expect(page.locator("main .btn-primary:visible")).toHaveCount(1);
     await expect(page.locator("[data-goal]")).toHaveCount(0);
-    await expect(page.locator("[data-sections-toggle]")).toBeHidden();
-    await expect(page.locator("#sections-title")).toBeVisible();
-    await expect(page.locator("[data-resume-link]")).toHaveCount(0);
-    await expect(page.locator("main a[aria-current='step']")).toHaveAttribute("href", `/${locale}/arcade`);
+    await expect(page.locator("[data-unit]")).toHaveCount(12);
+    await expect(page.locator("[data-unit='1']")).toHaveAttribute("data-state", "current");
+    await expect(page.locator("[data-unit][data-state=open]")).toHaveCount(11);
     await shot(page, testInfo, "home", locale, "1-new");
   });
 
@@ -60,132 +67,112 @@ function homeTests(locale: "en" | "fa") {
     await expect(row).toContainText("Noch wach?");
   });
 
-  test(`returning user: next path step, link back to the last section, daily goal`, async ({ page }, testInfo) => {
-    await seedReturning(page, { dueCards: false });
+  test(`on the way: continue today's session; done, current and open units`, async ({ page }, testInfo) => {
+    await seed(page, { unit: 3, completed: [1, 2, 5], finished: { 3: 1 }, session: "started" });
     await page.goto(`/${locale}`);
-    const cta = page.locator("a[data-hero-cta]");
-    await expect(cta).toHaveAttribute("href", `/${locale}/grammar/pronouns/practice`);
-    await expect(cta).toContainText(p.startStep);
-    await expect(page.locator("#today-title")).toHaveText(p.steps.pronouns.title);
-    await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "1");
-    await expect(page.locator("[data-resume-link]")).toHaveAttribute("href", `/${locale}/verbs`);
+    await expect(cta(page)).toContainText(T.home.resume);
+    await expect(page.locator("[data-today-unit]")).toHaveText(unitLine(3));
+    await expectNoPicker(page);
+    const states = await page.locator("[data-unit]").evaluateAll((els) => els.map((e) => e.getAttribute("data-state")));
+    expect(states).toEqual(["done", "done", "current", "open", "done", ...Array(7).fill("open")]);
     await expect(page.locator("[data-goal]")).toBeVisible();
-    await shot(page, testInfo, "home", locale, "2-returning");
+    await shot(page, testInfo, "home", locale, "2-started");
 
-    await cta.click();
-    await expect(page).toHaveURL(new RegExp(`/${locale}/grammar/pronouns/practice$`), VERBS_NAV);
+    // A unit opens in place, one at a time: practice, and the skip test while it is not done.
+    const unit = (n: number) => page.locator(`[data-unit='${n}']`);
+    await expect(page.locator("[data-unit-practise]:visible")).toHaveCount(0);
+    await unit(3).locator("summary").click();
+    await expect(unit(3).locator("[data-unit-practise]")).toHaveAttribute("href", `/${locale}/today?unit=3`);
+    await expect(unit(3).locator("[data-unit-skip]")).toHaveAttribute("href", `/${locale}/today?unit=3&test=1`);
+    await unit(3).scrollIntoViewIfNeeded();
+    await shot(page, testInfo, "home", locale, "3-unit-open");
+    await unit(1).locator("summary").click();
+    await expect(page.locator("[data-unit-practise]:visible")).toHaveCount(1);
+    await expect(unit(1).locator("[data-unit-skip]")).toHaveCount(0);
   });
 
-  test(`due cards come first, with a way to skip to the next step`, async ({ page }, testInfo) => {
-    await seedReturning(page, { dueCards: true });
+  test(`after today's session: done, with a quiet way to one more round`, async ({ page }, testInfo) => {
+    await seed(page, { unit: 3, completed: [1, 2], session: "done" });
     await page.goto(`/${locale}`);
-    const cta = page.locator("a[data-hero-cta]");
-    await expect(cta).toHaveAttribute("href", `/${locale}/review`);
-    await expect(page.locator("#today-title")).toContainText(/[2۲]/);
-    await expect(page.locator("[data-skip-link]")).toHaveAttribute("href", `/${locale}/grammar/pronouns/practice`);
-    // Only one main button: the resume link is not offered on top of review + skip.
-    await expect(page.locator("[data-resume-link]")).toHaveCount(0);
-    await shot(page, testInfo, "home", locale, "3-due");
+    await expect(hero(page)).toHaveAttribute("data-state", "done");
+    await expect(page.locator("#today-title")).toContainText(T.doneTitle);
+    await expect(cta(page)).toHaveCount(0);
+    await expect(page.locator("main .btn-primary:visible")).toHaveCount(0);
+    await expect(page.locator("[data-one-more]")).toHaveAttribute("href", `/${locale}/today?unit=3`);
+    await expectNoPicker(page);
+    await shot(page, testInfo, "home", locale, "4-done");
   });
 
-  test(`no hydration shift: the button keeps its box from skeleton to hydrated card, no label swap`, async ({ page }, testInfo) => {
-    await seedReturning(page, { dueCards: false });
-    // Server HTML (JS disabled): skeletons, never a default label that is later replaced.
+  test(`after unit 12: all units mixed`, async ({ page }) => {
+    await seed(page, { unit: null, completed: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] });
+    await page.goto(`/${locale}`);
+    await expect(page.locator("[data-today-unit]")).toHaveText(U.allLine);
+    await expect(cta(page)).toHaveAttribute("href", `/${locale}/today`);
+    await expect(page.locator("[data-unit][data-state=done]")).toHaveCount(12);
+  });
+
+  test(`all other sections are folded, also without JavaScript`, async ({ page }, testInfo) => {
+    await page.goto(`/${locale}`);
+    const sections = page.locator("[data-home-sections]");
+    await expect(sections.locator("a").first()).toBeHidden();
+    await sections.locator("summary").click();
+    await expect(sections.locator(`a[href='/${locale}/verbs']`)).toBeVisible();
+
+    const ctx = await page.context().browser()!.newContext({ javaScriptEnabled: false, viewport: page.viewportSize()!, baseURL: testInfo.project.use.baseURL });
+    const ssr = await ctx.newPage();
+    await ssr.goto(`/${locale}`);
+    await ssr.locator("[data-home-sections] summary").click();
+    await expect(ssr.locator(`[data-home-sections] a[href='/${locale}/verbs']`)).toBeVisible();
+    await ctx.close();
+  });
+
+  test(`no hydration shift: button, units and sections keep their place, no label swap`, async ({ page }, testInfo) => {
+    await seed(page, { unit: 3, completed: [1, 2], session: "started" });
+    // Server HTML (JS disabled): a skeleton, never a default label that is later replaced.
     const ctx = await page.context().browser()!.newContext({ javaScriptEnabled: false, viewport: page.viewportSize()!, baseURL: testInfo.project.use.baseURL });
     const ssr = await ctx.newPage();
     await ssr.goto(`/${locale}`);
     await expect(ssr.locator("[data-hero-cta]")).toHaveAttribute("aria-busy", "true");
-    await expect(ssr.locator("[data-today]")).toHaveAttribute("aria-busy", "true");
-    await expect(ssr.locator("[data-hero-cta]")).not.toContainText(p.startFirst);
+    await expect(hero(ssr)).toHaveAttribute("aria-busy", "true");
+    await expect(ssr.locator("[data-hero-cta]")).not.toContainText(T.home.start);
     await ctx.close();
 
-    // Real load: sample every frame from first paint until well after hydration, relative to the card's top.
+    // Real load: sample every frame from first paint until well after hydration, relative to the top of the page.
     await page.addInitScript(() => {
-      const w = window as unknown as { __samples: { busy: boolean; cta: string; text: string }[] };
+      const w = window as unknown as { __samples: { busy: boolean; at: string; text: string }[] };
       w.__samples = [];
+      let n = 0;
       const tick = () => {
-        const cta = document.querySelector("[data-hero-cta]");
-        const card = document.querySelector("[data-today]");
-        if (cta && card) {
-          const a = cta.getBoundingClientRect();
-          const b = card.getBoundingClientRect();
+        const button = document.querySelector("[data-hero-cta]");
+        const els = [button, document.querySelector("[data-today]"), ...document.querySelectorAll("[data-unit]")];
+        if (button && els.length === 14) {
+          const main = document.querySelector("main")!.getBoundingClientRect().top;
           w.__samples.push({
-            busy: cta.getAttribute("aria-busy") === "true",
-            cta: [a.left - b.left, a.top - b.top, a.width, a.height].map(Math.round).join(","),
-            text: [...cta.childNodes].filter((n) => !(n instanceof HTMLElement && n.classList.contains("sr-only"))).map((n) => n.textContent).join("").trim(),
+            busy: button.getAttribute("aria-busy") === "true",
+            at: els.map((el) => `${Math.round(el!.getBoundingClientRect().top - main)}+${Math.round(el!.getBoundingClientRect().height)}`).join(" "),
+            text: [...button.childNodes].filter((c) => !(c instanceof HTMLElement && c.classList.contains("sr-only"))).map((c) => c.textContent).join("").trim(),
           });
         }
-        if (w.__samples.length < 400) requestAnimationFrame(tick);
+        if (n++ < 400) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
     });
     await page.goto(`/${locale}`);
-    await expect(page.locator("a[data-hero-cta]")).toBeVisible();
+    await expect(cta(page)).toBeVisible();
     await page.waitForTimeout(1000);
-    const samples = await page.evaluate(() => (window as unknown as { __samples: { busy: boolean; cta: string; text: string }[] }).__samples);
-    expect(samples.length).toBeGreaterThan(0);
+    const samples = await page.evaluate(() => (window as unknown as { __samples: { busy: boolean; at: string; text: string }[] }).__samples);
     expect(samples.some((s) => s.busy)).toBe(true); // the skeleton was painted before hydration
     expect(samples.at(-1)!.busy).toBe(false);
-    // Position inside the card never changes; the width may (skeleton vs. label), the height may not.
-    const tops = new Set(samples.map((s) => s.cta.split(",")[1]));
-    const heights = new Set(samples.map((s) => s.cta.split(",")[3]));
-    expect([...tops], "button top").toHaveLength(1);
-    expect([...heights], "button height").toHaveLength(1);
+    expect([...new Set(samples.map((s) => s.at))], "tops and heights").toHaveLength(1);
     expect([...new Set(samples.map((s) => s.text).filter(Boolean))]).toHaveLength(1);
   });
 
   test(`goal pills are at least 44px tall`, async ({ page }) => {
-    await seedReturning(page, { dueCards: false });
+    await seed(page, { unit: 1, completed: [] });
     await page.goto(`/${locale}`);
     const pills = page.getByRole("group", { name: p.goalChoose }).getByRole("button");
     await expect(pills).toHaveCount(3);
     for (const b of await pills.all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-  });
-
-  test(`class lesson chosen: one button to /today, the rest behind "All sections", nothing moves while loading`, async ({ page }, testInfo) => {
-    const T = M[locale].Today;
-    await seedReturning(page, { dueCards: true });
-    await page.addInitScript(() => {
-      localStorage.setItem("deutsch-learner:course", JSON.stringify({ state: { lesson: 3, earlierChoice: null, session: null, finished: {} }, version: 1 }));
-      const w = window as unknown as { __tops: Record<string, number[]> };
-      w.__tops = { cta: [], sections: [] };
-      let n = 0;
-      const tick = () => {
-        for (const [key, sel] of [["cta", "[data-hero-cta]"], ["sections", "[data-sections-toggle]"]]) {
-          const el = document.querySelector(sel);
-          const main = document.querySelector("[data-today]");
-          if (el && main) w.__tops[key].push(Math.round(el.getBoundingClientRect().top - main.getBoundingClientRect().top));
-        }
-        if (n++ < 300) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-    await page.goto(`/${locale}`);
-    const cta = page.locator("a[data-hero-cta]");
-    await expect(cta).toHaveAttribute("href", `/${locale}/today`);
-    await expect(cta).toContainText(T.home.start);
-    await expect(page.locator("main .btn-primary:visible")).toHaveCount(1);
-    await expect(page.locator("[data-skip-link], [data-resume-link], [data-today-why]")).toHaveCount(0);
-    await page.waitForTimeout(500);
-    const tops = await page.evaluate(() => (window as unknown as { __tops: Record<string, number[]> }).__tops);
-    expect([...new Set(tops.cta)], "button top").toHaveLength(1);
-    expect([...new Set(tops.sections)], "All sections top").toHaveLength(1);
-
-    const toggle = page.locator("[data-sections-toggle]");
-    await expect(toggle).toHaveAttribute("aria-expanded", "false");
-    await expect(page.locator("#sections-title")).toBeHidden();
-    await expect(page.locator("main a[aria-current='step']")).toBeHidden();
-    await shot(page, testInfo, "home", locale, "4-class");
-    await toggle.click();
-    await expect(toggle).toHaveAttribute("aria-expanded", "true");
-    await expect(page.locator("#sections-title")).toBeVisible();
-    await expect(page.locator("main a[aria-current='step']")).toBeVisible();
-
-    // Back to no class: the path step leads again and everything is open.
-    await page.locator("[data-class-lesson]").selectOption("");
-    await expect(cta).toHaveAttribute("href", `/${locale}/review`);
-    await expect(toggle).toBeHidden();
-    await expect(page.locator("#sections-title")).toBeVisible();
   });
 }
 

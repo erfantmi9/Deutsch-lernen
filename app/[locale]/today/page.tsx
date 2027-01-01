@@ -29,7 +29,7 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
   setRequestLocale(locale);
   return (
     <ClientMessages
-      namespaces={["Arcade", "Articles", "Category", "Explain", "Grammar", "Review", "Speak", "Speech", "Today", "TopicPractice", "Ui", "Vocabulary"]}
+      namespaces={["Arcade", "Articles", "Category", "Explain", "Grammar", "Review", "Speak", "Speech", "Today", "TopicPractice", "Ui", "Units", "Vocabulary"]}
     >
       <div data-focus-mode>
         <TodayView cards={reviewCards} content={courseContent(reviewCards)} />

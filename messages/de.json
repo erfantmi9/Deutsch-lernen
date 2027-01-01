@@ -86,8 +86,7 @@
         "title": "Karteikarten",
         "desc": "Deine Lernkarten kommen genau dann, wenn du sie fast vergessen hast."
       }
-    },
-    "sectionsTitle": "Alles auf einen Blick"
+    }
   },
   "Arcade": {
     "title": "Artikel-Quiz",
@@ -1719,97 +1718,14 @@
     "timeUp": "Die Zeit ist um. {part} wurde mit deinen bisherigen Antworten automatisch abgegeben."
   },
   "Path": {
-    "title": "Dein Weg",
     "goalRing": "Tagesziel: {percent} %",
     "goalTitle": "Tagesziel",
     "goalDone": "Tagesziel geschafft. Super!",
     "goalProgress": "{done} von {goal} Antworten heute",
     "goalChoose": "Antworten pro Tag",
-    "pathTitle": "Empfohlene Reihenfolge",
-    "pathCount": "{done} von {total} Schritten geschafft",
-    "stateDone": "Geschafft!",
-    "stateNext": "Als Nächstes",
-    "steps": {
-      "articles": {
-        "title": "Artikel",
-        "desc": "Beantworte im Artikelspiel 5 Fragen in Folge richtig.",
-        "why": "Jedes deutsche Nomen hat der, die oder das. Lern den Artikel ab dem ersten Tag mit jedem Wort – das spart dir später viel Ärger."
-      },
-      "pronouns": {
-        "title": "Pronomen",
-        "desc": "Schließe die Pronomen-Lektion ab.",
-        "why": "ich, du, er, sie … Die brauchst du in jedem Satz, und die Verbendung hängt von ihnen ab."
-      },
-      "verbs": {
-        "title": "Verben",
-        "desc": "Beantworte 10 Verbfragen richtig.",
-        "why": "Mit sein, haben und den häufigsten Verben kannst du schon eine Menge über dich erzählen."
-      },
-      "cases": {
-        "title": "Nominativ und Akkusativ",
-        "desc": "Schließe die Kasus-Lektion ab.",
-        "why": "Nominativ oder Akkusativ entscheidet, ob es der oder den heißt. Damit fangen richtige Sätze an!"
-      },
-      "vocabulary": {
-        "title": "Wortschatz",
-        "desc": "Pack 10 Wörter in deinen Wiederholungsstapel.",
-        "why": "Wörter in deinem Stapel kommen zurück, kurz bevor du sie vergessen würdest. So bleiben sie hängen."
-      },
-      "numbers": {
-        "title": "Zahlen und Zeit",
-        "desc": "Üb, bis der Ring halb voll ist.",
-        "why": "Preise, Uhrzeiten, Daten und Telefonnummern kommen in jedem Gespräch vor – und in der Prüfung auch."
-      },
-      "modal": {
-        "title": "Modalverben",
-        "desc": "Schließe die Modalverben-Lektion ab.",
-        "why": "können, müssen, wollen: Damit sagst du, was du kannst, musst und willst."
-      },
-      "dialogues": {
-        "title": "Dialoge",
-        "desc": "Schaff 3 Dialog-Quizze.",
-        "why": "Erleb, was du gelernt hast, in echten Alltagssituationen – und spiel selbst eine Rolle."
-      },
-      "reading": {
-        "title": "Lesen",
-        "desc": "Schaff 3 Lesetexte.",
-        "why": "Kurze Texte, die genau das üben, was im Leseteil der A1-Prüfung drankommt."
-      },
-      "sentences": {
-        "title": "Sätze",
-        "desc": "Bau 10 Sätze richtig.",
-        "why": "Üb, wohin das Verb gehört: auf Position zwei oder, mit einem zweiten Verb, ans Ende."
-      },
-      "review": {
-        "title": "Karteikarten",
-        "desc": "Wiederhole 50 Karten.",
-        "why": "Wer regelmäßig wiederholt, behält die Wörter im Langzeitgedächtnis. Ein paar Minuten am Tag reichen."
-      },
-      "exam": {
-        "title": "Probeprüfung",
-        "desc": "Mach eine ganze Probeprüfung.",
-        "why": "Schau vor der echten Prüfung, wo du stehst – Teil für Teil. Ganz ohne Druck."
-      }
-    },
-    "dueButton": "Jetzt wiederholen",
     "loading": "Dein Fortschritt wird geladen…",
-    "pathIntro": "Zwölf Schritte durch A1, in einer guten Reihenfolge. Du kannst aber jeden Schritt jederzeit öffnen.",
-    "howTitle": "So geht's",
-    "howLearn": "Lernen",
-    "howPractise": "Üben",
-    "howReview": "Wiederholen",
-    "todayStep": "Heute · Schritt {n} von {total}",
-    "allDone": "Alle {total} Schritte geschafft – Wahnsinn!",
-    "reviewTitle": "{count, plural, one {# Karte wiederholen} other {# Karten wiederholen}}",
-    "reviewWhy": "Diese Wörter sind wieder dran: Sie kommen zurück, kurz bevor du sie vergessen würdest. Das dauert nur ein paar Minuten, dann geht es mit deinem nächsten Schritt weiter.",
-    "startFirst": "Los geht's mit Schritt 1",
-    "skipToStep": "Lieber gleich weiter: {step}",
-    "finishLabel": "Dein Ziel:",
-    "backTo": "Oder zurück zu {section}",
     "streak": "{count, plural, one {# Tag in Folge} other {# Tage in Folge}}",
     "progressLink": "Dein Fortschritt",
-    "startStep": "Los geht's!",
-    "firstStep": "Dein erster Schritt",
     "greeting": {
       "morning": "Guten Morgen",
       "day": "Guten Tag",
@@ -1819,15 +1735,14 @@
   },
   "Today": {
     "title": "Übung für heute",
-    "subtitle": "Eine Runde von etwa 15 Minuten: Wiederholung, Artikel, deine Kurslektion und ein Dialog.",
+    "subtitle": "Eine Runde von etwa 15 Minuten: Wiederholung, Artikel, deine aktuelle Einheit und ein Dialog.",
     "close": "Schließen. Dein Stand ist gespeichert",
     "count": "Frage {current, number} von {total, number}",
     "loading": "Deine Übung wird vorbereitet…",
     "parts": {
       "review": "Wiederholung",
       "articles": "Artikel",
-      "lesson": "Lektion {n, number}",
-      "earlier": "Noch einmal: Lektion {n, number}",
+      "earlier": "Noch einmal: {unit}",
       "dialogue": "Aus dem Dialog"
     },
     "next": "Weiter",
@@ -1838,21 +1753,19 @@
     "doneTitle": "Für heute geschafft!",
     "doneText": "{count, plural, one {# Frage} other {# Fragen}} beantwortet. Bis morgen!",
     "toHome": "Zurück zum Start",
-    "pickTitle": "Bei welcher Lektion ist dein Kurs?",
-    "pickText": "Deine tägliche Übung folgt deinem Kurs. Du kannst die Lektion jederzeit ändern.",
-    "classLesson": "Kurslektion",
-    "noClass": "Kein Kurs",
-    "lessonOption": "Lektion {n, number}",
-    "earlierLabel": "Wiederholen",
-    "earlierAuto": "Auto (Lektion {n, number})",
     "home": {
-      "eyebrow": "Kurslektion {n, number}",
       "start": "Heutige Übung starten",
       "resume": "Heutige Übung fortsetzen",
-      "summary": "Ergebnis von heute",
-      "hint": "Etwa 15 Minuten. Du kannst jederzeit aufhören und heute noch weitermachen.",
-      "hintDone": "Morgen wartet die nächste Runde.",
       "allSections": "Alle Bereiche"
+    },
+    "oneMore": "Noch eine Runde",
+    "test": {
+      "title": "Kann ich schon",
+      "close": "Schließen",
+      "passedTitle": "Einheit geschafft!",
+      "passedText": "{right, number} von {total, number} richtig. „{unit}“ ist abgeschlossen.",
+      "failedTitle": "Noch nicht ganz",
+      "failedText": "{right, number} von {total, number} richtig, {pass, number} sind nötig. Übe „{unit}“ noch ein bisschen."
     }
   },
   "Search": {
@@ -2020,5 +1933,32 @@
         ]
       }
     ]
+  },
+  "Units": {
+    "number": "{n, number}",
+    "title": "Dein Weg",
+    "count": "{done, number} von {total, number} Einheiten geschafft",
+    "line": "Einheit {n, number} · {name}",
+    "allLine": "Alle Einheiten · gemischt",
+    "stateDone": "Geschafft",
+    "stateCurrent": "Aktuell",
+    "sessions": "{done, number} von {total, number} Runden",
+    "practise": "Üben",
+    "skip": "Kann ich schon, überspringen",
+    "skipHint": "{total, number} Fragen; mit {pass, number} richtigen ist die Einheit geschafft.",
+    "names": {
+      "1": "Leute kennenlernen",
+      "2": "Familie und Leute",
+      "3": "Essen und Einkaufen",
+      "4": "Arbeit und Termine",
+      "5": "Freizeit und Tagesablauf",
+      "6": "Stadt und Wohnen",
+      "7": "Wetter und Vergangenheit",
+      "8": "Reisen und Verkehr",
+      "9": "Kleidung und Pläne",
+      "10": "Urlaub",
+      "11": "Körper und Gesundheit",
+      "12": "Berufe und Alltag"
+    }
   }
 }

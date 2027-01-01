@@ -21,7 +21,7 @@ import { useScrollIntoViewOnChange } from "../ui/useScrollIntoViewOnChange";
 interface StepProps {
   nextLabel: string;
   /** Marks the question as answered; false when it already was (a double tap), and then nothing may be recorded. */
-  onAnswer: () => boolean;
+  onAnswer: (correct: boolean) => boolean;
   onNext: () => void;
 }
 
@@ -68,7 +68,7 @@ export function ArticleStep({ word, nextLabel, onAnswer, onNext }: StepProps & {
   const { actionRef, feedbackRef } = useAfterAnswer(chosen);
 
   const choose = (article: Article) => {
-    if (!onAnswer()) return;
+    if (!onAnswer(article === word.article)) return;
     setPick({ id: word.id, article });
     recordAnswer(word.id, article);
   };
@@ -135,7 +135,7 @@ export function WordStep({
   }, [card, pool, seed, tr]);
 
   const choose = (id: string) => {
-    if (!onAnswer()) return;
+    if (!onAnswer(id === card.id)) return;
     setPick({ id: card.id, option: id });
     if (id !== card.id) addCards([card.id]);
     recordActivity();
