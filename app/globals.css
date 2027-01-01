@@ -339,6 +339,12 @@ html:has([data-focus-mode]) {
   --header-h: 0px;
   --bottom-chrome-h: var(--safe-bottom);
 }
+/* A focus-mode page with a fixed action bar (/today): the page end must stay clear of it. */
+@media (max-width: 1023px) {
+  html[data-action-bar]:has([data-focus-mode]) {
+    --bottom-chrome-h: calc(var(--action-bar-measured, var(--action-bar-h)) + var(--keyboard-h, 0px) + var(--safe-bottom));
+  }
+}
 html:has([data-focus-mode]) .app-header,
 html:has([data-focus-mode]) .app-bottom-nav,
 html:has([data-focus-mode]) .signup-nudge {
@@ -389,6 +395,20 @@ html {
     --feedback-min-h-sm: 4.5rem;
     --feedback-min-h-lg: 10rem;
   }
+}
+/*
+ * Home with a class lesson chosen: the path and the section cards are folded behind one "All sections" button. The
+ * attribute is on <html> before the first paint (lib/classLesson.ts), so nothing folds up after loading. Without a
+ * lesson, or without JavaScript, everything is open and there is no button.
+ */
+[data-sections-toggle] {
+  display: none;
+}
+html[data-in-class] [data-sections-toggle] {
+  display: flex;
+}
+html[data-in-class] [data-home-sections]:not([data-open]) [data-folded] {
+  display: none;
 }
 /* PageHeader compact mode: illustrated card by default, title only on phones and short screens. */
 .ph-compact {

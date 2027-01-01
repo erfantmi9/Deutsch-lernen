@@ -1,5 +1,6 @@
 "use client";
 
+import type { Ref } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type { ReviewCard } from "@/lib/reviewCards";
 import SpeakButton from "../SpeakButton";
@@ -12,6 +13,7 @@ export default function WordQuestion({
   options,
   chosen,
   onChoose,
+  feedbackRef,
 }: {
   card: ReviewCard;
   /** The offered cards in display order, `card` among them. */
@@ -19,6 +21,7 @@ export default function WordQuestion({
   /** Card id of the chosen meaning; null until then. */
   chosen: string | null;
   onChoose: (cardId: string) => void;
+  feedbackRef?: Ref<HTMLDivElement>;
 }) {
   const t = useTranslations("TopicPractice");
   const tv = useTranslations("Vocabulary");
@@ -76,7 +79,7 @@ export default function WordQuestion({
         })}
       </div>
 
-      <FeedbackRegion size="sm">
+      <FeedbackRegion ref={feedbackRef} size="sm">
         {chosen !== null &&
           (chosen === card.id ? (
             <p className="feedback-success font-bold">{t("correct")}</p>

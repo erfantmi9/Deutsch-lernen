@@ -39,6 +39,7 @@ export default function ReviewQuestion({
   flipped,
   article,
   paused = false,
+  repeats = true,
   onFlip,
   onArticle,
   onGrade,
@@ -53,6 +54,8 @@ export default function ReviewQuestion({
   article: Article | null;
   /** A dialog is open: no keyboard shortcuts for the article. */
   paused?: boolean;
+  /** A missed card comes back at the end of the session: say so. */
+  repeats?: boolean;
   onFlip: () => void;
   /** Also shows the answer. */
   onArticle: (article: Article) => void;
@@ -222,7 +225,7 @@ export default function ReviewQuestion({
       </section>
 
       <p className="hidden text-center text-xs text-text-muted sm:block">
-        {asked ? t("articleKeyboardHint") : articleWrong ? t("articleWrongHint") : flipped ? t("againHint") : t("keyboardHint")}
+        {asked ? t("articleKeyboardHint") : articleWrong ? t("articleWrongHint") : !flipped ? t("keyboardHint") : repeats ? t("againHint") : "\u00a0"}
       </p>
 
       {/* The bar status is the page's single live region: the progress, then the answer once it is shown. */}
