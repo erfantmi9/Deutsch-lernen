@@ -11,8 +11,8 @@ import type { TopicId } from "@/lib/vocabTopics";
 import { recordActivity } from "@/stores/activityStore";
 import { ensureSrsHydrated, useSrsStore } from "@/stores/srsStore";
 import Mascot from "../illustrations/Mascot";
+import WordQuestion from "../questions/WordQuestion";
 import SpeakButton from "../SpeakButton";
-import FeedbackRegion from "../ui/FeedbackRegion";
 import ScoreStrip from "../ui/ScoreStrip";
 import StickyActionBar from "../ui/StickyActionBar";
 import { BackIcon } from "./icons";
@@ -201,17 +201,6 @@ export default function TopicPractice({ topicId, cards }: { topicId: TopicId; ca
   }
 
   const card = current!;
-  const result = (optionId: string): "correct" | "wrong" | "dim" | undefined => {
-    if (!answer) return undefined;
-    if (optionId === answer.cardId) return "correct";
-    if (optionId === answer.chosen) return "wrong";
-    return "dim";
-  };
-  const OPTION_TONE = {
-    correct: "border-success bg-success-soft text-success",
-    wrong: "border-danger bg-danger-soft text-danger",
-    dim: "opacity-50",
-  } as const;
 
   return (
     <div className="mx-auto w-full max-w-xl space-y-4">
@@ -223,50 +212,7 @@ export default function TopicPractice({ topicId, cards }: { topicId: TopicId; ca
         ]}
       />
 
-      <section aria-labelledby="practice-prompt" className="card-hero flex flex-col items-center gap-3 p-6 text-center sm:p-8">
-        <p id="practice-prompt" className="eyebrow">
-          {t("prompt")}
-        </p>
-        <div className="flex flex-col items-center gap-1">
-          <GermanWord card={card} className="text-3xl sm:text-4xl" />
-          {card.pluralOnly && <span className="text-sm font-bold text-text-muted">{tv("pluralOnly")}</span>}
-        </div>
-        <SpeakButton text={card.front} />
-      </section>
-
-      <div role="group" aria-labelledby="practice-prompt" className="grid gap-2 sm:grid-cols-2">
-        {question!.options.map((id, i) => {
-          const r = result(id);
-          return (
-            <button
-              key={id}
-              type="button"
-              data-option=""
-              data-result={r}
-              disabled={answer !== undefined}
-              onClick={() => choose(id)}
-              className={
-                "flex min-h-14 items-center gap-3 rounded-3xl border-2 bg-surface px-4 py-3 text-start font-bold shadow-soft transition disabled:cursor-default " +
-                (r ? OPTION_TONE[r] : "border-border hover:-translate-y-0.5 hover:border-primary")
-              }
-            >
-              <span aria-hidden="true" className="hidden size-7 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-sm text-text-muted sm:flex">
-                {i + 1}
-              </span>
-              <span lang={tr}>{meaning(byId.get(id)!)}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <FeedbackRegion size="sm">
-        {answer &&
-          (answer.correct ? (
-            <p className="feedback-success font-bold">{t("correct")}</p>
-          ) : (
-            <p className="feedback-error font-bold">{t("wrong", { answer: meaning(card) })}</p>
-          ))}
-      </FeedbackRegion>
+      <WordQuestion card={card} options={question!.options.map((id) => byId.get(id)!)} chosen={answer?.chosen ?? null} onChoose={choose} />
 
       <StickyActionBar
         ref={actionRef}

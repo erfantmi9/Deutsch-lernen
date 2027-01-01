@@ -4,9 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { DICTATION_LEVELS, DICTATION_ROUND, levelOf, pickRound } from "@/lib/dictation";
 import type { DictationLevel, DictationSentence } from "@/lib/dictation";
-import { checkSpeech } from "@/lib/speakCheck";
-import type { SpeakResult } from "@/lib/speakCheck";
-import SpeakDiff from "./SpeakDiff";
 import { stopSpeaking } from "@/lib/speech";
 import { useSpeakStore } from "@/stores/speakStore";
 import PageHeader from "../PageHeader";
@@ -17,64 +14,12 @@ import FeedbackRegion from "../ui/FeedbackRegion";
 import StickyActionBar from "../ui/StickyActionBar";
 import { useScrollIntoViewOnChange } from "../ui/useScrollIntoViewOnChange";
 import SpeechGate from "../listen/SpeechGate";
-import { useRecorder } from "./useRecorder";
-import { useSpeechRecognition } from "./useSpeechRecognition";
-import type { RecognitionProblem } from "./useSpeechRecognition";
+import { SpeakDetails, SpeakState, SpeakVerdict } from "./SpeakParts";
+import { useSpeakAttempt } from "./useSpeakAttempt";
 
 export type RepeatItem = DictationSentence & { src: string | null };
 
-/** check: speech recognition compares what was understood with the sentence. record: the learner hears themselves and judges. */
-export type SpeakMode = "check" | "record";
-
 type Locale = "en" | "fa" | "de";
-
-/** One attempt at the current sentence. */
-type Attempt =
-  | { kind: "checked"; result: SpeakResult }
-  | { kind: "nothing" }
-  | { kind: "problem"; problem: RecognitionProblem | "micRefused" }
-  | { kind: "recorded"; judged: boolean | null };
-
-/** Plays the learner's own recording. */
-function MyVoiceButton({ url }: { url: string }) {
-  const t = useTranslations("Speak");
-  const audio = useRef<HTMLAudioElement | null>(null);
-  const [playing, setPlaying] = useState(false);
-  useEffect(() => {
-    const a = new Audio(url);
-    a.onended = a.onpause = () => setPlaying(false);
-    audio.current = a;
-    return () => {
-      a.onended = a.onpause = null;
-      a.pause();
-      audio.current = null;
-    };
-  }, [url]);
-  return (
-    <button
-      type="button"
-      data-my-voice
-      aria-pressed={playing}
-      onClick={() => {
-        const a = audio.current;
-        if (!a) return;
-        if (playing) {
-          a.pause();
-          return;
-        }
-        stopSpeaking();
-        a.currentTime = 0;
-        a.play().then(
-          () => setPlaying(true),
-          () => setPlaying(false),
-        );
-      }}
-      className="pill min-h-11"
-    >
-      <span aria-hidden="true">{playing ? "■" : "▶"}</span> {playing ? t("stopMyVoice") : t("myVoice")}
-    </button>
-  );
-}
 
 /**
  * Nachsprechen: hear a sentence, say it. With speech recognition the sentence is checked word by word; without it (or
@@ -88,14 +33,6 @@ export default function RepeatDrill({ pool }: { pool: RepeatItem[] }) {
   const tUi = useTranslations("Ui");
   const locale = useLocale() as Locale;
   const tr = locale === "de" ? "en" : locale;
-
-  const recognition = useSpeechRecognition();
-  const recorder = useRecorder();
-  const known = recognition.supported !== null && recorder.supported !== null;
-  const canCheck = recognition.supported === true;
-  const canRecord = recorder.supported === true;
-  const [chosenMode, setChosenMode] = useState<SpeakMode | null>(null);
-  const mode: SpeakMode | null = chosenMode ?? (canCheck ? "check" : canRecord ? "record" : null);
 
   const passedIds = useSpeakStore((s) => s.speakPassed);
   const recordSpeak = useSpeakStore((s) => s.recordSpeak);
@@ -113,14 +50,12 @@ export default function RepeatDrill({ pool }: { pool: RepeatItem[] }) {
   const [level, setLevel] = useState<DictationLevel>("short");
   const [round, setRound] = useState<RepeatItem[] | null>(null);
   const [index, setIndex] = useState(0);
-  const [attempt, setAttempt] = useState<Attempt | null>(null);
   /** Best score per sentence of the round (0 to 1), and whether it was said well enough. */
   const [scores, setScores] = useState<{ score: number; passed: boolean }[]>([]);
   const [finished, setFinished] = useState(false);
   const [pendingLevel, setPendingLevel] = useState<DictationLevel | null>(null);
 
   const actionRef = useRef<HTMLButtonElement>(null);
-  const feedbackRef = useScrollIntoViewOnChange<HTMLDivElement>(attempt, { enabled: attempt !== null, focus: false, block: "nearest" });
 
   useEffect(() => () => stopSpeaking(), []);
 
@@ -138,22 +73,6 @@ export default function RepeatDrill({ pool }: { pool: RepeatItem[] }) {
     return c;
   }, [pool, passedSet]);
 
-  const busy = recognition.listening || recorder.recording;
-
-  const start = (l: DictationLevel) => {
-    const previous = new Set(round?.map((s) => s.id) ?? []);
-    recognition.stop();
-    recorder.stop();
-    recorder.clear();
-    setLevel(l);
-    setRound(pickRound(pool, l, passedSet, Math.random, DICTATION_ROUND, previous));
-    setIndex(0);
-    setAttempt(null);
-    setScores([]);
-    setFinished(false);
-    stopSpeaking();
-  };
-
   /** Keeps the best attempt of the current sentence. */
   const score = (value: number, passed: boolean) => {
     if (!sentence) return;
@@ -166,48 +85,31 @@ export default function RepeatDrill({ pool }: { pool: RepeatItem[] }) {
     recordSpeak(sentence.id, passed);
   };
 
-  const listen = () => {
-    if (!sentence || busy) return;
+  const speech = useSpeakAttempt({
+    sentence: sentence?.de ?? null,
+    onScore: (value, passed) => score(value, passed),
+    onJudged: () => actionRef.current?.focus({ preventScroll: true }),
+  });
+  const { known, canCheck, canRecord, mode, busy, attempt } = speech;
+
+  const start = (l: DictationLevel) => {
+    const previous = new Set(round?.map((s) => s.id) ?? []);
+    speech.reset();
+    setLevel(l);
+    setRound(pickRound(pool, l, passedSet, Math.random, DICTATION_ROUND, previous));
+    setIndex(0);
+    setScores([]);
+    setFinished(false);
     stopSpeaking();
-    const de = sentence.de;
-    recognition.start(
-      (alternatives) => {
-        const result = checkSpeech(de, alternatives);
-        if (!result) {
-          setAttempt({ kind: "nothing" });
-          return;
-        }
-        setAttempt({ kind: "checked", result });
-        score(result.score, result.passed);
-      },
-      (problem) => setAttempt({ kind: "problem", problem }),
-    );
   };
 
-  const record = async () => {
-    if (!sentence || busy) return;
-    stopSpeaking();
-    setAttempt(null);
-    if (!(await recorder.start())) setAttempt({ kind: "problem", problem: "micRefused" });
-  };
-
-  // A finished recording waits for the learner's verdict.
-  useEffect(() => {
-    if (recorder.url) setAttempt({ kind: "recorded", judged: null });
-  }, [recorder.url]);
-
-  const judge = (passed: boolean) => {
-    setAttempt({ kind: "recorded", judged: passed });
-    score(passed ? 1 : 0, passed);
-    actionRef.current?.focus({ preventScroll: true });
-  };
+  const feedbackRef = useScrollIntoViewOnChange<HTMLDivElement>(attempt, { enabled: attempt !== null, focus: false, block: "nearest" });
 
   const attempted = scores[index] !== undefined;
   const isLast = round !== null && index >= round.length - 1;
   const advance = () => {
     if (!round || !attempted || busy) return;
-    recorder.clear();
-    setAttempt(null);
+    speech.clear();
     if (isLast) {
       stopSpeaking();
       setFinished(true);
@@ -220,13 +122,6 @@ export default function RepeatDrill({ pool }: { pool: RepeatItem[] }) {
     if (round && !finished && scores.length > 0) setPendingLevel(l);
     else if (round === null) setLevel(l);
     else start(l);
-  };
-
-  const pickMode = (m: SpeakMode) => {
-    if (busy) return;
-    setChosenMode(m);
-    setAttempt(null);
-    recorder.clear();
   };
 
   const micLabel = (
@@ -247,7 +142,7 @@ export default function RepeatDrill({ pool }: { pool: RepeatItem[] }) {
                   <span aria-hidden="true">■</span> {t("stop")}
                 </>
               ),
-              action: () => (recognition.listening ? recognition.stop() : recorder.stop()),
+              action: speech.stop,
               disabled: false,
               status: null,
             }
@@ -266,14 +161,14 @@ export default function RepeatDrill({ pool }: { pool: RepeatItem[] }) {
               }
             : attempt?.kind === "recorded"
               ? { label: tL("next"), action: advance, disabled: true, status: t("judgeFirst") }
-              : { label: micLabel, action: mode === "record" ? record : listen, disabled: mode === null, status: null };
+              : { label: micLabel, action: speech.say, disabled: mode === null, status: null };
 
   /** Speak / record again after an attempt (the bar has moved on to Next). Always there during a round, disabled until then. */
   const again =
     round !== null && !finished ? (
       <button
         type="button"
-        onClick={mode === "record" ? record : listen}
+        onClick={speech.say}
         disabled={!attempted || busy}
         className="pill min-h-11 disabled:opacity-50"
         data-speak-again
@@ -297,7 +192,7 @@ export default function RepeatDrill({ pool }: { pool: RepeatItem[] }) {
             {canCheck && canRecord && (
               <div role="group" aria-label={t("modeLabel")} className="flex flex-wrap gap-2">
                 {(["check", "record"] as const).map((m) => (
-                  <button key={m} type="button" aria-pressed={mode === m} disabled={busy} onClick={() => pickMode(m)} className="pill">
+                  <button key={m} type="button" aria-pressed={mode === m} disabled={busy} onClick={() => speech.pickMode(m)} className="pill">
                     {t(`modes.${m}`)}
                   </button>
                 ))}
@@ -366,14 +261,7 @@ export default function RepeatDrill({ pool }: { pool: RepeatItem[] }) {
                       </p>
                     </div>
                   </div>
-                  <p className="text-sm text-text-muted" data-speak-state>
-                    {recognition.listening ? t("listening") : recorder.recording ? t("recording") : mode === "record" ? t("askRecord") : t("ask")}
-                  </p>
-                  {recognition.listening && recognition.interim && (
-                    <p dir="ltr" lang="de" className="font-bold text-text-muted">
-                      {recognition.interim}…
-                    </p>
-                  )}
+                  <SpeakState speech={speech} />
                 </section>
               )
             )}
@@ -382,69 +270,13 @@ export default function RepeatDrill({ pool }: { pool: RepeatItem[] }) {
               <FeedbackRegion ref={feedbackRef} size="sm">
                 {finished ? (
                   <p className="text-center text-lg font-extrabold text-primary">{t("average", { percent })}</p>
-                ) : attempt?.kind === "checked" ? (
-                  <div className={attempt.result.passed ? "feedback-success" : "feedback-error"}>
-                    <p className="font-extrabold">
-                      {attempt.result.passed
-                        ? attempt.result.ok === attempt.result.total
-                          ? `✓ ${t("perfect")}`
-                          : `✓ ${t("passed")}`
-                        : `✗ ${t("notYet")}`}{" "}
-                      <span className="font-bold">{t("wordsUnderstood", { ok: attempt.result.ok, total: attempt.result.total })}</span>
-                    </p>
-                  </div>
-                ) : attempt?.kind === "nothing" ? (
-                  <p className="feedback-hint">{t("heardNothing")}</p>
-                ) : attempt?.kind === "problem" ? (
-                  <p className="feedback-error">{t(`problems.${attempt.problem}`)}</p>
-                ) : attempt?.kind === "recorded" && attempt.judged !== null ? (
-                  <p className={attempt.judged ? "feedback-success" : "feedback-hint"}>{attempt.judged ? `✓ ${t("judgedYes")}` : t("judgedNo")}</p>
-                ) : null}
+                ) : (
+                  <SpeakVerdict attempt={attempt} />
+                )}
               </FeedbackRegion>
             )}
 
-            {sentence && !finished && attempt?.kind === "checked" && (
-              <section className="card space-y-3 p-5" aria-label={t("checked")}>
-                <SpeakDiff result={attempt.result} />
-                <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-muted">
-                  {(["close", "missing"] as const)
-                    .filter((m) => attempt.result.words.some((w) => w.mark === m))
-                    .map((m) => (
-                      <li key={m} className="flex items-center gap-1.5">
-                        <span aria-hidden="true" className={"inline-block size-3 rounded ring-1 " + (m === "close" ? "bg-warning-soft ring-warning" : "bg-danger-soft ring-danger")} />
-                        {t(`marks.${m}`)}
-                      </li>
-                    ))}
-                </ul>
-                <p className="border-t border-border pt-3 text-sm text-text-muted">
-                  {t("heard")}{" "}
-                  <bdi dir="ltr" lang="de" className="font-bold text-text">
-                    {attempt.result.heard}
-                  </bdi>
-                </p>
-                <p className="text-xs text-text-muted">{t("recognitionNote")}</p>
-              </section>
-            )}
-
-            {sentence && !finished && attempt?.kind === "recorded" && recorder.url && (
-              <section className="card space-y-3 p-5" aria-label={t("compareTitle")}>
-                <p className="text-sm text-text-muted">{t("judgeAsk")}</p>
-                <div className="flex flex-wrap gap-2">
-                  <SpeakButton text={sentence.de} compact clip={{ src: sentence.src }} />
-                  <MyVoiceButton url={recorder.url} />
-                </div>
-                {attempt.judged === null && (
-                  <div className="flex flex-wrap gap-2 border-t border-border pt-3">
-                    <button type="button" onClick={() => judge(true)} className="pill min-h-11" data-judge="yes">
-                      <span aria-hidden="true">✓</span> {t("judgeYes")}
-                    </button>
-                    <button type="button" onClick={() => judge(false)} className="pill min-h-11" data-judge="no">
-                      {t("judgeNo")}
-                    </button>
-                  </div>
-                )}
-              </section>
-            )}
+            {sentence && !finished && <SpeakDetails sentence={sentence} speech={speech} />}
 
             <StickyActionBar ref={actionRef} label={bar.label} onAction={bar.action} disabled={bar.disabled} status={bar.status} statusLive={false} secondary={again} />
           </>
